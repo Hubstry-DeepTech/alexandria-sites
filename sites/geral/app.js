@@ -31,12 +31,19 @@ async function carregarLinguagens() {
     if (!resp.ok) throw new Error('Não foi possível carregar linguagens.json');
     linguagens = await resp.json();
     atualizarSidebarDocs();
+    mostrarConferencia();
     filtrarPorCategoria('Linguagem');
   } catch (e) {
     cards.innerHTML = `<div style="color:#ffb300;text-align:center;margin-top:2em;">Erro ao carregar dados: ${e.message}</div>`;
   }
 }
 carregarLinguagens();
+
+// Mostra quantas fichas têm o ano conferido em fonte primária
+function mostrarConferencia() {
+  const alvo = document.getElementById('conferencia');
+  if (alvo) alvo.textContent = `${linguagens.filter(l => l.fonte_ano).length} / ${linguagens.length}`;
+}
 
 // Utilitário para normalizar texto (caixa/acentos)
 function normalizar(txt) {
@@ -61,10 +68,41 @@ function campoArr(label, arr) {
   return `<div><b>${label}:</b> ${arr.map(esc).join(", ")}</div>`;
 }
 
+// Ano com o fato a que se refere e a fonte primária; sem fonte, avisa
+function anoComFonte(lang) {
+  const ano = lang.ano_de_lançamento;
+  if (!lang.fonte_ano) return `<div><b>Ano:</b> ${esc(ano)} <span class="sem-fonte">a confirmar em fonte primária</span></div>`;
+  return `<div><b>Ano:</b> ${esc(ano)} (${esc(lang.marco_ano)}) · <a href="${esc(lang.fonte_ano)}" target="_blank" rel="noopener" style="color:var(--amarelo)">fonte</a></div>`;
+}
+
+// Corpo da ficha, usado no detalhe, na busca e na comparação
+function corpoFicha(lang) {
+  return `<div style="margin-bottom:0.5em;">${badgeCategoria(lang.categoria)}</div>
+    <h2>${esc(lang.nome)}</h2>
+    ${anoComFonte(lang)}
+    ${campo("Criação", lang.autor)}
+    ${campo("Organização", lang.empresa)}
+    ${campo("Uso", lang.propósito)}
+    ${campoArr("Paradigmas", lang.paradigma)}
+    ${campo("Memória", lang.gerenciamento_memoria)}
+    ${campo("Compila para", lang.alvo_compilacao)}
+    ${campo("Execução", lang.ambiente_execucao)}
+    ${campoArr("Recursos da linguagem", lang.formas_sintáticas_principais)}
+    ${campoPre("Exemplo", lang.hello_world)}
+    ${campoPre("Condicional", lang.estrutura_condicional)}
+    ${campoPre("Repetição", lang.estrutura_loop)}
+    ${campoArr("Operadores matemáticos", lang.operadores_matemáticos)}
+    ${campoArr("Operadores lógicos", lang.operadores_lógicos)}
+    ${campoArr("Ferramentas (exemplos)", lang.ides_principais)}
+    ${campoArr("Bibliotecas (exemplos)", lang.bibliotecas_principais)}
+    ${relacoes(lang)}
+    <a href="${esc(lang.documentacao_oficial)}" target="_blank" rel="noopener" class="documentacao-link">Documentação de referência</a>`;
+}
+
 // Helper: badge de categoria
 function badgeCategoria(cat) {
   const c = coresCategoria[cat] || { bg: '#232d4d', border: '#ffd600', text: '#ffd600' };
-  return `<span style="background:${c.bg};color:${c.text};border:1px solid ${c.border};padding:0.2em 0.7em;border-radius:12px;font-size:0.78em;font-weight:bold;display:inline-block;">${cat}</span>`;
+  return `<span style="background:${c.bg};color:${c.text};border:1px solid ${c.border};padding:0.2em 0.7em;border-radius:12px;font-size:0.78em;font-weight:bold;display:inline-block;">${esc(cat)}</span>`;
 }
 
 // Abas por categoria e botões de subgrupo
@@ -135,7 +173,8 @@ function atualizarSidebarDocs() {
       a.target = '_blank';
       const cat = lang.categoria || '';
       const c = coresCategoria[cat] || { text: '#ffd600' };
-      a.innerHTML = `<span style="color:${c.text};font-size:0.75em;">[${cat}]</span> ${lang.nome}`;
+      a.rel = 'noopener';
+      a.innerHTML = `<span style="color:${c.text};font-size:0.75em;">[${esc(cat)}]</span> ${esc(lang.nome)}`;
       a.title = `${lang.nome} (${cat}) — ${lang.propósito || ''}`;
       li.appendChild(a);
       docsList.appendChild(li);
@@ -147,7 +186,7 @@ function atualizarSidebarDocs() {
 function renderCards(lista) {
   cards.innerHTML = "";
   if (!lista.length) {
-    cards.innerHTML = '<div style="text-align:center;color:#ffe066;font-size:1.13em;margin-top:2em;">Nenhuma linguagem encontrada.</div>';
+    cards.innerHTML = '<div style="text-align:center;color:#ffe066;font-size:1.13em;margin-top:2em;">Nenhuma ficha encontrada.</div>';
     return;
   }
 
@@ -155,126 +194,25 @@ function renderCards(lista) {
     const card = document.createElement('div');
     card.className = "card";
 
-    // Badge de categoria no topo
-    const cat = lang.categoria || 'Outro';
-
-    let cardHTML = `
-      <div style="margin-bottom:0.5em;">${badgeCategoria(cat)}</div>
-      <h2>${lang.nome}</h2>
-      <div class="meta-info">
-        <strong>${lang.empresa || ""}</strong> • ${lang.ano_de_lançamento || ""}
-      </div>
-      <div class="paradigmas">${(lang.paradigma || []).map(p => `<span class="paradigma-badge">${p}</span>`).join(' ')}</div>
-      <div style="font-size:0.98em;color:#ffe066;margin:0.6em 0 0.3em 0;min-height:2.2em;">
-        ${lang.propósito || ""}
-      </div>
+    card.innerHTML = `
+      <div style="margin-bottom:0.5em;">${badgeCategoria(lang.categoria)}</div>
+      <h2>${esc(lang.nome)}</h2>
+      <div class="meta-info">${esc(lang.empresa)}</div>
+      ${anoComFonte(lang)}
+      <div class="paradigmas">${(lang.paradigma || []).map(p => `<span class="paradigma-badge">${esc(p)}</span>`).join(' ')}</div>
+      <div style="font-size:0.98em;color:#ffe066;margin:0.6em 0;">${esc(lang.propósito)}</div>
+      <button class="detalhes-btn" data-ficha="${esc(lang.nome)}">Ver ficha</button>
+      <a href="${esc(lang.documentacao_oficial)}" target="_blank" rel="noopener" class="documentacao-link">Documentação de referência</a>
     `;
-
-    // Badges de infraestrutura
-    if (lang.gerenciamento_memoria || lang.alvo_compilacao) {
-      cardHTML += `<div style="margin:0.3em 0;">`;
-      if (lang.gerenciamento_memoria) {
-        cardHTML += `<span style="background:#1a3a1a;color:#7dff7d;padding:0.15em 0.5em;border-radius:4px;font-size:0.85em;margin-right:0.3em;">Memória: ${lang.gerenciamento_memoria}</span>`;
-      }
-      if (lang.alvo_compilacao) {
-        cardHTML += `<span style="background:#1a1a3a;color:#7d7dff;padding:0.15em 0.5em;border-radius:4px;font-size:0.85em;">Target: ${lang.alvo_compilacao}</span>`;
-      }
-      cardHTML += `</div>`;
-    }
-
-    // Áreas da TI
-    if (lang.areas_ti && lang.areas_ti.length > 0) {
-      cardHTML += `
-        <div class="areas-ti">
-          <strong>Áreas da TI:</strong><br>
-          ${lang.areas_ti.map(area => `<span>${area}</span>`).join(' ')}
-        </div>
-      `;
-    }
-
-    // Curva de aprendizagem
-    if (lang.curva_aprendizagem_anos) {
-      cardHTML += `
-        <div class="curva-aprendizagem">
-          <strong>Curva de Aprendizagem:</strong> ${lang.curva_aprendizagem_anos} anos
-        </div>
-      `;
-    }
-
-    // Frameworks principais
-    if (lang.frameworks_principais && lang.frameworks_principais.length > 0) {
-      cardHTML += `
-        <div class="frameworks">
-          <strong>Frameworks Principais:</strong><br>
-          ${lang.frameworks_principais.map(fw => `<span>${fw}</span>`).join(' ')}
-        </div>
-      `;
-    }
-
-    if (lang.linguagens_relacionadas || lang.licenca) cardHTML += relacoes(lang);
-
-    // Link para documentação oficial
-    if (lang.documentacao_oficial) {
-      cardHTML += `
-        <a href="${lang.documentacao_oficial}" target="_blank" class="documentacao-link">
-          📚 Documentação Oficial
-        </a>
-      `;
-    }
-
-    cardHTML += `<button class="detalhes-btn" onclick="mostrarDetalhes('${lang.nome.replace(/'/g, "\\'")}')">Detalhes</button>`;
-
-    card.innerHTML = cardHTML;
     cards.appendChild(card);
   });
 }
 
-// Modal detalhado com todos os metadados
+// Ficha completa
 window.mostrarDetalhes = function(nome) {
   const lang = linguagens.find(l => l.nome === nome);
   if (!lang) return;
-
-  const cat = lang.categoria || 'Outro';
-
-  let html = `
-    <div style="margin-bottom:0.5em;">${badgeCategoria(cat)}</div>
-    <h2>${lang.nome}</h2>
-    ${campo("Empresa", lang.empresa)}
-    ${campo("Autor", lang.autor)}
-    ${campo("Ano", lang.ano_de_lançamento)}
-    ${campoArr("Paradigma(s)", lang.paradigma)}
-    ${campo("Categoria", lang.categoria)}
-    ${campo("Memória", lang.gerenciamento_memoria)}
-    ${campo("Target", lang.alvo_compilacao)}
-    ${campo("Runtime", lang.ambiente_execucao)}
-    ${campo("Propósito", lang.propósito)}
-    ${campoPre("Hello World", lang.hello_world)}
-    ${campoArr("Formas sintáticas principais", lang.formas_sintáticas_principais)}
-    ${campoArr("IDEs principais", lang.ides_principais)}
-    ${campoArr("Bibliotecas principais", lang.bibliotecas_principais)}
-    ${campoPre("Estrutura condicional", lang.estrutura_condicional)}
-    ${campoPre("Estrutura de loop", lang.estrutura_loop)}
-    ${campoArr("Operadores matemáticos", lang.operadores_matemáticos)}
-    ${campoArr("Operadores lógicos", lang.operadores_lógicos)}
-  `;
-
-  if (lang.areas_ti && lang.areas_ti.length > 0) {
-    html += `<div style="margin:0.3em 0;"><b>Áreas da TI:</b> ${lang.areas_ti.join(", ")}</div>`;
-  }
-
-  if (lang.curva_aprendizagem_anos) {
-    html += `<div style="margin:0.3em 0;"><b>Curva de Aprendizagem:</b> ${lang.curva_aprendizagem_anos} anos</div>`;
-  }
-
-  if (lang.frameworks_principais && lang.frameworks_principais.length > 0) {
-    html += `<div style="margin:0.3em 0;"><b>Frameworks Principais:</b> ${lang.frameworks_principais.join(", ")}</div>`;
-  }
-
-  if (lang.documentacao_oficial) {
-    html += `<div style="margin:0.3em 0;"><b>Documentação Oficial:</b> <a href="${lang.documentacao_oficial}" target="_blank" style="color:var(--amarelo)">${lang.documentacao_oficial}</a></div>`;
-  }
-
-  detalheConteudo.innerHTML = html + relacoes(lang);
+  detalheConteudo.innerHTML = corpoFicha(lang);
   modal.style.display = "flex";
 };
 
@@ -305,49 +243,7 @@ window.infoLinguagem = function() {
     return;
   }
 
-  const cat = lang.categoria || 'Outro';
-
-  let html = `
-    <div class="card" style="max-width:640px;">
-      <div style="margin-bottom:0.5em;">${badgeCategoria(cat)}</div>
-      <h2>${lang.nome}</h2>
-      ${campo("Empresa", lang.empresa)}
-      ${campo("Autor", lang.autor)}
-      ${campo("Ano", lang.ano_de_lançamento)}
-      ${campoArr("Paradigma(s)", lang.paradigma)}
-      ${campo("Categoria", lang.categoria)}
-      ${campo("Memória", lang.gerenciamento_memoria)}
-      ${campo("Target", lang.alvo_compilacao)}
-      ${campo("Runtime", lang.ambiente_execucao)}
-      ${campo("Propósito", lang.propósito)}
-      ${campoPre("Hello World", lang.hello_world)}
-      ${campoArr("Formas sintáticas principais", lang.formas_sintáticas_principais)}
-      ${campoArr("IDEs principais", lang.ides_principais)}
-      ${campoArr("Bibliotecas principais", lang.bibliotecas_principais)}
-      ${campoPre("Estrutura condicional", lang.estrutura_condicional)}
-      ${campoPre("Estrutura de loop", lang.estrutura_loop)}
-      ${campoArr("Operadores matemáticos", lang.operadores_matemáticos)}
-      ${campoArr("Operadores lógicos", lang.operadores_lógicos)}
-  `;
-
-  if (lang.areas_ti && lang.areas_ti.length > 0) {
-    html += `<div><b>Áreas da TI:</b> ${lang.areas_ti.join(", ")}</div>`;
-  }
-
-  if (lang.curva_aprendizagem_anos) {
-    html += `<div><b>Curva de Aprendizagem:</b> ${lang.curva_aprendizagem_anos} anos</div>`;
-  }
-
-  if (lang.frameworks_principais && lang.frameworks_principais.length > 0) {
-    html += `<div><b>Frameworks Principais:</b> ${lang.frameworks_principais.join(", ")}</div>`;
-  }
-
-  if (lang.documentacao_oficial) {
-    html += `<div><b>Documentação Oficial:</b> <a href="${lang.documentacao_oficial}" target="_blank" style="color:var(--amarelo)">${lang.documentacao_oficial}</a></div>`;
-  }
-
-  html += '</div>';
-  resultados.innerHTML = html;
+  resultados.innerHTML = `<div class="card" style="max-width:640px;">${corpoFicha(lang)}</div>`;
   cards.innerHTML = "";
 };
 
@@ -372,50 +268,7 @@ window.compararLinguagens = function() {
     return;
   }
 
-  function bloco(lang) {
-    const cat = lang.categoria || 'Outro';
-    let html = `
-      <div class="card" style="min-width:230px;max-width:370px;">
-        <div style="margin-bottom:0.5em;">${badgeCategoria(cat)}</div>
-        <h2>${lang.nome}</h2>
-        ${campo("Empresa", lang.empresa)}
-        ${campo("Autor", lang.autor)}
-        ${campo("Ano", lang.ano_de_lançamento)}
-        ${campoArr("Paradigma(s)", lang.paradigma)}
-        ${campo("Categoria", lang.categoria)}
-        ${campo("Memória", lang.gerenciamento_memoria)}
-        ${campo("Target", lang.alvo_compilacao)}
-        ${campo("Runtime", lang.ambiente_execucao)}
-        ${campo("Propósito", lang.propósito)}
-        ${campoPre("Hello World", lang.hello_world)}
-        ${campoArr("Formas sintáticas principais", lang.formas_sintáticas_principais)}
-        ${campoArr("IDEs principais", lang.ides_principais)}
-        ${campoArr("Bibliotecas principais", lang.bibliotecas_principais)}
-        ${campoPre("Estrutura condicional", lang.estrutura_condicional)}
-        ${campoPre("Estrutura de loop", lang.estrutura_loop)}
-        ${campoArr("Operadores matemáticos", lang.operadores_matemáticos)}
-        ${campoArr("Operadores lógicos", lang.operadores_lógicos)}
-    `;
-
-    if (lang.areas_ti && lang.areas_ti.length > 0) {
-      html += `<div><b>Áreas da TI:</b> ${lang.areas_ti.join(", ")}</div>`;
-    }
-
-    if (lang.curva_aprendizagem_anos) {
-      html += `<div><b>Curva de Aprendizagem:</b> ${lang.curva_aprendizagem_anos} anos</div>`;
-    }
-
-    if (lang.frameworks_principais && lang.frameworks_principais.length > 0) {
-      html += `<div><b>Frameworks Principais:</b> ${lang.frameworks_principais.join(", ")}</div>`;
-    }
-
-    if (lang.documentacao_oficial) {
-      html += `<div><b>Documentação:</b> <a href="${lang.documentacao_oficial}" target="_blank" style="color:var(--amarelo)">Link</a></div>`;
-    }
-
-    html += '</div>';
-    return html;
-  }
+  const bloco = lang => `<div class="card" style="min-width:230px;max-width:420px;flex:1;">${corpoFicha(lang)}</div>`;
 
   resultados.innerHTML = `
     <div style="display:flex;gap:1.2em;flex-wrap:wrap;justify-content:center;">
@@ -428,70 +281,33 @@ window.compararLinguagens = function() {
 
 // Hello World de todas
 window.helloAll = function() {
-  resultados.innerHTML = "<h3 style='color:#fffbe6'>Hello World de todas as tecnologias:</h3>";
+  resultados.innerHTML = "<h3 style='color:#fffbe6'>Exemplos de código:</h3>";
   linguagens.filter(l => l.hello_world).forEach(lang => {
     resultados.innerHTML += `<div style="margin:0.45em 0 0.7em 0;">
-      <b>${lang.nome}</b> ${badgeCategoria(lang.categoria || '')}
+      <b>${esc(lang.nome)}</b> ${badgeCategoria(lang.categoria || '')}
       <pre>${esc(lang.hello_world)}</pre>
     </div>`;
   });
   cards.innerHTML = "";
 };
 
-// Recomendar por paradigma
+// Filtrar por paradigma
 window.recomendarPorParadigma = function() {
-  const paradigma = normalizar(document.getElementById('recomendParadigma').value.trim());
-  if (!paradigma) return;
-
-  const results = linguagens.filter(l =>
-    (l.paradigma || []).some(p => normalizar(p).includes(paradigma))
-  );
-
-  resultados.innerHTML = results.length
-    ? `<h3 style="color:#fffbe6">Tecnologias recomendadas (${paradigma}): ${results.length} resultado(s)</h3>`
-    : `<div style="color:#ffb300;">Nenhuma tecnologia encontrada para paradigma "${paradigma}".</div>`;
-
-  results.forEach(lang => {
-    let html = `
-      <div class="card" style="max-width:640px;margin-bottom:1.1em;">
-        <div style="margin-bottom:0.5em;">${badgeCategoria(lang.categoria || '')}</div>
-        <h2>${lang.nome}</h2>
-        ${campo("Empresa", lang.empresa)}
-        ${campo("Ano", lang.ano_de_lançamento)}
-        ${campo("Propósito", lang.propósito)}
-        ${campoArr("Paradigma(s)", lang.paradigma)}
-        ${campo("Memória", lang.gerenciamento_memoria)}
-        ${campo("Target", lang.alvo_compilacao)}
-        ${campoArr("Formas sintáticas principais", lang.formas_sintáticas_principais)}
-    `;
-
-    if (lang.areas_ti && lang.areas_ti.length > 0) {
-      html += `<div><b>Áreas da TI:</b> ${lang.areas_ti.join(", ")}</div>`;
-    }
-
-    if (lang.curva_aprendizagem_anos) {
-      html += `<div><b>Curva de Aprendizagem:</b> ${lang.curva_aprendizagem_anos} anos</div>`;
-    }
-
-    if (lang.frameworks_principais && lang.frameworks_principais.length > 0) {
-      html += `<div><b>Frameworks Principais:</b> ${lang.frameworks_principais.join(", ")}</div>`;
-    }
-
-    html += '</div>';
-    resultados.innerHTML += html;
-  });
-
-  cards.innerHTML = "";
+  const termo = document.getElementById('recomendParadigma').value.trim();
+  if (!termo) return;
+  const achados = linguagens.filter(l => (l.paradigma || []).some(p => normalizar(p).includes(normalizar(termo))));
+  resultados.innerHTML = `<h3 style="color:#fffbe6">Paradigma "${esc(termo)}": ${achados.length} ficha(s)</h3>`;
+  renderCards(achados);
 };
 
-// Matriz de interoperabilidade: usa os campos plataformas e memoria_grupo dos dados
+// Plataformas e memória: usa os campos plataformas e memoria_grupo dos dados
 window.mostrarMatriz = function() {
   const linha = (rotulo, itens) => `<div style="margin-bottom:0.7em;"><b>${rotulo}:</b> ${itens.map(l => esc(l.nome)).join(", ") || "<span style='color:#ffe066'>Nenhuma</span>"}</div>`;
   const plataformas = [["Roda na JVM", "JVM"], ["Roda no BEAM (Erlang VM)", "BEAM"], ["Roda no .NET", ".NET"], ["Compila para JavaScript", "JavaScript"], ["Contratos inteligentes (EVM)", "EVM"]];
   const memorias = ["GC", "Contagem de referências", "Manual", "Posse ou tipos lineares"];
-  resultados.innerHTML = "<h3 style='color:#fffbe6'>Matriz de interoperabilidade:</h3>"
+  resultados.innerHTML = "<h3 style='color:#fffbe6'>Plataforma de execução:</h3>"
     + plataformas.map(([r, p]) => linha(r, linguagens.filter(l => (l.plataformas || []).includes(p)))).join("")
-    + linha("Computação quântica", linguagens.filter(l => (l.areas_ti || []).concat(l.paradigma || []).some(a => normalizar(a).includes("quant"))))
+    + linha("Computação quântica", linguagens.filter(l => /^(Quânticas|Kits quânticos)$/.test(l.subgrupo)))
     + "<h3 style='color:#fffbe6'>Gerenciamento de memória:</h3>"
     + memorias.map(m => linha(m, linguagens.filter(l => l.memoria_grupo === m))).join("");
   cards.innerHTML = "";

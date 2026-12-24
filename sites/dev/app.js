@@ -28,6 +28,8 @@ async function carregarLinguagens() {
     linguagens = await resp.json();
     initV2Features();
     renderCards(linguagens);
+    const conf = document.getElementById('conferencia');
+    if (conf) conf.textContent = `${linguagens.filter(l => l.fonte_ano).length} de ${linguagens.length}`;
     resultados.innerHTML = "";
   } catch (e) {
     cards.innerHTML = `<div style="color:#ffb300;text-align:center;margin-top:2em;">Erro ao carregar dados: ${e.message}</div>`;
@@ -56,15 +58,16 @@ function renderCards(lista) {
     const gerTag = lang.gerenciamento_memoria || '';
 
     card.innerHTML = `
-      <h2>${lang.nome}</h2>
-      <small>${lang.empresa || ""} &middot; ${lang.ano_de_lançamento || ""}</small>
-      <div class="paradigmas">${(lang.paradigma || []).map(p => `<span class="paradigma-badge">${p}</span>`).join(' ')}</div>
-      ${runtimeTag ? `<div style="font-size:0.78em;color:#b0bec5;margin:0.2em 0;">Target: <b>${runtimeTag}</b></div>` : ''}
-      ${gerTag ? `<div style="font-size:0.78em;color:#b0bec5;margin:0.2em 0;">Memória: <b>${gerTag}</b></div>` : ''}
+      <h2>${esc(lang.nome)}</h2>
+      <small>${esc(lang.empresa)}</small>
+      <div style="font-size:0.85em;">${anoComFonte(lang)}</div>
+      <div class="paradigmas">${(lang.paradigma || []).map(p => `<span class="paradigma-badge">${esc(p)}</span>`).join(' ')}</div>
+      ${runtimeTag ? `<div style="font-size:0.78em;color:#b0bec5;margin:0.2em 0;">Plataforma: <b>${esc(runtimeTag)}</b></div>` : ''}
+      ${gerTag ? `<div style="font-size:0.78em;color:#b0bec5;margin:0.2em 0;">Memória: <b>${esc(gerTag)}</b></div>` : ''}
       <div style="font-size:0.98em;color:#ffe066;margin:0.6em 0 0.3em 0;min-height:2.2em;">
-        ${lang.propósito || ""}
+        ${esc(lang.propósito)}
       </div>
-      <button class="detalhes-btn" data-nome="${lang.nome.replace(/"/g, '&quot;')}">Detalhes</button>
+      <button class="detalhes-btn" data-nome="${esc(lang.nome)}">Ver ficha</button>
     `;
     cards.appendChild(card);
   });
@@ -85,6 +88,35 @@ function campo(label, valor) {
   return `<div><b>${label}:</b> ${display}</div>`;
 }
 
+// Ano com o fato a que se refere e a fonte primária; sem fonte, avisa
+function anoComFonte(lang) {
+  const ano = lang.ano_de_lançamento;
+  if (!lang.fonte_ano) return `<div><b>Ano:</b> ${esc(ano)} <span class="sem-fonte">a confirmar em fonte primária</span></div>`;
+  return `<div><b>Ano:</b> ${esc(ano)} (${esc(lang.marco_ano)}) · <a href="${esc(lang.fonte_ano)}" target="_blank" rel="noopener" style="color:inherit">fonte</a></div>`;
+}
+
+// Corpo da ficha, usado no detalhe, na busca e na comparação
+function corpoFicha(lang) {
+  return `<h2>${esc(lang.nome)}</h2>
+    ${anoComFonte(lang)}
+    ${campo('Criação', lang.autor)}
+    ${campo('Organização', lang.empresa)}
+    ${campo('Uso', lang.propósito)}
+    ${campo('Paradigmas', lang.paradigma)}
+    ${campo('Memória', lang.gerenciamento_memoria)}
+    ${campo('Compila para', lang.alvo_compilacao)}
+    ${campo('Execução', lang.ambiente_execucao)}
+    ${campo('Recursos da linguagem', lang.formas_sintáticas_principais)}
+    ${campoPre('Exemplo', lang.hello_world)}
+    ${campoPre('Condicional', lang.estrutura_condicional)}
+    ${campoPre('Repetição', lang.estrutura_loop)}
+    ${campo('Operadores matemáticos', lang.operadores_matemáticos)}
+    ${campo('Operadores lógicos', lang.operadores_lógicos)}
+    ${campo('Ferramentas (exemplos)', lang.ides_principais)}
+    ${campo('Bibliotecas (exemplos)', lang.bibliotecas_principais)}
+    <div><a href="${esc(lang.documentacao_oficial)}" target="_blank" rel="noopener" style="color:inherit">Documentação de referência</a></div>`;
+}
+
 function campoPre(label, valor) {
   if (!valor) return '';
   return `<div><b>${label}:</b><pre>${esc(valor)}</pre></div>`;
@@ -97,25 +129,7 @@ window.mostrarDetalhes = function(nome) {
   const lang = linguagens.find(l => l.nome === nome);
   if (!lang) return;
   let html = `
-    <h2>${lang.nome}</h2>
-    <div style="display:flex;flex-wrap:wrap;gap:0.3em 1.2em;">
-      ${campo('Empresa', lang.empresa)}
-      ${campo('Autor', lang.autor)}
-      ${campo('Ano', lang.ano_de_lançamento)}
-    </div>
-    ${campo('Paradigma(s)', lang.paradigma)}
-    ${campo('Memória', lang.gerenciamento_memoria)}
-    ${campo('Target', lang.alvo_compilacao)}
-    ${campo('Runtime', lang.ambiente_execucao)}
-    ${campo('Propósito', lang.propósito)}
-    ${campoPre('Hello World', lang.hello_world)}
-    ${campo('Formas sintáticas', lang.formas_sintáticas_principais)}
-    ${campo('IDEs', lang.ides_principais)}
-    ${campo('Bibliotecas', lang.bibliotecas_principais)}
-    ${campoPre('Condicional', lang.estrutura_condicional)}
-    ${campoPre('Loop', lang.estrutura_loop)}
-    ${campo('Operadores matemáticos', lang.operadores_matemáticos)}
-    ${campo('Operadores lógicos', lang.operadores_lógicos)}
+    ${corpoFicha(lang)}
   `;
   detalheConteudo.innerHTML = html;
   modal.style.display = "flex";
@@ -134,7 +148,6 @@ window.onclick = function(event) {
 // =============================================
 window.listarLinguagens = function() {
   resultados.innerHTML = "";
-  hideRadarChart();
   renderFilteredCards();
 };
 
@@ -147,27 +160,10 @@ window.infoLinguagem = function() {
   const lang = linguagens.find(l => normalizar(l.nome) === normalizar(nome));
   resultados.innerHTML = lang ?
     `<div class="card" style="max-width:640px;">
-      <h2>${lang.nome}</h2>
-      ${campo('Empresa', lang.empresa)}
-      ${campo('Autor', lang.autor)}
-      ${campo('Ano', lang.ano_de_lançamento)}
-      ${campo('Paradigma(s)', lang.paradigma)}
-      ${campo('Memória', lang.gerenciamento_memoria)}
-      ${campo('Target', lang.alvo_compilacao)}
-      ${campo('Runtime', lang.ambiente_execucao)}
-      ${campo('Propósito', lang.propósito)}
-      ${campoPre('Hello World', lang.hello_world)}
-      ${campo('Formas sintáticas', lang.formas_sintáticas_principais)}
-      ${campo('IDEs', lang.ides_principais)}
-      ${campo('Bibliotecas', lang.bibliotecas_principais)}
-      ${campoPre('Condicional', lang.estrutura_condicional)}
-      ${campoPre('Loop', lang.estrutura_loop)}
-      ${campo('Operadores matemáticos', lang.operadores_matemáticos)}
-      ${campo('Operadores lógicos', lang.operadores_lógicos)}
+      ${corpoFicha(lang)}
     </div>`
     : `<div style="color:#ffb300;">Não encontrada: ${esc(nome)}</div>`;
   cards.innerHTML = "";
-  hideRadarChart();
 };
 
 // =============================================
@@ -182,28 +178,11 @@ window.compararLinguagens = function() {
   if (!langA || !langB) {
     resultados.innerHTML = `<div style="color:#ffb300;">Não encontrada(s): ${!langA ? esc(a) : ''} ${!langB ? esc(b) : ''}</div>`;
     cards.innerHTML = "";
-    hideRadarChart();
     return;
   }
   function bloco(lang) {
     return `<div class="card" style="min-width:230px;max-width:370px;">
-      <h2>${lang.nome}</h2>
-      ${campo('Empresa', lang.empresa)}
-      ${campo('Autor', lang.autor)}
-      ${campo('Ano', lang.ano_de_lançamento)}
-      ${campo('Paradigma(s)', lang.paradigma)}
-      ${campo('Memória', lang.gerenciamento_memoria)}
-      ${campo('Target', lang.alvo_compilacao)}
-      ${campo('Runtime', lang.ambiente_execucao)}
-      ${campo('Propósito', lang.propósito)}
-      ${campoPre('Hello World', lang.hello_world)}
-      ${campo('Formas sintáticas', lang.formas_sintáticas_principais)}
-      ${campo('IDEs', lang.ides_principais)}
-      ${campo('Bibliotecas', lang.bibliotecas_principais)}
-      ${campoPre('Condicional', lang.estrutura_condicional)}
-      ${campoPre('Loop', lang.estrutura_loop)}
-      ${campo('Operadores matemáticos', lang.operadores_matemáticos)}
-      ${campo('Operadores lógicos', lang.operadores_lógicos)}
+      ${corpoFicha(lang)}
     </div>`;
   }
   resultados.innerHTML = `
@@ -214,23 +193,20 @@ window.compararLinguagens = function() {
   `;
   cards.innerHTML = "";
 
-  // Radar desativado: os eixos não tinham medição real por trás
-  hideRadarChart();
 };
 
 // =============================================
 // Mostra Hello World de todas
 // =============================================
 window.helloAll = function() {
-  resultados.innerHTML = "<h3 style='color:#fffbe6'>Hello World de todas as linguagens:</h3>";
-  linguagens.forEach(lang => {
+  resultados.innerHTML = "<h3 style='color:#fffbe6'>Exemplos de código:</h3>";
+  linguagens.filter(l => l.hello_world).forEach(lang => {
     resultados.innerHTML += `<div style="margin:0.45em 0 0.7em 0;">
-    <b>${lang.nome}</b>:
+    <b>${esc(lang.nome)}</b>:
     <pre>${esc(lang.hello_world)}</pre>
     </div>`;
   });
   cards.innerHTML = "";
-  hideRadarChart();
 };
 
 // =============================================
@@ -243,11 +219,11 @@ window.recomendarPorParadigma = function() {
     (l.paradigma || []).some(p => normalizar(p).includes(paradigma))
   );
   resultados.innerHTML = results.length
-    ? `<h3 style="color:#fffbe6">Linguagens recomendadas (${paradigma}):</h3>`
-    : `<div style="color:#ffb300;">Nenhuma linguagem encontrada para paradigma "${paradigma}".</div>`;
+    ? `<h3 style="color:#fffbe6">Paradigma "${esc(paradigma)}": ${results.length} linguagem(ns)</h3>`
+    : `<div style="color:#ffb300;">Nenhuma linguagem encontrada para o paradigma "${esc(paradigma)}".</div>`;
   results.forEach(lang => {
     resultados.innerHTML += `<div class="card" style="max-width:640px;margin-bottom:1.1em;">
-      <h2>${lang.nome}</h2>
+      <h2>${esc(lang.nome)}</h2>
       ${campo('Empresa', lang.empresa)}
       ${campo('Ano', lang.ano_de_lançamento)}
       ${campo('Memória', lang.gerenciamento_memoria)}
@@ -258,7 +234,6 @@ window.recomendarPorParadigma = function() {
     </div>`;
   });
   cards.innerHTML = "";
-  hideRadarChart();
 };
 
 // =============================================
@@ -273,11 +248,11 @@ window.recomendarPorTarget = function() {
     return alvo.includes(target) || amb.includes(target);
   });
   resultados.innerHTML = results.length
-    ? `<h3 style="color:#fffbe6">Linguagens com target "${target}":</h3>`
-    : `<div style="color:#ffb300;">Nenhuma linguagem encontrada para target "${target}".</div>`;
+    ? `<h3 style="color:#fffbe6">Linguagens com plataforma "${esc(target)}":</h3>`
+    : `<div style="color:#ffb300;">Nenhuma linguagem encontrada para a plataforma "${esc(target)}".</div>`;
   results.forEach(lang => {
     resultados.innerHTML += `<div class="card" style="max-width:640px;margin-bottom:1.1em;">
-      <h2>${lang.nome}</h2>
+      <h2>${esc(lang.nome)}</h2>
       ${campo('Paradigma(s)', lang.paradigma)}
       ${campo('Target', lang.alvo_compilacao)}
       ${campo('Runtime', lang.ambiente_execucao)}
@@ -286,7 +261,6 @@ window.recomendarPorTarget = function() {
     </div>`;
   });
   cards.innerHTML = "";
-  hideRadarChart();
 };
 
 // =============================================
@@ -304,13 +278,13 @@ window.mostrarMatriz = function() {
   matrizes.forEach(mat => {
     mat.nomes = linguagens.filter(l => normalizar(l.alvo_compilacao || '') === normalizar(mat.key)).map(l => l.nome);
   });
-  resultados.innerHTML = "<h3 style='color:#fffbe6'>Matriz de interoperabilidade (por target):</h3>";
+  resultados.innerHTML = "<h3 style='color:#fffbe6'>Por plataforma:</h3>";
   matrizes.forEach(mat => {
     resultados.innerHTML += `<div style="margin-bottom:0.7em;">
-      <b>${mat.label}:</b> ${mat.nomes.join(", ") || "<span style='color:#ffe066'>Nenhuma</span>"}
+      <b>${mat.label}:</b> ${mat.nomes.map(esc).join(", ") || "<span style='color:#ffe066'>Nenhuma</span>"}
     </div>`;
   });
-  resultados.innerHTML += "<h3 style='color:#fffbe6;margin-top:1.2em;'>Matriz por gerenciamento de memória:</h3>";
+  resultados.innerHTML += "<h3 style='color:#fffbe6;margin-top:1.2em;'>Por gerenciamento de memória:</h3>";
   let memGroups = {};
   linguagens.forEach(l => {
     const m = l.gerenciamento_memoria || "N/A";
@@ -319,11 +293,10 @@ window.mostrarMatriz = function() {
   });
   Object.keys(memGroups).sort().forEach(m => {
     resultados.innerHTML += `<div style="margin-bottom:0.5em;">
-      <b>${m}:</b> ${memGroups[m].join(", ")}
+      <b>${esc(m)}:</b> ${memGroups[m].map(esc).join(", ")}
     </div>`;
   });
   cards.innerHTML = "";
-  hideRadarChart();
 };
 
 
@@ -535,186 +508,4 @@ function buildStatsDashboard() {
   document.getElementById('statBEAM').textContent = targetMap.BEAM;
   document.getElementById('statCLR').textContent = targetMap.CLR;
   document.getElementById('statHHVM').textContent = targetMap.HHVM;
-}
-
-
-// =============================================================
-// V2 FEATURE 3: RADAR CHART COMPARISON (Canvas API)
-// =============================================================
-
-function computeRadarMetrics(lang) {
-  // Count of paradigms (1-4 typically, normalize to 0-1)
-  const paradigmas = (lang.paradigma || []).length;
-  const paradigmaScore = Math.min(paradigmas / 4, 1);
-
-  // Era: inverse of year (older = more legacy, newer = more modern)
-  // Range: 1949 (Assembly) to 2019 (V)
-  const year = lang.ano_de_lançamento || 2000;
-  const eraScore = 1 - ((year - 1949) / (2019 - 1949));
-
-  // Ecosystem: count of libraries + IDEs, normalize to 0-1
-  const libs = (lang.bibliotecas_principais || []).length;
-  const ides = (lang.ides_principais || []).length;
-  const ecoScore = Math.min((libs + ides) / 8, 1);
-
-  // Popularity: heuristic based on year (more recent-ish languages popular) and ecosystem
-  // Sweet spot: 1990-2020 languages with big ecosystems
-  const ageFactor = 1 - Math.abs(year - 2010) / 50; // peak around 2010
-  const popScore = Math.min((ageFactor * 0.4 + ecoScore * 0.6), 1);
-
-  // Complexity: more paradigms + manual memory = more complex
-  const memComplexity = (lang.gerenciamento_memoria || '').toLowerCase() === 'manual' ? 0.3 : 0;
-  const complexityScore = Math.min(paradigmaScore * 0.5 + memComplexity + (paradigmas >= 3 ? 0.2 : 0), 1);
-
-  // Versatility: paradigms + target presence
-  const hasTarget = lang.alvo_compilacao ? 0.2 : 0;
-  const versatilidadeScore = Math.min(paradigmaScore * 0.5 + hasTarget + (paradigmas >= 2 ? 0.2 : 0) + ecoScore * 0.1, 1);
-
-  return {
-    paradigmas: paradigmaScore,
-    era: eraScore,
-    ecossistema: ecoScore,
-    popularidade: popScore,
-    complexidade: complexityScore,
-    versatilidade: versatilidadeScore
-  };
-}
-
-function drawRadarChart(langA, langB) {
-  const section = document.getElementById('radarSection');
-  section.classList.add('visible');
-
-  const canvas = document.getElementById('radarCanvas');
-  const ctx = canvas.getContext('2d');
-  const W = canvas.width;
-  const H = canvas.height;
-  const cx = W / 2;
-  const cy = H / 2 + 10;
-  const maxR = Math.min(W, H) * 0.36;
-
-  ctx.clearRect(0, 0, W, H);
-
-  const labels = ['Paradigmas', 'Era', 'Ecossistema', 'Popularidade', 'Complexidade', 'Versatilidade'];
-  const n = labels.length;
-  const angleStep = (2 * Math.PI) / n;
-  const startAngle = -Math.PI / 2; // start from top
-
-  // Compute scores
-  const scoresA = computeRadarMetrics(langA);
-  const scoresB = computeRadarMetrics(langB);
-  const valuesA = [scoresA.paradigmas, scoresA.era, scoresA.ecossistema, scoresA.popularidade, scoresA.complexidade, scoresA.versatilidade];
-  const valuesB = [scoresB.paradigmas, scoresB.era, scoresB.ecossistema, scoresB.popularidade, scoresB.complexidade, scoresB.versatilidade];
-
-  // Draw grid rings
-  for (let ring = 1; ring <= 5; ring++) {
-    const r = (ring / 5) * maxR;
-    ctx.beginPath();
-    for (let i = 0; i < n; i++) {
-      const angle = startAngle + i * angleStep;
-      const x = cx + Math.cos(angle) * r;
-      const y = cy + Math.sin(angle) * r;
-      if (i === 0) ctx.moveTo(x, y);
-      else ctx.lineTo(x, y);
-    }
-    ctx.closePath();
-    ctx.strokeStyle = ring === 5 ? '#2a4a7a' : '#1a2d55';
-    ctx.lineWidth = 1;
-    ctx.stroke();
-  }
-
-  // Draw axis lines
-  for (let i = 0; i < n; i++) {
-    const angle = startAngle + i * angleStep;
-    ctx.beginPath();
-    ctx.moveTo(cx, cy);
-    ctx.lineTo(cx + Math.cos(angle) * maxR, cy + Math.sin(angle) * maxR);
-    ctx.strokeStyle = '#1a2d55';
-    ctx.lineWidth = 1;
-    ctx.stroke();
-  }
-
-  // Draw axis labels
-  ctx.font = '600 11px Montserrat, Arial, sans-serif';
-  ctx.textAlign = 'center';
-  ctx.textBaseline = 'middle';
-  for (let i = 0; i < n; i++) {
-    const angle = startAngle + i * angleStep;
-    const labelR = maxR + 24;
-    const x = cx + Math.cos(angle) * labelR;
-    const y = cy + Math.sin(angle) * labelR;
-    ctx.fillStyle = '#8899bb';
-    ctx.fillText(labels[i], x, y);
-  }
-
-  // Draw Language A polygon (gold)
-  drawPolygon(ctx, cx, cy, maxR, n, startAngle, angleStep, valuesA, 'rgba(255, 214, 0, 0.25)', 'rgba(255, 214, 0, 0.9)', 2);
-
-  // Draw Language B polygon (cyan)
-  drawPolygon(ctx, cx, cy, maxR, n, startAngle, angleStep, valuesB, 'rgba(0, 210, 255, 0.2)', 'rgba(0, 210, 255, 0.85)', 2);
-
-  // Draw data points for A
-  drawDataPoints(ctx, cx, cy, maxR, n, startAngle, angleStep, valuesA, '#ffd600');
-  // Draw data points for B
-  drawDataPoints(ctx, cx, cy, maxR, n, startAngle, angleStep, valuesB, '#00d2ff');
-
-  // Draw scale numbers along one axis
-  ctx.font = '500 9px Montserrat, Arial, sans-serif';
-  ctx.fillStyle = '#556688';
-  ctx.textAlign = 'left';
-  for (let ring = 1; ring <= 5; ring++) {
-    const r = (ring / 5) * maxR;
-    ctx.fillText((ring * 20) + '%', cx + 4, cy - r - 2);
-  }
-
-  // Legend
-  const legendEl = document.getElementById('radarLegend');
-  legendEl.innerHTML = `
-    <div class="radar-legend-item">
-      <div class="radar-legend-swatch" style="background:#ffd600"></div>
-      ${langA.nome}
-    </div>
-    <div class="radar-legend-item">
-      <div class="radar-legend-swatch" style="background:#00d2ff"></div>
-      ${langB.nome}
-    </div>
-  `;
-}
-
-function drawPolygon(ctx, cx, cy, maxR, n, startAngle, angleStep, values, fillColor, strokeColor, lineWidth) {
-  ctx.beginPath();
-  for (let i = 0; i < n; i++) {
-    const angle = startAngle + i * angleStep;
-    const r = values[i] * maxR;
-    const x = cx + Math.cos(angle) * r;
-    const y = cy + Math.sin(angle) * r;
-    if (i === 0) ctx.moveTo(x, y);
-    else ctx.lineTo(x, y);
-  }
-  ctx.closePath();
-  ctx.fillStyle = fillColor;
-  ctx.fill();
-  ctx.strokeStyle = strokeColor;
-  ctx.lineWidth = lineWidth;
-  ctx.stroke();
-}
-
-function drawDataPoints(ctx, cx, cy, maxR, n, startAngle, angleStep, values, color) {
-  for (let i = 0; i < n; i++) {
-    const angle = startAngle + i * angleStep;
-    const r = values[i] * maxR;
-    const x = cx + Math.cos(angle) * r;
-    const y = cy + Math.sin(angle) * r;
-    ctx.beginPath();
-    ctx.arc(x, y, 3.5, 0, Math.PI * 2);
-    ctx.fillStyle = color;
-    ctx.fill();
-    ctx.strokeStyle = '#071742';
-    ctx.lineWidth = 1.2;
-    ctx.stroke();
-  }
-}
-
-function hideRadarChart() {
-  const section = document.getElementById('radarSection');
-  section.classList.remove('visible');
 }

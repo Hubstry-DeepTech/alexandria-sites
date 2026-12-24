@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
-  <title>Alexandria — Multilinguismo Computacional</title>
+  <title>Alexandria Dev — Linguagens de programação</title>
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <link href="https://fonts.googleapis.com/css?family=Montserrat:400,700|Orbitron:700" rel="stylesheet">
   <style>
@@ -550,55 +550,6 @@
       color: var(--amarelo);
     }
 
-    /* Radar Chart */
-    .radar-chart-section {
-      background: var(--azul-card);
-      border-radius: 15px;
-      box-shadow: 0 1px 8px #0003;
-      max-width: 700px;
-      margin: 0 auto 2em auto;
-      padding: 1.8em 1.5em 1.5em 1.5em;
-      display: none;
-      text-align: center;
-    }
-    .radar-chart-section.visible {
-      display: block;
-    }
-    .radar-chart-title {
-      font-family: 'Orbitron', monospace;
-      font-size: 1.05em;
-      color: var(--amarelo);
-      margin-bottom: 1em;
-      letter-spacing: 1px;
-    }
-    .radar-canvas-wrapper {
-      display: flex;
-      justify-content: center;
-    }
-    #radarCanvas {
-      max-width: 100%;
-      height: auto;
-    }
-    .radar-legend {
-      display: flex;
-      justify-content: center;
-      gap: 2em;
-      margin-top: 1em;
-      flex-wrap: wrap;
-    }
-    .radar-legend-item {
-      display: flex;
-      align-items: center;
-      gap: 0.5em;
-      font-size: 0.95em;
-      color: var(--amarelo-claro);
-    }
-    .radar-legend-swatch {
-      width: 14px;
-      height: 14px;
-      border-radius: 3px;
-    }
-
     /* Filter count badge on header when active */
     .filter-badge {
       background: var(--amarelo);
@@ -641,12 +592,10 @@
         font-size: 0.8em;
         padding: 0.3em 0.65em;
       }
-      .radar-chart-section {
-        margin-left: 0.3em;
-        margin-right: 0.3em;
-      }
     }
-  </style>
+      @media (min-width: 769px) { header h1 { margin-top: 2.6rem; } }
+    .sem-fonte { color: #ffb300; font-size: 0.9em; }
+</style>
 </head>
 <body>
 <header>
@@ -659,198 +608,51 @@
       <svg fill="currentColor" viewBox="0 0 20 20" width="20" height="20"><path d="M2 4a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V4zm2 0v.217l6 4.8 6-4.8V4H4zm12 12V7.058l-6 4.8-6-4.8V16h12z"/></svg>
       E-mail
     </a>
-    <a href="https://github.com/marcabru-tech/alexandria" target="_blank" title="GitHub">
+    <a href="https://github.com/Hubstry-DeepTech/alexandria-sites" target="_blank" title="GitHub">
       <svg fill="currentColor" viewBox="0 0 20 20" width="20" height="20"><path d="M10 .25C4.478.25 0 4.728 0 10.25c0 4.418 2.865 8.166 6.839 9.504.5.091.682-.217.682-.483 0-.237-.009-.868-.013-1.703-2.782.604-3.369-1.342-3.369-1.342-.454-1.154-1.109-1.462-1.109-1.462-.908-.62.069-.608.069-.608 1.004.07 1.532 1.032 1.532 1.032.892 1.529 2.341 1.088 2.91.832.092-.646.35-1.088.636-1.339-2.221-.252-4.555-1.111-4.555-4.943 0-1.091.39-1.984 1.029-2.684-.103-.253-.446-1.27.098-2.647 0 0 .84-.27 2.75 1.025A9.563 9.563 0 0 1 10 5.844c.85.004 1.705.115 2.504.339 1.909-1.295 2.748-1.025 2.748-1.025.546 1.377.202 2.394.1 2.647.64.7 1.028 1.593 1.028 2.684 0 3.842-2.337 4.687-4.565 4.935.359.309.679.92.679 1.855 0 1.338-.012 2.419-.012 2.749 0 .268.18.579.688.481C17.138 18.413 20 14.666 20 10.25 20 4.728 15.522.25 10 .25z"/></svg>
       GitHub
     </a>
   </div>
-  <h1>Alexandria</h1>
-  <div class="subtitle">
-    Democratizando o Multilinguismo Computacional.<br>
-    <em>Uma plataforma para análise comparada de linguagens, ecossistemas e paradigmas de software</em>
-  </div>
+  <h1>Alexandria Dev</h1>
+  <div class="subtitle">Acervo de consulta sobre linguagens de programação, com fontes.</div>
   <div class="whitepaper-accordion">
     <button class="whitepaper-header" onclick="toggleWhitepaperAccordion(this)">
       <span class="arrow">&#9654;</span>
-      WHITEPAPER: PROGRAMAÇÃO COMPARADA - UMA ABORDAGEM SISTÊMICA PARA ANÁLISE E GESTÃO DE ECOSSISTEMAS TECNOLÓGICOS
+      Sobre o acervo e as fontes
     </button>
-    <div class="whitepaper-content">
-      <b>Autor:</b> Guilherme Gonçalves Machado<br>
-      <b>Fundador Solo & Full Stack Developer | Hubstry Deep Tech</b><br>
-      <b>Área:</b> Pesquisa & Desenvolvimento (R&D)
-      <h3>RESUMO EXECUTIVO</h3>
-      <p>Este whitepaper apresenta o paradigma Programação Comparada (ProgComp), uma metodologia inovadora desenvolvida pela Hubstry Deep Tech para análise estruturada de linguagens, frameworks e ecossistemas de software. Propomos um sistema de versionamento modular hierárquico (Módulos → Packages → Bibliotecas) e uma Domain-Specific Language (DSL) comparativa, capacitando desenvolvedores e empresas a tomar decisões data-driven na seleção de stacks tecnológicas. A abordagem combina fundamentos do direito comparado, linguística computacional e engenharia de sistemas, sendo pioneira como campo de estudo sistematizado.</p>
-
-      <h3>1. INTRODUÇÃO: A CRISE DA BIODIVERSIDADE TECNOLÓGICA</h3>
-      <ul>
-        <li>A explosão de linguagens (Rust, Go, Kotlin), frameworks (React, Flutter) e paradigmas (serverless, funcional) criou um cenário de paradoxo da escolha:</li>
-        <li>Desenvolvedores enfrentam curvas de aprendizado fragmentadas;</li>
-        <li>Empresas incorrem em riscos ao adotar tecnologias sem análise comparativa robusta;</li>
-        <li>Educação falha em fornecer ferramentas para comparação crítica.</li>
-      </ul>
-      <p>A Programação Comparada surge como resposta estruturada a essa complexidade, transformando dados técnicos em inteligência estratégica.</p>
-
-      <h3>2. O PARADIGMA DE PROGRAMAÇÃO COMPARADA (PROGCOMP)</h3>
-      <b>Propriedade Intelectual de Guilherme Gonçalves Machado | Hubstry Deep Tech</b>
-      <h4>2.1. Fundamentos Teóricos</h4>
-      <ul>
-        <li>Direito Comparado: Análise de "jurisprudência técnica" (casos de uso reais);</li>
-        <li>Linguística Comparada: Decomposição de sintaxes, semânticas e padrões idiomáticos;</li>
-        <li>Engenharia de Sistemas: Métricas de performance, segurança e escalabilidade.</li>
-      </ul>
-      <h4>2.2. Inovação Central: Taxonomia Comparativa</h4>
-      <p>
-        Criamos uma estrutura tridimensional para análise:
-        <table style="color:var(--amarelo-claro);margin-top:8px;margin-bottom:8px;">
-          <thead>
-            <tr><th>Dimensão</th><th>Componentes</th><th>Exemplo</th></tr>
-          </thead>
-          <tbody>
-            <tr><td>Módulo</td><td>Funções, classes, tipos, estruturas de dados</td><td>async/await em Python vs. Rust</td></tr>
-            <tr><td>Package</td><td>Coleção de módulos + APIs, dependências, metadados</td><td>TensorFlow (Python) vs. Burn (Rust)</td></tr>
-            <tr><td>Biblioteca</td><td>Ecossistema completo + documentação, comunidade</td><td>.NET vs. Java EE</td></tr>
-          </tbody>
-        </table>
-      </p>
-
-      <h3>3. ARQUITETURA TÉCNICA: VERSIONAMENTO MODULAR E DSL</h3>
-      <h4>3.1. Sistema de Versionamento Hierárquico</h4>
-      <pre>
-Biblioteca
-  Package 1
-    Módulo A: Funções
-    Módulo B: Classes
-  Package 2
-    Módulo C: Tipos
-      Função X: v1.2.3
-      Função Y: v2.0.1
-      </pre>
-      <ul>
-        <li>Independência versionada: Cada módulo/package tem ciclo de vida autônomo;</li>
-        <li>Rastreabilidade: Histórico de mudanças com impacto analisável;</li>
-        <li>Interoperabilidade: Mapeamento de equivalências entre ecossistemas (ex: decorator Python vs. annotation Java).</li>
-      </ul>
-      <h4>3.2. Domain-Specific Language (DSL) Comparativa</h4>
-      <p>Sintaxe de exemplo para consulta comparativa:</p>
-      <pre>
-COMPARE {
-  LANGUAGE: "Python" vs "Rust",
-  PACKAGE: "pandas" vs "polars",
-  METRICS: [performance, memory_usage, learning_curve],
-  USE_CASE: "Data processing > 1GB",
-  OUTPUT: "report.pdf"
-}
-      </pre>
-      <ul>
-        <li>Análise preditiva: Recomendação de stacks com base em requisitos;</li>
-        <li>Benchmarking automático: Execução de testes comparativos;</li>
-        <li>Geração de evidências: Relatórios para tomada de decisão corporativa.</li>
-      </ul>
-
-      <h3>4. APLICAÇÕES E JANELAS DE MERCADO</h3>
-      <h4>4.1. Para Desenvolvedores</h4>
-      <ul>
-        <li>Estudo comparativo: "Como implementar concorrência em Go vs. Erlang?";</li>
-        <li> Migração tecnológica: Guia passo a passo de PHP 7 para Python 3.</li>
-      </ul>
-      <h4>4.2. Para Empresas (Data-Driven Tech Selection)</h4>
-      <table style="color:var(--amarelo-claro);margin-top:8px;margin-bottom:8px;">
-        <thead>
-          <tr><th>Cenário</th><th>Saída da ProgComp</th></tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>Escolha de stack para IA</td>
-            <td>Análise custo-benefício: TensorFlow (Python) vs. Candle (Rust)</td>
-          </tr>
-          <tr>
-            <td>Modernização de legado</td>
-            <td>Roadmap: COBOL → Java → Kotlin com métricas de risco</td>
-          </tr>
-          <tr>
-            <td>Otimização de cloud</td>
-            <td>Comparação: AWS Lambda (Node.js) vs. Cloud Functions (Go)</td>
-          </tr>
-        </tbody>
-      </table>
-      <h4>4.3. Oportunidades Comerciais</h4>
-      <ul>
-        <li>SaaS Hubstry: Plataforma de análise comparativa em tempo real;</li>
-        <li>Certificações: "ProgComp Specialist" para arquitetos de software;</li>
-        <li>Relatórios anuais: "State of Tech Diversity" (similar ao Stack Overflow Survey, mas com análise comparativa).</li>
-      </ul>
-
-      <h3>5. PROPRIEDADE INTELECTUAL E VANTAGEM COMPETITIVA</h3>
-      <p>Guilherme Gonçalves Machado, como fundador solo full stack e autodidata, desenvolveu a ProgComp como R&D proprietário da Hubstry Deep Tech.</p>
-      <h4>5.1. Elementos Protegíveis</h4>
-      <table style="color:var(--amarelo-claro);margin-top:8px;margin-bottom:8px;">
-        <thead>
-          <tr><th>Ativo</th><th>Natureza</th></tr>
-        </thead>
-        <tbody>
-          <tr><td>Metodologia ProgComp</td><td>Segredo industrial (trade secret)</td></tr>
-          <tr><td>Taxonomia modular</td><td>Direito autoral</td></tr>
-          <tr><td>DSL comparativa</td><td>Patente de utilidade (sintaxe/semântica)</td></tr>
-          <tr><td>Algoritmos de análise</td><td>Software protegido</td></tr>
-        </tbody>
-      </table>
-      <h4>5.2. Diferenciais Inovadores</h4>
-      <ul>
-        <li>Abordagem sistêmica: Primeira metodologia a unificar direito, linguística e engenharia para análise de software;</li>
-        <li>Escalabilidade: Aplicável de micro-serviços a ecossistemas corporativos;</li>
-        <li>Autoria única: Desenvolvida por um especialista multidisciplinar com visão prática e acadêmica.</li>
-      </ul>
-
-      <h3>6. ROADMAP DE IMPLEMENTAÇÃO</h3>
-      <ul>
-        <li><b>Fase 1 (MVP - 6 meses):</b> Lançamento do repositório modular com 50+ linguagens analisadas; Versão beta da DSL para consultas básicas; Parcerias com 3 empresas piloto para validação.</li>
-        <li><b>Fase 2 (Comercialização - 12 meses):</b> Plataforma SaaS com API para integração em CI/CD; Certificações e cursos online; Relatório anual "Tech Diversity Index".</li>
-        <li><b>Fase 3 (Evolução - 24 meses):</b> IA para recomendações preditivas de stacks; Expansão para análise de paradigmas (quantum computing, Web3); Licenciamento da metodologia para universidades.</li>
-      </ul>
-
-      <h3>7. CONCLUSÃO</h3>
-      <p>
-        A Programação Comparada representa uma ruptura na forma como lidamos com a complexidade tecnológica. Ao criar uma taxonomia estruturada, uma DSL especializada e uma metodologia comparativa inédita, a Hubstry Deep Tech – sob liderança de Guilherme Gonçalves Machado – propõe uma base comum para comparar tecnologias de software. Este whitepaper valida não apenas a viabilidade técnica, mas também a urgência estratégica da ProgComp para o futuro da engenharia de software.
-      </p>
-      <h4>CONTATO</h4>
-      <p>
-        Guilherme Gonçalves Machado<br>
-        Founder & Full Stack Developer<br>
-        Hubstry Deep Tech<br>
-        <a href="mailto:guilhermemachado.ceo@hubstry.dev" style="color:var(--amarelo-claro)">guilhermemachado.ceo@hubstry.dev</a>
-      </p>
-    </div>
+    <div class="whitepaper-content"><p>O Alexandria é um acervo de consulta para comparar linguagens de programação. Cada ficha descreve uma linguagem com os mesmos campos, para permitir a leitura lado a lado.<br><br><b>Como ler o ano.</b> A origem de uma tecnologia raramente é um único dia. Por isso, a ficha diz a que fato o ano se refere, como anúncio, primeira versão ou versão 1.0, e traz o link da fonte. Quando o ano ainda não foi confirmado em fonte primária, a ficha avisa.<br><br><b>Fontes.</b> A preferência é por documentação oficial, anúncios dos criadores, artigos originais, normas e repositórios oficiais.<br><br><b>Limites.</b> A conferência com fonte cobre o ano de cada ficha. Os demais campos foram revisados, mas ainda não têm fonte individual. As ferramentas e bibliotecas citadas são exemplos, não recomendações. O acervo não mede desempenho nem popularidade. O acervo com as demais categorias está em <a href="https://alexandria.hubstry.dev" style="color:inherit">alexandria.hubstry.dev</a>.</p>
+      <p><b>Anos conferidos em fonte primária:</b> <span id="conferencia">—</span></p></div>
   </div>
 </header>
 
 <div class="painel-cmd">
   <div class="cmd">
     <button onclick="listarLinguagens()">Listar todas</button>
-    <div class="cmd-desc">Exibe todas as linguagens do Alexandria em cards detalhados.</div>
+    <div class="cmd-desc">Mostra as fichas de todas as linguagens.</div>
   </div>
   <div class="cmd">
     <input type="text" id="infoNome" placeholder="Nome da linguagem">
-    <button onclick="infoLinguagem()">Info</button>
-    <div class="cmd-desc">Busca e exibe informações detalhadas sobre a linguagem informada.</div>
+    <button onclick="infoLinguagem()">Abrir ficha</button>
+    <div class="cmd-desc">Abre a ficha da linguagem informada.</div>
   </div>
   <div class="cmd">
     <input type="text" id="compA" placeholder="Linguagem A">
     <input type="text" id="compB" placeholder="Linguagem B">
     <button onclick="compararLinguagens()">Comparar</button>
-    <div class="cmd-desc">Compara lado a lado os metadados completos de duas linguagens.</div>
+    <div class="cmd-desc">Mostra lado a lado as fichas de duas linguagens.</div>
   </div>
   <div class="cmd">
-    <button onclick="helloAll()">Hello World</button>
-    <div class="cmd-desc">Mostra os exemplos Hello World de todas as linguagens.</div>
+    <button onclick="helloAll()">Exemplos de código</button>
+    <div class="cmd-desc">Mostra um exemplo curto de cada linguagem.</div>
   </div>
   <div class="cmd">
     <input type="text" id="recomendParadigma" placeholder="Paradigma (ex: funcional)">
-    <button onclick="recomendarPorParadigma()">Recomendar</button>
-    <div class="cmd-desc">Sugere linguagens associadas ao paradigma informado.</div>
+    <button onclick="recomendarPorParadigma()">Filtrar por paradigma</button>
+    <div class="cmd-desc">Lista as linguagens que seguem o paradigma informado.</div>
   </div>
   <div class="cmd">
-    <button onclick="mostrarMatriz()">Matriz</button>
-    <div class="cmd-desc">Visualiza matriz de interoperabilidade entre linguagens (por VM, alvo, etc).</div>
+    <button onclick="mostrarMatriz()">Plataforma e memória</button>
+    <div class="cmd-desc">Agrupa as linguagens por plataforma e por gerenciamento de memória.</div>
   </div>
 </div>
 
@@ -936,15 +738,6 @@ COMPARE {
   </div>
 </div>
 
-<!-- V2: Radar Chart (shown during comparison) -->
-<div class="radar-chart-section" id="radarSection">
-  <div class="radar-chart-title">Análise Comparativa Visual</div>
-  <div class="radar-canvas-wrapper">
-    <canvas id="radarCanvas" width="460" height="420"></canvas>
-  </div>
-  <div class="radar-legend" id="radarLegend"></div>
-</div>
-
 <div id="resultados"></div>
 <main id="cards"></main>
 
@@ -957,8 +750,8 @@ COMPARE {
 </div>
 
 <footer>
-  &copy; 2025 Guilherme Gonçalves Machado | Hubstry Deep Tech<br>
-  Proibida a reprodução, distribuição ou uso não autorizado deste conteúdo, nos termos da Lei 9.610/98. Para fins jurídicos, este site e seu conteúdo são propriedade intelectual protegida, constituindo prova prioritária de autoria e direito de exploração.
+  &copy; 2025–2026 Guilherme Gonçalves Machado | Hubstry Deep Tech<br>
+  Proibida a reprodução, distribuição ou uso não autorizado deste conteúdo, nos termos da Lei 9.610/98.
 </footer>
 <script src="app.js"></script>
 <script>

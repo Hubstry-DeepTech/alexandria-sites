@@ -12,6 +12,9 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - run: node testes/verificar.js
+      - run: npm ci --ignore-scripts --no-audit --no-fund && npm test
+        working-directory: testes
+      - run: bash testes/publicar.sh
   publicar:
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     needs: verificar
@@ -27,25 +30,5 @@ jobs:
         with:
           role-to-assume: arn:aws:iam::000185047928:role/github-alexandria-sites
           aws-region: us-east-1
-      - name: Enviar e limpar o cache
-        run: |
-          set -euo pipefail
-          enviar() { # pasta bucket regiao distribuicao
-            for a in linguagens.json app.js index.html; do
-              case "$a" in *.html) t="text/html" ;; *.js) t="application/javascript" ;; *) t="application/json" ;; esac
-              aws s3 cp "sites/$1/$a" "s3://$2/$a" --region "$3" --content-type "$t; charset=utf-8" --cache-control "max-age=300" --only-show-errors
-            done
-            id="$(aws cloudfront create-invalidation --distribution-id "$4" --paths '/*' --query Invalidation.Id --output text)"
-            aws cloudfront wait invalidation-completed --distribution-id "$4" --id "$id"
-          }
-          enviar geral alexandria-landing-2025 sa-east-1 E12Q03MCTDT9LP
-          enviar dev alexandria-hubstry us-east-2 EUUGOY52GI04W
-      - name: Conferir no ar
-        run: |
-          set -euo pipefail
-          for par in geral:alexandria dev:alexandria-dev; do
-            for a in index.html app.js linguagens.json; do
-              curl -fsS --retry 3 "https://${par#*:}.hubstry.dev/$a" | cmp - "sites/${par%%:*}/$a"
-            done
-          done
-          echo "Os dois sites no ar são iguais ao repositório."
+      - name: Publicar, conferir e desfazer se algo falhar
+        run: bash infra/aws/publicar.sh

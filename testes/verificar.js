@@ -18,18 +18,25 @@ for (const [site, lista] of Object.entries(sites)) {
     if (x['propósito'] === 'Desenvolvimento de software') e('propósito genérico');
     if (/^console\.log/.test(x.hello_world || '') && !['JavaScript', 'TypeScript'].includes(x.nome)) e('exemplo em JavaScript');
     if (/[\u4e00-\u9fff]/.test(JSON.stringify(x))) e('texto em chinês');
+    try { if (new URL(x.documentacao_oficial).protocol !== 'https:') e('link sem https'); } catch { e('link inválido'); }
+    if (!!x.fonte_ano !== !!x.marco_ano) e('fonte do ano e marco precisam vir juntos');
+    if (x.fonte_ano) { try { if (!/^https?:$/.test(new URL(x.fonte_ano).protocol)) e('fonte inválida'); if (/wikipedia\.org/.test(x.fonte_ano)) e('Wikipédia não é fonte primária'); } catch { e('fonte inválida'); } }
     if (site === 'geral') {
       if (!CATEGORIAS.includes(x.categoria) || !x.subgrupo) e('categoria ou subgrupo inválido');
-      try { if (new URL(x.documentacao_oficial).protocol !== 'https:') e('link sem https'); } catch { e('link inválido'); }
     }
   }
 }
 const nomes = new Set(sites.geral.filter(x => x.categoria === 'Linguagem').map(x => x.nome));
 for (const x of sites.geral) for (const l of x.linguagens_relacionadas || []) if (!nomes.has(l)) erros.push(`geral/${x.nome}: linguagem sem ficha: ${l}`);
-// A mesma linguagem precisa ter o mesmo ano nos dois sites
+// Perda acidental de fichas: atualize os números ao incluir ou retirar itens
+const ESPERADO = { geral: 184, dev: 63 };
+for (const [k, n] of Object.entries(ESPERADO)) if (sites[k].length !== n) erros.push(`${k}: ${sites[k].length} fichas, esperado ${n}`);
+// A mesma linguagem precisa ter os mesmos dados nos dois sites. Memória e plataforma ficam de fora: o dev usa rótulos curtos para os filtros
+const COMUNS = ['ano_de_lançamento', 'marco_ano', 'fonte_ano', 'empresa', 'autor', 'propósito', 'paradigma', 'hello_world', 'estrutura_condicional', 'estrutura_loop', 'operadores_matemáticos', 'operadores_lógicos', 'formas_sintáticas_principais', 'ides_principais', 'bibliotecas_principais', 'documentacao_oficial'];
 for (const d of sites.dev) {
   const g = sites.geral.find(x => x.nome === d.nome);
-  if (g && g['ano_de_lançamento'] !== d['ano_de_lançamento']) erros.push(`${d.nome}: ano ${g['ano_de_lançamento']} no geral e ${d['ano_de_lançamento']} no dev`);
+  if (g) for (const k of COMUNS) if (JSON.stringify(g[k]) !== JSON.stringify(d[k])) erros.push(`${d.nome}: ${k} difere entre geral e dev`);
 }
 if (erros.length) { console.error(erros.join('\n')); process.exit(1); }
-console.log(`OK: geral ${sites.geral.length} fichas, dev ${sites.dev.length} linguagens`);
+const comFonte = l => l.filter(x => x.fonte_ano).length;
+console.log(`OK: geral ${sites.geral.length} fichas (${comFonte(sites.geral)} com fonte do ano), dev ${sites.dev.length} linguagens (${comFonte(sites.dev)} com fonte do ano)`);

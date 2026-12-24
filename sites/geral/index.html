@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
-  <title>Alexandria — Multilinguismo Computacional</title>
+  <title>Alexandria — Programação comparada</title>
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <link href="https://fonts.googleapis.com/css?family=Montserrat:400,700|Orbitron:700" rel="stylesheet">
   <style>
@@ -454,7 +454,7 @@
       display: inline-block;
     }
     
-    .card .documentacao-link {
+    .documentacao-link {
       background: var(--amarelo);
       color: var(--azul-fundo);
       padding: 0.8rem 1rem;
@@ -468,7 +468,7 @@
       width: 100%;
     }
     
-    .card .documentacao-link:hover {
+    .documentacao-link:hover {
       background: var(--amarelo-claro);
     }
     
@@ -649,6 +649,15 @@
         padding: 0.8rem;
       }
     }
+      .documentacao-link { box-sizing: border-box; }
+    @media (max-width: 768px) {
+      .sidebar-docs.collapsed { transform: translateX(100%); }
+      .sidebar-docs.collapsed .toggle-btn { left: -42px; top: auto; bottom: 90px; width: 38px; height: 38px; }
+      .sidebar-docs.collapsed { overflow: visible; }
+      .sidebar-docs.collapsed .docs-list, .sidebar-docs.collapsed h3 { display: none; }
+      #cards { grid-template-columns: minmax(0, 1fr); }
+    }
+    .sem-fonte { color: #ffb300; font-size: 0.9em; }
   </style>
 </head>
 <body>
@@ -662,10 +671,8 @@
     
     <!-- Links superiores -->
     <div class="top-links">
-      <a href="#whitepaper" onclick="toggleWhitepaperAccordion(document.querySelector('.whitepaper-header'))">
-        📄 Whitepaper
-      </a>
-      <a href="https://github.com/marcabru-tech/alexandria" target="_blank">
+      <a href="#sobre" onclick="toggleWhitepaperAccordion(document.querySelector('.whitepaper-header'))"><span data-pt="Sobre" data-en="About" data-es="Sobre">Sobre</span></a>
+      <a href="https://github.com/Hubstry-DeepTech/alexandria-sites" target="_blank">
         🔗 GitHub
       </a>
       <a href="https://www.linkedin.com/in/guilhermegoncalvesmachado/" target="_blank">
@@ -676,73 +683,17 @@
       </a>
     </div>
     
-    <h1 data-pt="Alexandria — Multilinguismo Computacional" data-en="Alexandria — Computational Multilingualism" data-es="Alexandria — Multilingüismo Computacional">
-      Alexandria — Multilinguismo Computacional
-    </h1>
+    <h1 data-pt="Alexandria" data-en="Alexandria" data-es="Alexandria">Alexandria</h1>
     
-    <div class="subtitle" data-pt="Repositório modular de análise comparativa de artefatos de programação — 75 linguagens no núcleo, mais IDEs, bibliotecas, frameworks, runtimes, bancos de dados e ferramentas de infraestrutura. Metodologia ProCP, proprietária da Hubstry Deep Tech." data-en="Modular repository for comparative analysis of programming artifacts — 75 languages at the core, plus IDEs, libraries, frameworks, runtimes, databases and infrastructure tooling. ProCP methodology, proprietary to Hubstry Deep Tech." data-es="Repositorio modular de análisis comparativo de artefactos de programación — 75 lenguajes en el núcleo, más IDEs, bibliotecas, frameworks, runtimes, bases de datos y herramientas de infraestructura. Metodología ProCP, propietaria de Hubstry Deep Tech.">
-      Repositório modular de análise comparativa de artefatos de programação — 75 linguagens no núcleo, mais IDEs, bibliotecas, frameworks, runtimes, bancos de dados e ferramentas de infraestrutura. Metodologia ProCP, proprietária da Hubstry Deep Tech.
-    </div>
+    <div class="subtitle" data-pt="Acervo de consulta sobre linguagens, IDEs, bibliotecas, frameworks e ferramentas de software, com fontes." data-en="A sourced reference collection on languages, IDEs, libraries, frameworks and software tools." data-es="Acervo de consulta sobre lenguajes, IDE, bibliotecas, frameworks y herramientas de software, con fuentes.">Acervo de consulta sobre linguagens, IDEs, bibliotecas, frameworks e ferramentas de software, com fontes.</div>
     
-    <!-- Whitepaper accordion -->
-    <div class="whitepaper-accordion">
+    <!-- Sobre o acervo -->
+    <div class="whitepaper-accordion" id="sobre">
       <button class="whitepaper-header" onclick="toggleWhitepaperAccordion(this)">
-        <span data-pt="📋 WHITEPAPER TÉCNICO - ProCP" data-en="📋 TECHNICAL WHITEPAPER - ProCP" data-es="📋 WHITEPAPER TÉCNICO - ProCP">
-          📋 WHITEPAPER TÉCNICO - ProCP
-        </span>
+        <span data-pt="Sobre o acervo e as fontes" data-en="About the collection and its sources" data-es="Sobre el acervo y las fuentes">Sobre o acervo e as fontes</span>
       </button>
       <div class="whitepaper-content">
-        <h3 data-pt="1. INTRODUÇÃO" data-en="1. INTRODUCTION" data-es="1. INTRODUCCIÓN">1. INTRODUÇÃO</h3>
-        <p data-pt="A Programação Comparada (ProCP) é uma metodologia inovadora desenvolvida pela Hubstry Deep Tech para análise sistemática e comparativa de linguagens de programação. Esta abordagem revoluciona a forma como desenvolvedores, arquitetos de software e tomadores de decisão avaliam e selecionam tecnologias de programação para seus projetos." data-en="Comparative Programming (ProCP) is an innovative methodology developed by Hubstry Deep Tech for systematic and comparative analysis of programming languages. This approach revolutionizes how developers, software architects, and decision makers evaluate and select programming technologies for their projects." data-es="La Programación Comparada (ProCP) es una metodología innovadora desarrollada por Hubstry Deep Tech para el análisis sistemático y comparativo de lenguajes de programación. Este enfoque revoluciona la forma en que desarrolladores, arquitectos de software y tomadores de decisiones evalúan y seleccionan tecnologías de programación para sus proyectos.">
-          A Programação Comparada (ProCP) é uma metodologia inovadora desenvolvida pela Hubstry Deep Tech para análise sistemática e comparativa de linguagens de programação. Esta abordagem revoluciona a forma como desenvolvedores, arquitetos de software e tomadores de decisão avaliam e selecionam tecnologias de programação para seus projetos.
-        </p>
-
-        <h3 data-pt="2. FUNDAMENTOS METODOLÓGICOS" data-en="2. METHODOLOGICAL FUNDAMENTALS" data-es="2. FUNDAMENTOS METODOLÓGICOS">2. FUNDAMENTOS METODOLÓGICOS</h3>
-        <p data-pt="A metodologia ProCP baseia-se em três pilares fundamentais: análise quantitativa, avaliação qualitativa e benchmarking contextual. Nesta fase, o corpus registra atributos descritivos: paradigma, sintaxe, gerenciamento de memória, plataforma e ecossistema. As métricas da seção 3 compõem o plano de avaliação e ainda não foram medidas." data-en="The ProCP methodology is based on three fundamental pillars: quantitative analysis, qualitative assessment, and contextual benchmarking. At this stage, the corpus records descriptive attributes: paradigm, syntax, memory management, platform and ecosystem. The metrics in section 3 form the evaluation plan and have not been measured yet." data-es="La metodología ProCP se basa en tres pilares fundamentales: análisis cuantitativo, evaluación cualitativa y benchmarking contextual. En esta fase, el corpus registra atributos descriptivos: paradigma, sintaxis, gestión de memoria, plataforma y ecosistema. Las métricas de la sección 3 forman el plan de evaluación y aún no se han medido.">
-          A metodologia ProCP baseia-se em três pilares fundamentais: análise quantitativa, avaliação qualitativa e benchmarking contextual. Nesta fase, o corpus registra atributos descritivos: paradigma, sintaxe, gerenciamento de memória, plataforma e ecossistema. As métricas da seção 3 compõem o plano de avaliação e ainda não foram medidas.
-        </p>
-
-        <h3 data-pt="3. MÉTRICAS DE AVALIAÇÃO" data-en="3. EVALUATION METRICS" data-es="3. MÉTRICAS DE EVALUACIÓN">3. MÉTRICAS DE AVALIAÇÃO</h3>
-        <h4 data-pt="3.1 Performance e Eficiência" data-en="3.1 Performance and Efficiency" data-es="3.1 Rendimiento y Eficiencia">3.1 Performance e Eficiência</h4>
-        <p data-pt="• Velocidade de execução (benchmarks padronizados)<br>• Uso de memória e recursos do sistema<br>• Escalabilidade e otimizações disponíveis<br>• Compatibilidade com diferentes arquiteturas" data-en="• Execution speed (standardized benchmarks)<br>• Memory usage and system resources<br>• Scalability and available optimizations<br>• Compatibility with different architectures" data-es="• Velocidad de ejecución (benchmarks estandarizados)<br>• Uso de memoria y recursos del sistema<br>• Escalabilidad y optimizaciones disponibles<br>• Compatibilidad con diferentes arquitecturas">
-          • Velocidade de execução (benchmarks padronizados)<br>• Uso de memória e recursos do sistema<br>• Escalabilidade e otimizações disponíveis<br>• Compatibilidade com diferentes arquiteturas
-        </p>
-
-        <h4 data-pt="3.2 Produtividade do Desenvolvedor" data-en="3.2 Developer Productivity" data-es="3.2 Productividad del Desarrollador">3.2 Produtividade do Desenvolvedor</h4>
-        <p data-pt="• Curva de aprendizagem e tempo para proficiência<br>• Ferramentas de desenvolvimento disponíveis<br>• Qualidade da documentação e exemplos<br>• Suporte da comunidade e Stack Overflow" data-en="• Learning curve and time to proficiency<br>• Available development tools<br>• Documentation quality and examples<br>• Community support and Stack Overflow" data-es="• Curva de aprendizaje y tiempo para proficiencia<br>• Herramientas de desarrollo disponibles<br>• Calidad de la documentación y ejemplos<br>• Soporte de la comunidad y Stack Overflow">
-          • Curva de aprendizagem e tempo para proficiência<br>• Ferramentas de desenvolvimento disponíveis<br>• Qualidade da documentação e exemplos<br>• Suporte da comunidade e Stack Overflow
-        </p>
-
-        <h4 data-pt="3.3 Ecossistema e Sustentabilidade" data-en="3.3 Ecosystem and Sustainability" data-es="3.3 Ecosistema y Sostenibilidad">3.3 Ecossistema e Sustentabilidade</h4>
-        <p data-pt="• Número e qualidade de bibliotecas disponíveis<br>• Atividade da comunidade e contribuições<br>• Suporte corporativo e roadmap de desenvolvimento<br>• Estabilidade e compatibilidade de versões" data-en="• Number and quality of available libraries<br>• Community activity and contributions<br>• Corporate support and development roadmap<br>• Version stability and compatibility" data-es="• Número y calidad de bibliotecas disponibles<br>• Actividad de la comunidad y contribuciones<br>• Soporte corporativo y roadmap de desarrollo<br>• Estabilidad y compatibilidad de versiones">
-          • Número e qualidade de bibliotecas disponíveis<br>• Atividade da comunidade e contribuições<br>• Suporte corporativo e roadmap de desenvolvimento<br>• Estabilidade e compatibilidade de versões
-        </p>
-
-        <h3 data-pt="4. APLICAÇÕES PRÁTICAS" data-en="4. PRACTICAL APPLICATIONS" data-es="4. APLICACIONES PRÁCTICAS">4. APLICAÇÕES PRÁTICAS</h3>
-        <p data-pt="A metodologia ProCP é aplicada em diversos cenários reais: seleção de tecnologias para startups, migração de sistemas legados, arquitetura de microserviços, desenvolvimento de APIs e aplicações web/mobile. Cada caso de uso é analisado considerando requisitos específicos de negócio, restrições técnicas e expectativas de crescimento." data-en="The ProCP methodology is applied in various real-world scenarios: technology selection for startups, legacy system migration, microservices architecture, API development, and web/mobile applications. Each use case is analyzed considering specific business requirements, technical constraints, and growth expectations." data-es="La metodología ProCP se aplica en diversos escenarios del mundo real: selección de tecnologías para startups, migración de sistemas legacy, arquitectura de microservicios, desarrollo de APIs y aplicaciones web/mobile. Cada caso de uso se analiza considerando requisitos específicos de negocio, restricciones técnicas y expectativas de crecimiento.">
-          A metodologia ProCP é aplicada em diversos cenários reais: seleção de tecnologias para startups, migração de sistemas legados, arquitetura de microserviços, desenvolvimento de APIs e aplicações web/mobile. Cada caso de uso é analisado considerando requisitos específicos de negócio, restrições técnicas e expectativas de crescimento.
-        </p>
-
-        <h3 data-pt="5. HIPÓTESES EM TESTE" data-en="5. HYPOTHESES UNDER TEST" data-es="5. HIPÓTESIS EN PRUEBA">5. HIPÓTESES EM TESTE</h3>
-        <p data-pt="O ProCP está em prova de conceito. A hipótese em teste é que a comparação sistemática reduz o custo de três decisões recorrentes: escolha de stack em projeto novo, avaliação de migração de sistema legado e estimativa de curva de aprendizagem em formação de equipe. Os ganhos não estão quantificados — quantificá-los exige aplicação em casos reais, com metodologia de medição declarada. O que o corpus oferece hoje é a base comparável sobre a qual essa medição pode ser feita." data-en="ProCP is at proof-of-concept stage. The hypothesis under test is that systematic comparison lowers the cost of three recurring decisions: stack selection for new projects, legacy migration assessment, and learning-curve estimation for team training. Gains are not quantified — quantifying them requires application to real cases with a declared measurement methodology. What the corpus offers today is the comparable base on which such measurement can be built." data-es="ProCP está en prueba de concepto. La hipótesis en estudio es que la comparación sistemática reduce el costo de tres decisiones recurrentes: elección de stack en proyecto nuevo, evaluación de migración de sistema legado y estimación de curva de aprendizaje en formación de equipos. Las ganancias no están cuantificadas — cuantificarlas exige aplicación en casos reales, con metodología de medición declarada. Lo que el corpus ofrece hoy es la base comparable sobre la cual esa medición puede realizarse.">
-          O ProCP está em prova de conceito. A hipótese em teste é que a comparação sistemática reduz o custo de três decisões recorrentes: escolha de stack em projeto novo, avaliação de migração de sistema legado e estimativa de curva de aprendizagem em formação de equipe. Os ganhos não estão quantificados — quantificá-los exige aplicação em casos reais, com metodologia de medição declarada. O que o corpus oferece hoje é a base comparável sobre a qual essa medição pode ser feita.
-        </p>
-
-        <h3 data-pt="6. CONCLUSÃO" data-en="6. CONCLUSION" data-es="6. CONCLUSIÓN">6. CONCLUSÃO</h3>
-        <p data-pt="A metodologia ProCP representa um avanço significativo na área de análise de tecnologias de programação. Ao fornecer uma estrutura objetiva e baseada em dados, ela capacita organizações a tomar decisões mais informadas e estratégicas sobre suas escolhas tecnológicas, resultando em projetos mais robustos, eficientes e sustentáveis." data-en="The ProCP methodology represents a significant advancement in programming technology analysis. By providing an objective, data-driven framework, it empowers organizations to make more informed and strategic decisions about their technology choices, resulting in more robust, efficient, and sustainable projects." data-es="La metodología ProCP representa un avance significativo en el análisis de tecnologías de programación. Al proporcionar un marco objetivo y basado en datos, capacita a las organizaciones para tomar decisiones más informadas y estratégicas sobre sus elecciones tecnológicas, resultando en proyectos más robustos, eficientes y sostenibles.">
-          A metodologia ProCP representa um avanço significativo na área de análise de tecnologias de programação. Ao fornecer uma estrutura objetiva e baseada em dados, ela capacita organizações a tomar decisões mais informadas e estratégicas sobre suas escolhas tecnológicas, resultando em projetos mais robustos, eficientes e sustentáveis.
-        </p>
-
-        <div style="margin-top: 2rem; padding: 1rem; background: rgba(255, 214, 0, 0.1); border-radius: 8px; border-left: 4px solid #ffd600;">
-          <p style="margin: 0; color: #ffe066; font-weight: bold;">
-            📊 <strong data-pt="METODOLOGIA PROPRIETÁRIA" data-en="PROPRIETARY METHODOLOGY" data-es="METODOLOGÍA PROPIETARIA">METODOLOGIA PROPRIETÁRIA</strong>
-          </p>
-          <p style="margin: 0.5rem 0 0 0; color: #fffde7; font-size: 0.9em;">
-            <span data-pt="Esta metodologia é propriedade intelectual da Hubstry Deep Tech e está protegida por direitos autorais. Para uso comercial ou acadêmico, entre em contato conosco." data-en="This methodology is intellectual property of Hubstry Deep Tech and is protected by copyright. For commercial or academic use, please contact us." data-es="Esta metodología es propiedad intelectual de Hubstry Deep Tech y está protegida por derechos de autor. Para uso comercial o académico, contáctenos.">
-              Esta metodologia é propriedade intelectual da Hubstry Deep Tech e está protegida por direitos autorais. Para uso comercial ou acadêmico, entre em contato conosco.
-            </span>
-          </p>
-        </div>
+        <p data-pt="O Alexandria é um acervo de consulta para comparar linguagens, IDEs, bibliotecas, frameworks e ferramentas de software. Cada ficha descreve um item com os mesmos campos, para permitir a leitura lado a lado.<br><br><b>Como ler o ano.</b> A origem de uma tecnologia raramente é um único dia. Por isso, a ficha diz a que fato o ano se refere, como anúncio, primeira versão ou versão 1.0, e traz o link da fonte. Quando o ano ainda não foi confirmado em fonte primária, a ficha avisa.<br><br><b>Fontes.</b> A preferência é por documentação oficial, anúncios dos criadores, artigos originais, normas e repositórios oficiais.<br><br><b>Limites.</b> A conferência com fonte cobre o ano de cada ficha. Os demais campos foram revisados, mas ainda não têm fonte individual. As ferramentas e bibliotecas citadas são exemplos, não recomendações. O acervo não mede desempenho nem popularidade." data-en="Alexandria is a reference collection for comparing languages, IDEs, libraries, frameworks and software tools. Every entry describes an item with the same fields, so items can be read side by side.<br><br><b>How to read the year.</b> A technology rarely begins on a single day. Each entry therefore says what the year refers to, such as an announcement, a first release or version 1.0, and links to the source. If the year has not been confirmed in a primary source, the entry says so.<br><br><b>Sources.</b> We prefer official documentation, announcements by the creators, original papers, standards and official repositories.<br><br><b>Limits.</b> Source checking covers the year in each entry. The other fields have been reviewed but do not yet have individual sources. The tools and libraries listed are examples, not recommendations. The collection does not measure performance or popularity." data-es="Alexandria es un acervo de consulta para comparar lenguajes, IDE, bibliotecas, frameworks y herramientas de software. Cada ficha describe un elemento con los mismos campos, para permitir la lectura lado a lado.<br><br><b>Cómo leer el año.</b> Una tecnología rara vez nace en un solo día. Por eso, la ficha indica a qué hecho se refiere el año, como anuncio, primera versión o versión 1.0, y enlaza la fuente. Si el año aún no se ha confirmado en una fuente primaria, la ficha lo avisa.<br><br><b>Fuentes.</b> Se prefieren la documentación oficial, los anuncios de los creadores, los artículos originales, las normas y los repositorios oficiales.<br><br><b>Límites.</b> La verificación con fuente cubre el año de cada ficha. Los demás campos se revisaron, pero aún no tienen fuente individual. Las herramientas y bibliotecas citadas son ejemplos, no recomendaciones. El acervo no mide rendimiento ni popularidad.">O Alexandria é um acervo de consulta para comparar linguagens, IDEs, bibliotecas, frameworks e ferramentas de software. Cada ficha descreve um item com os mesmos campos, para permitir a leitura lado a lado.<br><br><b>Como ler o ano.</b> A origem de uma tecnologia raramente é um único dia. Por isso, a ficha diz a que fato o ano se refere, como anúncio, primeira versão ou versão 1.0, e traz o link da fonte. Quando o ano ainda não foi confirmado em fonte primária, a ficha avisa.<br><br><b>Fontes.</b> A preferência é por documentação oficial, anúncios dos criadores, artigos originais, normas e repositórios oficiais.<br><br><b>Limites.</b> A conferência com fonte cobre o ano de cada ficha. Os demais campos foram revisados, mas ainda não têm fonte individual. As ferramentas e bibliotecas citadas são exemplos, não recomendações. O acervo não mede desempenho nem popularidade.</p>
       </div>
     </div>
   </header>
@@ -751,8 +702,7 @@
   <div style="max-width:1200px;margin:1.5rem auto;padding:0 1rem;position:relative;z-index:50;">
     <div style="background:var(--azul-card);border-radius:15px;padding:1.2rem 1.5rem;box-shadow:0 2px 8px rgba(0,0,0,0.3);">
       <div style="margin-bottom:1.5em;padding:1em;border-left:3px solid var(--amarelo);opacity:0.9;font-size:0.95em;">
-<strong data-pt="Composição do corpus" data-en="Corpus composition" data-es="Composición del corpus">Composição do corpus</strong><br>
-<span data-pt="O acervo reúne 184 artefatos em oito categorias. O núcleo — 75 linguagens de programação — é onde a comparação sintática e paradigmática se aplica integralmente. As camadas adjacentes seguem o mesmo schema, mas nem todos os campos têm sentido em todas: alvo de compilação e ambiente de execução são atributos de linguagem e runtime, não de plataforma de observabilidade." data-en="The collection holds 184 artifacts across eight categories. The core — 75 programming languages — is where syntactic and paradigmatic comparison applies in full. Adjacent layers follow the same schema, but not every field is meaningful in every one: compilation target and runtime environment are attributes of languages and runtimes, not of observability platforms." data-es="El acervo reúne 184 artefactos en ocho categorías. El núcleo — 75 lenguajes de programación — es donde la comparación sintáctica y paradigmática se aplica integralmente. Las capas adyacentes siguen el mismo schema, pero no todos los campos tienen sentido en todas: objetivo de compilación y entorno de ejecución son atributos de lenguaje y runtime, no de plataforma de observabilidad.">O acervo reúne 184 artefatos em oito categorias. O núcleo — 75 linguagens de programação — é onde a comparação sintática e paradigmática se aplica integralmente. As camadas adjacentes seguem o mesmo schema, mas nem todos os campos têm sentido em todas: alvo de compilação e ambiente de execução são atributos de linguagem e runtime, não de plataforma de observabilidade.</span>
+<strong data-pt="Anos conferidos em fonte primária:" data-en="Years checked in a primary source:" data-es="Años verificados en fuente primaria:">Anos conferidos em fonte primária:</strong> <span id="conferencia">—</span>
 </div>
 <h3 style="color:var(--amarelo);margin-bottom:0.8em;font-size:1.1em;" data-pt="Filtrar por Categoria" data-en="Filter by Category" data-es="Filtrar por Categoría">Filtrar por Categoria</h3>
       <div id="contadoresCategoria" style="display:flex;flex-wrap:wrap;gap:0.4em;align-items:center;">
@@ -764,7 +714,7 @@
   <!-- Sidebar com links de documentação -->
   <div class="sidebar-docs" id="sidebarDocs">
     <button class="toggle-btn" onclick="toggleSidebar()">📚</button>
-    <h3 data-pt="Documentação Oficial" data-en="Official Documentation" data-es="Documentación Oficial">Documentação Oficial</h3>
+    <h3 data-pt="Documentação de referência" data-en="Reference documentation" data-es="Documentación de referencia">Documentação de referência</h3>
     <ul class="docs-list" id="docsList">
       <!-- Links serão preenchidos dinamicamente -->
     </ul>
@@ -773,47 +723,47 @@
   <div class="painel-cmd">
     <div class="cmd">
       <button onclick="listarLinguagens()" data-pt="Listar todas" data-en="List all" data-es="Listar todas">Listar todas</button>
-      <div class="cmd-desc" data-pt="Exibe todas as linguagens do Alexandria em cards detalhados." data-en="Displays all Alexandria languages in detailed cards." data-es="Muestra todos los lenguajes de Alexandria en tarjetas detalladas.">
-        Exibe todas as linguagens do Alexandria em cards detalhados.
+      <div class="cmd-desc" data-pt="Mostra as fichas de todas as categorias." data-en="Shows the entries in every category." data-es="Muestra las fichas de todas las categorías.">
+        Mostra as fichas de todas as categorias.
       </div>
     </div>
     
     <div class="cmd">
-      <input type="text" id="infoNome" placeholder="Nome da linguagem">
-      <button onclick="infoLinguagem()" data-pt="Info" data-en="Info" data-es="Info">Info</button>
-      <div class="cmd-desc" data-pt="Busca e exibe informações detalhadas sobre a linguagem informada." data-en="Search and display detailed information about the specified language." data-es="Busca y muestra información detallada sobre el lenguaje especificado.">
-        Busca e exibe informações detalhadas sobre a linguagem informada.
+      <input type="text" id="infoNome" placeholder="Nome (ex.: Python)">
+      <button onclick="infoLinguagem()" data-pt="Abrir ficha" data-en="Open entry" data-es="Abrir ficha">Abrir ficha</button>
+      <div class="cmd-desc" data-pt="Abre a ficha do item informado." data-en="Opens the entry for the given item." data-es="Abre la ficha del elemento indicado.">
+        Abre a ficha do item informado.
       </div>
     </div>
     
     <div class="cmd">
-      <input type="text" id="compA" placeholder="Linguagem A">
-      <input type="text" id="compB" placeholder="Linguagem B">
+      <input type="text" id="compA" placeholder="Primeiro item">
+      <input type="text" id="compB" placeholder="Segundo item">
       <button onclick="compararLinguagens()" data-pt="Comparar" data-en="Compare" data-es="Comparar">Comparar</button>
-      <div class="cmd-desc" data-pt="Compara lado a lado os metadados completos de duas linguagens." data-en="Compare side by side the complete metadata of two languages." data-es="Compara lado a lado los metadatos completos de dos lenguajes.">
-        Compara lado a lado os metadados completos de duas linguagens.
+      <div class="cmd-desc" data-pt="Mostra lado a lado duas fichas da mesma categoria." data-en="Shows two entries of the same category side by side." data-es="Muestra lado a lado dos fichas de la misma categoría.">
+        Mostra lado a lado duas fichas da mesma categoria.
       </div>
     </div>
     
     <div class="cmd">
-      <button onclick="helloAll()" data-pt="Hello World" data-en="Hello World" data-es="Hello World">Hello World</button>
-      <div class="cmd-desc" data-pt="Mostra os exemplos Hello World de todas as linguagens." data-en="Shows Hello World examples from all languages." data-es="Muestra los ejemplos Hello World de todos los lenguajes.">
-        Mostra os exemplos Hello World de todas as linguagens.
+      <button onclick="helloAll()" data-pt="Exemplos de código" data-en="Code examples" data-es="Ejemplos de código">Exemplos de código</button>
+      <div class="cmd-desc" data-pt="Mostra um exemplo curto de cada linguagem." data-en="Shows a short example in each language." data-es="Muestra un ejemplo corto de cada lenguaje.">
+        Mostra um exemplo curto de cada linguagem.
       </div>
     </div>
     
     <div class="cmd">
       <input type="text" id="recomendParadigma" placeholder="Paradigma (ex: funcional)">
-      <button onclick="recomendarPorParadigma()" data-pt="Recomendar" data-en="Recommend" data-es="Recomendar">Recomendar</button>
-      <div class="cmd-desc" data-pt="Sugere linguagens associadas ao paradigma informado." data-en="Suggests languages associated with the specified paradigm." data-es="Sugiere lenguajes asociados al paradigma especificado.">
-        Sugere linguagens associadas ao paradigma informado.
+      <button onclick="recomendarPorParadigma()" data-pt="Filtrar por paradigma" data-en="Filter by paradigm" data-es="Filtrar por paradigma">Filtrar por paradigma</button>
+      <div class="cmd-desc" data-pt="Lista as fichas que seguem o paradigma informado." data-en="Lists the entries that follow the given paradigm." data-es="Lista las fichas que siguen el paradigma indicado.">
+        Lista as fichas que seguem o paradigma informado.
       </div>
     </div>
     
     <div class="cmd">
-      <button onclick="mostrarMatriz()" data-pt="Matriz" data-en="Matrix" data-es="Matriz">Matriz</button>
-      <div class="cmd-desc" data-pt="Matriz de interoperabilidade das linguagens, por plataforma e gerenciamento de memória. A ausência indica atributo não aplicável à categoria, não dado faltante." data-en="Interoperability matrix of the languages, by platform and memory management. Absence means the attribute does not apply to that category, not missing data." data-es="Matriz de interoperabilidad de los lenguajes, por plataforma y gestión de memoria. La ausencia indica atributo no aplicable a la categoría, no dato faltante.">
-        Matriz de interoperabilidade das linguagens, por plataforma e gerenciamento de memória. A ausência indica atributo não aplicável à categoria, não dado faltante.
+      <button onclick="mostrarMatriz()" data-pt="Plataforma e memória" data-en="Platform and memory" data-es="Plataforma y memoria">Plataforma e memória</button>
+      <div class="cmd-desc" data-pt="Agrupa as linguagens por plataforma e por gerenciamento de memória." data-en="Groups languages by platform and by memory management." data-es="Agrupa los lenguajes por plataforma y por gestión de memoria.">
+        Agrupa as linguagens por plataforma e por gerenciamento de memória.
       </div>
     </div>
   </div>
@@ -830,8 +780,8 @@
   </div>
 
   <footer>
-    <div data-pt="© 2025 Guilherme Gonçalves Machado | Hubstry Deep Tech" data-en="© 2025 Guilherme Gonçalves Machado | Hubstry Deep Tech" data-es="© 2025 Guilherme Gonçalves Machado | Hubstry Deep Tech">
-      © 2025 Guilherme Gonçalves Machado | Hubstry Deep Tech
+    <div data-pt="© 2025–2026 Guilherme Gonçalves Machado | Hubstry Deep Tech" data-en="© 2025–2026 Guilherme Gonçalves Machado | Hubstry Deep Tech" data-es="© 2025–2026 Guilherme Gonçalves Machado | Hubstry Deep Tech">
+      © 2025–2026 Guilherme Gonçalves Machado | Hubstry Deep Tech
     </div>
     <div data-pt="Proibida a reprodução, distribuição ou uso não autorizado deste conteúdo, nos termos da Lei 9.610/98." data-en="Reproduction, distribution or unauthorized use of this content is prohibited under Law 9.610/98." data-es="Prohibida la reproducción, distribución o uso no autorizado de este contenido, bajo los términos de la Ley 9.610/98.">
       Proibida a reprodução, distribuição ou uso não autorizado deste conteúdo, nos termos da Lei 9.610/98.
