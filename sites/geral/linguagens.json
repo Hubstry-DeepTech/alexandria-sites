@@ -327,7 +327,7 @@
       "Xamarin",
       "Blazor"
     ],
-    "documentacao_oficial": "https://docs.microsoft.com/en-us/dotnet/csharp/",
+    "documentacao_oficial": "https://learn.microsoft.com/en-us/dotnet/csharp/",
     "categoria": "Linguagem",
     "alvo_compilacao": "bytecode CIL intermediário",
     "ambiente_execucao": "CLR runtime .NET",
@@ -948,7 +948,7 @@
     ],
     "areas_ti": [],
     "frameworks_principais": [],
-    "documentacao_oficial": "https://docs.microsoft.com/en-us/dotnet/fsharp/",
+    "documentacao_oficial": "https://learn.microsoft.com/en-us/dotnet/fsharp/",
     "categoria": "Linguagem",
     "alvo_compilacao": "bytecode CIL/.NET",
     "ambiente_execucao": "runtime .NET CLR",
@@ -1251,7 +1251,7 @@
     ],
     "areas_ti": [],
     "frameworks_principais": [],
-    "documentacao_oficial": "https://docs.microsoft.com/en-us/powershell/",
+    "documentacao_oficial": "https://learn.microsoft.com/en-us/powershell/",
     "categoria": "Linguagem",
     "alvo_compilacao": "bytecode .NET intermediário",
     "ambiente_execucao": "CLR do .NET",
@@ -1542,7 +1542,7 @@
     "operadores_lógicos": [],
     "areas_ti": [],
     "frameworks_principais": [],
-    "documentacao_oficial": "https://angular.io/docs",
+    "documentacao_oficial": "https://angular.dev/overview",
     "categoria": "Framework",
     "subgrupo": "Front-end"
   },
@@ -1692,7 +1692,7 @@
     "operadores_lógicos": [],
     "areas_ti": [],
     "frameworks_principais": [],
-    "documentacao_oficial": "https://hapi.dev/api/",
+    "documentacao_oficial": "https://hapi.dev/",
     "categoria": "Framework",
     "subgrupo": "Back-end"
   },
@@ -1713,7 +1713,7 @@
     "operadores_lógicos": [],
     "areas_ti": [],
     "frameworks_principais": [],
-    "documentacao_oficial": "https://www.fastify.io/docs/",
+    "documentacao_oficial": "https://fastify.dev/docs/",
     "categoria": "Framework",
     "subgrupo": "Back-end"
   },
@@ -1818,7 +1818,7 @@
     "operadores_lógicos": [],
     "areas_ti": [],
     "frameworks_principais": [],
-    "documentacao_oficial": "https://redwoodjs.com/docs/introduction",
+    "documentacao_oficial": "https://docs.redwoodjs.com/",
     "categoria": "Framework",
     "subgrupo": "Full stack e sites"
   },
@@ -1965,7 +1965,7 @@
     "operadores_lógicos": [],
     "areas_ti": [],
     "frameworks_principais": [],
-    "documentacao_oficial": "https://kit.svelte.dev/docs",
+    "documentacao_oficial": "https://svelte.dev/docs/kit/introduction",
     "categoria": "Framework",
     "subgrupo": "Full stack e sites"
   },
@@ -2007,7 +2007,7 @@
     "operadores_lógicos": [],
     "areas_ti": [],
     "frameworks_principais": [],
-    "documentacao_oficial": "https://qwik.builder.io/docs/",
+    "documentacao_oficial": "https://qwik.dev/docs/",
     "categoria": "Framework",
     "subgrupo": "Front-end"
   },
@@ -2028,7 +2028,7 @@
     "operadores_lógicos": [],
     "areas_ti": [],
     "frameworks_principais": [],
-    "documentacao_oficial": "https://fresh.deno.dev/docs",
+    "documentacao_oficial": "https://usefresh.dev/docs/introduction",
     "categoria": "Framework",
     "subgrupo": "Full stack e sites"
   },
@@ -2049,7 +2049,7 @@
     "operadores_lógicos": [],
     "areas_ti": [],
     "frameworks_principais": [],
-    "documentacao_oficial": "https://deno.land/manual",
+    "documentacao_oficial": "https://docs.deno.com/runtime/",
     "categoria": "Execução",
     "subgrupo": "Runtimes"
   },
@@ -2217,7 +2217,7 @@
     "operadores_lógicos": [],
     "areas_ti": [],
     "frameworks_principais": [],
-    "documentacao_oficial": "https://cloud.google.com/functions/docs",
+    "documentacao_oficial": "https://docs.cloud.google.com/functions/docs",
     "categoria": "Execução",
     "subgrupo": "Borda e serverless"
   },
@@ -2343,7 +2343,7 @@
     "operadores_lógicos": [],
     "areas_ti": [],
     "frameworks_principais": [],
-    "documentacao_oficial": "https://puppet.com/docs/",
+    "documentacao_oficial": "https://help.puppet.com/",
     "categoria": "DevOps",
     "subgrupo": "Infraestrutura e configuração"
   },
@@ -2532,7 +2532,7 @@
     "operadores_lógicos": [],
     "areas_ti": [],
     "frameworks_principais": [],
-    "documentacao_oficial": "https://docs.microsoft.com/en-us/azure/devops/",
+    "documentacao_oficial": "https://learn.microsoft.com/en-us/azure/devops/",
     "categoria": "DevOps",
     "subgrupo": "Integração e entrega contínuas"
   },
@@ -2574,7 +2574,7 @@
     "operadores_lógicos": [],
     "areas_ti": [],
     "frameworks_principais": [],
-    "documentacao_oficial": "https://cloud.google.com/build/docs",
+    "documentacao_oficial": "https://docs.cloud.google.com/build/docs",
     "categoria": "DevOps",
     "subgrupo": "Integração e entrega contínuas"
   },
@@ -2784,7 +2784,7 @@
     "operadores_lógicos": [],
     "areas_ti": [],
     "frameworks_principais": [],
-    "documentacao_oficial": "https://docs.splunk.com/",
+    "documentacao_oficial": "https://help.splunk.com/en",
     "categoria": "Observabilidade",
     "subgrupo": "Logs"
   },
@@ -2847,7 +2847,7 @@
     "operadores_lógicos": [],
     "areas_ti": [],
     "frameworks_principais": [],
-    "documentacao_oficial": "https://docs.appdynamics.com/",
+    "documentacao_oficial": "https://help.splunk.com/en",
     "categoria": "Observabilidade",
     "subgrupo": "Plataformas completas"
   },
@@ -2868,7 +2868,7 @@
     "operadores_lógicos": [],
     "areas_ti": [],
     "frameworks_principais": [],
-    "documentacao_oficial": "https://docs.mongodb.com/",
+    "documentacao_oficial": "https://www.mongodb.com/docs/",
     "categoria": "Banco de Dados",
     "subgrupo": "NoSQL"
   },
@@ -3057,7 +3057,7 @@
     "operadores_lógicos": [],
     "areas_ti": [],
     "frameworks_principais": [],
-    "documentacao_oficial": "https://neon.tech/docs",
+    "documentacao_oficial": "https://neon.com/docs",
     "categoria": "Banco de Dados",
     "subgrupo": "Relacionais"
   },
@@ -3336,7 +3336,7 @@
       "IBM Quantum Platform",
       "Qiskit Runtime"
     ],
-    "documentacao_oficial": "https://docs.quantum.ibm.com/",
+    "documentacao_oficial": "https://quantum.cloud.ibm.com/docs/en/guides",
     "gerenciamento_memoria": "Gerenciado (Python)",
     "alvo_compilacao": "IBM Quantum Hardware / Simulador",
     "ambiente_execucao": "IBM Quantum / Aer Simulator",
@@ -3402,7 +3402,7 @@
       "PETSc",
       "Trilinos"
     ],
-    "documentacao_oficial": "https://www.fortran-lang.org/",
+    "documentacao_oficial": "https://fortran-lang.org/",
     "gerenciamento_memoria": "Manual (allocatable/deallocate)",
     "alvo_compilacao": "Native (compilado)",
     "ambiente_execucao": "HPC Clusters / Local",
@@ -4035,7 +4035,7 @@
       "Ape Framework",
       "Titanoboa"
     ],
-    "documentacao_oficial": "https://vyper.readthedocs.io/",
+    "documentacao_oficial": "https://docs.vyperlang.org/en/stable/",
     "gerenciamento_memoria": "Manual (memória da EVM)",
     "alvo_compilacao": "EVM",
     "ambiente_execucao": "Ethereum / EVM-compatible chains",
@@ -5212,7 +5212,7 @@
       "Terragrunt",
       "Atlantis"
     ],
-    "documentacao_oficial": "https://developer.hashicorp.com/hcl",
+    "documentacao_oficial": "https://github.com/hashicorp/hcl",
     "gerenciamento_memoria": "N/A (configuração declarativa)",
     "alvo_compilacao": "Cloud API calls",
     "ambiente_execucao": "Terraform CLI / Terraform Cloud",
@@ -5401,7 +5401,7 @@
       "Sui Framework",
       "Move Prover"
     ],
-    "documentacao_oficial": "https://move-language.org/",
+    "documentacao_oficial": "https://move-book.com/",
     "gerenciamento_memoria": "Tipos lineares (recursos), sem coletor de lixo",
     "alvo_compilacao": "Bytecode (Aptos VM / Sui VM)",
     "ambiente_execucao": "Aptos blockchain / Sui blockchain",

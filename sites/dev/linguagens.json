@@ -2313,7 +2313,7 @@
     "gerenciamento_memoria": "GC",
     "alvo_compilacao": "CLR",
     "ambiente_execucao": ".NET",
-    "documentacao_oficial": "https://learn.microsoft.com/powershell/"
+    "documentacao_oficial": "https://learn.microsoft.com/en-us/powershell/"
   },
   {
     "nome": "BASIC",
