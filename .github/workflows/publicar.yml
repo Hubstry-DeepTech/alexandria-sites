@@ -1,0 +1,34 @@
+name: Verificar e publicar
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  verificar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - run: node testes/verificar.js
+      - run: npm ci --ignore-scripts --no-audit --no-fund && npm test
+        working-directory: testes
+      - run: bash testes/publicar.sh
+  publicar:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: verificar
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    concurrency: publicar-alexandria
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: aws-actions/configure-aws-credentials@789683517d297d8e6dae7a179e3ab5483a61a739 # v6
+        with:
+          role-to-assume: arn:aws:iam::000185047928:role/github-alexandria-sites
+          aws-region: us-east-1
+      - name: Publicar, conferir e desfazer se algo falhar
+        run: bash infra/aws/publicar.sh

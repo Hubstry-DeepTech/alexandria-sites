@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Alexandria Dev — Linguagens de programação</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link href="https://fonts.googleapis.com/css?family=Montserrat:400,700|Orbitron:700" rel="stylesheet">
+  <style>
+    :root {
+      --azul-fundo: #071742;
+      --azul-card: #0c2048;
+      --amarelo: #ffd600;
+      --amarelo-claro: #ffe066;
+      --branco: #fffde7;
+      --cinza: #232d4d;
+      --azul-borda: #ffd600;
+    }
+    body {
+      margin: 0;
+      background: var(--azul-fundo);
+      color: var(--amarelo);
+      font-family: 'Montserrat', Arial, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    header {
+      background: var(--azul-fundo);
+      padding: 1.5rem 1rem 1.2rem 1rem;
+      text-align: center;
+      border-bottom: 5px solid var(--azul-borda);
+      position: relative;
+    }
+    .top-links {
+      position: absolute;
+      right: 38px;
+      top: 32px;
+      display: flex;
+      gap: 14px;
+    }
+    .top-links a {
+      background: var(--amarelo);
+      color: #071742;
+      padding: 8px 18px 8px 13px;
+      border-radius: 8px;
+      font-weight: 700;
+      text-decoration: none;
+      font-size: 1.1em;
+      box-shadow: 0 1px 4px #0003;
+      transition: background .15s, color .15s;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+    .top-links a:hover {
+      background: var(--amarelo-claro);
+      color: var(--azul-fundo);
+    }
+    h1 {
+      font-family: 'Orbitron', monospace;
+      font-size: 3.2rem;
+      margin: 0.2em 0;
+      letter-spacing: 2px;
+      color: var(--amarelo);
+      text-shadow: 1px 2px 0 #2a2a6e;
+    }
+    .subtitle {
+      font-size: 1.22rem;
+      color: var(--amarelo-claro);
+      margin-bottom: 1.7em;
+      max-width: 720px;
+      margin-left: auto;
+      margin-right: auto;
+      line-height: 1.55;
+    }
+    .whitepaper-accordion {
+      background: var(--azul-card);
+      border-radius: 15px;
+      color: var(--branco);
+      margin: 0 auto 2.2em auto;
+      box-shadow: 0 1px 6px #0002;
+      max-width: 900px;
+      font-size: 1.09em;
+      text-align: left;
+      font-weight: 400;
+      overflow: hidden;
+      transition: max-height 0.4s cubic-bezier(.4,0,.2,1);
+    }
+    .whitepaper-header {
+      cursor: pointer;
+      padding: 1.1em 1.8em 1.1em 1.8em;
+      font-weight: bold;
+      color: var(--amarelo);
+      background: none;
+      border: none;
+      outline: none;
+      font-size: 1.13em;
+      width: 100%;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      gap: 0.7em;
+      transition: background 0.15s;
+    }
+    .whitepaper-header:hover {
+      background: #18214a;
+    }
+    .whitepaper-header .arrow {
+      font-size: 1.2em;
+      transition: transform 0.3s;
+    }
+    .whitepaper-header.open .arrow {
+      transform: rotate(90deg);
+    }
+    .whitepaper-content {
+      padding: 0 1.8em 1.3em 1.8em;
+      display: none;
+      animation: fadeIn 0.45s;
+      color: var(--branco);
+    }
+    .whitepaper-content.open {
+      display: block;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+    .whitepaper-content strong,
+    .whitepaper-content b {
+      color: var(--amarelo);
+      font-weight: 700;
+    }
+    .whitepaper-content h2, .whitepaper-content h3 {
+      color: var(--amarelo-claro);
+      margin-top: 1.2em;
+    }
+    .whitepaper-content ul, .whitepaper-content ol {
+      margin-left: 1.2em;
+      margin-bottom: 1em;
+    }
+    .whitepaper-content pre {
+      background: #18214a;
+      color: var(--amarelo-claro);
+      padding: 0.7em;
+      border-radius: 6px;
+      font-size: 1em;
+      margin: 0.7em 0 0.9em 0;
+      overflow-x: auto;
+    }
+    .painel-cmd {
+      background: var(--azul-card);
+      border-radius: 15px;
+      box-shadow: 0 1px 8px #0003;
+      max-width: 1100px;
+      margin: 0 auto 2.5em auto;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 34px 28px;
+      justify-content: center;
+      padding: 2.3em 1.2em 2.1em 1.2em;
+    }
+    .cmd {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-width: 210px;
+      max-width: 325px;
+      margin-bottom: 0.6em;
+      background: none;
+    }
+    .cmd input {
+      background: var(--branco);
+      color: #071742;
+      border: none;
+      border-radius: 7px;
+      padding: 0.47em 1em;
+      font-size: 1.07em;
+      font-family: inherit;
+      margin-bottom: 7px;
+      margin-top: 2px;
+      width: 100%;
+      box-sizing: border-box;
+      font-weight: bold;
+      text-align: center;
+    }
+    .cmd button {
+      background: var(--amarelo);
+      color: #071742;
+      border: none;
+      border-radius: 7px;
+      padding: 0.7em 1.3em;
+      font-size: 1.13em;
+      font-family: inherit;
+      font-weight: bold;
+      margin-bottom: 5px;
+      margin-top: 2px;
+      cursor: pointer;
+      transition: background 0.13s, color 0.13s;
+      box-shadow: 0 1px 4px #0003;
+    }
+    .cmd button:hover {
+      background: var(--amarelo-claro);
+      color: var(--azul-fundo);
+    }
+    .cmd-desc {
+      color: var(--amarelo-claro);
+      font-size: 1.01em;
+      margin-bottom: 0.2em;
+      min-height: 2.4em;
+      text-align: center;
+    }
+    #cards, #resultados {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 1.2em;
+      margin: 0 auto 2.5em auto;
+      padding: 0 1.5em;
+      max-width: 1400px;
+    }
+    .card {
+      background: var(--azul-card);
+      border-radius: 11px;
+      box-shadow: 0 2px 8px #0007;
+      padding: 1.3em 1.1em 1.7em 1.1em;
+      transition: transform 0.12s, box-shadow 0.12s;
+      cursor: pointer;
+      border: 2px solid var(--amarelo-claro);
+      position: relative;
+      overflow: hidden;
+      color: var(--amarelo);
+      margin-bottom: 8px;
+      font-size: 1.01em;
+      word-break: break-word;
+    }
+    .card:hover {
+      transform: translateY(-4px) scale(1.03);
+      box-shadow: 0 6px 18px #0009;
+      border-color: var(--amarelo);
+    }
+    .card h2 {
+      margin: 0 0 0.2em 0;
+      font-family: 'Orbitron', monospace;
+      color: var(--branco);
+      font-size: 1.19em;
+      letter-spacing: 1px;
+    }
+    .card small {
+      color: var(--amarelo-claro);
+    }
+    .paradigmas {
+      margin: 0.5em 0 0.5em 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .paradigma-badge {
+      background: var(--amarelo);
+      color: #071742;
+      border-radius: 4px;
+      padding: 2px 7px;
+      font-size: 0.85em;
+      font-weight: bold;
+      letter-spacing: 0.5px;
+    }
+    .detalhes-btn {
+      display: inline-block;
+      margin-top: 0.8em;
+      background: var(--amarelo);
+      color: var(--azul-card);
+      padding: 0.4em 1.2em;
+      border-radius: 5px;
+      font-weight: bold;
+      font-size: 1.03em;
+      border: none;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    .detalhes-btn:hover { background: var(--amarelo-claro); color: #071742; }
+    #resultados {
+      margin-top: 1.5em;
+      margin-bottom: 2em;
+      grid-template-columns: 1fr;
+      gap: 0.5em;
+      font-size: 1.08em;
+    }
+    #resultados pre {
+      background: var(--cinza);
+      color: var(--amarelo);
+      border-radius: 6px;
+      padding: 0.7em 1em;
+      overflow-x: auto;
+      font-size: 1em;
+      margin: 0.7em 0 0.9em 0;
+    }
+    /* Modal estilos */
+    #modal {
+      display: none;
+      position: fixed;
+      z-index: 1000;
+      left: 0; top: 0; width: 100vw; height: 100vh;
+      background: rgba(13,24,51,0.93);
+      align-items: center;
+      justify-content: center;
+    }
+    #modal .conteudo {
+      background: var(--branco);
+      color: var(--azul-card);
+      border-radius: 12px;
+      box-shadow: 0 4px 24px #000a;
+      padding: 2.1em 1.4em 1.2em 1.5em;
+      max-width: 540px;
+      min-width: 260px;
+      position: relative;
+      text-align: left;
+      font-size: 1.05em;
+    }
+    #modal .fechar {
+      position: absolute;
+      right: 16px; top: 8px;
+      color: var(--amarelo);
+      background: none;
+      border: none;
+      font-size: 1.4em;
+      cursor: pointer;
+    }
+    #modal pre {
+      background: var(--cinza);
+      color: var(--amarelo);
+      padding: 0.7em;
+      border-radius: 5px;
+      overflow-x: auto;
+      font-size: 0.97em;
+      margin: 0.6em 0 0.9em 0;
+    }
+    @media (max-width: 900px) {
+      .top-links { position: static; margin-bottom: 1em; justify-content: center;}
+      header { padding-top: 2.5em; }
+      .painel-cmd { flex-direction: column; gap: 12px; }
+    }
+    @media (max-width: 700px) {
+      #cards, #resultados { grid-template-columns: 1fr; padding: 0 0.2em;}
+      #modal .conteudo { padding: 1.3em 0.7em 0.7em 0.7em; max-width: 97vw;}
+      .painel-cmd { padding: 1.3em 0.7em 1.3em 0.7em;}
+    }
+    footer {
+      width: 100%;
+      background: #112244;
+      color: var(--amarelo);
+      padding: 1.2em 0;
+      text-align: center;
+      letter-spacing: 0.5px;
+      font-size: 1.06em;
+      margin-top: auto;
+    }
+    footer a {
+      color: var(--amarelo);
+      text-decoration: underline;
+    }
+
+    /* ===== V2 NEW STYLES ===== */
+
+    /* Stats Dashboard */
+    .stats-dashboard {
+      background: var(--azul-card);
+      border-radius: 15px;
+      box-shadow: 0 1px 8px #0003;
+      max-width: 1100px;
+      margin: 0 auto 1.8em auto;
+      padding: 1.4em 1.5em;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.7em;
+      justify-content: center;
+      align-items: center;
+    }
+    .stat-pill {
+      background: #0e2555;
+      border: 1px solid #1e3a6e;
+      border-radius: 8px;
+      padding: 0.5em 1em;
+      font-size: 0.92em;
+      color: var(--amarelo-claro);
+      white-space: nowrap;
+      display: flex;
+      align-items: center;
+      gap: 0.4em;
+    }
+    .stat-pill .stat-value {
+      color: var(--amarelo);
+      font-weight: 700;
+      font-size: 1.1em;
+    }
+    .stat-pill .stat-label {
+      color: #8899bb;
+      font-size: 0.88em;
+    }
+    .stat-divider {
+      width: 1px;
+      height: 28px;
+      background: #1e3a6e;
+      margin: 0 0.3em;
+    }
+
+    /* Filter Panel */
+    .filter-panel {
+      background: var(--azul-card);
+      border-radius: 15px;
+      box-shadow: 0 1px 8px #0003;
+      max-width: 1100px;
+      margin: 0 auto 1.8em auto;
+      overflow: hidden;
+      transition: max-height 0.45s cubic-bezier(.4,0,.2,1), padding 0.3s;
+    }
+    .filter-header {
+      cursor: pointer;
+      padding: 1em 1.6em;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.8em;
+      user-select: none;
+      transition: background 0.15s;
+    }
+    .filter-header:hover {
+      background: #18214a;
+    }
+    .filter-header-left {
+      display: flex;
+      align-items: center;
+      gap: 0.7em;
+    }
+    .filter-header-left svg {
+      flex-shrink: 0;
+    }
+    .filter-title {
+      font-family: 'Orbitron', monospace;
+      font-size: 1.05em;
+      color: var(--amarelo);
+      letter-spacing: 1px;
+    }
+    .filter-result-count {
+      font-size: 0.9em;
+      color: var(--amarelo-claro);
+      background: #0e2555;
+      border-radius: 6px;
+      padding: 0.3em 0.8em;
+      white-space: nowrap;
+    }
+    .filter-header-arrow {
+      color: var(--amarelo);
+      font-size: 1.1em;
+      transition: transform 0.3s;
+      flex-shrink: 0;
+    }
+    .filter-header-arrow.open {
+      transform: rotate(180deg);
+    }
+    .filter-body {
+      padding: 0 1.6em 1.4em 1.6em;
+      display: none;
+      animation: fadeIn 0.35s;
+    }
+    .filter-body.open {
+      display: block;
+    }
+    .filter-row {
+      margin-bottom: 1em;
+    }
+    .filter-row:last-child {
+      margin-bottom: 0.5em;
+    }
+    .filter-row-label {
+      font-size: 0.82em;
+      font-weight: 700;
+      color: #8899bb;
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+      margin-bottom: 0.55em;
+    }
+    .filter-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45em;
+    }
+    .filter-tag {
+      background: #0e2555;
+      border: 1.5px solid #1e3a6e;
+      color: var(--amarelo-claro);
+      border-radius: 6px;
+      padding: 0.35em 0.85em;
+      font-size: 0.87em;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+      user-select: none;
+      white-space: nowrap;
+      font-family: 'Montserrat', Arial, sans-serif;
+    }
+    .filter-tag:hover {
+      border-color: var(--amarelo);
+      color: var(--amarelo);
+      background: #132a5a;
+    }
+    .filter-tag.active {
+      background: var(--amarelo);
+      color: #071742;
+      border-color: var(--amarelo);
+    }
+    .filter-tag.active:hover {
+      background: var(--amarelo-claro);
+      border-color: var(--amarelo-claro);
+    }
+    .filter-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 1em;
+      padding-top: 0.8em;
+      border-top: 1px solid #1e3a6e;
+      flex-wrap: wrap;
+      gap: 0.5em;
+    }
+    .filter-clear-btn {
+      background: transparent;
+      border: 1.5px solid #ff6b6b;
+      color: #ff6b6b;
+      border-radius: 6px;
+      padding: 0.4em 1.1em;
+      font-size: 0.88em;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+      font-family: 'Montserrat', Arial, sans-serif;
+    }
+    .filter-clear-btn:hover {
+      background: #ff6b6b;
+      color: #071742;
+    }
+    .filter-clear-btn:disabled {
+      opacity: 0.35;
+      cursor: default;
+      background: transparent;
+      color: #ff6b6b;
+    }
+    .filter-selected-summary {
+      font-size: 0.82em;
+      color: #8899bb;
+    }
+    .filter-selected-summary strong {
+      color: var(--amarelo);
+    }
+
+    /* Filter count badge on header when active */
+    .filter-badge {
+      background: var(--amarelo);
+      color: #071742;
+      font-size: 0.72em;
+      font-weight: 800;
+      border-radius: 50%;
+      width: 20px;
+      height: 20px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-left: 0.5em;
+      display: none;
+    }
+    .filter-badge.visible {
+      display: inline-flex;
+    }
+
+    @media (max-width: 700px) {
+      .stats-dashboard {
+        padding: 1em 0.8em;
+        gap: 0.5em;
+      }
+      .stat-pill {
+        font-size: 0.82em;
+        padding: 0.4em 0.7em;
+      }
+      .stat-divider {
+        display: none;
+      }
+      .filter-panel {
+        margin-left: 0.3em;
+        margin-right: 0.3em;
+      }
+      .filter-body {
+        padding: 0 1em 1em 1em;
+      }
+      .filter-tag {
+        font-size: 0.8em;
+        padding: 0.3em 0.65em;
+      }
+    }
+      @media (min-width: 769px) { header h1 { margin-top: 2.6rem; } }
+    .sem-fonte { color: #ffb300; font-size: 0.9em; }
+</style>
+</head>
+<body>
+<header>
+  <div class="top-links">
+    <a href="https://www.linkedin.com/in/guilhermegoncalvesmachado/" target="_blank" title="LinkedIn">
+      <svg fill="currentColor" viewBox="0 0 20 20" width="20" height="20"><path d="M16.338 16.338h-2.534v-4.157c0-1.049-.02-2.399-1.462-2.399-1.466 0-1.692 1.147-1.692 2.329v4.227h-2.533V8.334h2.434v1.089h.034c.339-.638 1.166-1.313 2.4-1.313 2.568 0 3.042 1.692 3.042 3.893v4.335zM5.337 7.244a1.47 1.47 0 1 1 0-2.94 1.47 1.47 0 0 1 0 2.94zm1.267 9.094H4.07V8.334h2.534v8.004zM18.335 2H1.668C.747 2 0 2.747 0 3.668v12.664C0 17.253.747 18 1.668 18h16.664A1.67 1.67 0 0 0 20 16.332V3.668A1.67 1.67 0 0 0 18.335 2z"/></svg>
+      LinkedIn
+    </a>
+    <a href="mailto:guilhermemachado.ceo@hubstry.dev" title="e-mail">
+      <svg fill="currentColor" viewBox="0 0 20 20" width="20" height="20"><path d="M2 4a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V4zm2 0v.217l6 4.8 6-4.8V4H4zm12 12V7.058l-6 4.8-6-4.8V16h12z"/></svg>
+      E-mail
+    </a>
+    <a href="https://github.com/Hubstry-DeepTech/alexandria-sites" target="_blank" title="GitHub">
+      <svg fill="currentColor" viewBox="0 0 20 20" width="20" height="20"><path d="M10 .25C4.478.25 0 4.728 0 10.25c0 4.418 2.865 8.166 6.839 9.504.5.091.682-.217.682-.483 0-.237-.009-.868-.013-1.703-2.782.604-3.369-1.342-3.369-1.342-.454-1.154-1.109-1.462-1.109-1.462-.908-.62.069-.608.069-.608 1.004.07 1.532 1.032 1.532 1.032.892 1.529 2.341 1.088 2.91.832.092-.646.35-1.088.636-1.339-2.221-.252-4.555-1.111-4.555-4.943 0-1.091.39-1.984 1.029-2.684-.103-.253-.446-1.27.098-2.647 0 0 .84-.27 2.75 1.025A9.563 9.563 0 0 1 10 5.844c.85.004 1.705.115 2.504.339 1.909-1.295 2.748-1.025 2.748-1.025.546 1.377.202 2.394.1 2.647.64.7 1.028 1.593 1.028 2.684 0 3.842-2.337 4.687-4.565 4.935.359.309.679.92.679 1.855 0 1.338-.012 2.419-.012 2.749 0 .268.18.579.688.481C17.138 18.413 20 14.666 20 10.25 20 4.728 15.522.25 10 .25z"/></svg>
+      GitHub
+    </a>
+  </div>
+  <h1>Alexandria Dev</h1>
+  <div class="subtitle">Acervo de consulta sobre linguagens de programação, com fontes.</div>
+  <div class="whitepaper-accordion">
+    <button class="whitepaper-header" onclick="toggleWhitepaperAccordion(this)">
+      <span class="arrow">&#9654;</span>
+      Sobre o acervo e as fontes
+    </button>
+    <div class="whitepaper-content"><p>O Alexandria é um acervo de consulta para comparar linguagens de programação. Cada ficha descreve uma linguagem com os mesmos campos, para permitir a leitura lado a lado.<br><br><b>Como ler o ano.</b> A origem de uma tecnologia raramente é um único dia. Por isso, a ficha diz a que fato o ano se refere, como anúncio, primeira versão ou versão 1.0, e traz o link da fonte. Quando o ano ainda não foi confirmado em fonte primária, a ficha avisa.<br><br><b>Fontes.</b> A preferência é por documentação oficial, anúncios dos criadores, artigos originais, normas e repositórios oficiais.<br><br><b>Limites.</b> A conferência com fonte cobre o ano de cada ficha. Os demais campos foram revisados, mas ainda não têm fonte individual. As ferramentas e bibliotecas citadas são exemplos, não recomendações. O acervo não mede desempenho nem popularidade. O acervo com as demais categorias está em <a href="https://alexandria.hubstry.dev" style="color:inherit">alexandria.hubstry.dev</a>.</p>
+      <p><b>Anos conferidos em fonte primária:</b> <span id="conferencia">—</span></p></div>
+  </div>
+</header>
+
+<div class="painel-cmd">
+  <div class="cmd">
+    <button onclick="listarLinguagens()">Listar todas</button>
+    <div class="cmd-desc">Mostra as fichas de todas as linguagens.</div>
+  </div>
+  <div class="cmd">
+    <input type="text" id="infoNome" placeholder="Nome da linguagem">
+    <button onclick="infoLinguagem()">Abrir ficha</button>
+    <div class="cmd-desc">Abre a ficha da linguagem informada.</div>
+  </div>
+  <div class="cmd">
+    <input type="text" id="compA" placeholder="Linguagem A">
+    <input type="text" id="compB" placeholder="Linguagem B">
+    <button onclick="compararLinguagens()">Comparar</button>
+    <div class="cmd-desc">Mostra lado a lado as fichas de duas linguagens.</div>
+  </div>
+  <div class="cmd">
+    <button onclick="helloAll()">Exemplos de código</button>
+    <div class="cmd-desc">Mostra um exemplo curto de cada linguagem.</div>
+  </div>
+  <div class="cmd">
+    <input type="text" id="recomendParadigma" placeholder="Paradigma (ex: funcional)">
+    <button onclick="recomendarPorParadigma()">Filtrar por paradigma</button>
+    <div class="cmd-desc">Lista as linguagens que seguem o paradigma informado.</div>
+  </div>
+  <div class="cmd">
+    <button onclick="mostrarMatriz()">Plataforma e memória</button>
+    <div class="cmd-desc">Agrupa as linguagens por plataforma e por gerenciamento de memória.</div>
+  </div>
+</div>
+
+<!-- V2: Statistics Dashboard -->
+<div class="stats-dashboard" id="statsDashboard">
+  <div class="stat-pill">
+    <span class="stat-value" id="statTotal">—</span>
+    <span class="stat-label">Total</span>
+  </div>
+  <div class="stat-divider"></div>
+  <div class="stat-pill">
+    <span class="stat-value" id="statParadigmas">—</span>
+    <span class="stat-label">Paradigmas</span>
+  </div>
+  <div class="stat-divider"></div>
+  <div class="stat-pill">
+    <span class="stat-value" id="statGC">—</span>
+    <span class="stat-label">Com GC</span>
+  </div>
+  <div class="stat-pill">
+    <span class="stat-value" id="statManual">—</span>
+    <span class="stat-label">Manual</span>
+  </div>
+  <div class="stat-divider"></div>
+  <div class="stat-pill">
+    <span class="stat-label">JVM</span>
+    <span class="stat-value" id="statJVM">—</span>
+  </div>
+  <div class="stat-pill">
+    <span class="stat-label">JS</span>
+    <span class="stat-value" id="statJS">—</span>
+  </div>
+  <div class="stat-pill">
+    <span class="stat-label">EVM</span>
+    <span class="stat-value" id="statEVM">—</span>
+  </div>
+  <div class="stat-pill">
+    <span class="stat-label">BEAM</span>
+    <span class="stat-value" id="statBEAM">—</span>
+  </div>
+  <div class="stat-pill">
+    <span class="stat-label">CLR</span>
+    <span class="stat-value" id="statCLR">—</span>
+  </div>
+  <div class="stat-pill">
+    <span class="stat-label">HHVM</span>
+    <span class="stat-value" id="statHHVM">—</span>
+  </div>
+</div>
+
+<!-- V2: Multi-Axis Filter Panel -->
+<div class="filter-panel" id="filterPanel">
+  <div class="filter-header" onclick="toggleFilterPanel()">
+    <div class="filter-header-left">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--amarelo)">
+        <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon>
+      </svg>
+      <span class="filter-title">FILTROS MULTIEIXO</span>
+      <span class="filter-badge" id="filterBadge">0</span>
+    </div>
+    <div style="display:flex;align-items:center;gap:1em;">
+      <span class="filter-result-count" id="filterResultCount">Exibindo — de — linguagens</span>
+      <span class="filter-header-arrow" id="filterArrow">&#9660;</span>
+    </div>
+  </div>
+  <div class="filter-body" id="filterBody">
+    <div class="filter-row">
+      <div class="filter-row-label">Paradigma</div>
+      <div class="filter-tags" id="filterParadigma"></div>
+    </div>
+    <div class="filter-row">
+      <div class="filter-row-label">Gerenciamento de Memória</div>
+      <div class="filter-tags" id="filterMemoria"></div>
+    </div>
+    <div class="filter-row">
+      <div class="filter-row-label">Target / Runtime</div>
+      <div class="filter-tags" id="filterTarget"></div>
+    </div>
+    <div class="filter-actions">
+      <div class="filter-selected-summary" id="filterSummary"></div>
+      <button class="filter-clear-btn" id="filterClearBtn" onclick="limparFiltros()" disabled>Limpar filtros</button>
+    </div>
+  </div>
+</div>
+
+<div id="resultados"></div>
+<main id="cards"></main>
+
+<!-- Modal detalhado -->
+<div id="modal">
+  <div class="conteudo">
+    <button class="fechar" onclick="fecharModal()">&times;</button>
+    <div id="detalheConteudo"></div>
+  </div>
+</div>
+
+<footer>
+  &copy; 2025–2026 Guilherme Gonçalves Machado | Hubstry Deep Tech<br>
+  Proibida a reprodução, distribuição ou uso não autorizado deste conteúdo, nos termos da Lei 9.610/98.
+</footer>
+<script src="app.js"></script>
+<script>
+function toggleWhitepaperAccordion(btn) {
+  const content = btn.nextElementSibling;
+  btn.classList.toggle('open');
+  content.classList.toggle('open');
+}
+</script>
+</body>
+</html>
