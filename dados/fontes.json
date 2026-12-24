@@ -3,6 +3,7 @@
     "fonte_id": "f-5c12a3bbe4",
     "endereco": "http://archive.adaic.com/standards/83lrm/html/ada_lrm.html",
     "tipo_fonte": "secundaria",
+    "classificacao": "inferida",
     "data_acesso": "2026-12-24",
     "verificacao_automatica": {
       "estado": "acessivel",
@@ -13,6 +14,7 @@
     "fonte_id": "f-ba376c371f",
     "endereco": "https://9p.io/who/dmr/chist.html",
     "tipo_fonte": "primaria",
+    "classificacao": "inferida",
     "data_acesso": "2026-12-24",
     "verificacao_automatica": {
       "estado": "acessivel",
@@ -32,6 +34,7 @@
     "fonte_id": "f-b85e91dd3f",
     "endereco": "https://andrewkelley.me/post/intro-to-zig.html",
     "tipo_fonte": "primaria",
+    "classificacao": "inferida",
     "data_acesso": "2026-12-24",
     "verificacao_automatica": {
       "estado": "acessivel",
@@ -42,6 +45,7 @@
     "fonte_id": "f-5659bf7d08",
     "endereco": "https://android-developers.googleblog.com/2013/05/android-studio-ide-built-for-android.html",
     "tipo_fonte": "primaria",
+    "classificacao": "inferida",
     "data_acesso": "2026-12-24",
     "verificacao_automatica": {
       "estado": "nao_verificada",
@@ -80,6 +84,7 @@
     "fonte_id": "f-49a55e7a58",
     "endereco": "https://arxiv.org/abs/1811.04968",
     "tipo_fonte": "primaria",
+    "classificacao": "inferida",
     "data_acesso": "2026-12-24",
     "verificacao_automatica": {
       "estado": "acessivel",
@@ -90,6 +95,7 @@
     "fonte_id": "f-0f7aff6f8c",
     "endereco": "https://arxiv.org/abs/2006.00131",
     "tipo_fonte": "primaria",
+    "classificacao": "inferida",
     "data_acesso": "2026-12-24",
     "verificacao_automatica": {
       "estado": "acessivel",
@@ -100,6 +106,7 @@
     "fonte_id": "f-4b24701f6f",
     "endereco": "https://astro.build/blog/introducing-astro/",
     "tipo_fonte": "primaria",
+    "classificacao": "inferida",
     "data_acesso": "2026-12-24",
     "verificacao_automatica": {
       "estado": "acessivel",
@@ -110,6 +117,7 @@
     "fonte_id": "f-f30ddd634c",
     "endereco": "https://aws.amazon.com/blogs/aws/amazon-dynamodb-internet-scale-data-storage-the-nosql-way/",
     "tipo_fonte": "primaria",
+    "classificacao": "inferida",
     "data_acesso": "2026-12-24",
     "verificacao_automatica": {
       "estado": "acessivel",
@@ -120,6 +128,7 @@
     "fonte_id": "f-ce53ebdadd",
     "endereco": "https://aws.amazon.com/blogs/aws/now-available-aws-codepipeline/",
     "tipo_fonte": "primaria",
+    "classificacao": "inferida",
     "data_acesso": "2026-12-24",
     "verificacao_automatica": {
       "estado": "acessivel",
@@ -130,6 +139,7 @@
     "fonte_id": "f-ba30f0061f",
     "endereco": "https://aws.amazon.com/blogs/aws/run-code-cloud/",
     "tipo_fonte": "primaria",
+    "classificacao": "inferida",
     "data_acesso": "2026-12-24",
     "verificacao_automatica": {
       "estado": "acessivel",
@@ -140,6 +150,7 @@
     "fonte_id": "f-3cc09f0ed1",
     "endereco": "https://azure.microsoft.com/en-us/blog/introducing-azure-devops/",
     "tipo_fonte": "primaria",
+    "classificacao": "inferida",
     "data_acesso": "2026-12-24",
     "verificacao_automatica": {
       "estado": "acessivel",
@@ -150,6 +161,7 @@
     "fonte_id": "f-edbe71364c",
     "endereco": "https://azure.microsoft.com/en-us/blog/introducing-azure-functions/",
     "tipo_fonte": "primaria",
+    "classificacao": "inferida",
     "data_acesso": "2026-12-24",
     "verificacao_automatica": {
       "estado": "acessivel",
@@ -160,6 +172,7 @@
     "fonte_id": "f-52024c78b5",
     "endereco": "https://azure.microsoft.com/en-us/blog/quantum/2017/12/11/announcing-microsoft-quantum-development-kit/",
     "tipo_fonte": "primaria",
+    "classificacao": "inferida",
     "data_acesso": "2026-12-24",
     "verificacao_automatica": {
       "estado": "acessivel",
@@ -170,6 +183,7 @@
     "fonte_id": "f-e390cc980b",
     "endereco": "https://backbonejs.org/",
     "tipo_fonte": "primaria",
+    "classificacao": "inferida",
     "data_acesso": "2026-12-24",
     "verificacao_automatica": {
       "estado": "acessivel",
@@ -189,6 +203,7 @@
     "fonte_id": "f-85954aa1a1",
     "endereco": "https://blog.cloudflare.com/introducing-cloudflare-workers/",
     "tipo_fonte": "primaria",
+    "classificacao": "inferida",
     "data_acesso": "2026-12-24",
     "verificacao_automatica": {
       "estado": "acessivel",
@@ -199,6 +214,7 @@
     "fonte_id": "f-436031d77c",
     "endereco": "https://blog.emberjs.com/ember-1-0-released/",
     "tipo_fonte": "primaria",
+    "classificacao": "inferida",
     "data_acesso": "2026-12-24",
     "verificacao_automatica": {
       "estado": "acessivel",
@@ -209,6 +225,7 @@
     "fonte_id": "f-f675d5781d",
     "endereco": "https://blog.jetbrains.com/blog/2006/10/02/pr_021006tc/",
     "tipo_fonte": "primaria",
+    "classificacao": "inferida",
     "data_acesso": "2026-12-24",
     "verificacao_automatica": {
       "estado": "acessivel",
@@ -219,6 +236,7 @@
     "fonte_id": "f-91663de8e1",
     "endereco": "https://blog.jetbrains.com/blog/2010/05/27/pr_270510/",
     "tipo_fonte": "primaria",
+    "classificacao": "inferida",
     "data_acesso": "2026-12-24",
     "verificacao_automatica": {
       "estado": "acessivel",
@@ -229,6 +247,7 @@
     "fonte_id": "f-1614294020",
     "endereco": "https://blog.jetbrains.com/blog/2010/10/13/pr_131010/",
     "tipo_fonte": "primaria",
+    "classificacao": "inferida",
     "data_acesso": "2026-12-24",
     "verificacao_automatica": {
       "estado": "acessivel",
@@ -239,6 +258,7 @@
     "fonte_id": "f-9f988fc638",
     "endereco": "https://blog.jetbrains.com/clion/2015/04/clion-1-0-has-finally-arrived/",
     "tipo_fonte": "primaria",
+    "classificacao": "inferida",
     "data_acesso": "2026-12-24",
     "verificacao_automatica": {
       "estado": "acessivel",
@@ -249,6 +269,7 @@
     "fonte_id": "f-a011673b48",
     "endereco": "https://blog.jetbrains.com/kotlin/2011/07/hello-world-2/",
     "tipo_fonte": "primaria",
+    "classificacao": "inferida",
     "data_acesso": "2026-12-24",
     "verificacao_automatica": {
       "estado": "acessivel",
@@ -259,6 +280,7 @@
     "fonte_id": "f-580c418eb2",
     "endereco": "https://blog.jquery.com/2006/08/26/jquery-10/",
     "tipo_fonte": "primaria",
+    "classificacao": "inferida",
     "data_acesso": "2026-12-24",
     "verificacao_automatica": {
       "estado": "acessivel",
@@ -269,6 +291,7 @@
     "fonte_id": "f-ddb1dfba24",
     "endereco": "https://blog.rust-lang.org/2015/05/15/Rust-1.0/",
     "tipo_fonte": "primaria",
+    "classificacao": "inferida",
     "data_acesso": "2026-12-24",
     "verificacao_automatica": {
       "estado": "acessivel",
@@ -297,6 +320,7 @@
     "fonte_id": "f-0f92d86ee0",
     "endereco": "https://circleci.com/about/",
     "tipo_fonte": "primaria",
+    "classificacao": "inferida",
     "data_acesso": "2026-12-24",
     "verificacao_automatica": {
       "estado": "acessivel",
@@ -316,6 +340,7 @@
     "fonte_id": "f-2aee64f2f7",
     "endereco": "https://clojure.org/dev/dev",
     "tipo_fonte": "primaria",
+    "classificacao": "inferida",
     "data_acesso": "2026-12-24",
     "verificacao_automatica": {
       "estado": "acessivel",
@@ -335,6 +360,7 @@
     "fonte_id": "f-5f1c800714",
     "endereco": "https://code.visualstudio.com/blogs/2016/04/14/vscode-1.0",
     "tipo_fonte": "primaria",
+    "classificacao": "inferida",
     "data_acesso": "2026-12-24",
     "verificacao_automatica": {
       "estado": "acessivel",
@@ -354,6 +380,7 @@
     "fonte_id": "f-c3d62d2a51",
     "endereco": "https://computerhistory.org/profile/alan-cooper/",
     "tipo_fonte": "secundaria",
+    "classificacao": "inferida",
     "data_acesso": "2026-12-24",
     "verificacao_automatica": {
       "estado": "acessivel",
@@ -364,6 +391,7 @@
     "fonte_id": "f-0518527cc9",
     "endereco": "https://computerhistory.org/profile/philip-moorby/",
     "tipo_fonte": "secundaria",
+    "classificacao": "inferida",
     "data_acesso": "2026-12-24",
     "verificacao_automatica": {
       "estado": "acessivel",
@@ -383,6 +411,7 @@
     "fonte_id": "f-340fd209c9",
     "endereco": "https://cran.r-project.org/doc/html/interface98-paper/paper_2.html",
     "tipo_fonte": "primaria",
+    "classificacao": "inferida",
     "data_acesso": "2026-12-24",
     "verificacao_automatica": {
       "estado": "acessivel",
@@ -411,6 +440,7 @@
     "fonte_id": "f-2babecf461",
     "endereco": "https://crystal-lang.org/2014/06/19/crystal-0.1.0-released/",
     "tipo_fonte": "primaria",
+    "classificacao": "inferida",
     "data_acesso": "2026-12-24",
     "verificacao_automatica": {
       "estado": "acessivel",
@@ -421,6 +451,7 @@
     "fonte_id": "f-0cbafdfa38",
     "endereco": "https://crystal-lang.org/team/",
     "tipo_fonte": "primaria",
+    "classificacao": "inferida",
     "data_acesso": "2026-12-24",
     "verificacao_automatica": {
       "estado": "acessivel",
@@ -449,6 +480,7 @@
     "fonte_id": "f-e0777fa188",
     "endereco": "https://d3js.org/what-is-d3",
     "tipo_fonte": "primaria",
+    "classificacao": "inferida",
     "data_acesso": "2026-12-24",
     "verificacao_automatica": {
       "estado": "acessivel",
@@ -468,6 +500,7 @@
     "fonte_id": "f-405e01da72",
     "endereco": "https://delphi.embarcadero.com/",
     "tipo_fonte": "primaria",
+    "classificacao": "inferida",
     "data_acesso": "2026-12-24",
     "verificacao_automatica": {
       "estado": "acessivel",
@@ -478,6 +511,7 @@
     "fonte_id": "f-c25f79a197",
     "endereco": "https://deno.com/blog/fresh-is-stable",
     "tipo_fonte": "primaria",
+    "classificacao": "inferida",
     "data_acesso": "2026-12-24",
     "verificacao_automatica": {
       "estado": "acessivel",
@@ -488,6 +522,7 @@
     "fonte_id": "f-849ca6135b",
     "endereco": "https://dev.java/",
     "tipo_fonte": "primaria",
+    "classificacao": "inferida",
     "data_acesso": "2026-12-24",
     "verificacao_automatica": {
       "estado": "acessivel",
@@ -508,6 +543,7 @@
     "fonte_id": "f-41906025f0",
     "endereco": "https://devblogs.microsoft.com/powershell/its-a-wrap-windows-powershell-1-0-released/",
     "tipo_fonte": "primaria",
+    "classificacao": "inferida",
     "data_acesso": "2026-12-24",
     "verificacao_automatica": {
       "estado": "acessivel",
@@ -518,6 +554,7 @@
     "fonte_id": "f-a5ba3162dc",
     "endereco": "https://devblogs.microsoft.com/typescript/ten-years-of-typescript/",
     "tipo_fonte": "primaria",
+    "classificacao": "inferida",
     "data_acesso": "2026-12-24",
     "verificacao_automatica": {
       "estado": "acessivel",
@@ -592,6 +629,7 @@
     "fonte_id": "f-bc388990d1",
     "endereco": "https://diem-developers-components.netlify.app/papers/diem-move-a-language-with-programmable-resources/2020-05-26.pdf",
     "tipo_fonte": "primaria",
+    "classificacao": "inferida",
     "data_acesso": "2026-12-24",
     "verificacao_automatica": {
       "estado": "acessivel",
@@ -602,6 +640,7 @@
     "fonte_id": "f-f4a7638be0",
     "endereco": "https://digitalmars.com/d/1.0/changelog1.html",
     "tipo_fonte": "primaria",
+    "classificacao": "inferida",
     "data_acesso": "2026-12-24",
     "verificacao_automatica": {
       "estado": "acessivel",
@@ -621,6 +660,7 @@
     "fonte_id": "f-83b188e9f4",
     "endereco": "https://dlang.org/foundation/about.html",
     "tipo_fonte": "primaria",
+    "classificacao": "inferida",
     "data_acesso": "2026-12-24",
     "verificacao_automatica": {
       "estado": "acessivel",
@@ -649,6 +689,7 @@
     "fonte_id": "f-266bb3053c",
     "endereco": "https://docs.adonisjs.com/faqs",
     "tipo_fonte": "primaria",
+    "classificacao": "inferida",
     "data_acesso": "2026-12-24",
     "verificacao_automatica": {
       "estado": "acessivel",
@@ -722,6 +763,7 @@
     "fonte_id": "f-8fb7859c1e",
     "endereco": "https://docs.cloud.google.com/build/docs/release-notes",
     "tipo_fonte": "primaria",
+    "classificacao": "inferida",
     "data_acesso": "2026-12-24",
     "verificacao_automatica": {
       "estado": "acessivel",
@@ -885,6 +927,7 @@
     "fonte_id": "f-c85d753efc",
     "endereco": "https://docs.oracle.com/javase/specs/jls/se6/html/j.preface.html",
     "tipo_fonte": "primaria",
+    "classificacao": "inferida",
     "data_acesso": "2026-12-24",
     "verificacao_automatica": {
       "estado": "acessivel",
@@ -913,6 +956,7 @@
     "fonte_id": "f-573c49e4f0",
     "endereco": "https://docs.python.org/3/faq/general.html",
     "tipo_fonte": "primaria",
+    "classificacao": "inferida",
     "data_acesso": "2026-12-24",
     "verificacao_automatica": {
       "estado": "acessivel",
@@ -923,6 +967,7 @@
     "fonte_id": "f-1a17fc7d3e",
     "endereco": "https://docs.python.org/3/license.html",
     "tipo_fonte": "primaria",
+    "classificacao": "inferida",
     "data_acesso": "2026-12-24",
     "verificacao_automatica": {
       "estado": "acessivel",
@@ -987,6 +1032,7 @@
     "fonte_id": "f-60c2433a27",
     "endereco": "https://docs.sqlalchemy.org/en/20/changelog/changelog_01.html",
     "tipo_fonte": "primaria",
+    "classificacao": "inferida",
     "data_acesso": "2026-12-24",
     "verificacao_automatica": {
       "estado": "acessivel",
@@ -1052,6 +1098,7 @@
     "fonte_id": "f-7f87333fc9",
     "endereco": "https://doi.org/10.1145/800296.811515",
     "tipo_fonte": "primaria",
+    "classificacao": "inferida",
     "data_acesso": "2026-12-24",
     "verificacao_automatica": {
       "estado": "nao_verificada",
@@ -1063,6 +1110,7 @@
     "fonte_id": "f-54436d8035",
     "endereco": "https://doi.org/10.3929/ethz-a-004150844",
     "tipo_fonte": "primaria",
+    "classificacao": "inferida",
     "data_acesso": "2026-12-24",
     "verificacao_automatica": {
       "estado": "acessivel",
@@ -1073,6 +1121,7 @@
     "fonte_id": "f-ca2cabbdb5",
     "endereco": "https://dspace.mit.edu/handle/1721.1/5794",
     "tipo_fonte": "primaria",
+    "classificacao": "inferida",
     "data_acesso": "2026-12-24",
     "verificacao_automatica": {
       "estado": "acessivel",
@@ -1092,6 +1141,7 @@
     "fonte_id": "f-84de99750b",
     "endereco": "https://el.media.mit.edu/logo-foundation/what_is_logo/history.html",
     "tipo_fonte": "secundaria",
+    "classificacao": "inferida",
     "data_acesso": "2026-12-24",
     "verificacao_automatica": {
       "estado": "acessivel",
@@ -1102,6 +1152,7 @@
     "fonte_id": "f-2714dda6a1",
     "endereco": "https://elixir-lang.org/blog/2013/08/08/elixir-design-goals/",
     "tipo_fonte": "primaria",
+    "classificacao": "inferida",
     "data_acesso": "2026-12-24",
     "verificacao_automatica": {
       "estado": "acessivel",
@@ -1121,6 +1172,7 @@
     "fonte_id": "f-724da64a14",
     "endereco": "https://elm-lang.org/assets/papers/concurrent-frp.pdf",
     "tipo_fonte": "primaria",
+    "classificacao": "inferida",
     "data_acesso": "2026-12-24",
     "verificacao_automatica": {
       "estado": "acessivel",
@@ -1141,6 +1193,7 @@
     "fonte_id": "f-9369e4f98e",
     "endereco": "https://engineering.fb.com/2008/08/25/core-infra/cassandra-a-structured-storage-system-on-a-p2p-network/",
     "tipo_fonte": "primaria",
+    "classificacao": "inferida",
     "data_acesso": "2026-12-24",
     "verificacao_automatica": {
       "estado": "acessivel",
@@ -1151,6 +1204,7 @@
     "fonte_id": "f-990d120628",
     "endereco": "https://engineering.fb.com/2014/03/20/developer-tools/hack-a-new-programming-language-for-hhvm/",
     "tipo_fonte": "primaria",
+    "classificacao": "inferida",
     "data_acesso": "2026-12-24",
     "verificacao_automatica": {
       "estado": "acessivel",
@@ -1161,6 +1215,7 @@
     "fonte_id": "f-41c334771a",
     "endereco": "https://engineering.fb.com/2015/03/26/android/react-native-bringing-modern-web-techniques-to-mobile/",
     "tipo_fonte": "primaria",
+    "classificacao": "inferida",
     "data_acesso": "2026-12-24",
     "verificacao_automatica": {
       "estado": "acessivel",
@@ -1171,6 +1226,7 @@
     "fonte_id": "f-527399be40",
     "endereco": "https://ethz.ch/en/news-and-events/eth-news/news/2020/06/the-first-intuitive-programming-language-for-quantum-computers.html",
     "tipo_fonte": "primaria",
+    "classificacao": "inferida",
     "data_acesso": "2026-12-24",
     "verificacao_automatica": {
       "estado": "acessivel",
@@ -1199,6 +1255,7 @@
     "fonte_id": "f-9993d4baa4",
     "endereco": "https://firebase.blog/posts/2014/10/firebase-is-joining-google/",
     "tipo_fonte": "primaria",
+    "classificacao": "inferida",
     "data_acesso": "2026-12-24",
     "verificacao_automatica": {
       "estado": "acessivel",
@@ -1245,6 +1302,7 @@
     "fonte_id": "f-d75fdc669f",
     "endereco": "https://fsharp.org/history/",
     "tipo_fonte": "primaria",
+    "classificacao": "inferida",
     "data_acesso": "2026-12-24",
     "verificacao_automatica": {
       "estado": "acessivel",
@@ -1255,6 +1313,7 @@
     "fonte_id": "f-62eb74c468",
     "endereco": "https://fsharp.org/history/hopl-final/hopl-fsharp.pdf",
     "tipo_fonte": "primaria",
+    "classificacao": "inferida",
     "data_acesso": "2026-12-24",
     "verificacao_automatica": {
       "estado": "acessivel",
@@ -1265,6 +1324,7 @@
     "fonte_id": "f-a21b1be927",
     "endereco": "https://github.blog/changelog/2019-11-11-github-actions-is-generally-available/",
     "tipo_fonte": "primaria",
+    "classificacao": "inferida",
     "data_acesso": "2026-12-24",
     "verificacao_automatica": {
       "estado": "acessivel",
@@ -1275,6 +1335,7 @@
     "fonte_id": "f-13a87dbd4b",
     "endereco": "https://github.blog/developer-skills/programming-languages-and-frameworks/typescripts-rise-in-the-ai-era-insights-from-lead-architect-anders-hejlsberg/",
     "tipo_fonte": "secundaria",
+    "classificacao": "inferida",
     "data_acesso": "2026-12-24",
     "verificacao_automatica": {
       "estado": "acessivel",
@@ -1285,6 +1346,7 @@
     "fonte_id": "f-c2d6574135",
     "endereco": "https://github.com/ansible/ansible",
     "tipo_fonte": "primaria",
+    "classificacao": "inferida",
     "data_acesso": "2026-12-24",
     "verificacao_automatica": {
       "estado": "acessivel",
@@ -1295,6 +1357,7 @@
     "fonte_id": "f-bde079f636",
     "endereco": "https://github.com/apache/groovy",
     "tipo_fonte": "primaria",
+    "classificacao": "inferida",
     "data_acesso": "2026-12-24",
     "verificacao_automatica": {
       "estado": "acessivel",
@@ -1305,6 +1368,7 @@
     "fonte_id": "f-a21b09f6e4",
     "endereco": "https://github.com/argoproj/argo-cd/releases/tag/v0.1.0",
     "tipo_fonte": "primaria",
+    "classificacao": "inferida",
     "data_acesso": "2026-12-24",
     "verificacao_automatica": {
       "estado": "acessivel",
@@ -1315,6 +1379,7 @@
     "fonte_id": "f-2ee818b837",
     "endereco": "https://github.com/blitz-js/blitz",
     "tipo_fonte": "primaria",
+    "classificacao": "inferida",
     "data_acesso": "2026-12-24",
     "verificacao_automatica": {
       "estado": "acessivel",
@@ -1325,6 +1390,7 @@
     "fonte_id": "f-7007b21db4",
     "endereco": "https://github.com/denoland/deno/releases/tag/v0.1.0",
     "tipo_fonte": "primaria",
+    "classificacao": "inferida",
     "data_acesso": "2026-12-24",
     "verificacao_automatica": {
       "estado": "acessivel",
@@ -1335,6 +1401,7 @@
     "fonte_id": "f-a9022b3ecd",
     "endereco": "https://github.com/elixir-lang/elixir",
     "tipo_fonte": "primaria",
+    "classificacao": "inferida",
     "data_acesso": "2026-12-24",
     "verificacao_automatica": {
       "estado": "acessivel",
@@ -1345,6 +1412,7 @@
     "fonte_id": "f-f5f700a56d",
     "endereco": "https://github.com/facebook/react/releases/tag/v0.3.0",
     "tipo_fonte": "primaria",
+    "classificacao": "inferida",
     "data_acesso": "2026-12-24",
     "verificacao_automatica": {
       "estado": "acessivel",
@@ -1355,6 +1423,7 @@
     "fonte_id": "f-79d65b5bf2",
     "endereco": "https://github.com/fastify/fastify/releases/tag/v0.1.0",
     "tipo_fonte": "primaria",
+    "classificacao": "inferida",
     "data_acesso": "2026-12-24",
     "verificacao_automatica": {
       "estado": "acessivel",
@@ -1365,6 +1434,7 @@
     "fonte_id": "f-3dbff8fdb7",
     "endereco": "https://github.com/flutter/flutter/releases/tag/v0.0.6",
     "tipo_fonte": "primaria",
+    "classificacao": "inferida",
     "data_acesso": "2026-12-24",
     "verificacao_automatica": {
       "estado": "acessivel",
@@ -1375,6 +1445,7 @@
     "fonte_id": "f-0b22ef2fc5",
     "endereco": "https://github.com/fluxcd/flux",
     "tipo_fonte": "primaria",
+    "classificacao": "inferida",
     "data_acesso": "2026-12-24",
     "verificacao_automatica": {
       "estado": "acessivel",
@@ -1385,6 +1456,7 @@
     "fonte_id": "f-4e739d5634",
     "endereco": "https://github.com/gitlabhq/gitlab-ci",
     "tipo_fonte": "primaria",
+    "classificacao": "inferida",
     "data_acesso": "2026-12-24",
     "verificacao_automatica": {
       "estado": "acessivel",
@@ -1395,6 +1467,7 @@
     "fonte_id": "f-e028f50543",
     "endereco": "https://github.com/grafana/grafana/releases/tag/v1.0",
     "tipo_fonte": "primaria",
+    "classificacao": "inferida",
     "data_acesso": "2026-12-24",
     "verificacao_automatica": {
       "estado": "acessivel",
@@ -1405,6 +1478,7 @@
     "fonte_id": "f-01670f300b",
     "endereco": "https://github.com/graydon/rust-prehistory",
     "tipo_fonte": "primaria",
+    "classificacao": "inferida",
     "data_acesso": "2026-12-24",
     "verificacao_automatica": {
       "estado": "acessivel",
@@ -1415,6 +1489,7 @@
     "fonte_id": "f-da341feaea",
     "endereco": "https://github.com/hashicorp/hcl",
     "tipo_fonte": "primaria",
+    "classificacao": "inferida",
     "data_acesso": "2026-12-24",
     "verificacao_automatica": {
       "estado": "acessivel",
@@ -1425,6 +1500,7 @@
     "fonte_id": "f-05b11bf01e",
     "endereco": "https://github.com/jstrachan",
     "tipo_fonte": "primaria",
+    "classificacao": "inferida",
     "data_acesso": "2026-12-24",
     "verificacao_automatica": {
       "estado": "acessivel",
@@ -1435,6 +1511,7 @@
     "fonte_id": "f-04eb615451",
     "endereco": "https://github.com/leanprover/lean4",
     "tipo_fonte": "primaria",
+    "classificacao": "inferida",
     "data_acesso": "2026-12-24",
     "verificacao_automatica": {
       "estado": "acessivel",
@@ -1445,6 +1522,7 @@
     "fonte_id": "f-2949a4dd55",
     "endereco": "https://github.com/medvednikov",
     "tipo_fonte": "primaria",
+    "classificacao": "inferida",
     "data_acesso": "2026-12-24",
     "verificacao_automatica": {
       "estado": "acessivel",
@@ -1455,6 +1533,7 @@
     "fonte_id": "f-2443dc2a41",
     "endereco": "https://github.com/nim-lang/Nim",
     "tipo_fonte": "primaria",
+    "classificacao": "inferida",
     "data_acesso": "2026-12-24",
     "verificacao_automatica": {
       "estado": "acessivel",
@@ -1465,6 +1544,7 @@
     "fonte_id": "f-ea794a1f5f",
     "endereco": "https://github.com/nodejs/node",
     "tipo_fonte": "primaria",
+    "classificacao": "inferida",
     "data_acesso": "2026-12-24",
     "verificacao_automatica": {
       "estado": "acessivel",
@@ -1475,6 +1555,7 @@
     "fonte_id": "f-6cd5cf2abb",
     "endereco": "https://github.com/nuxt/nuxt/releases/tag/v0.2.0",
     "tipo_fonte": "primaria",
+    "classificacao": "inferida",
     "data_acesso": "2026-12-24",
     "verificacao_automatica": {
       "estado": "acessivel",
@@ -1485,6 +1566,7 @@
     "fonte_id": "f-0655255815",
     "endereco": "https://github.com/openssl/openssl",
     "tipo_fonte": "primaria",
+    "classificacao": "inferida",
     "data_acesso": "2026-12-24",
     "verificacao_automatica": {
       "estado": "acessivel",
@@ -1495,6 +1577,7 @@
     "fonte_id": "f-d1fadfadc7",
     "endereco": "https://github.com/openzipkin/zipkin",
     "tipo_fonte": "primaria",
+    "classificacao": "inferida",
     "data_acesso": "2026-12-24",
     "verificacao_automatica": {
       "estado": "acessivel",
@@ -1505,6 +1588,7 @@
     "fonte_id": "f-719fe03111",
     "endereco": "https://github.com/purescript/purescript",
     "tipo_fonte": "primaria",
+    "classificacao": "inferida",
     "data_acesso": "2026-12-24",
     "verificacao_automatica": {
       "estado": "acessivel",
@@ -1515,6 +1599,7 @@
     "fonte_id": "f-6ee2c2a308",
     "endereco": "https://github.com/pytorch/pytorch",
     "tipo_fonte": "primaria",
+    "classificacao": "inferida",
     "data_acesso": "2026-12-24",
     "verificacao_automatica": {
       "estado": "acessivel",
@@ -1525,6 +1610,7 @@
     "fonte_id": "f-e9f2c66c69",
     "endereco": "https://github.com/reasonml/reason/releases/tag/0.0.3",
     "tipo_fonte": "primaria",
+    "classificacao": "inferida",
     "data_acesso": "2026-12-24",
     "verificacao_automatica": {
       "estado": "acessivel",
@@ -1535,6 +1621,7 @@
     "fonte_id": "f-8985d30578",
     "endereco": "https://github.com/redis/redis",
     "tipo_fonte": "primaria",
+    "classificacao": "inferida",
     "data_acesso": "2026-12-24",
     "verificacao_automatica": {
       "estado": "acessivel",
@@ -1545,6 +1632,7 @@
     "fonte_id": "f-7bf48a1ea2",
     "endereco": "https://github.com/redwoodjs/graphql/releases/tag/v0.0.0.alpha.4",
     "tipo_fonte": "primaria",
+    "classificacao": "inferida",
     "data_acesso": "2026-12-24",
     "verificacao_automatica": {
       "estado": "acessivel",
@@ -1555,6 +1643,7 @@
     "fonte_id": "f-47bcb416f6",
     "endereco": "https://github.com/saltstack/salt",
     "tipo_fonte": "primaria",
+    "classificacao": "inferida",
     "data_acesso": "2026-12-24",
     "verificacao_automatica": {
       "estado": "acessivel",
@@ -1565,6 +1654,7 @@
     "fonte_id": "f-f9b884c33f",
     "endereco": "https://github.com/strapi/strapi/releases/tag/v1.0.0",
     "tipo_fonte": "primaria",
+    "classificacao": "inferida",
     "data_acesso": "2026-12-24",
     "verificacao_automatica": {
       "estado": "acessivel",
@@ -1575,6 +1665,7 @@
     "fonte_id": "f-f4648552f7",
     "endereco": "https://github.com/tokio-rs/tokio",
     "tipo_fonte": "primaria",
+    "classificacao": "inferida",
     "data_acesso": "2026-12-24",
     "verificacao_automatica": {
       "estado": "acessivel",
@@ -1585,6 +1676,7 @@
     "fonte_id": "f-47aefea43b",
     "endereco": "https://github.com/vlang/v/releases/tag/v0.1.3",
     "tipo_fonte": "primaria",
+    "classificacao": "inferida",
     "data_acesso": "2026-12-24",
     "verificacao_automatica": {
       "estado": "acessivel",
@@ -1595,6 +1687,7 @@
     "fonte_id": "f-fdd1f9ba53",
     "endereco": "https://github.com/vyperlang/vyper",
     "tipo_fonte": "primaria",
+    "classificacao": "inferida",
     "data_acesso": "2026-12-24",
     "verificacao_automatica": {
       "estado": "acessivel",
@@ -1605,6 +1698,7 @@
     "fonte_id": "f-3a811061fb",
     "endereco": "https://gitlab.com/quantum-ket/ket",
     "tipo_fonte": "primaria",
+    "classificacao": "inferida",
     "data_acesso": "2026-12-24",
     "verificacao_automatica": {
       "estado": "acessivel",
@@ -1624,6 +1718,7 @@
     "fonte_id": "f-a442fae7b0",
     "endereco": "https://go.dev/doc/faq",
     "tipo_fonte": "primaria",
+    "classificacao": "inferida",
     "data_acesso": "2026-12-24",
     "verificacao_automatica": {
       "estado": "acessivel",
@@ -1634,6 +1729,7 @@
     "fonte_id": "f-f1006f99ac",
     "endereco": "https://googlecode.blogspot.com/2011/10/dart-language-for-structured-web.html",
     "tipo_fonte": "primaria",
+    "classificacao": "inferida",
     "data_acesso": "2026-12-24",
     "verificacao_automatica": {
       "estado": "nao_verificada",
@@ -1663,6 +1759,7 @@
     "fonte_id": "f-099f933b95",
     "endereco": "https://graphql.org/blog/2015-09-14-graphql/",
     "tipo_fonte": "primaria",
+    "classificacao": "inferida",
     "data_acesso": "2026-12-24",
     "verificacao_automatica": {
       "estado": "acessivel",
@@ -1745,6 +1842,7 @@
     "fonte_id": "f-70204d61ec",
     "endereco": "https://hopl4.sigplan.org/details/hopl-4-papers/18/The-Origins-of-Objective-C-at-PPI-Stepstone-and-its-Evolution-at-NeXT",
     "tipo_fonte": "primaria",
+    "classificacao": "inferida",
     "data_acesso": "2026-12-24",
     "verificacao_automatica": {
       "estado": "acessivel",
@@ -1765,6 +1863,7 @@
     "fonte_id": "f-5ec208621c",
     "endereco": "https://julialang.org/blog/2012/02/why-we-created-julia/",
     "tipo_fonte": "primaria",
+    "classificacao": "inferida",
     "data_acesso": "2026-12-24",
     "verificacao_automatica": {
       "estado": "acessivel",
@@ -1775,6 +1874,7 @@
     "fonte_id": "f-e2339b1351",
     "endereco": "https://jupyter.org/about",
     "tipo_fonte": "primaria",
+    "classificacao": "inferida",
     "data_acesso": "2026-12-24",
     "verificacao_automatica": {
       "estado": "acessivel",
@@ -1812,6 +1912,7 @@
     "fonte_id": "f-8f681b225e",
     "endereco": "https://kubernetes.io/blog/2024/06/06/10-years-of-kubernetes/",
     "tipo_fonte": "primaria",
+    "classificacao": "inferida",
     "data_acesso": "2026-12-24",
     "verificacao_automatica": {
       "estado": "acessivel",
@@ -1840,6 +1941,7 @@
     "fonte_id": "f-f69533d3bb",
     "endereco": "https://lean-lang.org/theorem_proving_in_lean4/Introduction/",
     "tipo_fonte": "primaria",
+    "classificacao": "inferida",
     "data_acesso": "2026-12-24",
     "verificacao_automatica": {
       "estado": "acessivel",
@@ -1868,6 +1970,7 @@
     "fonte_id": "f-642a473932",
     "endereco": "https://learn.microsoft.com/en-us/archive/blogs/amb/happy-birthday-visual-basic",
     "tipo_fonte": "primaria",
+    "classificacao": "inferida",
     "data_acesso": "2026-12-24",
     "verificacao_automatica": {
       "estado": "acessivel",
@@ -1905,6 +2008,7 @@
     "fonte_id": "f-eb129d5994",
     "endereco": "https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/language-specification/introduction",
     "tipo_fonte": "primaria",
+    "classificacao": "inferida",
     "data_acesso": "2026-12-24",
     "verificacao_automatica": {
       "estado": "acessivel",
@@ -1933,6 +2037,7 @@
     "fonte_id": "f-b9c969ed3e",
     "endereco": "https://learn.microsoft.com/en-us/powershell/scripting/overview",
     "tipo_fonte": "primaria",
+    "classificacao": "inferida",
     "data_acesso": "2026-12-24",
     "verificacao_automatica": {
       "estado": "acessivel",
@@ -1961,6 +2066,7 @@
     "fonte_id": "f-d1de16e6d1",
     "endereco": "https://mail.haskell.org/pipermail/haskell/2005-November/016904.html",
     "tipo_fonte": "primaria",
+    "classificacao": "inferida",
     "data_acesso": "2026-12-24",
     "verificacao_automatica": {
       "estado": "acessivel",
@@ -1980,6 +2086,7 @@
     "fonte_id": "f-6fc87c5571",
     "endereco": "https://matplotlib.org/stable/project/license.html",
     "tipo_fonte": "primaria",
+    "classificacao": "inferida",
     "data_acesso": "2026-12-24",
     "verificacao_automatica": {
       "estado": "acessivel",
@@ -1990,6 +2097,7 @@
     "fonte_id": "f-eb66782bd5",
     "endereco": "https://monty-says.blogspot.com/2018/04/congratulations-to-oracle-on-mysql-80.html",
     "tipo_fonte": "primaria",
+    "classificacao": "inferida",
     "data_acesso": "2026-12-24",
     "verificacao_automatica": {
       "estado": "acessivel",
@@ -2009,6 +2117,7 @@
     "fonte_id": "f-f727a81bc0",
     "endereco": "https://move-book.com/foreword/",
     "tipo_fonte": "primaria",
+    "classificacao": "inferida",
     "data_acesso": "2026-12-24",
     "verificacao_automatica": {
       "estado": "acessivel",
@@ -2019,6 +2128,7 @@
     "fonte_id": "f-c6c709155c",
     "endereco": "https://neon.com/about-us",
     "tipo_fonte": "primaria",
+    "classificacao": "inferida",
     "data_acesso": "2026-12-24",
     "verificacao_automatica": {
       "estado": "acessivel",
@@ -2047,6 +2157,7 @@
     "fonte_id": "f-9629851e25",
     "endereco": "https://netbeans.apache.org/front/main/about/history/",
     "tipo_fonte": "primaria",
+    "classificacao": "inferida",
     "data_acesso": "2026-12-24",
     "verificacao_automatica": {
       "estado": "acessivel",
@@ -2057,6 +2168,7 @@
     "fonte_id": "f-d483b7bd7d",
     "endereco": "https://netflixtechblog.com/global-continuous-delivery-with-spinnaker-2a6896c23ba7",
     "tipo_fonte": "primaria",
+    "classificacao": "inferida",
     "data_acesso": "2026-12-24",
     "verificacao_automatica": {
       "estado": "nao_verificada",
@@ -2068,6 +2180,7 @@
     "fonte_id": "f-ce43bd9fcd",
     "endereco": "https://news.microsoft.com/source/1997/01/28/microsoft-announces-visual-studio-97-a-comprehensive-suite-of-microsoft-visual-development-tools/",
     "tipo_fonte": "primaria",
+    "classificacao": "inferida",
     "data_acesso": "2026-12-24",
     "verificacao_automatica": {
       "estado": "acessivel",
@@ -2078,6 +2191,7 @@
     "fonte_id": "f-daac2f5ce4",
     "endereco": "https://news.sap.com/2023/10/celebrating-abap-programming-language-turns-40/",
     "tipo_fonte": "secundaria",
+    "classificacao": "inferida",
     "data_acesso": "2026-12-24",
     "verificacao_automatica": {
       "estado": "acessivel",
@@ -2088,6 +2202,7 @@
     "fonte_id": "f-155be79051",
     "endereco": "https://news.thomasnet.com/fullstory/salesforce-com-announces-apex-the-world-s-first-on-demand-programming-language-and-platform-496068/",
     "tipo_fonte": "secundaria",
+    "classificacao": "inferida",
     "data_acesso": "2026-12-24",
     "verificacao_automatica": {
       "estado": "nao_verificada",
@@ -2117,6 +2232,7 @@
     "fonte_id": "f-f426920177",
     "endereco": "https://nim-lang.org/docs/manual.html",
     "tipo_fonte": "primaria",
+    "classificacao": "inferida",
     "data_acesso": "2026-12-24",
     "verificacao_automatica": {
       "estado": "acessivel",
@@ -2136,6 +2252,7 @@
     "fonte_id": "f-ba713c4b87",
     "endereco": "https://numpy.org/about/",
     "tipo_fonte": "primaria",
+    "classificacao": "inferida",
     "data_acesso": "2026-12-24",
     "verificacao_automatica": {
       "estado": "acessivel",
@@ -2164,6 +2281,7 @@
     "fonte_id": "f-98b674fc45",
     "endereco": "https://ocaml.org/about",
     "tipo_fonte": "primaria",
+    "classificacao": "inferida",
     "data_acesso": "2026-12-24",
     "verificacao_automatica": {
       "estado": "acessivel",
@@ -2183,6 +2301,7 @@
     "fonte_id": "f-37e36d0f10",
     "endereco": "https://octave.org/about",
     "tipo_fonte": "primaria",
+    "classificacao": "inferida",
     "data_acesso": "2026-12-24",
     "verificacao_automatica": {
       "estado": "acessivel",
@@ -2193,6 +2312,7 @@
     "fonte_id": "f-b356e44a73",
     "endereco": "https://opam.ocaml.org/packages/reason/",
     "tipo_fonte": "primaria",
+    "classificacao": "inferida",
     "data_acesso": "2026-12-24",
     "verificacao_automatica": {
       "estado": "acessivel",
@@ -2203,6 +2323,7 @@
     "fonte_id": "f-6becdf52bd",
     "endereco": "https://opensource.googleblog.com/2019/05/opentelemetry-merger-of-opencensus-and.html",
     "tipo_fonte": "primaria",
+    "classificacao": "inferida",
     "data_acesso": "2026-12-24",
     "verificacao_automatica": {
       "estado": "nao_verificada",
@@ -2223,6 +2344,7 @@
     "fonte_id": "f-6a7f525f84",
     "endereco": "https://pandas.pydata.org/about/",
     "tipo_fonte": "primaria",
+    "classificacao": "inferida",
     "data_acesso": "2026-12-24",
     "verificacao_automatica": {
       "estado": "acessivel",
@@ -2260,6 +2382,7 @@
     "fonte_id": "f-454c8ccfcb",
     "endereco": "https://perldoc.perl.org/perlfaq1",
     "tipo_fonte": "primaria",
+    "classificacao": "inferida",
     "data_acesso": "2026-12-24",
     "verificacao_automatica": {
       "estado": "acessivel",
@@ -2270,6 +2393,7 @@
     "fonte_id": "f-9b9e1ca736",
     "endereco": "https://perldoc.perl.org/perlhist",
     "tipo_fonte": "primaria",
+    "classificacao": "inferida",
     "data_acesso": "2026-12-24",
     "verificacao_automatica": {
       "estado": "acessivel",
@@ -2289,6 +2413,7 @@
     "fonte_id": "f-e22d14b291",
     "endereco": "https://planetscale.com/about",
     "tipo_fonte": "primaria",
+    "classificacao": "inferida",
     "data_acesso": "2026-12-24",
     "verificacao_automatica": {
       "estado": "acessivel",
@@ -2317,6 +2442,7 @@
     "fonte_id": "f-dc04e73e66",
     "endereco": "https://posit.co/blog/rstudio-new-open-source-ide-for-r/",
     "tipo_fonte": "primaria",
+    "classificacao": "inferida",
     "data_acesso": "2026-12-24",
     "verificacao_automatica": {
       "estado": "acessivel",
@@ -2336,6 +2462,7 @@
     "fonte_id": "f-e7be7b9211",
     "endereco": "https://prometheus.io/docs/introduction/overview/",
     "tipo_fonte": "primaria",
+    "classificacao": "inferida",
     "data_acesso": "2026-12-24",
     "verificacao_automatica": {
       "estado": "acessivel",
@@ -2346,6 +2473,7 @@
     "fonte_id": "f-4fa8b9ed0a",
     "endereco": "https://pypi.org/project/qiskit/#history",
     "tipo_fonte": "primaria",
+    "classificacao": "inferida",
     "data_acesso": "2026-12-24",
     "verificacao_automatica": {
       "estado": "acessivel",
@@ -2356,6 +2484,7 @@
     "fonte_id": "f-53e97de179",
     "endereco": "https://pypi.org/project/requests/#history",
     "tipo_fonte": "primaria",
+    "classificacao": "inferida",
     "data_acesso": "2026-12-24",
     "verificacao_automatica": {
       "estado": "acessivel",
@@ -2438,6 +2567,7 @@
     "fonte_id": "f-996fc68af9",
     "endereco": "https://remix.run/blog/remix-v1",
     "tipo_fonte": "primaria",
+    "classificacao": "inferida",
     "data_acesso": "2026-12-24",
     "verificacao_automatica": {
       "estado": "acessivel",
@@ -2457,6 +2587,7 @@
     "fonte_id": "f-ddf8dcf84a",
     "endereco": "https://research.google/blog/announcing-cirq-an-open-source-framework-for-nisq-algorithms/",
     "tipo_fonte": "primaria",
+    "classificacao": "inferida",
     "data_acesso": "2026-12-24",
     "verificacao_automatica": {
       "estado": "acessivel",
@@ -2467,6 +2598,7 @@
     "fonte_id": "f-fb7b5744fc",
     "endereco": "https://research.google/blog/tensorflow-googles-latest-machine-learning-system-open-sourced-for-everyone/",
     "tipo_fonte": "primaria",
+    "classificacao": "inferida",
     "data_acesso": "2026-12-24",
     "verificacao_automatica": {
       "estado": "acessivel",
@@ -2486,6 +2618,7 @@
     "fonte_id": "f-0d2f9cf85a",
     "endereco": "https://rocq-prover.org/refman/history.html",
     "tipo_fonte": "primaria",
+    "classificacao": "inferida",
     "data_acesso": "2026-12-24",
     "verificacao_automatica": {
       "estado": "acessivel",
@@ -2505,6 +2638,7 @@
     "fonte_id": "f-63423a5481",
     "endereco": "https://rubygems.org/gems/gherkin/versions",
     "tipo_fonte": "primaria",
+    "classificacao": "inferida",
     "data_acesso": "2026-12-24",
     "verificacao_automatica": {
       "estado": "acessivel",
@@ -2515,6 +2649,7 @@
     "fonte_id": "f-bddf0c1c81",
     "endereco": "https://rubygems.org/gems/gherkin/versions/1.0.0",
     "tipo_fonte": "primaria",
+    "classificacao": "inferida",
     "data_acesso": "2026-12-24",
     "verificacao_automatica": {
       "estado": "acessivel",
@@ -2534,6 +2669,7 @@
     "fonte_id": "f-c59cf3d48b",
     "endereco": "https://scikit-learn.org/stable/about.html",
     "tipo_fonte": "primaria",
+    "classificacao": "inferida",
     "data_acesso": "2026-12-24",
     "verificacao_automatica": {
       "estado": "acessivel",
@@ -2553,6 +2689,7 @@
     "fonte_id": "f-6cc39bf255",
     "endereco": "https://softwarepreservation.computerhistory.org/prolog/",
     "tipo_fonte": "secundaria",
+    "classificacao": "inferida",
     "data_acesso": "2026-12-24",
     "verificacao_automatica": {
       "estado": "acessivel",
@@ -2572,6 +2709,7 @@
     "fonte_id": "f-1c604613ee",
     "endereco": "https://sourceforge.net/projects/clojure/files/clojure/",
     "tipo_fonte": "primaria",
+    "classificacao": "inferida",
     "data_acesso": "2026-12-24",
     "verificacao_automatica": {
       "estado": "nao_verificada",
@@ -2592,6 +2730,7 @@
     "fonte_id": "f-cc44602cf8",
     "endereco": "https://standards.ieee.org/ieee/1076/1609/",
     "tipo_fonte": "primaria",
+    "classificacao": "inferida",
     "data_acesso": "2026-12-24",
     "verificacao_automatica": {
       "estado": "acessivel",
@@ -2620,6 +2759,7 @@
     "fonte_id": "f-ff051d5bc3",
     "endereco": "https://standards.scheme.org/",
     "tipo_fonte": "primaria",
+    "classificacao": "inferida",
     "data_acesso": "2026-12-24",
     "verificacao_automatica": {
       "estado": "acessivel",
@@ -2640,6 +2780,7 @@
     "fonte_id": "f-16c6b32c08",
     "endereco": "https://supabase.com/blog/supabase-alpha-may-2020",
     "tipo_fonte": "primaria",
+    "classificacao": "inferida",
     "data_acesso": "2026-12-24",
     "verificacao_automatica": {
       "estado": "acessivel",
@@ -2659,6 +2800,7 @@
     "fonte_id": "f-5d459b15ee",
     "endereco": "https://svelte.dev/blog/frameworks-without-the-framework",
     "tipo_fonte": "primaria",
+    "classificacao": "inferida",
     "data_acesso": "2026-12-24",
     "verificacao_automatica": {
       "estado": "acessivel",
@@ -2669,6 +2811,7 @@
     "fonte_id": "f-d66897d37a",
     "endereco": "https://svelte.dev/blog/sveltekit-beta",
     "tipo_fonte": "primaria",
+    "classificacao": "inferida",
     "data_acesso": "2026-12-24",
     "verificacao_automatica": {
       "estado": "acessivel",
@@ -2697,6 +2840,7 @@
     "fonte_id": "f-81d6eacb7a",
     "endereco": "https://tc39.es/ecma262/multipage/",
     "tipo_fonte": "primaria",
+    "classificacao": "inferida",
     "data_acesso": "2026-12-24",
     "verificacao_automatica": {
       "estado": "acessivel",
@@ -2707,6 +2851,7 @@
     "fonte_id": "f-c87ade3b21",
     "endereco": "https://tiswww.case.edu/php/chet/bash/FAQ",
     "tipo_fonte": "primaria",
+    "classificacao": "inferida",
     "data_acesso": "2026-12-24",
     "verificacao_automatica": {
       "estado": "acessivel",
@@ -2744,6 +2889,7 @@
     "fonte_id": "f-7cb7efa90d",
     "endereco": "https://vercel.com/blog/edge-functions-generally-available",
     "tipo_fonte": "primaria",
+    "classificacao": "inferida",
     "data_acesso": "2026-12-24",
     "verificacao_automatica": {
       "estado": "acessivel",
@@ -2754,6 +2900,7 @@
     "fonte_id": "f-8b537ec125",
     "endereco": "https://vercel.com/blog/next",
     "tipo_fonte": "primaria",
+    "classificacao": "inferida",
     "data_acesso": "2026-12-24",
     "verificacao_automatica": {
       "estado": "acessivel",
@@ -2773,6 +2920,7 @@
     "fonte_id": "f-1e46410218",
     "endereco": "https://vuejs.org/about/faq.html",
     "tipo_fonte": "primaria",
+    "classificacao": "inferida",
     "data_acesso": "2026-12-24",
     "verificacao_automatica": {
       "estado": "acessivel",
@@ -2792,6 +2940,7 @@
     "fonte_id": "f-4e0994b0a0",
     "endereco": "https://web.archive.org/web/20070916144913/https://wp.netscape.com/newsref/pr/newsrelease67.html",
     "tipo_fonte": "primaria",
+    "classificacao": "inferida",
     "data_acesso": "2026-12-24",
     "verificacao_automatica": {
       "estado": "nao_verificada",
@@ -2803,6 +2952,7 @@
     "fonte_id": "f-ebde5a1f5e",
     "endereco": "https://worrydream.com/EarlyHistoryOfSmalltalk/",
     "tipo_fonte": "primaria",
+    "classificacao": "inferida",
     "data_acesso": "2026-12-24",
     "verificacao_automatica": {
       "estado": "acessivel",
@@ -2813,6 +2963,7 @@
     "fonte_id": "f-93ae808383",
     "endereco": "https://writings.stephenwolfram.com/2013/06/there-was-a-time-before-mathematica/",
     "tipo_fonte": "primaria",
+    "classificacao": "inferida",
     "data_acesso": "2026-12-24",
     "verificacao_automatica": {
       "estado": "acessivel",
@@ -2823,6 +2974,7 @@
     "fonte_id": "f-90c1fc1bbf",
     "endereco": "https://www-formal.stanford.edu/jmc/history/lisp/lisp.html",
     "tipo_fonte": "primaria",
+    "classificacao": "inferida",
     "data_acesso": "2026-12-24",
     "verificacao_automatica": {
       "estado": "acessivel",
@@ -2842,6 +2994,7 @@
     "fonte_id": "f-4d3948231e",
     "endereco": "https://www.adaic.org/advantages/ada-overview/",
     "tipo_fonte": "secundaria",
+    "classificacao": "inferida",
     "data_acesso": "2026-12-24",
     "verificacao_automatica": {
       "estado": "acessivel",
@@ -2852,6 +3005,7 @@
     "fonte_id": "f-597bc71857",
     "endereco": "https://www.apple.com/newsroom/2003/06/23Apple-Introduces-Xcode-the-Fastest-Way-to-Create-Mac-OS-X-Applications/",
     "tipo_fonte": "primaria",
+    "classificacao": "inferida",
     "data_acesso": "2026-12-24",
     "verificacao_automatica": {
       "estado": "acessivel",
@@ -2862,6 +3016,7 @@
     "fonte_id": "f-bf84a5bd9f",
     "endereco": "https://www.apple.com/newsroom/2014/06/02Apple-Releases-iOS-8-SDK-With-Over-4-000-New-APIs/",
     "tipo_fonte": "primaria",
+    "classificacao": "inferida",
     "data_acesso": "2026-12-24",
     "verificacao_automatica": {
       "estado": "acessivel",
@@ -2872,6 +3027,7 @@
     "fonte_id": "f-2d2d4e214c",
     "endereco": "https://www.automation.com/article/national-instruments-celebrates-30th-company-anniv",
     "tipo_fonte": "secundaria",
+    "classificacao": "inferida",
     "data_acesso": "2026-12-24",
     "verificacao_automatica": {
       "estado": "nao_verificada",
@@ -2883,6 +3039,7 @@
     "fonte_id": "f-8495db31f2",
     "endereco": "https://www.boost.io/doc/user-guide/boost-history.html",
     "tipo_fonte": "primaria",
+    "classificacao": "inferida",
     "data_acesso": "2026-12-24",
     "verificacao_automatica": {
       "estado": "acessivel",
@@ -2902,6 +3059,7 @@
     "fonte_id": "f-46f1ee2523",
     "endereco": "https://www.chef.io/blog/announcing-chef",
     "tipo_fonte": "primaria",
+    "classificacao": "inferida",
     "data_acesso": "2026-12-24",
     "verificacao_automatica": {
       "estado": "acessivel",
@@ -2912,6 +3070,7 @@
     "fonte_id": "f-42e3b9d335",
     "endereco": "https://www.cl.cam.ac.uk/events/EDSAC99/history.html",
     "tipo_fonte": "secundaria",
+    "classificacao": "inferida",
     "data_acesso": "2026-12-24",
     "verificacao_automatica": {
       "estado": "acessivel",
@@ -2922,6 +3081,7 @@
     "fonte_id": "f-722867ebf5",
     "endereco": "https://www.cncf.io/reports/cncf-jaeger-project-journey-report",
     "tipo_fonte": "primaria",
+    "classificacao": "inferida",
     "data_acesso": "2026-12-24",
     "verificacao_automatica": {
       "estado": "acessivel",
@@ -2932,6 +3092,7 @@
     "fonte_id": "f-935bbad416",
     "endereco": "https://www.cse.chalmers.se/~ulfn/papers/thesis.pdf",
     "tipo_fonte": "primaria",
+    "classificacao": "inferida",
     "data_acesso": "2026-12-24",
     "verificacao_automatica": {
       "estado": "acessivel",
@@ -2951,6 +3112,7 @@
     "fonte_id": "f-9508cd23f1",
     "endereco": "https://www.dartmouth.edu/basicfifty/basic.html",
     "tipo_fonte": "secundaria",
+    "classificacao": "inferida",
     "data_acesso": "2026-12-24",
     "verificacao_automatica": {
       "estado": "acessivel",
@@ -2961,6 +3123,7 @@
     "fonte_id": "f-2f9574b896",
     "endereco": "https://www.docker.com/blog/docker-nine-years-young/",
     "tipo_fonte": "primaria",
+    "classificacao": "inferida",
     "data_acesso": "2026-12-24",
     "verificacao_automatica": {
       "estado": "acessivel",
@@ -2971,6 +3134,7 @@
     "fonte_id": "f-e69eac807f",
     "endereco": "https://www.eclipse.org/org/",
     "tipo_fonte": "primaria",
+    "classificacao": "inferida",
     "data_acesso": "2026-12-24",
     "verificacao_automatica": {
       "estado": "acessivel",
@@ -2981,6 +3145,7 @@
     "fonte_id": "f-25e091ff32",
     "endereco": "https://www.elastic.co/blog/you-know-for-search-inc",
     "tipo_fonte": "primaria",
+    "classificacao": "inferida",
     "data_acesso": "2026-12-24",
     "verificacao_automatica": {
       "estado": "acessivel",
@@ -3000,6 +3165,7 @@
     "fonte_id": "f-214c72aa3b",
     "endereco": "https://www.erlang.org/course/history.html",
     "tipo_fonte": "primaria",
+    "classificacao": "inferida",
     "data_acesso": "2026-12-24",
     "verificacao_automatica": {
       "estado": "acessivel",
@@ -3019,6 +3185,7 @@
     "fonte_id": "f-8501f84dd9",
     "endereco": "https://www.erlang.org/faq/academic.html",
     "tipo_fonte": "primaria",
+    "classificacao": "inferida",
     "data_acesso": "2026-12-24",
     "verificacao_automatica": {
       "estado": "acessivel",
@@ -3029,6 +3196,7 @@
     "fonte_id": "f-e75a839d8c",
     "endereco": "https://www.forth.com/resources/forth-programming-language/",
     "tipo_fonte": "primaria",
+    "classificacao": "inferida",
     "data_acesso": "2026-12-24",
     "verificacao_automatica": {
       "estado": "acessivel",
@@ -3048,6 +3216,7 @@
     "fonte_id": "f-f8aa791b97",
     "endereco": "https://www.gatsbyjs.com/blog/gatsby-is-joining-netlify/",
     "tipo_fonte": "primaria",
+    "classificacao": "inferida",
     "data_acesso": "2026-12-24",
     "verificacao_automatica": {
       "estado": "acessivel",
@@ -3067,6 +3236,7 @@
     "fonte_id": "f-7864f852b1",
     "endereco": "https://www.gnu.org/bulletins/bull7.html",
     "tipo_fonte": "primaria",
+    "classificacao": "inferida",
     "data_acesso": "2026-12-24",
     "verificacao_automatica": {
       "estado": "acessivel",
@@ -3095,6 +3265,7 @@
     "fonte_id": "f-7fdfebc1ca",
     "endereco": "https://www.gnu.org/software/emacs/history.html",
     "tipo_fonte": "primaria",
+    "classificacao": "inferida",
     "data_acesso": "2026-12-24",
     "verificacao_automatica": {
       "estado": "acessivel",
@@ -3105,6 +3276,7 @@
     "fonte_id": "f-539441f49f",
     "endereco": "https://www.hashicorp.com/blog/terraform-announcement",
     "tipo_fonte": "primaria",
+    "classificacao": "inferida",
     "data_acesso": "2026-12-24",
     "verificacao_automatica": {
       "estado": "nao_verificada",
@@ -3125,6 +3297,7 @@
     "fonte_id": "f-bf9a2cf550",
     "endereco": "https://www.haskell.org/onlinereport/haskell2010/haskellli2.html",
     "tipo_fonte": "primaria",
+    "classificacao": "inferida",
     "data_acesso": "2026-12-24",
     "verificacao_automatica": {
       "estado": "acessivel",
@@ -3145,6 +3318,7 @@
     "fonte_id": "f-f856dd8e17",
     "endereco": "https://www.ibm.com/history/fortran",
     "tipo_fonte": "secundaria",
+    "classificacao": "inferida",
     "data_acesso": "2026-12-24",
     "verificacao_automatica": {
       "estado": "acessivel",
@@ -3155,6 +3329,7 @@
     "fonte_id": "f-4ab94289c7",
     "endereco": "https://www.ibm.com/history/relational-database",
     "tipo_fonte": "secundaria",
+    "classificacao": "inferida",
     "data_acesso": "2026-12-24",
     "verificacao_automatica": {
       "estado": "acessivel",
@@ -3165,6 +3340,7 @@
     "fonte_id": "f-40254e26c2",
     "endereco": "https://www.ibm.com/think/topics/cobol",
     "tipo_fonte": "secundaria",
+    "classificacao": "inferida",
     "data_acesso": "2026-12-24",
     "verificacao_automatica": {
       "estado": "acessivel",
@@ -3194,6 +3370,7 @@
     "fonte_id": "f-9f6e39acd7",
     "endereco": "https://www.jenkins.io/blog/2011/01/11/hudsons-future/",
     "tipo_fonte": "primaria",
+    "classificacao": "inferida",
     "data_acesso": "2026-12-24",
     "verificacao_automatica": {
       "estado": "acessivel",
@@ -3258,6 +3435,7 @@
     "fonte_id": "f-33d1e20e94",
     "endereco": "https://www.jetbrains.com/lp/intellijidea-20-anniversary/",
     "tipo_fonte": "primaria",
+    "classificacao": "inferida",
     "data_acesso": "2026-12-24",
     "verificacao_automatica": {
       "estado": "acessivel",
@@ -3277,6 +3455,7 @@
     "fonte_id": "f-aafb85ea0d",
     "endereco": "https://www.latex-project.org/about/team/",
     "tipo_fonte": "primaria",
+    "classificacao": "inferida",
     "data_acesso": "2026-12-24",
     "verificacao_automatica": {
       "estado": "acessivel",
@@ -3287,6 +3466,7 @@
     "fonte_id": "f-4a2c698e10",
     "endereco": "https://www.linuxfoundation.org/press/press-release/intent_to_form_graphql",
     "tipo_fonte": "primaria",
+    "classificacao": "inferida",
     "data_acesso": "2026-12-24",
     "verificacao_automatica": {
       "estado": "acessivel",
@@ -3306,6 +3486,7 @@
     "fonte_id": "f-034ca33f60",
     "endereco": "https://www.lua.org/about.html",
     "tipo_fonte": "primaria",
+    "classificacao": "inferida",
     "data_acesso": "2026-12-24",
     "verificacao_automatica": {
       "estado": "acessivel",
@@ -3316,6 +3497,7 @@
     "fonte_id": "f-65420a829c",
     "endereco": "https://www.lua.org/authors.html",
     "tipo_fonte": "primaria",
+    "classificacao": "inferida",
     "data_acesso": "2026-12-24",
     "verificacao_automatica": {
       "estado": "acessivel",
@@ -3335,6 +3517,7 @@
     "fonte_id": "f-c78eea6ddc",
     "endereco": "https://www.masswerk.at/algol60/report.htm",
     "tipo_fonte": "primaria",
+    "classificacao": "inferida",
     "data_acesso": "2026-12-24",
     "verificacao_automatica": {
       "estado": "acessivel",
@@ -3345,6 +3528,7 @@
     "fonte_id": "f-4db48561e7",
     "endereco": "https://www.mathworks.com/company/technical-articles/a-brief-history-of-matlab.html",
     "tipo_fonte": "primaria",
+    "classificacao": "inferida",
     "data_acesso": "2026-12-24",
     "verificacao_automatica": {
       "estado": "nao_verificada",
@@ -3366,6 +3550,7 @@
     "fonte_id": "f-1ac307b7e7",
     "endereco": "https://www.mn.uio.no/english/services/it/simula/versions/simula-1967/",
     "tipo_fonte": "secundaria",
+    "classificacao": "inferida",
     "data_acesso": "2026-12-24",
     "verificacao_automatica": {
       "estado": "acessivel",
@@ -3385,6 +3570,7 @@
     "fonte_id": "f-c6b28c2975",
     "endereco": "https://www.mongodb.com/resources/products/mongodb-version-history",
     "tipo_fonte": "primaria",
+    "classificacao": "inferida",
     "data_acesso": "2026-12-24",
     "verificacao_automatica": {
       "estado": "acessivel",
@@ -3404,6 +3590,7 @@
     "fonte_id": "f-1e24f7df79",
     "endereco": "https://www.netlify.com/blog/2018/03/20/netlifys-aws-lambda-functions-bring-the-backend-to-your-frontend-workflow/",
     "tipo_fonte": "primaria",
+    "classificacao": "inferida",
     "data_acesso": "2026-12-24",
     "verificacao_automatica": {
       "estado": "acessivel",
@@ -3423,6 +3610,7 @@
     "fonte_id": "f-6e38aa9ca4",
     "endereco": "https://www.nondot.org/sabre/",
     "tipo_fonte": "primaria",
+    "classificacao": "inferida",
     "data_acesso": "2026-12-24",
     "verificacao_automatica": {
       "estado": "acessivel",
@@ -3433,6 +3621,7 @@
     "fonte_id": "f-bf072edde5",
     "endereco": "https://www.npmjs.com/package/@angular/core?activeTab=versions",
     "tipo_fonte": "primaria",
+    "classificacao": "inferida",
     "data_acesso": "2026-12-24",
     "verificacao_automatica": {
       "estado": "nao_verificada",
@@ -3444,6 +3633,7 @@
     "fonte_id": "f-333f72acde",
     "endereco": "https://www.npmjs.com/package/@builder.io/qwik?activeTab=versions",
     "tipo_fonte": "primaria",
+    "classificacao": "inferida",
     "data_acesso": "2026-12-24",
     "verificacao_automatica": {
       "estado": "nao_verificada",
@@ -3455,6 +3645,7 @@
     "fonte_id": "f-2e2c8c926d",
     "endereco": "https://www.npmjs.com/package/@nestjs/core?activeTab=versions",
     "tipo_fonte": "primaria",
+    "classificacao": "inferida",
     "data_acesso": "2026-12-24",
     "verificacao_automatica": {
       "estado": "nao_verificada",
@@ -3466,6 +3657,7 @@
     "fonte_id": "f-b9dc45f4ef",
     "endereco": "https://www.npmjs.com/package/bun?activeTab=versions",
     "tipo_fonte": "primaria",
+    "classificacao": "inferida",
     "data_acesso": "2026-12-24",
     "verificacao_automatica": {
       "estado": "nao_verificada",
@@ -3477,6 +3669,7 @@
     "fonte_id": "f-abb2549414",
     "endereco": "https://www.npmjs.com/package/express?activeTab=versions",
     "tipo_fonte": "primaria",
+    "classificacao": "inferida",
     "data_acesso": "2026-12-24",
     "verificacao_automatica": {
       "estado": "nao_verificada",
@@ -3488,6 +3681,7 @@
     "fonte_id": "f-96949ece13",
     "endereco": "https://www.npmjs.com/package/hapi?activeTab=versions",
     "tipo_fonte": "primaria",
+    "classificacao": "inferida",
     "data_acesso": "2026-12-24",
     "verificacao_automatica": {
       "estado": "nao_verificada",
@@ -3499,6 +3693,7 @@
     "fonte_id": "f-670f093973",
     "endereco": "https://www.npmjs.com/package/keystone?activeTab=versions",
     "tipo_fonte": "primaria",
+    "classificacao": "inferida",
     "data_acesso": "2026-12-24",
     "verificacao_automatica": {
       "estado": "nao_verificada",
@@ -3510,6 +3705,7 @@
     "fonte_id": "f-077340dcef",
     "endereco": "https://www.npmjs.com/package/koa?activeTab=versions",
     "tipo_fonte": "primaria",
+    "classificacao": "inferida",
     "data_acesso": "2026-12-24",
     "verificacao_automatica": {
       "estado": "nao_verificada",
@@ -3521,6 +3717,7 @@
     "fonte_id": "f-9514d557a2",
     "endereco": "https://www.npmjs.com/package/lodash?activeTab=versions",
     "tipo_fonte": "primaria",
+    "classificacao": "inferida",
     "data_acesso": "2026-12-24",
     "verificacao_automatica": {
       "estado": "nao_verificada",
@@ -3532,6 +3729,7 @@
     "fonte_id": "f-76eb14350e",
     "endereco": "https://www.npmjs.com/package/solid-js?activeTab=versions",
     "tipo_fonte": "primaria",
+    "classificacao": "inferida",
     "data_acesso": "2026-12-24",
     "verificacao_automatica": {
       "estado": "nao_verificada",
@@ -3552,6 +3750,7 @@
     "fonte_id": "f-4ca895d2be",
     "endereco": "https://www.php.net/manual/en/history.php.php",
     "tipo_fonte": "primaria",
+    "classificacao": "inferida",
     "data_acesso": "2026-12-24",
     "verificacao_automatica": {
       "estado": "acessivel",
@@ -3571,6 +3770,7 @@
     "fonte_id": "f-344dd3b0a6",
     "endereco": "https://www.postgresql.org/docs/current/history.html",
     "tipo_fonte": "primaria",
+    "classificacao": "inferida",
     "data_acesso": "2026-12-24",
     "verificacao_automatica": {
       "estado": "acessivel",
@@ -3581,6 +3781,7 @@
     "fonte_id": "f-cda2ce9e61",
     "endereco": "https://www.puppet.com/about",
     "tipo_fonte": "primaria",
+    "classificacao": "inferida",
     "data_acesso": "2026-12-24",
     "verificacao_automatica": {
       "estado": "acessivel",
@@ -3600,6 +3801,7 @@
     "fonte_id": "f-b526cc9135",
     "endereco": "https://www.r-project.org/contributors.html",
     "tipo_fonte": "primaria",
+    "classificacao": "inferida",
     "data_acesso": "2026-12-24",
     "verificacao_automatica": {
       "estado": "acessivel",
@@ -3610,6 +3812,7 @@
     "fonte_id": "f-bd64c2e003",
     "endereco": "https://www.ruby-lang.org/en/about/",
     "tipo_fonte": "primaria",
+    "classificacao": "inferida",
     "data_acesso": "2026-12-24",
     "verificacao_automatica": {
       "estado": "acessivel",
@@ -3629,6 +3832,7 @@
     "fonte_id": "f-00cfa87c1e",
     "endereco": "https://www.sagemath.org/library-press.html",
     "tipo_fonte": "primaria",
+    "classificacao": "inferida",
     "data_acesso": "2026-12-24",
     "verificacao_automatica": {
       "estado": "acessivel",
@@ -3639,6 +3843,7 @@
     "fonte_id": "f-85408c069f",
     "endereco": "https://www.scala-lang.org/old/node/239",
     "tipo_fonte": "primaria",
+    "classificacao": "inferida",
     "data_acesso": "2026-12-24",
     "verificacao_automatica": {
       "estado": "acessivel",
@@ -3658,6 +3863,7 @@
     "fonte_id": "f-2bebe8d9de",
     "endereco": "https://www.scilab.org/about/company/history",
     "tipo_fonte": "primaria",
+    "classificacao": "inferida",
     "data_acesso": "2026-12-24",
     "verificacao_automatica": {
       "estado": "acessivel",
@@ -3668,6 +3874,7 @@
     "fonte_id": "f-ef7c675bfa",
     "endereco": "https://www.scratchfoundation.org/home",
     "tipo_fonte": "primaria",
+    "classificacao": "inferida",
     "data_acesso": "2026-12-24",
     "verificacao_automatica": {
       "estado": "acessivel",
@@ -3678,6 +3885,7 @@
     "fonte_id": "f-d040791856",
     "endereco": "https://www.sec.gov/Archives/edgar/data/1561550/000119312519227783/d745413ds1.htm",
     "tipo_fonte": "primaria",
+    "classificacao": "inferida",
     "data_acesso": "2026-12-24",
     "verificacao_automatica": {
       "estado": "nao_verificada",
@@ -3689,6 +3897,7 @@
     "fonte_id": "f-290b3453b4",
     "endereco": "https://www.soliditylang.org/about/",
     "tipo_fonte": "primaria",
+    "classificacao": "inferida",
     "data_acesso": "2026-12-24",
     "verificacao_automatica": {
       "estado": "acessivel",
@@ -3699,6 +3908,7 @@
     "fonte_id": "f-0bc13e330a",
     "endereco": "https://www.solidjs.com/blog/introducing-solidstart",
     "tipo_fonte": "primaria",
+    "classificacao": "inferida",
     "data_acesso": "2026-12-24",
     "verificacao_automatica": {
       "estado": "nao_verificada",
@@ -3720,6 +3930,7 @@
     "fonte_id": "f-cd279aba81",
     "endereco": "https://www.splunk.com/en_us/about-splunk.html",
     "tipo_fonte": "primaria",
+    "classificacao": "inferida",
     "data_acesso": "2026-12-24",
     "verificacao_automatica": {
       "estado": "acessivel",
@@ -3730,6 +3941,7 @@
     "fonte_id": "f-070689609f",
     "endereco": "https://www.sri.inf.ethz.ch/publications/bichsel2020silq",
     "tipo_fonte": "primaria",
+    "classificacao": "inferida",
     "data_acesso": "2026-12-24",
     "verificacao_automatica": {
       "estado": "acessivel",
@@ -3740,6 +3952,7 @@
     "fonte_id": "f-9e686aadc2",
     "endereco": "https://www.stroustrup.com/",
     "tipo_fonte": "primaria",
+    "classificacao": "inferida",
     "data_acesso": "2026-12-24",
     "verificacao_automatica": {
       "estado": "acessivel",
@@ -3750,6 +3963,7 @@
     "fonte_id": "f-6d78140a0c",
     "endereco": "https://www.stroustrup.com/bs_faq.html",
     "tipo_fonte": "primaria",
+    "classificacao": "inferida",
     "data_acesso": "2026-12-24",
     "verificacao_automatica": {
       "estado": "acessivel",
@@ -3760,6 +3974,7 @@
     "fonte_id": "f-c34e352706",
     "endereco": "https://www.sublimetext.com/blog/articles/one-point-oh",
     "tipo_fonte": "primaria",
+    "classificacao": "inferida",
     "data_acesso": "2026-12-24",
     "verificacao_automatica": {
       "estado": "acessivel",
@@ -3797,6 +4012,7 @@
     "fonte_id": "f-008e576bc7",
     "endereco": "https://www.travis-ci.com/about-us/",
     "tipo_fonte": "primaria",
+    "classificacao": "inferida",
     "data_acesso": "2026-12-24",
     "verificacao_automatica": {
       "estado": "acessivel",
@@ -3816,6 +4032,7 @@
     "fonte_id": "f-ea15fe4924",
     "endereco": "https://www.uio.no/om/aktuelt/rektorbloggen/2017/50-years-anniversary-of-simula-the-first-object-or.html",
     "tipo_fonte": "secundaria",
+    "classificacao": "inferida",
     "data_acesso": "2026-12-24",
     "verificacao_automatica": {
       "estado": "acessivel",
@@ -3835,6 +4052,7 @@
     "fonte_id": "f-b939c73d81",
     "endereco": "https://www.vim.org/news/news.php",
     "tipo_fonte": "primaria",
+    "classificacao": "inferida",
     "data_acesso": "2026-12-24",
     "verificacao_automatica": {
       "estado": "acessivel",
@@ -3845,6 +4063,7 @@
     "fonte_id": "f-6a5288df7c",
     "endereco": "https://www.w3.org/TR/2004/REC-owl-features-20040210/",
     "tipo_fonte": "primaria",
+    "classificacao": "inferida",
     "data_acesso": "2026-12-24",
     "verificacao_automatica": {
       "estado": "nao_verificada",
@@ -3856,6 +4075,7 @@
     "fonte_id": "f-34a86b9b27",
     "endereco": "https://www.w3.org/TR/2008/REC-rdf-sparql-query-20080115/",
     "tipo_fonte": "primaria",
+    "classificacao": "inferida",
     "data_acesso": "2026-12-24",
     "verificacao_automatica": {
       "estado": "nao_verificada",

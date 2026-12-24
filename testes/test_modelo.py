@@ -34,6 +34,49 @@ class Modelo(unittest.TestCase):
                 if i == 4:
                     break  # cinco fichas por site bastam para percorrer os campos
 
+    def test_paridade_distingue_ausente_nulo_vazio_e_tipo(self):
+        ficha = v.gerar(self.b, 'geral')
+        nome = ficha[0]['nome']
+        for campo, valor in (('campo_novo', None), ('campo_novo', []), ('campo_novo', ''), ('ano_de_lançamento', str(ficha[0]['ano_de_lançamento'])), ('ano_de_lançamento', float(ficha[0]['ano_de_lançamento'])), ('autor', None)):
+            mudado = [ficha[0] | {campo: valor}] + ficha[1:]
+            self.assertEqual(v.comparar(self.b, {'geral': mudado}), [f'geral/{nome}: {campo}'], (campo, valor))
+        for a, b in ((v.AUSENTE, None), (None, ''), ([], None), ([], ''), (1, True), (1, 1.0), (1, '1'), (0, False)):
+            self.assertFalse(v.iguais(a, b), (a, b))
+        self.assertTrue(v.iguais(v.AUSENTE, v.AUSENTE))
+
+    def test_paridade_nao_troca_lista_vazia_pelo_arquivo(self):
+        self.assertEqual(v.comparar(self.b, {'geral': []}), ['geral: fichas ou ordem diferentes'])
+        self.assertEqual(v.comparar(self.b, {'geral': [], 'dev': []}), ['geral: fichas ou ordem diferentes', 'dev: fichas ou ordem diferentes'])
+
+    def test_calendario(self):
+        for d in ('2024-02-29', '2000-02-29', '1991', '1991-02', '1991-12-31'):
+            self.assertTrue(v.data_existe(d), d)
+        for d in ('2023-02-29', '1900-02-29', '2024-02-30', '2024-04-31', '2024-13', '2024-00', '2024-13-01', '2024-01-00', '2024-1-1', '0000', '9999', '2024-01-32', '20240101'):
+            self.assertFalse(v.data_existe(d), d)
+
+    def test_data_impossivel_no_evento(self):
+        ev, af = self.x['eventos'][0], self.x['afirmacoes'][0]
+        for d, p in (('1991-02-29', 'dia'), ('1991-13', 'mes')):
+            ev['data'] = af['valor'] = d; ev['precisao_temporal'] = p; self.recusa('data inexistente')
+        ev['data'] = af['valor'] = '1992-02-29'; ev['precisao_temporal'] = 'dia'
+        self.assertEqual(v.validar(self.b), [])
+
+    def test_data_impossivel_na_fonte_e_na_conferencia(self):
+        self.b['fontes'][0]['verificacao_automatica']['data'] = '2026-02-30'; self.recusa('data inexistente')
+        self.b = copy.deepcopy(BASE); self.b['itens']['python']['afirmacoes'][0]['data_conferencia'] = '2026-11-31'; self.recusa('data inexistente')
+
+    def test_dimensoes_independentes(self):
+        # fonte primária e acessível não confirma a afirmação; fonte secundária e não verificada não a derruba
+        a = self.x['afirmacoes'][0]
+        f = next(f for f in self.b['fontes'] if f['fonte_id'] == a['evidencias'][0]['fonte_id'])
+        f.update(tipo_fonte='primaria', verificacao_automatica={'estado': 'acessivel', 'data': '2026-12-24'}); a['estado'] = 'a_confirmar'
+        self.assertEqual(v.validar(self.b), [])
+        f.update(tipo_fonte='secundaria', verificacao_automatica={'estado': 'nao_verificada', 'data': '2026-12-24'}); a['estado'] = 'confirmada'
+        self.assertEqual(v.validar(self.b), [])
+
+    def test_classificacao_da_fonte_declara_se_foi_inferida(self):
+        f = next(f for f in self.b['fontes'] if f['tipo_fonte'] == 'primaria'); del f['classificacao']; self.recusa('classificacao')
+
     def test_confirmada_sem_evidencia(self):
         del self.x['afirmacoes'][0]['evidencias']; self.recusa('evidencias')
 

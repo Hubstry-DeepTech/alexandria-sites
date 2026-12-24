@@ -9,14 +9,15 @@ async function ver(f) {
     catch (e) { if (t || e.code === 'RECUSADO') return { f, s: e.code || e.name, mudou: '' }; }
   }
 }
-const estado = s => s === 200 ? 'acessivel' : [404, 410, 'ENOTFOUND', 'RECUSADO'].includes(s) ? 'quebrada' : 'nao_verificada';
+const estado = s => s === 200 ? 'acessivel' : s === 'RECUSADO' ? 'recusada' : [404, 410, 'ENOTFOUND'].includes(s) ? 'quebrada' : 'nao_verificada';
 (async () => {
   const fila = [...fontes], out = [];
   await Promise.all(Array.from({ length: 12 }, async () => { while (fila.length) out.push(await ver(fila.shift())); }));
   const de = e => out.filter(o => estado(o.s) === e), linha = o => `  ${o.s} | ${o.f.endereco}${o.mudou ? ' -> ' + new URL(o.mudou).host : ''}`;
-  console.log(`RESUMO acessíveis=${de('acessivel').length} quebrados=${de('quebrada').length} não verificados automaticamente=${de('nao_verificada').length}`);
+  console.log(`RESUMO acessíveis=${de('acessivel').length} quebrados=${de('quebrada').length} recusados por segurança=${de('recusada').length} não verificados automaticamente=${de('nao_verificada').length}`);
   console.log('QUEBRADOS\n' + de('quebrada').map(linha).join('\n'));
+  console.log('RECUSADOS POR SEGURANÇA (a conferência não conectou; o link pode até existir)\n' + de('recusada').map(linha).join('\n'));
   console.log('NÃO VERIFICADOS AUTOMATICAMENTE (exigem conferência por outro meio)\n' + de('nao_verificada').map(linha).join('\n'));
   console.log('ESTADO DIFERENTE DO REGISTRADO\n' + out.filter(o => estado(o.s) !== o.f.verificacao_automatica.estado).map(o => `  ${o.f.verificacao_automatica.estado} -> ${estado(o.s)}${linha(o)}`).join('\n'));
-  process.exit(de('quebrada').length ? 1 : 0);
+  process.exit(de('quebrada').length || de('recusada').length ? 1 : 0);
 })();

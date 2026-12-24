@@ -2,13 +2,14 @@
 
 Uso: python3 ferramentas/validar.py
 """
-import collections, hashlib, ipaddress, json, pathlib, re, sys
+import collections, datetime, hashlib, ipaddress, json, pathlib, re, sys
 from urllib.parse import urlsplit
 from jsonschema import Draft202012Validator
 
 RAIZ = pathlib.Path(__file__).resolve().parent.parent
 ler = lambda p: json.loads((RAIZ / p).read_text(encoding='utf-8'))
 PRECISAO = {4: 'ano', 7: 'mes', 10: 'dia'}
+AUSENTE = object()  # campo que não existe, diferente de campo nulo
 
 # Campos do modelo e seus nomes nos arquivos dos sites
 ATRIBUTOS = {'paradigmas': 'paradigma', 'exemplo': 'hello_world', 'recursos': 'formas_sintáticas_principais',
@@ -33,6 +34,37 @@ def valor_do_alvo(item, alvo):
         achados = [e[p[2]] for e in item['eventos'] if e['evento_id'] == p[1]]
         return achados[0] if len(achados) == 1 else None
     return item['atributos'].get(p[1]) if p[0] == 'atributos' else item.get(p[0])
+
+
+def data_existe(texto, hoje=None):
+    """Confere no calendário uma data AAAA, AAAA-MM ou AAAA-MM-DD, que não pode estar no futuro."""
+    if not re.fullmatch(r'[0-9]{4}(-[0-9]{2}){0,2}', texto):
+        return False
+    try:
+        dia = datetime.date.fromisoformat(texto + {4: '-01-01', 7: '-01'}.get(len(texto), ''))
+    except ValueError:
+        return False
+    return 1800 <= dia.year and dia <= (hoje or datetime.date.today())
+
+
+def datas(objeto, caminho=''):
+    """Percorre um registro e devolve cada campo de data completa, como data_acesso."""
+    if isinstance(objeto, dict):
+        for k, v in objeto.items():
+            if k in ('data', 'data_acesso', 'data_conferencia') and isinstance(v, str):
+                yield f'{caminho}/{k}', v
+            else:
+                yield from datas(v, f'{caminho}/{k}')
+    elif isinstance(objeto, list):
+        for i, v in enumerate(objeto):
+            yield from datas(v, f'{caminho}/{i}')
+
+
+def iguais(a, b):
+    """Igualdade que distingue ausência, nulo, valor e tipo (1, 1.0, true e "1" são diferentes)."""
+    if a is AUSENTE or b is AUSENTE:
+        return a is b
+    return json.dumps(a, ensure_ascii=False, sort_keys=True) == json.dumps(b, ensure_ascii=False, sort_keys=True)
 
 
 def endereco_aceito(url):
@@ -75,6 +107,9 @@ def validar(b):
             erros.append(f'{f["fonte_id"]}: endereço recusado')
         if re.search(r'(^|\.)wikipedia\.org$', urlsplit(f['endereco']).hostname or '') and f['tipo_fonte'] != 'terciaria':
             erros.append(f'{f["fonte_id"]}: Wikipédia é fonte terciária')
+
+    for dono, registro in [(f['fonte_id'], f) for f in b['fontes']] + list(b['itens'].items()):
+        erros += [f'{dono}{c}: data inexistente ou futura: {d}' for c, d in datas(registro) if not data_existe(d)]
 
     usadas, nomes, posicoes = set(), collections.Counter(), collections.Counter()
     for i, x in b['itens'].items():
@@ -162,12 +197,13 @@ def comparar(b, publicado=None):
     """Lista toda diferença de valor, tipo ou ordem das fichas entre o modelo e os sites."""
     difs = []
     for site in ('geral', 'dev'):
-        novo, atual = gerar(b, site), (publicado or {}).get(site) or ler(f'sites/{site}/linguagens.json')
-        if [x['nome'] for x in novo] != [x['nome'] for x in atual]:
+        novo = gerar(b, site)
+        atual = ler(f'sites/{site}/linguagens.json') if publicado is None or site not in publicado else publicado[site]
+        if [x['nome'] for x in novo] != [x.get('nome') for x in atual]:
             difs.append(f'{site}: fichas ou ordem diferentes')
             continue
         for n, a in zip(novo, atual):
-            difs += [f'{site}/{a["nome"]}: {k}' for k in sorted(set(n) | set(a)) if json.dumps(n.get(k), ensure_ascii=False) != json.dumps(a.get(k), ensure_ascii=False)]
+            difs += [f'{site}/{a["nome"]}: {k}' for k in sorted(set(n) | set(a)) if not iguais(n.get(k, AUSENTE), a.get(k, AUSENTE))]
     return difs
 
 
@@ -180,6 +216,6 @@ if __name__ == '__main__':
     print(f'OK: {len(base["itens"])} itens, {len(base["fontes"])} fontes, esquema {ler("dados/colecao.json")["versao_esquema"]}, Atlas {base["trava"]["versao"]}')
     print('Naturezas:', dict(collections.Counter(x['natureza'] for x in base['itens'].values())))
     print('Afirmações:', {f'{k[0]} {k[1]}': v for k, v in sorted(af.items())})
-    print('Tipos de fonte:', dict(collections.Counter(f['tipo_fonte'] for f in base['fontes'])))
+    print('Natureza das fontes (tipo, revisão):', dict(collections.Counter(f'{f["tipo_fonte"]}, {f["classificacao"]}' if 'classificacao' in f else f['tipo_fonte'] for f in base['fontes'])))
     print('Verificação automática:', dict(collections.Counter(f['verificacao_automatica']['estado'] for f in base['fontes'])))
     print('Paridade: geral', len(gerar(base, 'geral')), 'e dev', len(gerar(base, 'dev')), 'fichas iguais às dos sites')
