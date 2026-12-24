@@ -38,7 +38,8 @@ O PostgreSQL é montado do zero a partir de `dados/`, a cada execução, e desca
 - `banco/esquema.sql`: tabelas, tipos e regras.
 - `ferramentas/banco.py`: cria, importa numa única transação e gera os arquivos a partir do banco.
 - `testes/banco-docker.sh`: monta o banco duas vezes, compara os resultados e confere o contêiner dos sites. Roda no GitHub Actions a cada pull request; não é preciso ter Docker no notebook.
-- `manifesto.json`, em `saida/`: commit, versões, número de registros por tabela e SHA-256 de cada arquivo.
+- `manifesto.json`, em `saida/`: commit, versões, número de registros por tabela e SHA-256 de cada arquivo. O GitHub Actions o guarda por sete dias, como `manifesto-alexandria`.
+- `testes/test_banco.py` apaga tabelas. Por isso, só roda com autorização explícita, num banco local, vazio e com nome terminado em `_teste`.
 
 A senha do banco é sorteada a cada execução, e nenhuma porta dele é publicada.
 

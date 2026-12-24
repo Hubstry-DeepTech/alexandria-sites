@@ -12,7 +12,11 @@ for n in 1 2; do
   docker compose down -v >/dev/null 2>&1
   docker compose up -d --wait banco
   [ -z "$(docker compose port banco 5432 2>/dev/null | grep -v ':0$')" ] || { echo 'O banco publicou uma porta'; exit 1; }
-  [ "$n" = 1 ] && rodar testes/test_banco.py
+  if [ "$n" = 1 ]; then
+    if rodar testes/test_banco.py >/dev/null 2>&1; then echo 'Os testes rodaram sem autorização'; exit 1; fi
+    docker compose exec -T banco createdb -U alexandria alexandria_teste
+    docker compose run --rm -T -e PGDATABASE=alexandria_teste -e ALEXANDRIA_TESTE_DESTRUTIVO=sim ferramentas testes/test_banco.py
+  fi
   rodar ferramentas/banco.py criar
   rodar ferramentas/banco.py importar >/dev/null
   rodar ferramentas/banco.py importar

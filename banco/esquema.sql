@@ -43,8 +43,8 @@ CREATE TABLE item (
   autoria texto NOT NULL, organizacao texto NOT NULL, proposito texto NOT NULL,
   documentacao text NOT NULL REFERENCES fonte,
   UNIQUE (item_id, natureza),
-  CHECK (natureza <> 'linguagem' OR subtipo IS NULL),
-  CHECK (natureza NOT IN ('software', 'servico_nuvem', 'norma_metodo') OR subtipo IS NOT NULL)
+  -- Linguagens e protocolos não têm subtipo; as demais naturezas exigem
+  CHECK ((natureza IN ('linguagem', 'protocolo_padrao')) = (subtipo IS NULL))
 );
 CREATE TABLE item_area (item_id identificador REFERENCES item, ordem int, subarea_id identificador NOT NULL REFERENCES atlas_subarea, PRIMARY KEY (item_id, ordem), UNIQUE (item_id, subarea_id));
 
