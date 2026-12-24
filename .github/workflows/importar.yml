@@ -1,0 +1,28 @@
+# Uso único: traz para o repositório os arquivos publicados dos dois sites.
+name: Importar sites publicados
+on:
+  push:
+    branches: [correcao-sites]
+    paths: ['.github/workflows/importar.yml']
+permissions:
+  contents: write
+jobs:
+  importar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Baixar arquivos públicos
+        run: |
+          set -euo pipefail
+          baixar() { mkdir -p "sites/$1"; for a in index.html app.js linguagens.json; do curl -fsS --retry 3 "https://$2/$a" -o "sites/$1/$a"; done; }
+          baixar geral alexandria.hubstry.dev
+          baixar dev alexandria-dev.hubstry.dev
+          node --check sites/geral/app.js && node --check sites/dev/app.js
+          node -e "for (const [s,n] of [['geral',184],['dev',63]]) { const t=require('./sites/'+s+'/linguagens.json').length; if (t!==n) throw new Error(s+': '+t) }"
+          for h in alexandria alexandria-dev; do for a in favicon.ico robots.txt sitemap.xml; do echo "$h/$a $(curl -s -o /dev/null -w '%{http_code}' https://$h.hubstry.dev/$a)"; done; done
+      - name: Gravar na branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add sites && git commit -m "Importa o código publicado dos dois sites" && git push
