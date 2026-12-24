@@ -37,16 +37,13 @@ class BaldeGCS:
             return None, 0
         return dados, b.generation
 
-    def substituir(self, nome, dados, geracao):
-        """Grava só se o objeto ainda for o da geração lida (0: se ainda não existir)."""
+    def criar(self, nome, dados):
+        """Só grava se o objeto ainda não existir."""
         from google.api_core.exceptions import PreconditionFailed
         try:
-            self.b.blob(nome).upload_from_string(dados, content_type='application/octet-stream', if_generation_match=geracao)
+            self.b.blob(nome).upload_from_string(dados, content_type='application/octet-stream', if_generation_match=0)
         except PreconditionFailed as e:
             raise Conflito(nome) from e
-
-    def criar(self, nome, dados):
-        self.substituir(nome, dados, 0)
 
     def listar(self, prefixo):
         return {b.name: b.time_created for b in self.b.list_blobs(prefix=prefixo)}
@@ -220,19 +217,27 @@ class Armazem:
             finally:
                 self.m.apagar_tabela(temporaria)
 
+    def preparar_visoes(self):
+        """As visões só dependem da linha ativa. Ficam prontas e conferidas antes de ela mudar."""
+        base = f'{PROJETO}.{CONJUNTO}'
+        for t, e in self.esquema.items():
+            nomes = ', '.join(f'`{c["nome"]}`' for c in e['colunas'])
+            self.m.definir_visao(t, f'SELECT {nomes} FROM `{base}.dados_{t}` WHERE versao = (SELECT versao FROM `{base}.versao_ativa`)')
+        for t, e in self.esquema.items():
+            # Visão não guarda obrigatoriedade; comparam-se nomes, tipos e ordem
+            if [c[:2] for c in self.m.colunas(t) or []] != [c[:2] for c in self._colunas(e)]:
+                raise Divergencia(f'visão {t}: colunas ou tipos diferentes do esquema')
+
     def ativar(self, versao, manifesto):
+        """Trocar a linha é o último passo: depois dele não há mais nada a montar."""
         self.validar(versao, manifesto)
+        self.preparar_visoes()
         atual, _ = self.ativa()
         if atual != versao:
             agora = datetime.datetime.now(datetime.timezone.utc).isoformat()
             self.m.gravar_linha('versao_ativa', ATIVA, {'versao': versao, 'anterior': atual, 'ativada_em': agora})
-        for t, e in self.esquema.items():
-            nomes = ', '.join(f'`{c["nome"]}`' for c in e['colunas'])
-            base = f'{PROJETO}.{CONJUNTO}'
-            self.m.definir_visao(t, f'SELECT {nomes} FROM `{base}.dados_{t}` WHERE versao = (SELECT versao FROM `{base}.versao_ativa`)')
         if self.ativa()[0] != versao:
             raise Divergencia('a versão ativa não é a esperada')
-        return atual
 
     def limpar(self, versoes):
         for t in self.esquema:
@@ -313,16 +318,18 @@ def publicar(pasta, s3, gcs, armazem):
         enviar(pasta, m, b)
         print(f'{b.nome_curto}: arquivos iguais aos do GitHub')
     armazem.carregar(m['commit'], m)
-    anterior = armazem.ativar(m['commit'], m)
+    anterior, _ = armazem.ativa()
     try:
+        armazem.ativar(m['commit'], m)
         for nome, esperado in gabarito.items():
             obtido = armazem.lim.consultar((v.RAIZ / 'consultas' / f'{nome}.sql').read_text(encoding='utf-8'))
             if sorted(obtido, key=repr) != sorted(esperado, key=repr):
                 raise Divergencia(f'consulta {nome}: resultado diferente do local')
     except Exception:
-        if anterior and anterior != m['commit']:
+        # A troca pode ter valido mesmo que a resposta não tenha chegado; por isso, pergunta ao BigQuery
+        if anterior and anterior != m['commit'] and armazem.ativa()[0] == m['commit']:
             voltar(anterior, gcs, armazem)
-            print(f'As consultas falharam; a versão {anterior} voltou a valer', file=sys.stderr)
+            print(f'Falha depois da troca; a versão {anterior} voltou a valer', file=sys.stderr)
         raise
     print(f'BigQuery: {len(armazem.esquema)} tabelas iguais ao PostgreSQL e {len(gabarito)} consultas conferidas')
     print('Versões antigas removidas:', len(limpar((s3, gcs), armazem)))
@@ -353,6 +360,11 @@ def provas(s3, gcp_sessao, gcs):
             print(f'OK: a AWS recusou o acesso: {nome}')
         else:
             raise Divergencia(f'a identidade da AWS alcança: {nome}')
+    from google.api_core.exceptions import Forbidden
+    try:
+        gcs.apagar('controle/prova-objeto-que-nao-existe')  # com permissão, a resposta seria "não encontrado"
+    except Forbidden:
+        print('OK: o Google recusou apagar no registro de consumo')
     permitidas = {'bigquery.jobs.create', 'bigquery.jobs.list'}
     pedidas = sorted(permitidas | {'bigquery.datasets.create', 'bigquery.datasets.get', 'bigquery.tables.getData', 'storage.buckets.create', 'storage.objects.list',
                                    'iam.serviceAccounts.create', 'iam.roles.update', 'resourcemanager.projects.setIamPolicy', 'serviceusage.services.enable'})

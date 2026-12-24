@@ -56,6 +56,44 @@ class Plano(unittest.TestCase):
     def test_plano_incompleto_ou_estranho(self):
         self.assertTrue(conferir({}, 'gcp')); self.assertTrue(conferir(BASE['gcp'] | {'errored': True}, 'gcp')); self.assertTrue(conferir(BASE['gcp'] | {'format_version': '2.0'}, 'gcp'))
 
+    def politica(self, endereco, campo, mudar):
+        def f(r):
+            p = json.loads(r['change']['after'][campo]); mudar(p['Statement']); r['change']['after'][campo] = json.dumps(p)
+        self.reprova('aws', endereco, f, campo)
+
+    def test_conteudo_da_confianca_na_aws(self):
+        for mudar in (lambda s: s[0]['Principal'].update(Federated='*'), lambda s: s[0].update(Action='sts:*'), lambda s: s[0].pop('Condition'),
+                      lambda s: s[0]['Condition'].update(StringLike={'x': '*'}), lambda s: s.append({'Effect': 'Allow', 'Principal': '*', 'Action': 'sts:AssumeRole'}),
+                      *(lambda s, k=k: s[0]['Condition']['StringEquals'].pop(f'token.actions.githubusercontent.com:{k}') for k in ('aud', 'sub', 'repository_id', 'job_workflow_ref'))):
+            self.politica('aws_iam_role.dados', 'assume_role_policy', mudar)
+
+    def test_acoes_e_recursos_na_aws(self):
+        for mudar in (lambda s: s[1]['Action'].append('s3:DeleteObjectVersion'), lambda s: s[1].update(Resource='arn:aws:s3:::alexandria-landing-2025/*'), lambda s: s[1].update(Resource='*'),
+                      lambda s: s[0].pop('Condition'), lambda s: s[1].update(NotAction='iam:*'), lambda s: s.append({'Effect': 'Allow', 'Action': 'iam:PassRole', 'Resource': '*'})):
+            self.politica('aws_iam_role_policy.dados', 'policy', mudar)
+        self.politica('aws_s3_bucket_policy.dados', 'policy', lambda s: s.append({'Effect': 'Allow', 'Principal': '*', 'Action': 's3:GetObject', 'Resource': '*'}))
+        self.reprova('aws', 'aws_s3_bucket_public_access_block.dados', lambda r: r['change']['after'].update(block_public_policy=False), 'block_public_policy')
+
+    def test_porta_lateral_no_papel_da_aws(self):
+        p = copy.deepcopy(BASE['aws'])
+        next(r for r in p['configuration']['root_module']['resources'] if r['address'] == 'aws_iam_role.dados')['expressions']['managed_policy_arns'] = {}
+        self.assertRegex('\n'.join(conferir(p, 'aws')), 'managed_policy_arns')
+
+    def test_conteudo_da_confianca_no_google(self):
+        e = 'google_iam_workload_identity_pool_provider.github'
+        for campo, valor in (('attribute_condition', 'true'), ('attribute_condition', None), ('attribute_mapping', {'google.subject': 'assertion.actor'}), ('aws', [{'account_id': '1'}]),
+                             ('oidc', [{'issuer_uri': 'https://outro', 'allowed_audiences': None, 'discovery_uri': None, 'jwks_json': None}])):
+            self.reprova('gcp', e, lambda r: r['change']['after'].update({campo: valor}), campo)
+        e = 'google_service_account_iam_member.github'
+        for membro in ('allUsers', 'principalSet://iam.googleapis.com/projects/1/locations/global/workloadIdentityPools/alexandria-github/*'):
+            self.reprova('gcp', e, lambda r: r['change']['after'].update(member=membro), 'member')
+        self.reprova('gcp', e, lambda r: r['change']['after'].update(service_account_id='projects/hubstry-app/serviceAccounts/outra'), 'service_account_id')
+        self.reprova('gcp', e, lambda r: r['change']['after_unknown'].update(member=True), 'só seria conhecido')
+
+    def test_registro_de_consumo_nao_pode_ser_apagado_pelo_fluxo(self):
+        self.reprova('gcp', 'google_storage_bucket_iam_member.limpar', lambda r: r['change']['after'].update(condition=[]), 'condition')
+        self.reprova('gcp', 'google_storage_bucket_iam_member.criar', lambda r: r['change']['after'].update(role='roles/storage.objectUser'), 'role')
+
     def test_somente_o_fluxo_de_dados_entra(self):
         c = rec(BASE['gcp'], 'google_iam_workload_identity_pool_provider.github')['change']['after']['attribute_condition']
         self.assertEqual(c.split(' && ')[2], f"assertion.job_workflow_ref == '{FLUXO}'"); self.assertNotIn('||', c)

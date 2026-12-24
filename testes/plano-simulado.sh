@@ -23,7 +23,7 @@ for d in gcp aws; do
   (cd "$T/$d"
    tofu init -input=false -lockfile=readonly > /dev/null
    tofu validate
-   TF_VAR_conta_de_faturamento=000000-000000-000000 TF_VAR_email_do_alerta=teste@example.com tofu plan -input=false -refresh=false -lock=false -out=p.tfplan > saida.txt 2>&1 || { cat saida.txt; exit 1; }
+   TF_VAR_numero_do_projeto=123456 TF_VAR_conta_de_faturamento=000000-000000-000000 TF_VAR_email_do_alerta=teste@example.com tofu plan -input=false -refresh=false -lock=false -out=p.tfplan > saida.txt 2>&1 || { cat saida.txt; exit 1; }
    tofu show -json p.tfplan > "$SAIDA/$d.json")
   python3 infra/tofu/conferir_plano.py $d < "$SAIDA/$d.json"
 done

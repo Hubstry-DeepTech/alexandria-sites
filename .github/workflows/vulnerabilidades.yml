@@ -40,6 +40,8 @@ jobs:
           print('todas:', dict(collections.Counter(x['vulnerability']['severity'] for x in m)))
           graves = {(x['vulnerability']['severity'], x['vulnerability']['id'], x['artifact']['name'], x['artifact']['version'], ','.join(x['vulnerability']['fix']['versions'])) for x in m if x['vulnerability']['severity'] in ('Critical', 'High') and x['vulnerability']['fix']['state'] == 'fixed'}
           for g in sorted(graves): print(*g)
+          for x in m:
+            if x['vulnerability']['severity'] == 'Critical' and x['vulnerability']['fix']['state'] != 'fixed': print('SEM CORREÇÃO', x['vulnerability']['id'], x['artifact']['name'], x['artifact']['version'], x['vulnerability']['fix']['state'], x['vulnerability'].get('dataSource'))
           sys.exit(any(g[0] == 'Critical' for g in graves))
           P
           done

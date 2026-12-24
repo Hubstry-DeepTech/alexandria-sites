@@ -17,13 +17,16 @@ provider "aws" {
   region              = "us-east-1"
   allowed_account_ids = [local.conta]
   default_tags {
-    tags = { projeto = "alexandria" }
+    tags = { "hubstry:alexandria" = "dados" }
   }
 }
 
 locals {
   conta  = "000185047928"
   github = "token.actions.githubusercontent.com"
+  bucket = "hubstry-alexandria-dados"
+  # Escrito por extenso para que as políticas apareçam inteiras no plano e a trava possa lê-las
+  arn = "arn:aws:s3:::${local.bucket}"
 }
 
 variable "email_do_alerta" {
@@ -33,7 +36,7 @@ variable "email_do_alerta" {
 }
 
 resource "aws_s3_bucket" "dados" {
-  bucket        = "hubstry-alexandria-dados"
+  bucket        = local.bucket
   force_destroy = false
   lifecycle {
     prevent_destroy = true
@@ -93,7 +96,7 @@ data "aws_iam_policy_document" "bucket" {
     sid       = "SomenteConexaoCifrada"
     effect    = "Deny"
     actions   = ["s3:*"]
-    resources = [aws_s3_bucket.dados.arn, "${aws_s3_bucket.dados.arn}/*"]
+    resources = [local.arn, "${local.arn}/*"]
     principals {
       type        = "*"
       identifiers = ["*"]
@@ -156,7 +159,7 @@ data "aws_iam_policy_document" "dados" {
   statement {
     sid       = "ListarVersoes"
     actions   = ["s3:ListBucket"]
-    resources = [aws_s3_bucket.dados.arn]
+    resources = [local.arn]
     condition {
       test     = "StringLike"
       variable = "s3:prefix"
@@ -166,7 +169,7 @@ data "aws_iam_policy_document" "dados" {
   statement {
     sid       = "LerGravarELimparVersoes"
     actions   = ["s3:GetObject", "s3:PutObject", "s3:DeleteObject"]
-    resources = ["${aws_s3_bucket.dados.arn}/versoes/*"]
+    resources = ["${local.arn}/versoes/*"]
   }
 }
 
@@ -176,7 +179,7 @@ resource "aws_iam_role_policy" "dados" {
   policy = data.aws_iam_policy_document.dados.json
 }
 
-# Só avisa; não interrompe gastos. O filtro depende de a etiqueta "projeto" estar ativa no faturamento.
+# Só avisa; não interrompe gastos. O filtro depende de a etiqueta "hubstry:alexandria" estar ativa no faturamento.
 resource "aws_budgets_budget" "alexandria" {
   name         = "alexandria-alerta-mensal-bruto"
   budget_type  = "COST"
@@ -185,7 +188,7 @@ resource "aws_budgets_budget" "alexandria" {
   time_unit    = "MONTHLY"
   cost_filter {
     name   = "TagKeyValue"
-    values = ["user:projeto$alexandria"]
+    values = ["user:hubstry:alexandria$dados"]
   }
   cost_types {
     include_credit = false

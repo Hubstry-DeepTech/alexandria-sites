@@ -34,6 +34,15 @@ variable "conta_de_faturamento" {
   sensitive   = true
 }
 
+variable "numero_do_projeto" {
+  description = "Número do hubstry-app. Com ele, a trava lê no plano quem poderá entrar."
+  type        = string
+  validation {
+    condition     = can(regex("^[0-9]+$", var.numero_do_projeto))
+    error_message = "O número do projeto só tem algarismos."
+  }
+}
+
 resource "google_storage_bucket" "dados" {
   project                     = local.projeto
   name                        = "hubstry-app-alexandria-dados"
@@ -97,15 +106,32 @@ resource "google_iam_workload_identity_pool_provider" "github" {
 }
 
 resource "google_service_account_iam_member" "github" {
-  service_account_id = google_service_account.dados.name
+  service_account_id = "projects/${local.projeto}/serviceAccounts/${google_service_account.dados.email}"
   role               = "roles/iam.workloadIdentityUser"
-  member             = "principal://iam.googleapis.com/${google_iam_workload_identity_pool.github.name}/subject/${local.assunto}"
+  member             = "principal://iam.googleapis.com/projects/${var.numero_do_projeto}/locations/global/workloadIdentityPools/${google_iam_workload_identity_pool.github.workload_identity_pool_id}/subject/${local.assunto}"
 }
 
-resource "google_storage_bucket_iam_member" "dados" {
+# Ler, listar e criar valem para o bucket todo. Trocar e apagar, só em versoes/: o registro de consumo, em controle/, só cresce.
+resource "google_storage_bucket_iam_member" "ler" {
+  bucket = google_storage_bucket.dados.name
+  role   = "roles/storage.objectViewer"
+  member = google_service_account.dados.member
+}
+
+resource "google_storage_bucket_iam_member" "criar" {
+  bucket = google_storage_bucket.dados.name
+  role   = "roles/storage.objectCreator"
+  member = google_service_account.dados.member
+}
+
+resource "google_storage_bucket_iam_member" "limpar" {
   bucket = google_storage_bucket.dados.name
   role   = "roles/storage.objectUser"
   member = google_service_account.dados.member
+  condition {
+    title      = "somente versoes"
+    expression = "resource.name.startsWith(\"projects/_/buckets/hubstry-app-alexandria-dados/objects/versoes/\")"
+  }
 }
 
 resource "google_bigquery_dataset_iam_member" "dados" {

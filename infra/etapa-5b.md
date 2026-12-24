@@ -33,16 +33,22 @@ Tudo roda no Cloud Shell do Google, com o repositório clonado na `main`. O fund
 | **Aprovação** | o fundador aprova os dois planos, pelo SHA-256 | | |
 | 4. Criação | `bash infra/etapa-5b.sh aplicar <sha-gcp> <sha-aws>` | Cria os recursos | o plano for exatamente o aprovado |
 | 5. Conferência | `bash infra/etapa-5b.sh conferir` | Não | só houver acréscimos da Alexandria |
-| 6. Identidade | variáveis no GitHub, depois `provar-dados.yml` e `dados.yml` com a ação `provas` | Só as variáveis | as recusas e os acessos saírem como esperado |
+| 6. Identidade | variáveis das provas no GitHub, depois `provar-dados.yml` e `dados.yml` com a ação `provas` | Só as variáveis | as recusas e os acessos saírem como esperado |
 
-A fase 2 também depende de autorização. A fase 6 usa duas variáveis do repositório, que não são segredo: `ALEXANDRIA_PROVEDOR_GCP`, com o valor mostrado na fase 5, e `ALEXANDRIA_NUVEM=sim`. Com a segunda, o fluxo de dados passa a funcionar a cada mudança em `dados/`.
+A fase 2 também depende de autorização.
+
+As provas e o envio de dados têm chaves separadas, em variáveis do repositório que não são segredo:
+
+- **Fase 6, provas:** `ALEXANDRIA_PROVEDOR_GCP`, com o valor mostrado na fase 5, e `ALEXANDRIA_PROVAS=sim`. Nenhum dado é enviado.
+- **Etapa 5C, primeira carga:** `ALEXANDRIA_NUVEM=sim`, só depois de nova autorização. A partir daí, cada mudança em `dados/` é publicada sozinha.
 
 ## A confirmar com as contas reais
 
 - **APIs do Google.** A fase 1 lista as que estão ativas. São necessárias `bigquery`, `storage`, `iam`, `iamcredentials`, `sts`, `cloudresourcemanager` e `billingbudgets`. Se faltar alguma, a ativação entra no pedido de aprovação, e o inventário inicial é refeito depois dela: basta renomear a pasta `~/.alexandria-5b/antes`.
-- **Filtro do alerta na AWS.** A etiqueta `projeto` precisa estar ativa no faturamento. Ela pode levar até 24 horas para aparecer e outras 24 para valer. Até lá, o alerta mostra zero, e isso não significa gasto zero. Ativá-la muda uma configuração da conta e vale para todos os recursos com a mesma chave.
+- **Filtro do alerta na AWS.** A etiqueta `hubstry:alexandria`, com valor `dados`, precisa estar ativa no faturamento. Ela pode levar até 24 horas para aparecer e outras 24 para valer. Até lá, o alerta mostra zero, e isso não significa gasto zero. Ativá-la muda uma configuração da conta e pede autorização própria. A chave é exclusiva da Alexandria. A chave genérica `projeto` não deve ser ativada.
 - **Filtro do alerta no Google.** Depois da primeira carga, conferir no relatório de faturamento se o custo aparece com `projeto=alexandria`. Se as consultas não aparecerem com a etiqueta, o alerta cobre só o armazenamento.
 - **Moeda.** O alerta de R$ 30 só é aceito se a conta de faturamento for em reais.
+- **Registro de consumo.** A ação `provas` confirma que o fluxo não consegue apagá-lo. Se faltar algum arquivo dele, as consultas param até um administrador restaurá-lo pelas versões do bucket, em até 30 dias.
 - **BigQuery.** Os testes imitam o serviço. A carga real, na 5C, será a primeira prova do comportamento dele.
 
 ## Se algo falhar
@@ -55,7 +61,7 @@ A fase 2 também depende de autorização. A fase 6 usa duas variáveis do repos
 
 Não há comando pronto, de propósito. Buckets de dados e conjunto de dados têm `prevent_destroy`, e bucket com conteúdo não é apagado.
 
-1. Desligar o fluxo: apagar a variável `ALEXANDRIA_NUVEM`.
+1. Desligar o fluxo: apagar as variáveis `ALEXANDRIA_NUVEM` e `ALEXANDRIA_PROVAS`.
 2. Abrir um pull request que retira `prevent_destroy`, com o motivo.
 3. Gerar `tofu plan -destroy` em cada nuvem e passar por `conferir_plano.py` com `--destruir`, que só aceita os recursos da lista.
 4. Com a aprovação do fundador, esvaziar os dois buckets de dados e as tabelas, e aplicar.

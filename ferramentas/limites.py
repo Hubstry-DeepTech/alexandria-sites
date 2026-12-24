@@ -1,8 +1,9 @@
 """Limites de consulta da Alexandria no BigQuery: 20 GiB por consulta, 50 GiB por dia e 500 GiB por mês (dias em UTC).
 
 São controles deste programa, não cotas do Google: quem consultar por fora dele não é impedido, só contabilizado
-quando usar a mesma conta de serviço. O registro fica no Cloud Storage e é refeito, a cada consulta, com os jobs
-que o BigQuery diz ter executado. Na dúvida, a consulta é recusada.
+quando usar a mesma conta de serviço. O registro fica no Cloud Storage como uma sequência numerada que só cresce: cada
+mudança cria um arquivo novo, e a conta de serviço não tem permissão para apagar ou trocar os anteriores. A cada consulta
+ele é conferido com os jobs que o BigQuery diz ter executado. Se faltar algum pedaço, nada é consultado.
 """
 import datetime, json, uuid
 
@@ -17,6 +18,10 @@ class LimiteExcedido(RuntimeError):
     pass
 
 
+class RegistroPerdido(RuntimeError):
+    """Falta parte do registro de consumo. Um administrador precisa restaurar o arquivo apagado antes de continuar."""
+
+
 class Conflito(RuntimeError):
     """Outra execução gravou o registro primeiro."""
 
@@ -25,29 +30,46 @@ class Limitador:
     def __init__(self, balde, motor, agora=lambda: datetime.datetime.now(datetime.timezone.utc), tentativas=8):
         self.balde, self.motor, self.agora, self.tentativas = balde, motor, agora, tentativas
 
+    def _ultimo(self, mes):
+        """Último registro do mês e o número dele. A sequência precisa estar completa desde o 1."""
+        nomes = sorted(self.balde.listar(f'controle/{mes}/'))
+        if nomes != [f'controle/{mes}/{n:08d}.json' for n in range(1, len(nomes) + 1)]:
+            raise RegistroPerdido(f'controle/{mes}/: a sequência tem falhas')
+        if not nomes:
+            return {'mes': mes, 'jobs': {}}, 0
+        bruto, _ = self.balde.ler(nomes[-1])
+        if bruto is None:
+            raise RegistroPerdido(f'{nomes[-1]} sumiu durante a leitura')
+        r = json.loads(bruto)
+        if r['mes'] != mes:
+            raise ValueError(f'{nomes[-1]}: mês trocado')
+        return r, len(nomes)
+
     def _atualizar(self, mudar):
-        """Lê, muda e grava só se ninguém gravou no meio. Registro ilegível interrompe tudo."""
+        """Lê, muda e grava com o número seguinte. Se outra execução já o usou, recomeça."""
         for _ in range(self.tentativas):
             agora = self.agora()
-            nome = f'controle/consumo-{agora:%Y-%m}.json'
-            bruto, geracao = self.balde.ler(nome)
-            r = json.loads(bruto) if bruto is not None else {'mes': f'{agora:%Y-%m}', 'jobs': {}}
-            if r['mes'] != f'{agora:%Y-%m}':
-                raise ValueError(f'{nome}: mês trocado')
-            self._reconciliar(r, agora)
+            mes = f'{agora:%Y-%m}'
+            r, numero = self._ultimo(mes)
+            self._reconciliar(r, agora, numero)
             mudar(r, agora)
             try:
-                self.balde.substituir(nome, json.dumps(r, indent=1, sort_keys=True).encode(), geracao)
+                self.balde.criar(f'controle/{mes}/{numero + 1:08d}.json', json.dumps(r, sort_keys=True).encode())
                 return r
             except Conflito:
                 continue
         raise LimiteExcedido('muitas execuções ao mesmo tempo disputam o registro de consumo; nada foi consultado')
 
-    def _reconciliar(self, r, agora):
+    def _reconciliar(self, r, agora, numero):
         """O que o BigQuery cobrou prevalece sobre o que foi reservado."""
         inicio = agora.replace(day=1, hour=0, minute=0, second=0, microsecond=0)
-        vistos = set()
-        for j in self.motor.jobs_desde(inicio):
+        jobs, vistos = list(self.motor.jobs_desde(inicio)), set()
+        if jobs and not numero:
+            # Todo job nasce de uma reserva. Só é normal não haver registro se ela foi feita na virada do mês.
+            anterior, _ = self._ultimo(f'{inicio - datetime.timedelta(days=1):%Y-%m}')
+            if any(j['id'] not in anterior['jobs'] for j in jobs):
+                raise RegistroPerdido(f'controle/{agora:%Y-%m}/: o BigQuery mostra consultas, mas o registro do mês não existe')
+        for j in jobs:
             vistos.add(j['id'])
             e = r['jobs'].setdefault(j['id'], {'dia': j['criado'].strftime('%Y-%m-%d'), 'reservado': 0, 'hora': j['criado'].isoformat(), 'faturado': None, 'origem': 'encontrado no BigQuery'})
             if j['terminado']:
@@ -74,6 +96,11 @@ class Limitador:
             r['jobs'][job] = {'dia': f'{agora:%Y-%m-%d}', 'hora': agora.isoformat(), 'reservado': teto, 'faturado': None, 'origem': 'alexandria'}
         self._atualizar(mudar)
 
+    def _confirmar(self, job):
+        """Última conferência antes de enviar: a reserva ainda precisa estar no registro."""
+        if not any(job in self._ultimo(f'{m:%Y-%m}')[0]['jobs'] for m in {self.agora(), self.agora() - datetime.timedelta(minutes=5)}):
+            raise RegistroPerdido('a reserva sumiu do registro antes do envio; nada foi consultado')
+
     def consultar(self, sql, parametros=None):
         """Simula, confere o saldo, reserva e só então executa. Devolve as linhas."""
         previsto, tabelas = self.motor.simular(sql, parametros)
@@ -82,6 +109,7 @@ class Limitador:
             raise LimiteExcedido(f'limite por consulta: seriam até {teto / GIB:.2f} GiB')
         job = f'alexandria-{uuid.uuid4().hex}'
         self._reservar(job, teto)
+        self._confirmar(job)
         try:
             return self.motor.executar(sql, parametros, job, teto)
         finally:

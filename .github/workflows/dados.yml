@@ -1,5 +1,7 @@
 name: Levar os dados às duas nuvens
-# Parado até a etapa 5C: sem a variável ALEXANDRIA_NUVEM=sim no repositório, nada além do pacote é feito.
+# Duas chaves separadas, em variáveis do repositório. Sem elas, nada roda:
+#   ALEXANDRIA_PROVAS=sim   libera só a ação "provas", que não envia dados (etapa 5B)
+#   ALEXANDRIA_NUVEM=sim    libera a publicação dos dados, inclusive a automática (etapa 5C)
 on:
   push:
     branches: [main]
@@ -17,8 +19,30 @@ on:
 permissions:
   contents: read
 jobs:
+  provas:
+    if: github.ref == 'refs/heads/main' && vars.ALEXANDRIA_PROVAS == 'sim' && github.event_name == 'workflow_dispatch' && inputs.acao == 'provas'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - name: Instalar as bibliotecas antes de receber qualquer credencial
+        run: |
+          python3 -m venv /tmp/venv
+          /tmp/venv/bin/pip install -q --require-hashes --only-binary :all: -r ferramentas/requisitos-nuvem.txt
+      - uses: aws-actions/configure-aws-credentials@789683517d297d8e6dae7a179e3ab5483a61a739 # v6
+        with:
+          role-to-assume: arn:aws:iam::000185047928:role/github-alexandria-dados
+          aws-region: us-east-1
+      - uses: google-github-actions/auth@9f7340860df7cdfaba9f643d21e26ff0024a5e77 # v3.1.0
+        with:
+          workload_identity_provider: ${{ vars.ALEXANDRIA_PROVEDOR_GCP }}
+          service_account: alexandria-dados@hubstry-app.iam.gserviceaccount.com
+      - run: /tmp/venv/bin/python ferramentas/nuvem.py provas
   pacote:
-    if: github.ref == 'refs/heads/main' && vars.ALEXANDRIA_NUVEM == 'sim'
+    if: github.ref == 'refs/heads/main' && vars.ALEXANDRIA_NUVEM == 'sim' && inputs.acao != 'provas'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -70,7 +94,6 @@ jobs:
               ATUAL="$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq .sha)"
               [ "$ATUAL" = "$GITHUB_SHA" ] || { echo "::notice::a main já avançou; o fluxo do commit mais novo cuida dos dados"; exit 0; }
               /tmp/venv/bin/python ferramentas/nuvem.py publicar /tmp/pacote ;;
-            provas) /tmp/venv/bin/python ferramentas/nuvem.py provas ;;
             ativar) [[ "$VERSAO" =~ ^[0-9a-f]{40}$ ]] || { echo "Informe o commit completo"; exit 1; }
               /tmp/venv/bin/python ferramentas/nuvem.py ativar "$VERSAO" ;;
           esac

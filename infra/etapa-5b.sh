@@ -18,6 +18,7 @@ preparar() {
   CONTA_DE_FATURAMENTO="$(gcloud billing projects describe hubstry-app --format='value(billingAccountName)')"; export CONTA_DE_FATURAMENTO="${CONTA_DE_FATURAMENTO#billingAccounts/}"
   [ -n "$CONTA_DE_FATURAMENTO" ] || { echo "Não achei a conta de faturamento do hubstry-app"; exit 1; }
   export TF_VAR_conta_de_faturamento="$CONTA_DE_FATURAMENTO" TF_VAR_email_do_alerta="${EMAIL_DO_ALERTA:-$(gcloud config get-value account 2>/dev/null)}"
+  TF_VAR_numero_do_projeto="$(gcloud projects describe hubstry-app --format='value(projectNumber)')"; export TF_VAR_numero_do_projeto
   GOOGLE_OAUTH_ACCESS_TOKEN="$(gcloud auth print-access-token)"; export GOOGLE_OAUTH_ACCESS_TOKEN
 }
 tofu_pronto() { command -v tofu >/dev/null || bash testes/instalar.sh tofu; }

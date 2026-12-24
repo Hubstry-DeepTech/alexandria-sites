@@ -10,7 +10,7 @@ sys.path[:0] = [str(pathlib.Path(__file__).parent.parent / p) for p in ('ferrame
 import boto3, duckdb
 from moto import mock_aws
 import limites, nuvem, pacote, validar as v
-from limites import GIB, MIB, Conflito, LimiteExcedido, Limitador
+from limites import GIB, MIB, Conflito, LimiteExcedido, Limitador, RegistroPerdido
 
 PACOTE = pathlib.Path(sys.argv.pop(1)) if len(sys.argv) > 1 and not sys.argv[1].startswith('-') else None
 AGORA = datetime.datetime(2027, 1, 15, 12, tzinfo=datetime.timezone.utc)
@@ -27,15 +27,12 @@ class BaldeMemoria:
         with self.trava:
             return self.o.get(nome, (None, 0))[:2]
 
-    def substituir(self, nome, dados, geracao):
+    def criar(self, nome, dados):
         with self.trava:
-            if self.o.get(nome, (None, 0))[1] != geracao:
+            if nome in self.o:
                 raise Conflito(nome)
             self.g += 1; self.hora += datetime.timedelta(seconds=1)
             self.o[nome] = (dados, self.g, self.hora)
-
-    def criar(self, nome, dados):
-        self.substituir(nome, dados, 0)
 
     def listar(self, prefixo):
         return {n: x[2] for n, x in self.o.items() if n.startswith(prefixo)}
@@ -58,7 +55,7 @@ class MotorFalso:
     """Imita o que nuvem.py usa do BigQuery. `falhar` recebe a operação e o alvo e pode levantar erro."""
 
     def __init__(self, balde, previsto=5 * MIB):
-        self.d, self.balde, self.previsto, self.jobs, self.esq, self.vis = duckdb.connect(), balde, previsto, {}, {}, {}
+        self.d, self.balde, self.previsto, self.jobs, self.esq, self.vis, self.esq_visao = duckdb.connect(), balde, previsto, {}, {}, {}, {}
         self.falhar = lambda op, alvo: None
         self.trava = threading.Lock()
 
@@ -81,6 +78,8 @@ class MotorFalso:
         return job in self.jobs
 
     def colunas(self, t):
+        if t in self.vis:
+            return self.esq_visao.get(t) or [(n, x, False) for n, x, _ in self.esq[f'dados_{t}'][1:]]
         return self.esq.get(t)
 
     def criar_tabela(self, t, colunas, agrupar=None):
@@ -90,6 +89,7 @@ class MotorFalso:
             self.d.execute(f'CREATE TABLE {t} ({", ".join(chr(34) + n + chr(34) + " " + tipos[x] + (" NOT NULL" if o else "") for n, x, o in colunas)})')
 
     def definir_visao(self, nome, sql):
+        self.falhar('visao', nome)
         self.vis[nome] = sql
         self.d.execute(f'CREATE OR REPLACE VIEW {nome} AS ' + sql.replace('`hubstry-app.alexandria.', '`').replace('`', '"'))
 
@@ -103,6 +103,7 @@ class MotorFalso:
     def gravar_linha(self, tabela, colunas, linha):
         self.falhar('ativar', linha['versao'])
         self.d.execute(f'BEGIN; DELETE FROM {tabela}'); self.d.execute(f'INSERT INTO {tabela} VALUES (?, ?, ?)', [linha[c[0]] for c in colunas]); self.d.execute('COMMIT')
+        self.falhar('ativada', linha['versao'])
 
     def ler(self, tabela):
         return self.d.execute(f'SELECT * FROM {tabela}').fetchall()
@@ -118,11 +119,14 @@ class Limites(unittest.TestCase):
         self.l = Limitador(self.b, self.m, lambda: self.agora)
 
     def usado(self, bytes_, dia=15, **k):
+        """Job da mesma conta feito fora deste programa, com o registro do mês já iniciado."""
+        if not self.b.listar('controle/2027-01/'):
+            self.b.criar('controle/2027-01/00000001.json', b'{"mes": "2027-01", "jobs": {}}')
         i = uuid.uuid4().hex
         self.m.jobs[i] = {'id': i, 'criado': AGORA.replace(day=dia), 'terminado': True, 'faturado': bytes_, 'teto': None} | k
 
     def registro(self):
-        return json.loads(self.b.ler('controle/consumo-2027-01.json')[0])
+        return json.loads(self.b.ler(max(self.b.listar('controle/2027-01/')))[0])
 
     def test_consulta_normal_fica_registrada_pelo_valor_cobrado(self):
         self.assertEqual(self.l.consultar('SELECT 1'), [(1,)])
@@ -151,14 +155,46 @@ class Limites(unittest.TestCase):
         self.usado(45 * GIB); self.usado(5 * GIB)
         with self.assertRaisesRegex(LimiteExcedido, 'diário'): self.l.consultar('SELECT 1')
 
-    def test_apagar_o_registro_nao_zera_o_saldo(self):
-        self.usado(50 * GIB)
-        with self.assertRaises(LimiteExcedido): self.l.consultar('SELECT 1')
-        self.assertIsNone(self.b.ler('controle/consumo-2027-01.json')[0])
-        with self.assertRaises(LimiteExcedido): self.l.consultar('SELECT 1')
+    def test_registro_apagado_ou_com_falha_recusa(self):
+        for _ in range(3): self.l.consultar('SELECT 1')
+        nomes = sorted(self.b.listar('controle/2027-01/')); self.assertEqual(len(nomes), 6); feitos = len(self.m.jobs)
+        guardado = self.b.ler(nomes[2])[0]; self.b.apagar(nomes[2])
+        with self.assertRaisesRegex(RegistroPerdido, 'falhas'): self.l.consultar('SELECT 1')
+        self.b.criar(nomes[2], guardado); self.l.consultar('SELECT 1')  # restaurado por um administrador
+        for n in self.b.listar('controle/2027-01/'): self.b.apagar(n)
+        with self.assertRaisesRegex(RegistroPerdido, 'não existe'): self.l.consultar('SELECT 1')
+        self.assertEqual(len(self.m.jobs), feitos + 1)
+
+    def test_registro_nunca_e_trocado(self):
+        self.l.consultar('SELECT 1')
+        with self.assertRaises(Conflito): self.b.criar('controle/2027-01/00000001.json', b'{}')
+
+    def test_registro_perdido_entre_reservas_ainda_nao_enviadas(self):
+        """Várias execuções reservam, o registro é apagado antes de qualquer envio, e nenhuma pode prosseguir."""
+        self.m.previsto = 10 * GIB - MIB
+        reservaram, apagado, erros, perdidas = threading.Barrier(6), threading.Event(), [], []
+        def uma():
+            l = Limitador(self.b, self.m, lambda: AGORA, tentativas=200); original = l._confirmar
+            def esperar(job): reservaram.wait(); apagado.wait(); original(job)
+            l._confirmar = esperar
+            try: l.consultar('SELECT 1')
+            except RegistroPerdido: perdidas.append(1)
+            except Exception as e: erros.append(e)
+        ts = [threading.Thread(target=uma) for _ in range(5)]
+        [t.start() for t in ts]; reservaram.wait()
+        for n in self.b.listar('controle/2027-01/'): self.b.apagar(n)
+        self.l._reservar('nova', 20 * GIB)  # outra execução começa do zero, sem saber das cinco
+        apagado.set(); [t.join() for t in ts]
+        self.assertEqual((erros, len(perdidas), self.m.jobs), ([], 5, {}))
+
+    def test_virada_do_mes_nao_parece_perda(self):
+        self.agora = datetime.datetime(2027, 1, 31, 23, 59, 59, tzinfo=datetime.timezone.utc)
+        self.l._reservar('virada', 10 * MIB); self.agora += datetime.timedelta(seconds=2); self.l._confirmar('virada')
+        self.m.jobs['virada'] = {'id': 'virada', 'criado': self.agora, 'terminado': True, 'faturado': 10 * MIB, 'teto': None}
+        self.l.consultar('SELECT 1')
 
     def test_registro_estragado_recusa(self):
-        self.b.criar('controle/consumo-2027-01.json', b'{')
+        self.b.criar('controle/2027-01/00000001.json', b'{')
         with self.assertRaises(ValueError): self.l.consultar('SELECT 1')
         self.assertEqual(self.m.jobs, {})
 
@@ -195,7 +231,7 @@ class Limites(unittest.TestCase):
         self.assertEqual(sum(j['faturado'] for j in self.m.jobs.values()), 50 * GIB)
 
     def test_disputa_sem_fim_recusa(self):
-        with mock.patch.object(self.b, 'substituir', side_effect=Conflito('x')), self.assertRaisesRegex(LimiteExcedido, 'disputam'):
+        with mock.patch.object(self.b, 'criar', side_effect=Conflito('x')), self.assertRaisesRegex(LimiteExcedido, 'disputam'):
             self.l.consultar('SELECT 1')
         self.assertEqual(self.m.jobs, {})
 
@@ -284,6 +320,34 @@ class Publicacao(unittest.TestCase):
         self.m.falhar = falhar
         with self.assertRaises(ConnectionError): self.publicar(b)
         self.assertEqual((self.linhas(), self.a.ativa()), (n, (C1, None)))
+
+    def test_queda_logo_depois_da_troca_devolve_a_anterior_e_permite_repetir(self):
+        self.publicar(self.pacote(C1)); n = self.linhas(); b = self.pacote(C2, True)
+        def falhar(op, alvo):
+            if (op, alvo) == ('ativada', C2): raise ConnectionError('a troca valeu, mas a resposta não chegou')
+        self.m.falhar = falhar
+        with self.assertRaises(ConnectionError): self.publicar(b)
+        self.assertEqual((self.linhas(), self.a.ativa()), (n, (C1, C2)))
+        self.m.falhar = lambda *a: None; self.publicar(b)
+        self.assertEqual((self.linhas(), self.a.ativa()), (n - 1, (C2, C1)))
+
+    def test_visao_com_problema_impede_a_troca(self):
+        self.publicar(self.pacote(C1)); n = self.linhas(); b = self.pacote(C2, True)
+        def falhar(op, alvo):
+            if (op, alvo) == ('visao', 'relacao'): raise ConnectionError
+        self.m.falhar = falhar
+        with self.assertRaises(ConnectionError): self.publicar(b)
+        self.assertEqual((self.linhas(), self.a.ativa()), (n, (C1, None)))
+        self.m.falhar = lambda *a: None; self.m.esq_visao['item'] = [('nome', 'STRING', False)]
+        with self.assertRaisesRegex(nuvem.Divergencia, 'visão item'): self.publicar(b)
+        self.assertEqual((self.linhas(), self.a.ativa()), (n, (C1, None)))
+
+    def test_primeira_publicacao_prepara_as_visoes_antes_de_ativar(self):
+        def falhar(op, alvo):
+            if op == 'ativar': self.assertEqual(set(self.m.vis), set(self.a.esquema)); raise ConnectionError
+        self.m.falhar = falhar
+        with self.assertRaises(ConnectionError): self.publicar(self.pacote(C1))
+        self.assertEqual((self.linhas(), self.a.ativa()), (0, (None, None)))
 
     def test_consulta_errada_devolve_a_versao_anterior(self):
         self.publicar(self.pacote(C1)); b = self.pacote(C2, True)
