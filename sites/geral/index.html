@@ -1,0 +1,879 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Alexandria — Multilinguismo Computacional</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link href="https://fonts.googleapis.com/css?family=Montserrat:400,700|Orbitron:700" rel="stylesheet">
+  <style>
+    :root {
+      --azul-fundo: #071742;
+      --azul-card: #0c2048;
+      --amarelo: #ffd600;
+      --amarelo-claro: #ffe066;
+      --branco: #fffde7;
+      --cinza: #232d4d;
+      --azul-borda: #ffd600;
+    }
+    
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    
+    body {
+      margin: 0;
+      background: var(--azul-fundo);
+      color: var(--amarelo);
+      font-family: 'Montserrat', Arial, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+    }
+    
+    header {
+      background: var(--azul-fundo);
+      padding: 1.5rem 1rem 1.2rem 1rem;
+      text-align: center;
+      border-bottom: 5px solid var(--azul-borda);
+      position: relative;
+      z-index: 100;
+    }
+    
+    /* Seletor de idiomas */
+    .language-selector {
+      position: absolute;
+      left: 20px;
+      top: 20px;
+      display: flex;
+      gap: 10px;
+      z-index: 101;
+    }
+    
+    .language-selector button {
+      background: var(--azul-card);
+      color: var(--amarelo);
+      border: 2px solid var(--amarelo);
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-size: 0.9em;
+    }
+    
+    .language-selector button.active {
+      background: var(--amarelo);
+      color: var(--azul-fundo);
+    }
+    
+    .language-selector button:hover {
+      background: var(--amarelo-claro);
+      color: var(--azul-fundo);
+    }
+    
+    /* Links superiores */
+    .top-links {
+      position: absolute;
+      right: 20px;
+      top: 20px;
+      display: flex;
+      gap: 14px;
+      z-index: 101;
+    }
+    
+    .top-links a {
+      background: var(--amarelo);
+      color: #071742;
+      padding: 8px 18px;
+      border-radius: 8px;
+      font-weight: 700;
+      text-decoration: none;
+      font-size: 1em;
+      box-shadow: 0 1px 4px #0003;
+      transition: background .15s, color .15s;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+    
+    .top-links a:hover {
+      background: var(--amarelo-claro);
+      color: var(--azul-fundo);
+    }
+    
+    h1 {
+      font-family: 'Orbitron', monospace;
+      font-size: 2.8rem;
+      margin: 2rem 0 0.5em 0;
+      letter-spacing: 2px;
+      color: var(--amarelo);
+      text-shadow: 1px 2px 0 #2a2a6e;
+      line-height: 1.2;
+    }
+    
+    .subtitle {
+      font-size: 1.1rem;
+      color: var(--amarelo-claro);
+      margin-bottom: 1.5em;
+      max-width: 720px;
+      margin-left: auto;
+      margin-right: auto;
+      line-height: 1.5;
+    }
+    
+    /* Whitepaper accordion */
+    .whitepaper-accordion {
+      background: var(--azul-card);
+      border-radius: 15px;
+      color: var(--branco);
+      margin: 0 auto 2rem auto;
+      box-shadow: 0 1px 6px #0002;
+      max-width: 900px;
+      font-size: 1em;
+      text-align: left;
+      font-weight: 400;
+      overflow: hidden;
+      transition: max-height 0.4s cubic-bezier(.4,0,.2,1);
+    }
+    
+    .whitepaper-header {
+      cursor: pointer;
+      padding: 1rem 1.5rem;
+      font-weight: bold;
+      color: var(--amarelo);
+      background: none;
+      border: none;
+      outline: none;
+      font-size: 1.1em;
+      width: 100%;
+      text-align: left;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: background 0.3s ease;
+    }
+    
+    .whitepaper-header:hover {
+      background: rgba(255, 255, 255, 0.05);
+    }
+    
+    .whitepaper-content {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s cubic-bezier(.4,0,.2,1);
+      padding: 0 1.5rem;
+    }
+    
+    .whitepaper-content.open {
+      max-height: none;
+      padding: 0 1.5rem 1.5rem 1.5rem;
+    }
+    
+    .whitepaper-content h3 {
+      color: var(--amarelo);
+      margin: 1.5rem 0 0.8rem 0;
+      font-size: 1.3em;
+      border-bottom: 2px solid var(--amarelo);
+      padding-bottom: 0.3rem;
+    }
+    
+    .whitepaper-content h4 {
+      color: var(--amarelo-claro);
+      margin: 1rem 0 0.5rem 0;
+      font-size: 1.1em;
+    }
+    
+    .whitepaper-content p {
+      margin: 0.8rem 0;
+      line-height: 1.6;
+      color: var(--branco);
+    }
+    
+    .whitepaper-content p:first-of-type {
+      margin-top: 0;
+    }
+    
+    .whitepaper-header.open::after {
+      content: "−";
+      font-size: 1.5em;
+      font-weight: bold;
+    }
+    
+    .whitepaper-header::after {
+      content: "+";
+      font-size: 1.5em;
+      font-weight: bold;
+    }
+    
+    /* Sidebar com links de documentação */
+    .sidebar-docs {
+      position: fixed;
+      right: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      background: var(--azul-card);
+      border-left: 3px solid var(--amarelo);
+      padding: 20px;
+      width: 280px;
+      max-height: 80vh;
+      overflow-y: auto;
+      z-index: 1000;
+      transition: transform 0.3s ease;
+      box-shadow: -2px 0 10px rgba(0,0,0,0.3);
+    }
+    
+    .sidebar-docs.collapsed {
+      transform: translateY(-50%) translateX(calc(100% - 50px));
+    }
+    
+    .sidebar-docs h3 {
+      color: var(--amarelo);
+      margin: 0 0 15px 0;
+      font-size: 1.1em;
+      text-align: center;
+    }
+    
+    .sidebar-docs .toggle-btn {
+      position: absolute;
+      left: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: var(--amarelo);
+      color: var(--azul-fundo);
+      border: none;
+      padding: 8px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-weight: bold;
+      width: 30px;
+      height: 30px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    
+    .sidebar-docs .docs-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+    
+    .sidebar-docs .docs-list li {
+      margin-bottom: 8px;
+    }
+    
+    .sidebar-docs .docs-list a {
+      color: var(--branco);
+      text-decoration: none;
+      font-size: 0.9em;
+      transition: color 0.3s ease;
+      display: block;
+      padding: 5px 0;
+    }
+    
+    .sidebar-docs .docs-list a:hover {
+      color: var(--amarelo);
+    }
+    
+    /* Painel de comandos */
+    .painel-cmd {
+      background: var(--azul-card);
+      border-radius: 15px;
+      padding: 1.5rem;
+      margin: 2rem auto;
+      max-width: 1200px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+      position: relative;
+      z-index: 50;
+    }
+    
+    .cmd {
+      background: var(--azul-fundo);
+      border-radius: 10px;
+      padding: 1.2rem;
+      border: 2px solid var(--amarelo);
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+    }
+    
+    .cmd button {
+      background: var(--amarelo);
+      color: var(--azul-fundo);
+      border: none;
+      padding: 0.8rem 1.5rem;
+      border-radius: 8px;
+      font-weight: bold;
+      cursor: pointer;
+      font-size: 1em;
+      transition: background 0.3s ease;
+      width: 100%;
+    }
+    
+    .cmd button:hover {
+      background: var(--amarelo-claro);
+    }
+    
+    .cmd input {
+      width: 100%;
+      padding: 0.8rem;
+      border: 2px solid var(--amarelo);
+      border-radius: 8px;
+      background: var(--azul-fundo);
+      color: var(--branco);
+      font-size: 1em;
+      box-sizing: border-box;
+    }
+    
+    .cmd input::placeholder {
+      color: var(--amarelo-claro);
+    }
+    
+    .cmd-desc {
+      color: var(--amarelo-claro);
+      font-size: 0.9em;
+      line-height: 1.4;
+      text-align: center;
+    }
+    
+    /* Área de resultados */
+    #resultados {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1rem;
+      position: relative;
+      z-index: 50;
+    }
+    
+    /* Grid de cards */
+    #cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+      gap: 1.5rem;
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 1rem;
+      position: relative;
+      z-index: 50;
+    }
+    
+    /* Cards das linguagens */
+    .card {
+      background: var(--azul-card);
+      border-radius: 15px;
+      padding: 1.5rem;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      border: 2px solid transparent;
+      position: relative;
+      z-index: 50;
+    }
+    
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 16px rgba(0,0,0,0.4);
+      border-color: var(--amarelo);
+    }
+    
+    .card h2 {
+      color: var(--amarelo);
+      margin: 0 0 0.5em 0;
+      font-size: 1.6em;
+      line-height: 1.2;
+    }
+    
+    .card .meta-info {
+      color: var(--amarelo-claro);
+      font-size: 0.9em;
+      margin-bottom: 1em;
+      line-height: 1.4;
+    }
+    
+    .paradigmas {
+      margin: 0.8em 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    
+    .paradigma-badge {
+      background: var(--amarelo);
+      color: var(--azul-fundo);
+      padding: 0.3em 0.8em;
+      border-radius: 15px;
+      font-size: 0.8em;
+      font-weight: bold;
+      display: inline-block;
+    }
+    
+    .card .areas-ti {
+      background: var(--cinza);
+      padding: 0.8rem;
+      border-radius: 8px;
+      margin: 0.8em 0;
+    }
+    
+    .card .areas-ti span {
+      background: var(--amarelo);
+      color: var(--azul-fundo);
+      padding: 0.3em 0.6em;
+      border-radius: 15px;
+      font-size: 0.8em;
+      margin: 0.2em;
+      display: inline-block;
+    }
+    
+    .card .curva-aprendizagem {
+      background: var(--cinza);
+      padding: 0.8rem;
+      border-radius: 8px;
+      margin: 0.8em 0;
+      color: var(--branco);
+    }
+    
+    .card .frameworks {
+      background: var(--cinza);
+      padding: 0.8rem;
+      border-radius: 8px;
+      margin: 0.8em 0;
+    }
+    
+    .card .frameworks span {
+      background: var(--amarelo-claro);
+      color: var(--azul-fundo);
+      padding: 0.3em 0.6em;
+      border-radius: 15px;
+      font-size: 0.8em;
+      margin: 0.2em;
+      display: inline-block;
+    }
+    
+    .card .documentacao-link {
+      background: var(--amarelo);
+      color: var(--azul-fundo);
+      padding: 0.8rem 1rem;
+      border-radius: 8px;
+      text-decoration: none;
+      display: inline-block;
+      margin-top: 1rem;
+      font-weight: bold;
+      transition: background 0.3s ease;
+      text-align: center;
+      width: 100%;
+    }
+    
+    .card .documentacao-link:hover {
+      background: var(--amarelo-claro);
+    }
+    
+    .detalhes-btn {
+      background: var(--amarelo);
+      color: var(--azul-fundo);
+      border: none;
+      padding: 0.8rem 1.5rem;
+      border-radius: 8px;
+      font-weight: bold;
+      cursor: pointer;
+      font-size: 1em;
+      transition: background 0.3s ease;
+      margin-top: 1rem;
+      width: 100%;
+    }
+    
+    .detalhes-btn:hover {
+      background: var(--amarelo-claro);
+    }
+    
+    /* Modal */
+    #modal {
+      display: none;
+      position: fixed;
+      z-index: 2000;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0,0,0,0.8);
+      justify-content: center;
+      align-items: center;
+    }
+    
+    .conteudo {
+      background: var(--azul-card);
+      border-radius: 15px;
+      padding: 2rem;
+      max-width: 800px;
+      max-height: 80vh;
+      overflow-y: auto;
+      position: relative;
+      color: var(--branco);
+      border: 3px solid var(--amarelo);
+      margin: 1rem;
+    }
+    
+    .fechar {
+      position: absolute;
+      right: 1rem;
+      top: 1rem;
+      background: var(--amarelo);
+      color: var(--azul-fundo);
+      border: none;
+      font-size: 1.5em;
+      cursor: pointer;
+      border-radius: 50%;
+      width: 40px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    
+    .fechar:hover {
+      background: var(--amarelo-claro);
+    }
+    
+    /* Footer */
+    footer {
+      background: var(--azul-card);
+      color: var(--amarelo-claro);
+      text-align: center;
+      padding: 2rem;
+      margin-top: 3rem;
+      border-top: 3px solid var(--amarelo);
+      position: relative;
+      z-index: 50;
+    }
+    
+    footer div {
+      margin-bottom: 0.5rem;
+    }
+    
+    /* Responsividade */
+    @media (max-width: 1200px) {
+      .sidebar-docs {
+        width: 250px;
+      }
+      
+      .painel-cmd {
+        margin: 2rem 1rem;
+      }
+      
+      #cards {
+        margin: 0 1rem;
+      }
+    }
+    
+    @media (max-width: 768px) {
+      .language-selector, .top-links {
+        position: static;
+        margin: 1rem auto;
+        justify-content: center;
+        display: flex;
+      }
+      
+      header {
+        padding-top: 1rem;
+      }
+      
+      h1 {
+        font-size: 2.2rem;
+        margin-top: 1rem;
+      }
+      
+      .subtitle {
+        font-size: 1rem;
+      }
+      
+      .sidebar-docs {
+        position: fixed;
+        right: 0;
+        top: 0;
+        height: 100vh;
+        width: 280px;
+        transform: none;
+        max-height: none;
+      }
+      
+      .sidebar-docs.collapsed {
+        transform: translateX(calc(100% - 50px));
+      }
+      
+      .painel-cmd {
+        grid-template-columns: 1fr;
+        margin: 1rem;
+        padding: 1rem;
+      }
+      
+      #cards {
+        grid-template-columns: 1fr;
+        margin: 0 1rem;
+        padding: 0.5rem;
+      }
+      
+      .card {
+        padding: 1rem;
+      }
+      
+      .conteudo {
+        margin: 1rem;
+        padding: 1.5rem;
+      }
+    }
+    
+    @media (max-width: 480px) {
+      h1 {
+        font-size: 1.8rem;
+      }
+      
+      .language-selector button {
+        padding: 6px 12px;
+        font-size: 0.8em;
+      }
+      
+      .top-links a {
+        padding: 6px 12px;
+        font-size: 0.9em;
+      }
+      
+      .cmd {
+        padding: 1rem;
+      }
+      
+      .card {
+        padding: 0.8rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <!-- Seletor de idiomas -->
+    <div class="language-selector">
+      <button class="active" onclick="changeLanguage('pt')">🇧🇷 PT</button>
+      <button onclick="changeLanguage('en')">🇺🇸 EN</button>
+      <button onclick="changeLanguage('es')">🇪🇸 ES</button>
+    </div>
+    
+    <!-- Links superiores -->
+    <div class="top-links">
+      <a href="#whitepaper" onclick="toggleWhitepaperAccordion(document.querySelector('.whitepaper-header'))">
+        📄 Whitepaper
+      </a>
+      <a href="https://github.com/marcabru-tech/alexandria" target="_blank">
+        🔗 GitHub
+      </a>
+      <a href="https://www.linkedin.com/in/guilhermegoncalvesmachado/" target="_blank">
+        💼 LinkedIn
+      </a>
+      <a href="mailto:guilhermemachado.ceo@hubstry.dev">
+        ✉️ Contato
+      </a>
+    </div>
+    
+    <h1 data-pt="Alexandria — Multilinguismo Computacional" data-en="Alexandria — Computational Multilingualism" data-es="Alexandria — Multilingüismo Computacional">
+      Alexandria — Multilinguismo Computacional
+    </h1>
+    
+    <div class="subtitle" data-pt="Repositório modular de análise comparativa de artefatos de programação — 75 linguagens no núcleo, mais IDEs, bibliotecas, frameworks, runtimes, bancos de dados e ferramentas de infraestrutura. Metodologia ProCP, proprietária da Hubstry Deep Tech." data-en="Modular repository for comparative analysis of programming artifacts — 75 languages at the core, plus IDEs, libraries, frameworks, runtimes, databases and infrastructure tooling. ProCP methodology, proprietary to Hubstry Deep Tech." data-es="Repositorio modular de análisis comparativo de artefactos de programación — 75 lenguajes en el núcleo, más IDEs, bibliotecas, frameworks, runtimes, bases de datos y herramientas de infraestructura. Metodología ProCP, propietaria de Hubstry Deep Tech.">
+      Repositório modular de análise comparativa de artefatos de programação — 75 linguagens no núcleo, mais IDEs, bibliotecas, frameworks, runtimes, bancos de dados e ferramentas de infraestrutura. Metodologia ProCP, proprietária da Hubstry Deep Tech.
+    </div>
+    
+    <!-- Whitepaper accordion -->
+    <div class="whitepaper-accordion">
+      <button class="whitepaper-header" onclick="toggleWhitepaperAccordion(this)">
+        <span data-pt="📋 WHITEPAPER TÉCNICO - ProCP" data-en="📋 TECHNICAL WHITEPAPER - ProCP" data-es="📋 WHITEPAPER TÉCNICO - ProCP">
+          📋 WHITEPAPER TÉCNICO - ProCP
+        </span>
+      </button>
+      <div class="whitepaper-content">
+        <h3 data-pt="1. INTRODUÇÃO" data-en="1. INTRODUCTION" data-es="1. INTRODUCCIÓN">1. INTRODUÇÃO</h3>
+        <p data-pt="A Programação Comparada (ProCP) é uma metodologia inovadora desenvolvida pela Hubstry Deep Tech para análise sistemática e comparativa de linguagens de programação. Esta abordagem revoluciona a forma como desenvolvedores, arquitetos de software e tomadores de decisão avaliam e selecionam tecnologias de programação para seus projetos." data-en="Comparative Programming (ProCP) is an innovative methodology developed by Hubstry Deep Tech for systematic and comparative analysis of programming languages. This approach revolutionizes how developers, software architects, and decision makers evaluate and select programming technologies for their projects." data-es="La Programación Comparada (ProCP) es una metodología innovadora desarrollada por Hubstry Deep Tech para el análisis sistemático y comparativo de lenguajes de programación. Este enfoque revoluciona la forma en que desarrolladores, arquitectos de software y tomadores de decisiones evalúan y seleccionan tecnologías de programación para sus proyectos.">
+          A Programação Comparada (ProCP) é uma metodologia inovadora desenvolvida pela Hubstry Deep Tech para análise sistemática e comparativa de linguagens de programação. Esta abordagem revoluciona a forma como desenvolvedores, arquitetos de software e tomadores de decisão avaliam e selecionam tecnologias de programação para seus projetos.
+        </p>
+
+        <h3 data-pt="2. FUNDAMENTOS METODOLÓGICOS" data-en="2. METHODOLOGICAL FUNDAMENTALS" data-es="2. FUNDAMENTOS METODOLÓGICOS">2. FUNDAMENTOS METODOLÓGICOS</h3>
+        <p data-pt="A metodologia ProCP baseia-se em três pilares fundamentais: análise quantitativa, avaliação qualitativa e benchmarking contextual. Nesta fase, o corpus registra atributos descritivos: paradigma, sintaxe, gerenciamento de memória, plataforma e ecossistema. As métricas da seção 3 compõem o plano de avaliação e ainda não foram medidas." data-en="The ProCP methodology is based on three fundamental pillars: quantitative analysis, qualitative assessment, and contextual benchmarking. At this stage, the corpus records descriptive attributes: paradigm, syntax, memory management, platform and ecosystem. The metrics in section 3 form the evaluation plan and have not been measured yet." data-es="La metodología ProCP se basa en tres pilares fundamentales: análisis cuantitativo, evaluación cualitativa y benchmarking contextual. En esta fase, el corpus registra atributos descriptivos: paradigma, sintaxis, gestión de memoria, plataforma y ecosistema. Las métricas de la sección 3 forman el plan de evaluación y aún no se han medido.">
+          A metodologia ProCP baseia-se em três pilares fundamentais: análise quantitativa, avaliação qualitativa e benchmarking contextual. Nesta fase, o corpus registra atributos descritivos: paradigma, sintaxe, gerenciamento de memória, plataforma e ecossistema. As métricas da seção 3 compõem o plano de avaliação e ainda não foram medidas.
+        </p>
+
+        <h3 data-pt="3. MÉTRICAS DE AVALIAÇÃO" data-en="3. EVALUATION METRICS" data-es="3. MÉTRICAS DE EVALUACIÓN">3. MÉTRICAS DE AVALIAÇÃO</h3>
+        <h4 data-pt="3.1 Performance e Eficiência" data-en="3.1 Performance and Efficiency" data-es="3.1 Rendimiento y Eficiencia">3.1 Performance e Eficiência</h4>
+        <p data-pt="• Velocidade de execução (benchmarks padronizados)<br>• Uso de memória e recursos do sistema<br>• Escalabilidade e otimizações disponíveis<br>• Compatibilidade com diferentes arquiteturas" data-en="• Execution speed (standardized benchmarks)<br>• Memory usage and system resources<br>• Scalability and available optimizations<br>• Compatibility with different architectures" data-es="• Velocidad de ejecución (benchmarks estandarizados)<br>• Uso de memoria y recursos del sistema<br>• Escalabilidad y optimizaciones disponibles<br>• Compatibilidad con diferentes arquitecturas">
+          • Velocidade de execução (benchmarks padronizados)<br>• Uso de memória e recursos do sistema<br>• Escalabilidade e otimizações disponíveis<br>• Compatibilidade com diferentes arquiteturas
+        </p>
+
+        <h4 data-pt="3.2 Produtividade do Desenvolvedor" data-en="3.2 Developer Productivity" data-es="3.2 Productividad del Desarrollador">3.2 Produtividade do Desenvolvedor</h4>
+        <p data-pt="• Curva de aprendizagem e tempo para proficiência<br>• Ferramentas de desenvolvimento disponíveis<br>• Qualidade da documentação e exemplos<br>• Suporte da comunidade e Stack Overflow" data-en="• Learning curve and time to proficiency<br>• Available development tools<br>• Documentation quality and examples<br>• Community support and Stack Overflow" data-es="• Curva de aprendizaje y tiempo para proficiencia<br>• Herramientas de desarrollo disponibles<br>• Calidad de la documentación y ejemplos<br>• Soporte de la comunidad y Stack Overflow">
+          • Curva de aprendizagem e tempo para proficiência<br>• Ferramentas de desenvolvimento disponíveis<br>• Qualidade da documentação e exemplos<br>• Suporte da comunidade e Stack Overflow
+        </p>
+
+        <h4 data-pt="3.3 Ecossistema e Sustentabilidade" data-en="3.3 Ecosystem and Sustainability" data-es="3.3 Ecosistema y Sostenibilidad">3.3 Ecossistema e Sustentabilidade</h4>
+        <p data-pt="• Número e qualidade de bibliotecas disponíveis<br>• Atividade da comunidade e contribuições<br>• Suporte corporativo e roadmap de desenvolvimento<br>• Estabilidade e compatibilidade de versões" data-en="• Number and quality of available libraries<br>• Community activity and contributions<br>• Corporate support and development roadmap<br>• Version stability and compatibility" data-es="• Número y calidad de bibliotecas disponibles<br>• Actividad de la comunidad y contribuciones<br>• Soporte corporativo y roadmap de desarrollo<br>• Estabilidad y compatibilidad de versiones">
+          • Número e qualidade de bibliotecas disponíveis<br>• Atividade da comunidade e contribuições<br>• Suporte corporativo e roadmap de desenvolvimento<br>• Estabilidade e compatibilidade de versões
+        </p>
+
+        <h3 data-pt="4. APLICAÇÕES PRÁTICAS" data-en="4. PRACTICAL APPLICATIONS" data-es="4. APLICACIONES PRÁCTICAS">4. APLICAÇÕES PRÁTICAS</h3>
+        <p data-pt="A metodologia ProCP é aplicada em diversos cenários reais: seleção de tecnologias para startups, migração de sistemas legados, arquitetura de microserviços, desenvolvimento de APIs e aplicações web/mobile. Cada caso de uso é analisado considerando requisitos específicos de negócio, restrições técnicas e expectativas de crescimento." data-en="The ProCP methodology is applied in various real-world scenarios: technology selection for startups, legacy system migration, microservices architecture, API development, and web/mobile applications. Each use case is analyzed considering specific business requirements, technical constraints, and growth expectations." data-es="La metodología ProCP se aplica en diversos escenarios del mundo real: selección de tecnologías para startups, migración de sistemas legacy, arquitectura de microservicios, desarrollo de APIs y aplicaciones web/mobile. Cada caso de uso se analiza considerando requisitos específicos de negocio, restricciones técnicas y expectativas de crecimiento.">
+          A metodologia ProCP é aplicada em diversos cenários reais: seleção de tecnologias para startups, migração de sistemas legados, arquitetura de microserviços, desenvolvimento de APIs e aplicações web/mobile. Cada caso de uso é analisado considerando requisitos específicos de negócio, restrições técnicas e expectativas de crescimento.
+        </p>
+
+        <h3 data-pt="5. HIPÓTESES EM TESTE" data-en="5. HYPOTHESES UNDER TEST" data-es="5. HIPÓTESIS EN PRUEBA">5. HIPÓTESES EM TESTE</h3>
+        <p data-pt="O ProCP está em prova de conceito. A hipótese em teste é que a comparação sistemática reduz o custo de três decisões recorrentes: escolha de stack em projeto novo, avaliação de migração de sistema legado e estimativa de curva de aprendizagem em formação de equipe. Os ganhos não estão quantificados — quantificá-los exige aplicação em casos reais, com metodologia de medição declarada. O que o corpus oferece hoje é a base comparável sobre a qual essa medição pode ser feita." data-en="ProCP is at proof-of-concept stage. The hypothesis under test is that systematic comparison lowers the cost of three recurring decisions: stack selection for new projects, legacy migration assessment, and learning-curve estimation for team training. Gains are not quantified — quantifying them requires application to real cases with a declared measurement methodology. What the corpus offers today is the comparable base on which such measurement can be built." data-es="ProCP está en prueba de concepto. La hipótesis en estudio es que la comparación sistemática reduce el costo de tres decisiones recurrentes: elección de stack en proyecto nuevo, evaluación de migración de sistema legado y estimación de curva de aprendizaje en formación de equipos. Las ganancias no están cuantificadas — cuantificarlas exige aplicación en casos reales, con metodología de medición declarada. Lo que el corpus ofrece hoy es la base comparable sobre la cual esa medición puede realizarse.">
+          O ProCP está em prova de conceito. A hipótese em teste é que a comparação sistemática reduz o custo de três decisões recorrentes: escolha de stack em projeto novo, avaliação de migração de sistema legado e estimativa de curva de aprendizagem em formação de equipe. Os ganhos não estão quantificados — quantificá-los exige aplicação em casos reais, com metodologia de medição declarada. O que o corpus oferece hoje é a base comparável sobre a qual essa medição pode ser feita.
+        </p>
+
+        <h3 data-pt="6. CONCLUSÃO" data-en="6. CONCLUSION" data-es="6. CONCLUSIÓN">6. CONCLUSÃO</h3>
+        <p data-pt="A metodologia ProCP representa um avanço significativo na área de análise de tecnologias de programação. Ao fornecer uma estrutura objetiva e baseada em dados, ela capacita organizações a tomar decisões mais informadas e estratégicas sobre suas escolhas tecnológicas, resultando em projetos mais robustos, eficientes e sustentáveis." data-en="The ProCP methodology represents a significant advancement in programming technology analysis. By providing an objective, data-driven framework, it empowers organizations to make more informed and strategic decisions about their technology choices, resulting in more robust, efficient, and sustainable projects." data-es="La metodología ProCP representa un avance significativo en el análisis de tecnologías de programación. Al proporcionar un marco objetivo y basado en datos, capacita a las organizaciones para tomar decisiones más informadas y estratégicas sobre sus elecciones tecnológicas, resultando en proyectos más robustos, eficientes y sostenibles.">
+          A metodologia ProCP representa um avanço significativo na área de análise de tecnologias de programação. Ao fornecer uma estrutura objetiva e baseada em dados, ela capacita organizações a tomar decisões mais informadas e estratégicas sobre suas escolhas tecnológicas, resultando em projetos mais robustos, eficientes e sustentáveis.
+        </p>
+
+        <div style="margin-top: 2rem; padding: 1rem; background: rgba(255, 214, 0, 0.1); border-radius: 8px; border-left: 4px solid #ffd600;">
+          <p style="margin: 0; color: #ffe066; font-weight: bold;">
+            📊 <strong data-pt="METODOLOGIA PROPRIETÁRIA" data-en="PROPRIETARY METHODOLOGY" data-es="METODOLOGÍA PROPIETARIA">METODOLOGIA PROPRIETÁRIA</strong>
+          </p>
+          <p style="margin: 0.5rem 0 0 0; color: #fffde7; font-size: 0.9em;">
+            <span data-pt="Esta metodologia é propriedade intelectual da Hubstry Deep Tech e está protegida por direitos autorais. Para uso comercial ou acadêmico, entre em contato conosco." data-en="This methodology is intellectual property of Hubstry Deep Tech and is protected by copyright. For commercial or academic use, please contact us." data-es="Esta metodología es propiedad intelectual de Hubstry Deep Tech y está protegida por derechos de autor. Para uso comercial o académico, contáctenos.">
+              Esta metodologia é propriedade intelectual da Hubstry Deep Tech e está protegida por direitos autorais. Para uso comercial ou acadêmico, entre em contato conosco.
+            </span>
+          </p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Painel de filtro por categoria -->
+  <div style="max-width:1200px;margin:1.5rem auto;padding:0 1rem;position:relative;z-index:50;">
+    <div style="background:var(--azul-card);border-radius:15px;padding:1.2rem 1.5rem;box-shadow:0 2px 8px rgba(0,0,0,0.3);">
+      <div style="margin-bottom:1.5em;padding:1em;border-left:3px solid var(--amarelo);opacity:0.9;font-size:0.95em;">
+<strong data-pt="Composição do corpus" data-en="Corpus composition" data-es="Composición del corpus">Composição do corpus</strong><br>
+<span data-pt="O acervo reúne 184 artefatos em oito categorias. O núcleo — 75 linguagens de programação — é onde a comparação sintática e paradigmática se aplica integralmente. As camadas adjacentes seguem o mesmo schema, mas nem todos os campos têm sentido em todas: alvo de compilação e ambiente de execução são atributos de linguagem e runtime, não de plataforma de observabilidade." data-en="The collection holds 184 artifacts across eight categories. The core — 75 programming languages — is where syntactic and paradigmatic comparison applies in full. Adjacent layers follow the same schema, but not every field is meaningful in every one: compilation target and runtime environment are attributes of languages and runtimes, not of observability platforms." data-es="El acervo reúne 184 artefactos en ocho categorías. El núcleo — 75 lenguajes de programación — es donde la comparación sintáctica y paradigmática se aplica integralmente. Las capas adyacentes siguen el mismo schema, pero no todos los campos tienen sentido en todas: objetivo de compilación y entorno de ejecución son atributos de lenguaje y runtime, no de plataforma de observabilidad.">O acervo reúne 184 artefatos em oito categorias. O núcleo — 75 linguagens de programação — é onde a comparação sintática e paradigmática se aplica integralmente. As camadas adjacentes seguem o mesmo schema, mas nem todos os campos têm sentido em todas: alvo de compilação e ambiente de execução são atributos de linguagem e runtime, não de plataforma de observabilidade.</span>
+</div>
+<h3 style="color:var(--amarelo);margin-bottom:0.8em;font-size:1.1em;" data-pt="Filtrar por Categoria" data-en="Filter by Category" data-es="Filtrar por Categoría">Filtrar por Categoria</h3>
+      <div id="contadoresCategoria" style="display:flex;flex-wrap:wrap;gap:0.4em;align-items:center;">
+        <span style="background:var(--amarelo);color:var(--azul-fundo);padding:0.3em 0.8em;border-radius:12px;font-size:0.85em;font-weight:bold;cursor:pointer;margin:0.2em;" onclick="filtrarPorCategoria('Tudo')" data-pt="Tudo" data-en="All" data-es="Todo">Tudo</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sidebar com links de documentação -->
+  <div class="sidebar-docs" id="sidebarDocs">
+    <button class="toggle-btn" onclick="toggleSidebar()">📚</button>
+    <h3 data-pt="Documentação Oficial" data-en="Official Documentation" data-es="Documentación Oficial">Documentação Oficial</h3>
+    <ul class="docs-list" id="docsList">
+      <!-- Links serão preenchidos dinamicamente -->
+    </ul>
+  </div>
+
+  <div class="painel-cmd">
+    <div class="cmd">
+      <button onclick="listarLinguagens()" data-pt="Listar todas" data-en="List all" data-es="Listar todas">Listar todas</button>
+      <div class="cmd-desc" data-pt="Exibe todas as linguagens do Alexandria em cards detalhados." data-en="Displays all Alexandria languages in detailed cards." data-es="Muestra todos los lenguajes de Alexandria en tarjetas detalladas.">
+        Exibe todas as linguagens do Alexandria em cards detalhados.
+      </div>
+    </div>
+    
+    <div class="cmd">
+      <input type="text" id="infoNome" placeholder="Nome da linguagem">
+      <button onclick="infoLinguagem()" data-pt="Info" data-en="Info" data-es="Info">Info</button>
+      <div class="cmd-desc" data-pt="Busca e exibe informações detalhadas sobre a linguagem informada." data-en="Search and display detailed information about the specified language." data-es="Busca y muestra información detallada sobre el lenguaje especificado.">
+        Busca e exibe informações detalhadas sobre a linguagem informada.
+      </div>
+    </div>
+    
+    <div class="cmd">
+      <input type="text" id="compA" placeholder="Linguagem A">
+      <input type="text" id="compB" placeholder="Linguagem B">
+      <button onclick="compararLinguagens()" data-pt="Comparar" data-en="Compare" data-es="Comparar">Comparar</button>
+      <div class="cmd-desc" data-pt="Compara lado a lado os metadados completos de duas linguagens." data-en="Compare side by side the complete metadata of two languages." data-es="Compara lado a lado los metadatos completos de dos lenguajes.">
+        Compara lado a lado os metadados completos de duas linguagens.
+      </div>
+    </div>
+    
+    <div class="cmd">
+      <button onclick="helloAll()" data-pt="Hello World" data-en="Hello World" data-es="Hello World">Hello World</button>
+      <div class="cmd-desc" data-pt="Mostra os exemplos Hello World de todas as linguagens." data-en="Shows Hello World examples from all languages." data-es="Muestra los ejemplos Hello World de todos los lenguajes.">
+        Mostra os exemplos Hello World de todas as linguagens.
+      </div>
+    </div>
+    
+    <div class="cmd">
+      <input type="text" id="recomendParadigma" placeholder="Paradigma (ex: funcional)">
+      <button onclick="recomendarPorParadigma()" data-pt="Recomendar" data-en="Recommend" data-es="Recomendar">Recomendar</button>
+      <div class="cmd-desc" data-pt="Sugere linguagens associadas ao paradigma informado." data-en="Suggests languages associated with the specified paradigm." data-es="Sugiere lenguajes asociados al paradigma especificado.">
+        Sugere linguagens associadas ao paradigma informado.
+      </div>
+    </div>
+    
+    <div class="cmd">
+      <button onclick="mostrarMatriz()" data-pt="Matriz" data-en="Matrix" data-es="Matriz">Matriz</button>
+      <div class="cmd-desc" data-pt="Matriz de interoperabilidade das linguagens, por plataforma e gerenciamento de memória. A ausência indica atributo não aplicável à categoria, não dado faltante." data-en="Interoperability matrix of the languages, by platform and memory management. Absence means the attribute does not apply to that category, not missing data." data-es="Matriz de interoperabilidad de los lenguajes, por plataforma y gestión de memoria. La ausencia indica atributo no aplicable a la categoría, no dato faltante.">
+        Matriz de interoperabilidade das linguagens, por plataforma e gerenciamento de memória. A ausência indica atributo não aplicável à categoria, não dado faltante.
+      </div>
+    </div>
+  </div>
+
+  <div id="resultados"></div>
+  <main id="cards"></main>
+
+  <!-- Modal detalhado -->
+  <div id="modal">
+    <div class="conteudo">
+      <button class="fechar" onclick="fecharModal()">&times;</button>
+      <div id="detalheConteudo"></div>
+    </div>
+  </div>
+
+  <footer>
+    <div data-pt="© 2025 Guilherme Gonçalves Machado | Hubstry Deep Tech" data-en="© 2025 Guilherme Gonçalves Machado | Hubstry Deep Tech" data-es="© 2025 Guilherme Gonçalves Machado | Hubstry Deep Tech">
+      © 2025 Guilherme Gonçalves Machado | Hubstry Deep Tech
+    </div>
+    <div data-pt="Proibida a reprodução, distribuição ou uso não autorizado deste conteúdo, nos termos da Lei 9.610/98." data-en="Reproduction, distribution or unauthorized use of this content is prohibited under Law 9.610/98." data-es="Prohibida la reproducción, distribución o uso no autorizado de este contenido, bajo los términos de la Ley 9.610/98.">
+      Proibida a reprodução, distribuição ou uso não autorizado deste conteúdo, nos termos da Lei 9.610/98.
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+  <script>
+    // Função para alternar idioma
+    function changeLanguage(lang) {
+      // Atualizar botões ativos
+      document.querySelectorAll('.language-selector button').forEach(btn => btn.classList.remove('active'));
+      document.querySelector(`.language-selector button[onclick*="${lang}"]`)?.classList.add('active');
+      document.documentElement.lang = { pt: 'pt-BR', en: 'en', es: 'es' }[lang] || 'pt-BR';
+      
+      // Atualizar textos
+      document.querySelectorAll('[data-' + lang + ']').forEach(element => {
+        element.innerHTML = element.getAttribute('data-' + lang);
+      });
+      
+      // Salvar preferência
+      localStorage.setItem('preferredLanguage', lang);
+    }
+    
+    // Função para alternar sidebar
+    function toggleSidebar() {
+      const sidebar = document.getElementById('sidebarDocs');
+      sidebar.classList.toggle('collapsed');
+    }
+    
+    // Função para toggle do whitepaper
+    function toggleWhitepaperAccordion(btn) {
+      const content = btn.nextElementSibling;
+      btn.classList.toggle('open');
+      content.classList.toggle('open');
+    }
+    
+    // Carregar idioma preferido
+    document.addEventListener('DOMContentLoaded', function() {
+      const preferredLang = localStorage.getItem('preferredLanguage') || 'pt';
+      changeLanguage(preferredLang);
+    });
+  </script>
+</body>
+</html>
