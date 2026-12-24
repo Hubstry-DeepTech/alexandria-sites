@@ -10,6 +10,7 @@ Correções, dados e publicação dos dois sites Alexandria, da Hubstry Deep Tec
 ## Estrutura
 
 - `dados/correcoes.js`: fichas novas e correções, usadas nos dois sites.
+- `dados/categorias.js`: oito categorias, subgrupos e fichas de IDEs e bibliotecas do site geral.
 - `scripts/corrigir.js`: aplica as correções aos arquivos publicados e aborta se um trecho esperado não existir.
 - `scripts/publicar.sh`: roda no AWS CloudShell; faz backup, corrige, verifica, publica e permite desfazer.
 
