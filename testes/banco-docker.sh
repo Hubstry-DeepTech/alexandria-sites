@@ -28,5 +28,3 @@ for s in geral dev; do
   docker compose rm -sf site >/dev/null 2>&1
 done
 echo "OK: o contêiner do site entrega os mesmos arquivos do repositório"
-docker compose images; docker image inspect --format '{{index .RepoTags 0}} {{index .RepoDigests 0}}' postgres:17-alpine
-for i in python:3.13-slim nginxinc/nginx-unprivileged:stable-alpine; do docker buildx imagetools inspect "$i" --format "$i {{.Manifest.Digest}}"; done
