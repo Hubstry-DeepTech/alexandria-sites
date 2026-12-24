@@ -1,0 +1,53 @@
+{
+  "item_id": "fastify",
+  "nome": "Fastify",
+  "natureza": "software",
+  "subtipo": "framework",
+  "dominio": "servidores-e-apis",
+  "areas_atlas": [
+    "arquitetura-e-desenvolvimento"
+  ],
+  "classificacao": "proposta",
+  "autoria": "Matteo Collina",
+  "organizacao": "NearForm / comunidade",
+  "proposito": "APIs de alto desempenho em Node.js",
+  "documentacao": "f-260f166ac5",
+  "eventos": [
+    {
+      "evento_id": "origem",
+      "tipo_evento": "primeira_versao",
+      "data": "2016",
+      "precisao_temporal": "ano",
+      "descricao": "primeira versão"
+    }
+  ],
+  "afirmacoes": [
+    {
+      "alvo": "eventos/origem/data",
+      "valor": "2016",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-24",
+      "evidencias": [
+        {
+          "fonte_id": "f-79d65b5bf2"
+        }
+      ]
+    },
+    {
+      "alvo": "autoria",
+      "valor": "Matteo Collina",
+      "estado": "a_confirmar",
+      "referencia_editorial": true
+    }
+  ],
+  "atributos": {},
+  "publicacao": {
+    "geral": {
+      "posicao": 39,
+      "categoria": "Framework",
+      "subgrupo": "Back-end",
+      "rotulos": {}
+    }
+  }
+}

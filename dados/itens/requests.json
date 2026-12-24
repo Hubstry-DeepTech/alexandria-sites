@@ -1,0 +1,61 @@
+{
+  "item_id": "requests",
+  "nome": "Requests",
+  "natureza": "software",
+  "subtipo": "biblioteca",
+  "dominio": "servidores-e-apis",
+  "areas_atlas": [
+    "arquitetura-e-desenvolvimento"
+  ],
+  "classificacao": "proposta",
+  "autoria": "Kenneth Reitz",
+  "organizacao": "Python Software Foundation",
+  "proposito": "Requisições HTTP",
+  "documentacao": "f-9df27f82bc",
+  "eventos": [
+    {
+      "evento_id": "origem",
+      "tipo_evento": "primeira_versao",
+      "data": "2011",
+      "precisao_temporal": "ano",
+      "descricao": "primeira versão no PyPI"
+    }
+  ],
+  "afirmacoes": [
+    {
+      "alvo": "eventos/origem/data",
+      "valor": "2011",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-24",
+      "evidencias": [
+        {
+          "fonte_id": "f-53e97de179"
+        }
+      ]
+    },
+    {
+      "alvo": "autoria",
+      "valor": "Kenneth Reitz",
+      "estado": "a_confirmar",
+      "referencia_editorial": true
+    }
+  ],
+  "atributos": {
+    "licenca": "Apache 2.0"
+  },
+  "relacoes": [
+    {
+      "tipo": "relacionado_a_linguagem",
+      "destino": "python"
+    }
+  ],
+  "publicacao": {
+    "geral": {
+      "posicao": 182,
+      "categoria": "Biblioteca",
+      "subgrupo": "Sistemas, rede e banco",
+      "rotulos": {}
+    }
+  }
+}

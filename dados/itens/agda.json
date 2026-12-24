@@ -1,0 +1,96 @@
+{
+  "item_id": "agda",
+  "nome": "Agda",
+  "natureza": "linguagem",
+  "dominio": "verificacao-formal",
+  "areas_atlas": [
+    "arquitetura-e-desenvolvimento"
+  ],
+  "classificacao": "proposta",
+  "autoria": "Ulf Norell",
+  "organizacao": "Chalmers University of Technology",
+  "proposito": "Verificação formal, pesquisa em tipos dependentes, matemática assistida (Agda 2; a primeira versão é de 1999)",
+  "documentacao": "f-712bfb0a06",
+  "eventos": [
+    {
+      "evento_id": "origem",
+      "tipo_evento": "primeiro_artigo",
+      "data": "2007",
+      "precisao_temporal": "ano",
+      "descricao": "tese que descreve a Agda 2"
+    }
+  ],
+  "afirmacoes": [
+    {
+      "alvo": "eventos/origem/data",
+      "valor": "2007",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-24",
+      "evidencias": [
+        {
+          "fonte_id": "f-935bbad416"
+        }
+      ]
+    },
+    {
+      "alvo": "autoria",
+      "valor": "Ulf Norell",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-24",
+      "evidencias": [
+        {
+          "fonte_id": "f-935bbad416"
+        }
+      ]
+    }
+  ],
+  "atributos": {
+    "paradigmas": [
+      "Funcional",
+      "Tipos dependentes"
+    ],
+    "exemplo": "module hello-world where\n\nopen import Agda.Builtin.IO using (IO)\nopen import Agda.Builtin.Unit using (⊤)\nopen import Agda.Builtin.String using (String)\n\npostulate putStrLn : String → IO ⊤\n{-# FOREIGN GHC import qualified Data.Text as T #-}\n{-# COMPILE GHC putStrLn = putStrLn . T.unpack #-}\n\nmain : IO ⊤\nmain = putStrLn \"Hello, World!\"",
+    "recursos": [
+      "Dependent types",
+      "Pattern matching",
+      "Universes"
+    ],
+    "condicional": "if condition then\n  ...\nelse\n  ...",
+    "repeticao": "N/A (recursão estrutural)",
+    "operadores_matematicos": [
+      "_+_",
+      "_*_",
+      "_∸_"
+    ],
+    "operadores_logicos": [
+      "∧",
+      "∨",
+      "¬",
+      "→"
+    ],
+    "ferramentas": [
+      "Emacs (agda-mode)",
+      "VS Code (agda-mode)"
+    ],
+    "bibliotecas": [
+      "Agda Standard Library",
+      "cubical",
+      "1lab"
+    ]
+  },
+  "publicacao": {
+    "geral": {
+      "posicao": 135,
+      "categoria": "Linguagem",
+      "subgrupo": "Prova formal",
+      "rotulos": {
+        "memoria": "GC (Haskell runtime)",
+        "memoria_grupo": "GC",
+        "alvo_compilacao": "Interpretado (Agda), Compilado para Haskell",
+        "ambiente_execucao": "Multiplataforma"
+      }
+    }
+  }
+}

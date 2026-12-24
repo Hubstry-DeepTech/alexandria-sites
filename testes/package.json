@@ -1,1 +1,1 @@
-{ "name": "alexandria-testes", "private": true, "scripts": { "test": "node --test interface.test.js" }, "devDependencies": { "jsdom": "26.1.0" } }
+{ "name": "alexandria-testes", "private": true, "scripts": { "test": "node --test interface.test.js rede-segura.test.js" }, "devDependencies": { "jsdom": "26.1.0" } }

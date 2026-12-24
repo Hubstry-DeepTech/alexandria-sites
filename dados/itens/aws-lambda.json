@@ -1,0 +1,53 @@
+{
+  "item_id": "aws-lambda",
+  "nome": "AWS Lambda",
+  "natureza": "servico_nuvem",
+  "subtipo": "ambiente-de-execucao",
+  "dominio": "computacao-sem-servidor",
+  "areas_atlas": [
+    "nuvem"
+  ],
+  "classificacao": "proposta",
+  "autoria": "Equipe da AWS",
+  "organizacao": "Amazon Web Services",
+  "proposito": "Funções sob demanda na AWS",
+  "documentacao": "f-33eebd9d7d",
+  "eventos": [
+    {
+      "evento_id": "origem",
+      "tipo_evento": "anuncio",
+      "data": "2014",
+      "precisao_temporal": "ano",
+      "descricao": "anúncio público"
+    }
+  ],
+  "afirmacoes": [
+    {
+      "alvo": "eventos/origem/data",
+      "valor": "2014",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-24",
+      "evidencias": [
+        {
+          "fonte_id": "f-ba30f0061f"
+        }
+      ]
+    },
+    {
+      "alvo": "autoria",
+      "valor": "Equipe da AWS",
+      "estado": "a_confirmar",
+      "referencia_editorial": true
+    }
+  ],
+  "atributos": {},
+  "publicacao": {
+    "geral": {
+      "posicao": 61,
+      "categoria": "Execução",
+      "subgrupo": "Borda e serverless",
+      "rotulos": {}
+    }
+  }
+}

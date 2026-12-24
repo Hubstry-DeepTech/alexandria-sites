@@ -1,0 +1,53 @@
+{
+  "item_id": "gitlab-ci",
+  "nome": "GitLab CI",
+  "natureza": "software",
+  "subtipo": "ferramenta-de-operacao",
+  "dominio": "integracao-e-entrega-continuas",
+  "areas_atlas": [
+    "operacao"
+  ],
+  "classificacao": "proposta",
+  "autoria": "Dmitriy Zaporozhets, Valery Sizov",
+  "organizacao": "GitLab",
+  "proposito": "Integração e entrega contínuas no GitLab",
+  "documentacao": "f-d09302184e",
+  "eventos": [
+    {
+      "evento_id": "origem",
+      "tipo_evento": "primeiro_commit",
+      "data": "2012",
+      "precisao_temporal": "ano",
+      "descricao": "primeiro commit no repositório original"
+    }
+  ],
+  "afirmacoes": [
+    {
+      "alvo": "eventos/origem/data",
+      "valor": "2012",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-24",
+      "evidencias": [
+        {
+          "fonte_id": "f-4e739d5634"
+        }
+      ]
+    },
+    {
+      "alvo": "autoria",
+      "valor": "Dmitriy Zaporozhets, Valery Sizov",
+      "estado": "a_confirmar",
+      "referencia_editorial": true
+    }
+  ],
+  "atributos": {},
+  "publicacao": {
+    "geral": {
+      "posicao": 72,
+      "categoria": "DevOps",
+      "subgrupo": "Integração e entrega contínuas",
+      "rotulos": {}
+    }
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "item_id": "vim",
+  "nome": "Vim",
+  "natureza": "software",
+  "subtipo": "ambiente-de-desenvolvimento",
+  "dominio": "ferramentas-de-desenvolvimento",
+  "areas_atlas": [
+    "arquitetura-e-desenvolvimento"
+  ],
+  "classificacao": "proposta",
+  "autoria": "Bram Moolenaar",
+  "organizacao": "Comunidade",
+  "proposito": "Editor modal de terminal",
+  "documentacao": "f-44515a01eb",
+  "eventos": [
+    {
+      "evento_id": "origem",
+      "tipo_evento": "primeira_versao",
+      "data": "1991",
+      "precisao_temporal": "ano",
+      "descricao": "primeira versão pública"
+    }
+  ],
+  "afirmacoes": [
+    {
+      "alvo": "eventos/origem/data",
+      "valor": "1991",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-24",
+      "evidencias": [
+        {
+          "fonte_id": "f-b939c73d81"
+        }
+      ]
+    },
+    {
+      "alvo": "autoria",
+      "valor": "Bram Moolenaar",
+      "estado": "a_confirmar",
+      "referencia_editorial": true
+    }
+  ],
+  "atributos": {
+    "licenca": "Aberta (licença Vim)",
+    "sistemas": [
+      "Windows",
+      "macOS",
+      "Linux"
+    ]
+  },
+  "relacoes": [
+    {
+      "tipo": "relacionado_a_linguagem",
+      "destino": "c"
+    },
+    {
+      "tipo": "relacionado_a_linguagem",
+      "destino": "python"
+    },
+    {
+      "tipo": "relacionado_a_linguagem",
+      "destino": "bash"
+    },
+    {
+      "tipo": "relacionado_a_linguagem",
+      "destino": "perl"
+    },
+    {
+      "tipo": "relacionado_a_linguagem",
+      "destino": "lua"
+    }
+  ],
+  "publicacao": {
+    "geral": {
+      "posicao": 165,
+      "categoria": "IDE",
+      "subgrupo": "Editores",
+      "rotulos": {}
+    }
+  }
+}

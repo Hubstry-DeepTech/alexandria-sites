@@ -1,0 +1,111 @@
+{
+  "item_id": "csharp",
+  "nome": "C#",
+  "natureza": "linguagem",
+  "dominio": "desenvolvimento-geral",
+  "areas_atlas": [
+    "arquitetura-e-desenvolvimento"
+  ],
+  "classificacao": "proposta",
+  "autoria": "Anders Hejlsberg, Scott Wiltamuth e Peter Golde",
+  "organizacao": "Microsoft",
+  "proposito": "Windows, .NET, Unity, aplicações empresariais",
+  "documentacao": "f-559c8de309",
+  "eventos": [
+    {
+      "evento_id": "origem",
+      "tipo_evento": "primeira_versao",
+      "data": "2000",
+      "precisao_temporal": "ano",
+      "descricao": "primeira implementação distribuída"
+    }
+  ],
+  "afirmacoes": [
+    {
+      "alvo": "eventos/origem/data",
+      "valor": "2000",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-24",
+      "evidencias": [
+        {
+          "fonte_id": "f-eb129d5994"
+        }
+      ]
+    },
+    {
+      "alvo": "autoria",
+      "valor": "Anders Hejlsberg, Scott Wiltamuth e Peter Golde",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-24",
+      "evidencias": [
+        {
+          "fonte_id": "f-eb129d5994"
+        }
+      ]
+    }
+  ],
+  "atributos": {
+    "paradigmas": [
+      "Orientado a Objetos",
+      "Funcional",
+      "Orientado a componentes"
+    ],
+    "exemplo": "Console.WriteLine(\"Hello, world!\");",
+    "recursos": [
+      "LINQ",
+      "Async/await",
+      "Properties"
+    ],
+    "condicional": "if (cond) { ... } else { ... }",
+    "repeticao": "for (int i = 0; i < n; i++) { ... }",
+    "operadores_matematicos": [
+      "+",
+      "-",
+      "*",
+      "/",
+      "%",
+      "++",
+      "--"
+    ],
+    "operadores_logicos": [
+      "&&",
+      "||",
+      "!"
+    ],
+    "ferramentas": [
+      "Visual Studio",
+      "Rider",
+      "VS Code"
+    ],
+    "bibliotecas": [
+      "ASP.NET Core",
+      "Entity Framework",
+      "Blazor"
+    ]
+  },
+  "publicacao": {
+    "geral": {
+      "posicao": 5,
+      "categoria": "Linguagem",
+      "subgrupo": "Propósito geral",
+      "rotulos": {
+        "memoria": "coletor de lixo automático",
+        "memoria_grupo": "GC",
+        "alvo_compilacao": "bytecode CIL intermediário",
+        "ambiente_execucao": "CLR runtime .NET",
+        "plataformas": [
+          ".NET"
+        ]
+      }
+    },
+    "dev": {
+      "posicao": 18,
+      "rotulos": {
+        "memoria": "GC",
+        "alvo_compilacao": "CLR"
+      }
+    }
+  }
+}

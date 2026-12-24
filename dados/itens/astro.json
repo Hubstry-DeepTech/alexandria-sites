@@ -1,0 +1,53 @@
+{
+  "item_id": "astro",
+  "nome": "Astro",
+  "natureza": "software",
+  "subtipo": "framework",
+  "dominio": "aplicacoes-web",
+  "areas_atlas": [
+    "arquitetura-e-desenvolvimento"
+  ],
+  "classificacao": "proposta",
+  "autoria": "Fred K. Schott, Nate Moore, Matthew Phillips",
+  "organizacao": "The Astro Technology Company, parte da Cloudflare desde 2026",
+  "proposito": "Sites de conteúdo com pouco JavaScript",
+  "documentacao": "f-1ab1ddd8a7",
+  "eventos": [
+    {
+      "evento_id": "origem",
+      "tipo_evento": "anuncio",
+      "data": "2021",
+      "precisao_temporal": "ano",
+      "descricao": "anúncio público"
+    }
+  ],
+  "afirmacoes": [
+    {
+      "alvo": "eventos/origem/data",
+      "valor": "2021",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-24",
+      "evidencias": [
+        {
+          "fonte_id": "f-4b24701f6f"
+        }
+      ]
+    },
+    {
+      "alvo": "autoria",
+      "valor": "Fred K. Schott, Nate Moore, Matthew Phillips",
+      "estado": "a_confirmar",
+      "referencia_editorial": true
+    }
+  ],
+  "atributos": {},
+  "publicacao": {
+    "geral": {
+      "posicao": 49,
+      "categoria": "Framework",
+      "subgrupo": "Full stack e sites",
+      "rotulos": {}
+    }
+  }
+}

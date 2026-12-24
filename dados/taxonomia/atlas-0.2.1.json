@@ -1,0 +1,254 @@
+{
+  "versao": "0.2.1",
+  "autor": "Guilherme Gonçalves Machado",
+  "origem": {
+    "repositorio": "https://github.com/guilherme-machado-ceo/atlas-gestao-ti",
+    "commit": "f8c4b48c307de636f8a4352ef6799235c033ecc3",
+    "caminho": "public/data/atlas-modelo-v021-20261120.json",
+    "sha256": "b061fceda14c9e455d548695a1f536665bd622983f4af4f446215f8f786068fb"
+  },
+  "posicoes": [
+    {
+      "id": "seg",
+      "nome": "Segurança por Design",
+      "tipo": "envelope"
+    },
+    {
+      "id": "dad",
+      "nome": "Dados",
+      "tipo": "camada transversal de valor"
+    },
+    {
+      "id": "qua",
+      "nome": "Pilar Quântico",
+      "tipo": "pilar de domínio"
+    },
+    {
+      "id": "af",
+      "nome": "Pilar Analógico-Físico",
+      "tipo": "pilar de domínio"
+    },
+    {
+      "id": "dig",
+      "nome": "Pilar Digital",
+      "tipo": "pilar de domínio"
+    },
+    {
+      "id": "ctx",
+      "nome": "Contexto Organizacional",
+      "tipo": "eixo externo"
+    },
+    {
+      "id": "sob",
+      "nome": "Soberania Digital",
+      "tipo": "lente transversal"
+    }
+  ],
+  "subareas": [
+    {
+      "id": "normas-legislacao-e-conformidade",
+      "nome": "Normas, legislação e conformidade",
+      "posicao": "seg"
+    },
+    {
+      "id": "identidade-e-acesso",
+      "nome": "Identidade e acesso",
+      "posicao": "seg"
+    },
+    {
+      "id": "arquitetura-zero-trust",
+      "nome": "Arquitetura Zero Trust",
+      "posicao": "seg"
+    },
+    {
+      "id": "controles-de-protecao",
+      "nome": "Controles de proteção",
+      "posicao": "seg"
+    },
+    {
+      "id": "operacao-de-seguranca",
+      "nome": "Operação de segurança",
+      "posicao": "seg"
+    },
+    {
+      "id": "resiliencia",
+      "nome": "Resiliência",
+      "posicao": "seg"
+    },
+    {
+      "id": "risco-seguranca-e-conformidade-de-ia",
+      "nome": "Risco, segurança e conformidade de IA",
+      "posicao": "seg"
+    },
+    {
+      "id": "terceiros",
+      "nome": "Terceiros",
+      "posicao": "seg"
+    },
+    {
+      "id": "transicao-criptografica",
+      "nome": "Transição criptográfica",
+      "posicao": "seg"
+    },
+    {
+      "id": "governanca-de-dados",
+      "nome": "Governança de dados",
+      "posicao": "dad"
+    },
+    {
+      "id": "arquitetura-de-dados",
+      "nome": "Arquitetura de dados",
+      "posicao": "dad"
+    },
+    {
+      "id": "armazenamento-analitico",
+      "nome": "Armazenamento analítico",
+      "posicao": "dad"
+    },
+    {
+      "id": "analise",
+      "nome": "Análise",
+      "posicao": "dad"
+    },
+    {
+      "id": "operacao-de-modelos",
+      "nome": "Operação de modelos",
+      "posicao": "dad"
+    },
+    {
+      "id": "computacao-quantica",
+      "nome": "Computação quântica",
+      "posicao": "qua"
+    },
+    {
+      "id": "comunicacao-quantica",
+      "nome": "Comunicação quântica",
+      "posicao": "qua"
+    },
+    {
+      "id": "sensoriamento-e-metrologia-quantica",
+      "nome": "Sensoriamento e metrologia quântica",
+      "posicao": "qua"
+    },
+    {
+      "id": "redes-e-conectividade",
+      "nome": "Redes e conectividade",
+      "posicao": "af"
+    },
+    {
+      "id": "servidores-e-virtualizacao",
+      "nome": "Servidores e virtualização",
+      "posicao": "af"
+    },
+    {
+      "id": "nuvem",
+      "nome": "Nuvem",
+      "posicao": "af"
+    },
+    {
+      "id": "conteineres-e-orquestracao",
+      "nome": "Contêineres e orquestração",
+      "posicao": "af"
+    },
+    {
+      "id": "infraestrutura-como-codigo",
+      "nome": "Infraestrutura como código",
+      "posicao": "af"
+    },
+    {
+      "id": "comunicacoes-unificadas",
+      "nome": "Comunicações unificadas",
+      "posicao": "af"
+    },
+    {
+      "id": "iot-e-tecnologia-operacional",
+      "nome": "IoT e tecnologia operacional",
+      "posicao": "af"
+    },
+    {
+      "id": "computacao-de-borda",
+      "nome": "Computação de borda",
+      "posicao": "af"
+    },
+    {
+      "id": "operacao",
+      "nome": "Operação",
+      "posicao": "af"
+    },
+    {
+      "id": "arquitetura-e-desenvolvimento",
+      "nome": "Arquitetura e desenvolvimento",
+      "posicao": "dig"
+    },
+    {
+      "id": "apis-e-integracao",
+      "nome": "APIs e integração",
+      "posicao": "dig"
+    },
+    {
+      "id": "plataformas",
+      "nome": "Plataformas",
+      "posicao": "dig"
+    },
+    {
+      "id": "ia-aplicada",
+      "nome": "IA aplicada",
+      "posicao": "dig"
+    },
+    {
+      "id": "sistemas-corporativos",
+      "nome": "Sistemas corporativos",
+      "posicao": "dig"
+    },
+    {
+      "id": "presenca-digital",
+      "nome": "Presença digital",
+      "posicao": "dig"
+    },
+    {
+      "id": "qualidade-e-experiencia-do-usuario",
+      "nome": "Qualidade e experiência do usuário",
+      "posicao": "dig"
+    },
+    {
+      "id": "governanca-de-ti",
+      "nome": "Governança de TI",
+      "posicao": "ctx"
+    },
+    {
+      "id": "gestao-de-servicos",
+      "nome": "Gestão de serviços",
+      "posicao": "ctx"
+    },
+    {
+      "id": "projetos-e-portfolio",
+      "nome": "Projetos e portfólio",
+      "posicao": "ctx"
+    },
+    {
+      "id": "processos-e-desempenho",
+      "nome": "Processos e desempenho",
+      "posicao": "ctx"
+    },
+    {
+      "id": "financas-e-fornecedores",
+      "nome": "Finanças e fornecedores",
+      "posicao": "ctx"
+    },
+    {
+      "id": "ativos",
+      "nome": "Ativos",
+      "posicao": "ctx"
+    },
+    {
+      "id": "pessoas-e-competencias",
+      "nome": "Pessoas e competências",
+      "posicao": "ctx"
+    },
+    {
+      "id": "sustentabilidade-em-ti",
+      "nome": "Sustentabilidade em TI",
+      "posicao": "ctx"
+    }
+  ]
+}

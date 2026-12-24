@@ -1,0 +1,95 @@
+{
+  "item_id": "algol-60",
+  "nome": "ALGOL 60",
+  "natureza": "linguagem",
+  "dominio": "desenvolvimento-geral",
+  "areas_atlas": [
+    "arquitetura-e-desenvolvimento"
+  ],
+  "classificacao": "proposta",
+  "autoria": "Peter Naur (editor do relatório), John Backus e outros",
+  "organizacao": "Comitê internacional (ACM e GAMM)",
+  "proposito": "Descrição de algoritmos; referência histórica da estrutura de blocos",
+  "documentacao": "f-c78eea6ddc",
+  "eventos": [
+    {
+      "evento_id": "origem",
+      "tipo_evento": "especificacao",
+      "data": "1960",
+      "precisao_temporal": "ano",
+      "descricao": "conferência que definiu a linguagem"
+    }
+  ],
+  "afirmacoes": [
+    {
+      "alvo": "eventos/origem/data",
+      "valor": "1960",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-24",
+      "evidencias": [
+        {
+          "fonte_id": "f-c78eea6ddc"
+        }
+      ]
+    },
+    {
+      "alvo": "autoria",
+      "valor": "Peter Naur (editor do relatório), John Backus e outros",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-24",
+      "evidencias": [
+        {
+          "fonte_id": "f-c78eea6ddc"
+        }
+      ]
+    }
+  ],
+  "atributos": {
+    "paradigmas": [
+      "Imperativa",
+      "Procedural",
+      "Estruturada"
+    ],
+    "exemplo": "begin\n  outstring(1, \"Hello, world!\")\nend",
+    "recursos": [
+      "Blocos begin/end",
+      "Recursão",
+      "Passagem por nome"
+    ],
+    "condicional": "if cond then ... else ...",
+    "repeticao": "for i := 1 step 1 until n do ...",
+    "operadores_matematicos": [
+      "+",
+      "-",
+      "*",
+      "/",
+      "÷",
+      "↑"
+    ],
+    "operadores_logicos": [
+      "∧",
+      "∨",
+      "¬"
+    ]
+  },
+  "publicacao": {
+    "geral": {
+      "posicao": 152,
+      "categoria": "Linguagem",
+      "subgrupo": "Históricas",
+      "rotulos": {
+        "memoria": "Automático (pilha)",
+        "ambiente_execucao": "Compilado"
+      }
+    },
+    "dev": {
+      "posicao": 61,
+      "rotulos": {
+        "memoria": "Automático (pilha)",
+        "ambiente_execucao": "Compilado"
+      }
+    }
+  }
+}

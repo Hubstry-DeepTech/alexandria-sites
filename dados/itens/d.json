@@ -1,0 +1,91 @@
+{
+  "item_id": "d",
+  "nome": "D",
+  "natureza": "linguagem",
+  "dominio": "sistemas-e-baixo-nivel",
+  "areas_atlas": [
+    "arquitetura-e-desenvolvimento"
+  ],
+  "classificacao": "proposta",
+  "autoria": "Walter Bright",
+  "organizacao": "Digital Mars",
+  "proposito": "Sistemas, aplicações de alta performance",
+  "documentacao": "f-601a0301dc",
+  "eventos": [
+    {
+      "evento_id": "origem",
+      "tipo_evento": "primeira_versao",
+      "data": "2001",
+      "precisao_temporal": "ano",
+      "descricao": "primeiras versões registradas"
+    }
+  ],
+  "afirmacoes": [
+    {
+      "alvo": "eventos/origem/data",
+      "valor": "2001",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-24",
+      "evidencias": [
+        {
+          "fonte_id": "f-f4a7638be0"
+        }
+      ]
+    },
+    {
+      "alvo": "autoria",
+      "valor": "Walter Bright",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-24",
+      "evidencias": [
+        {
+          "fonte_id": "f-83b188e9f4"
+        }
+      ]
+    }
+  ],
+  "atributos": {
+    "paradigmas": [
+      "Multiparadigma"
+    ],
+    "exemplo": "import std.stdio;\nvoid main() { writeln(\"Hello, world!\"); }",
+    "recursos": [
+      "Templates",
+      "Mixins",
+      "Contracts"
+    ],
+    "condicional": "if (cond) { ... } else { ... }",
+    "repeticao": "for (int i = 0; i < n; i++) { ... }",
+    "operadores_matematicos": [
+      "+",
+      "-",
+      "*",
+      "/",
+      "%",
+      "^^"
+    ],
+    "operadores_logicos": [
+      "&&",
+      "||",
+      "!"
+    ],
+    "ferramentas": [
+      "Mono-D",
+      "Visual D"
+    ],
+    "bibliotecas": [
+      "Phobos",
+      "Tango"
+    ]
+  },
+  "publicacao": {
+    "dev": {
+      "posicao": 38,
+      "rotulos": {
+        "memoria": "GC"
+      }
+    }
+  }
+}

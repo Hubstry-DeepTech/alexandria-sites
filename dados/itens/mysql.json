@@ -1,0 +1,53 @@
+{
+  "item_id": "mysql",
+  "nome": "MySQL",
+  "natureza": "software",
+  "subtipo": "banco-de-dados",
+  "dominio": "bancos-de-dados",
+  "areas_atlas": [
+    "arquitetura-de-dados"
+  ],
+  "classificacao": "proposta",
+  "autoria": "Michael Widenius, David Axmark",
+  "organizacao": "Oracle (anteriormente MySQL AB)",
+  "proposito": "Banco relacional",
+  "documentacao": "f-5e8cc09979",
+  "eventos": [
+    {
+      "evento_id": "origem",
+      "tipo_evento": "primeira_versao",
+      "data": "1995",
+      "precisao_temporal": "ano",
+      "descricao": "primeira versão, segundo o criador"
+    }
+  ],
+  "afirmacoes": [
+    {
+      "alvo": "eventos/origem/data",
+      "valor": "1995",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-24",
+      "evidencias": [
+        {
+          "fonte_id": "f-eb66782bd5"
+        }
+      ]
+    },
+    {
+      "alvo": "autoria",
+      "valor": "Michael Widenius, David Axmark",
+      "estado": "a_confirmar",
+      "referencia_editorial": true
+    }
+  ],
+  "atributos": {},
+  "publicacao": {
+    "geral": {
+      "posicao": 96,
+      "categoria": "Banco de Dados",
+      "subgrupo": "Relacionais",
+      "rotulos": {}
+    }
+  }
+}

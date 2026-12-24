@@ -1,0 +1,46 @@
+{
+  "item_id": "google-cloud-functions",
+  "nome": "Google Cloud Functions",
+  "natureza": "servico_nuvem",
+  "subtipo": "ambiente-de-execucao",
+  "dominio": "computacao-sem-servidor",
+  "areas_atlas": [
+    "nuvem"
+  ],
+  "classificacao": "proposta",
+  "autoria": "Google Cloud Team",
+  "organizacao": "Google Cloud",
+  "proposito": "Funções sob demanda no Google Cloud",
+  "documentacao": "f-f2eec5784f",
+  "eventos": [
+    {
+      "evento_id": "origem",
+      "tipo_evento": "nao_determinado",
+      "data": "2016",
+      "precisao_temporal": "ano"
+    }
+  ],
+  "afirmacoes": [
+    {
+      "alvo": "eventos/origem/data",
+      "valor": "2016",
+      "estado": "a_confirmar",
+      "referencia_editorial": true
+    },
+    {
+      "alvo": "autoria",
+      "valor": "Google Cloud Team",
+      "estado": "a_confirmar",
+      "referencia_editorial": true
+    }
+  ],
+  "atributos": {},
+  "publicacao": {
+    "geral": {
+      "posicao": 63,
+      "categoria": "Execução",
+      "subgrupo": "Borda e serverless",
+      "rotulos": {}
+    }
+  }
+}

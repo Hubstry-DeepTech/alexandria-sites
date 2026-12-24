@@ -1,0 +1,106 @@
+{
+  "item_id": "php",
+  "nome": "PHP",
+  "natureza": "linguagem",
+  "dominio": "desenvolvimento-geral",
+  "areas_atlas": [
+    "arquitetura-e-desenvolvimento"
+  ],
+  "classificacao": "proposta",
+  "autoria": "Rasmus Lerdorf",
+  "organizacao": "PHP Group",
+  "proposito": "Desenvolvimento web e scripts no servidor",
+  "documentacao": "f-e18cbb837b",
+  "eventos": [
+    {
+      "evento_id": "origem",
+      "tipo_evento": "abertura_codigo",
+      "data": "1995",
+      "precisao_temporal": "ano",
+      "descricao": "publicação do código"
+    }
+  ],
+  "afirmacoes": [
+    {
+      "alvo": "eventos/origem/data",
+      "valor": "1995",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-24",
+      "evidencias": [
+        {
+          "fonte_id": "f-4ca895d2be"
+        }
+      ]
+    },
+    {
+      "alvo": "autoria",
+      "valor": "Rasmus Lerdorf",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-24",
+      "evidencias": [
+        {
+          "fonte_id": "f-4ca895d2be"
+        }
+      ]
+    }
+  ],
+  "atributos": {
+    "paradigmas": [
+      "Imperativa",
+      "Orientado a Objetos",
+      "Funcional"
+    ],
+    "exemplo": "<?php\necho 'Hello, world!';\n?>",
+    "recursos": [
+      "Arrays associativos",
+      "Closures",
+      "Namespacing"
+    ],
+    "condicional": "if ($cond) { ... } else { ... }",
+    "repeticao": "for ($i = 0; $i < $n; $i++) { ... }",
+    "operadores_matematicos": [
+      "+",
+      "-",
+      "*",
+      "/",
+      "%",
+      "**"
+    ],
+    "operadores_logicos": [
+      "&&",
+      "||",
+      "!"
+    ],
+    "ferramentas": [
+      "PhpStorm",
+      "VS Code",
+      "NetBeans"
+    ],
+    "bibliotecas": [
+      "Laravel",
+      "Symfony",
+      "Guzzle"
+    ]
+  },
+  "publicacao": {
+    "geral": {
+      "posicao": 11,
+      "categoria": "Linguagem",
+      "subgrupo": "Propósito geral",
+      "rotulos": {
+        "memoria": "contagem de referências automática",
+        "memoria_grupo": "Contagem de referências",
+        "alvo_compilacao": "bytecode interno Zend Engine",
+        "ambiente_execucao": "servidor via Zend Engine"
+      }
+    },
+    "dev": {
+      "posicao": 14,
+      "rotulos": {
+        "memoria": "Contagem de referências e GC"
+      }
+    }
+  }
+}

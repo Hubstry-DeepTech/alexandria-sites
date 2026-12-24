@@ -1,0 +1,97 @@
+{
+  "item_id": "move",
+  "nome": "Move",
+  "natureza": "linguagem",
+  "dominio": "contratos-inteligentes",
+  "areas_atlas": [
+    "arquitetura-e-desenvolvimento"
+  ],
+  "classificacao": "proposta",
+  "autoria": "Sam Blackshear, Evan Cheng, Todd Nowacki e outros",
+  "organizacao": "Meta, projeto Libra (origem); comunidades Aptos e Sui",
+  "proposito": "Contratos inteligentes nas redes Aptos e Sui",
+  "documentacao": "f-7721b8fbc0",
+  "eventos": [
+    {
+      "evento_id": "origem",
+      "tipo_evento": "anuncio",
+      "data": "2019",
+      "precisao_temporal": "ano",
+      "descricao": "anúncio público"
+    }
+  ],
+  "afirmacoes": [
+    {
+      "alvo": "eventos/origem/data",
+      "valor": "2019",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-24",
+      "evidencias": [
+        {
+          "fonte_id": "f-f727a81bc0"
+        }
+      ]
+    },
+    {
+      "alvo": "autoria",
+      "valor": "Sam Blackshear, Evan Cheng, Todd Nowacki e outros",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-24",
+      "evidencias": [
+        {
+          "fonte_id": "f-bc388990d1"
+        }
+      ]
+    }
+  ],
+  "atributos": {
+    "paradigmas": [
+      "Imperativa",
+      "Orientado a recursos"
+    ],
+    "exemplo": "// Move na Aptos\nmodule hello::mensagem {\n    use std::string;\n    use aptos_std::debug;\n\n    public entry fun ola() {\n        debug::print(&string::utf8(b\"Hello, World!\"));\n    }\n}",
+    "recursos": [
+      "Resources",
+      "Abilities",
+      "Modules"
+    ],
+    "condicional": "if (condition) {\n  ...\n} else {\n  ...\n}",
+    "repeticao": "let i = 0;\nwhile (i < n) {\n  i = i + 1;\n}",
+    "operadores_matematicos": [
+      "+",
+      "-",
+      "*",
+      "/",
+      "%"
+    ],
+    "operadores_logicos": [
+      "&&",
+      "||",
+      "!"
+    ],
+    "ferramentas": [
+      "VS Code (Move extension)",
+      "Aptos CLI"
+    ],
+    "bibliotecas": [
+      "Aptos Framework",
+      "Sui Framework",
+      "Move Stdlib"
+    ]
+  },
+  "publicacao": {
+    "geral": {
+      "posicao": 141,
+      "categoria": "Linguagem",
+      "subgrupo": "Contratos inteligentes",
+      "rotulos": {
+        "memoria": "Tipos lineares (recursos), sem coletor de lixo",
+        "memoria_grupo": "Posse ou tipos lineares",
+        "alvo_compilacao": "Bytecode (Aptos VM / Sui VM)",
+        "ambiente_execucao": "Aptos blockchain / Sui blockchain"
+      }
+    }
+  }
+}

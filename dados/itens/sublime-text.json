@@ -1,0 +1,78 @@
+{
+  "item_id": "sublime-text",
+  "nome": "Sublime Text",
+  "natureza": "software",
+  "subtipo": "ambiente-de-desenvolvimento",
+  "dominio": "ferramentas-de-desenvolvimento",
+  "areas_atlas": [
+    "arquitetura-e-desenvolvimento"
+  ],
+  "classificacao": "proposta",
+  "autoria": "Jon Skinner",
+  "organizacao": "Sublime HQ",
+  "proposito": "Editor leve e rápido",
+  "documentacao": "f-db3ec14a73",
+  "eventos": [
+    {
+      "evento_id": "origem",
+      "tipo_evento": "versao_1_0",
+      "data": "2008",
+      "precisao_temporal": "ano",
+      "descricao": "versão 1.0"
+    }
+  ],
+  "afirmacoes": [
+    {
+      "alvo": "eventos/origem/data",
+      "valor": "2008",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-24",
+      "evidencias": [
+        {
+          "fonte_id": "f-c34e352706"
+        }
+      ]
+    },
+    {
+      "alvo": "autoria",
+      "valor": "Jon Skinner",
+      "estado": "a_confirmar",
+      "referencia_editorial": true
+    }
+  ],
+  "atributos": {
+    "licenca": "Proprietária",
+    "sistemas": [
+      "Windows",
+      "macOS",
+      "Linux"
+    ]
+  },
+  "relacoes": [
+    {
+      "tipo": "relacionado_a_linguagem",
+      "destino": "javascript"
+    },
+    {
+      "tipo": "relacionado_a_linguagem",
+      "destino": "python"
+    },
+    {
+      "tipo": "relacionado_a_linguagem",
+      "destino": "php"
+    },
+    {
+      "tipo": "relacionado_a_linguagem",
+      "destino": "ruby"
+    }
+  ],
+  "publicacao": {
+    "geral": {
+      "posicao": 167,
+      "categoria": "IDE",
+      "subgrupo": "Editores",
+      "rotulos": {}
+    }
+  }
+}

@@ -1,0 +1,88 @@
+{
+  "item_id": "v",
+  "nome": "V",
+  "natureza": "linguagem",
+  "dominio": "sistemas-e-baixo-nivel",
+  "areas_atlas": [
+    "arquitetura-e-desenvolvimento"
+  ],
+  "classificacao": "proposta",
+  "autoria": "Alexander Medvednikov",
+  "organizacao": "Comunidade",
+  "proposito": "Compilação rápida, C-like",
+  "documentacao": "f-89fcc494e4",
+  "eventos": [
+    {
+      "evento_id": "origem",
+      "tipo_evento": "primeira_versao",
+      "data": "2019",
+      "precisao_temporal": "ano",
+      "descricao": "primeira versão no GitHub"
+    }
+  ],
+  "afirmacoes": [
+    {
+      "alvo": "eventos/origem/data",
+      "valor": "2019",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-24",
+      "evidencias": [
+        {
+          "fonte_id": "f-47aefea43b"
+        }
+      ]
+    },
+    {
+      "alvo": "autoria",
+      "valor": "Alexander Medvednikov",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-24",
+      "evidencias": [
+        {
+          "fonte_id": "f-2949a4dd55"
+        }
+      ]
+    }
+  ],
+  "atributos": {
+    "paradigmas": [
+      "Imperativa"
+    ],
+    "exemplo": "fn main() { println('Hello, world!') }",
+    "recursos": [
+      "Structs",
+      "Interfaces",
+      "Modules"
+    ],
+    "condicional": "if cond { ... } else { ... }",
+    "repeticao": "for i := 0; i < n; i++ { ... }",
+    "operadores_matematicos": [
+      "+",
+      "-",
+      "*",
+      "/",
+      "%"
+    ],
+    "operadores_logicos": [
+      "&&",
+      "||",
+      "!"
+    ],
+    "ferramentas": [
+      "VS Code"
+    ],
+    "bibliotecas": [
+      "gg"
+    ]
+  },
+  "publicacao": {
+    "dev": {
+      "posicao": 39,
+      "rotulos": {
+        "memoria": "GC"
+      }
+    }
+  }
+}

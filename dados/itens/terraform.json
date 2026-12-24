@@ -1,0 +1,53 @@
+{
+  "item_id": "terraform",
+  "nome": "Terraform",
+  "natureza": "software",
+  "subtipo": "ferramenta-de-operacao",
+  "dominio": "infraestrutura-como-codigo",
+  "areas_atlas": [
+    "infraestrutura-como-codigo"
+  ],
+  "classificacao": "proposta",
+  "autoria": "Mitchell Hashimoto",
+  "organizacao": "HashiCorp",
+  "proposito": "Infraestrutura como código",
+  "documentacao": "f-9f4901164f",
+  "eventos": [
+    {
+      "evento_id": "origem",
+      "tipo_evento": "anuncio",
+      "data": "2014",
+      "precisao_temporal": "ano",
+      "descricao": "anúncio público"
+    }
+  ],
+  "afirmacoes": [
+    {
+      "alvo": "eventos/origem/data",
+      "valor": "2014",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-24",
+      "evidencias": [
+        {
+          "fonte_id": "f-539441f49f"
+        }
+      ]
+    },
+    {
+      "alvo": "autoria",
+      "valor": "Mitchell Hashimoto",
+      "estado": "a_confirmar",
+      "referencia_editorial": true
+    }
+  ],
+  "atributos": {},
+  "publicacao": {
+    "geral": {
+      "posicao": 66,
+      "categoria": "DevOps",
+      "subgrupo": "Infraestrutura e configuração",
+      "rotulos": {}
+    }
+  }
+}

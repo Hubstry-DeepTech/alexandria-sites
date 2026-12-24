@@ -1,0 +1,92 @@
+{
+  "item_id": "silq",
+  "nome": "Silq",
+  "natureza": "linguagem",
+  "dominio": "computacao-quantica",
+  "areas_atlas": [
+    "computacao-quantica",
+    "arquitetura-e-desenvolvimento"
+  ],
+  "classificacao": "proposta",
+  "autoria": "Benjamin Bichsel, Maximilian Baader, Timon Gehr e Martin Vechev",
+  "organizacao": "ETH Zurich",
+  "proposito": "Computação quântica de alto nível, design de algoritmos quânticos",
+  "documentacao": "f-b381f7519d",
+  "eventos": [
+    {
+      "evento_id": "origem",
+      "tipo_evento": "anuncio",
+      "data": "2020",
+      "precisao_temporal": "ano",
+      "descricao": "anúncio público"
+    }
+  ],
+  "afirmacoes": [
+    {
+      "alvo": "eventos/origem/data",
+      "valor": "2020",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-24",
+      "evidencias": [
+        {
+          "fonte_id": "f-527399be40"
+        }
+      ]
+    },
+    {
+      "alvo": "autoria",
+      "valor": "Benjamin Bichsel, Maximilian Baader, Timon Gehr e Martin Vechev",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-24",
+      "evidencias": [
+        {
+          "fonte_id": "f-070689609f"
+        }
+      ]
+    }
+  ],
+  "atributos": {
+    "paradigmas": [
+      "Quântico",
+      "Imperativa"
+    ],
+    "exemplo": "def main() {\n    x := H(false);\n    return measure(x);\n}",
+    "recursos": [
+      "Qubits",
+      "Pure Functions",
+      "Type System"
+    ],
+    "condicional": "if cond { ... } else { ... }",
+    "repeticao": "for i in [0..n) { ... }",
+    "operadores_matematicos": [
+      "+",
+      "-",
+      "*",
+      "/",
+      "%"
+    ],
+    "operadores_logicos": [
+      "&&",
+      "||",
+      "!"
+    ],
+    "ferramentas": [
+      "VS Code (Silq Extension)",
+      "Vim"
+    ]
+  },
+  "publicacao": {
+    "geral": {
+      "posicao": 106,
+      "categoria": "Linguagem",
+      "subgrupo": "Quânticas",
+      "rotulos": {
+        "memoria": "Automático (safe uncomputation)",
+        "alvo_compilacao": "Simulador do próprio projeto",
+        "ambiente_execucao": "Interpretador Silq"
+      }
+    }
+  }
+}

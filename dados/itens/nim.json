@@ -1,0 +1,110 @@
+{
+  "item_id": "nim",
+  "nome": "Nim",
+  "natureza": "linguagem",
+  "dominio": "sistemas-e-baixo-nivel",
+  "areas_atlas": [
+    "arquitetura-e-desenvolvimento"
+  ],
+  "classificacao": "proposta",
+  "autoria": "Andreas Rumpf",
+  "organizacao": "Comunidade",
+  "proposito": "Sistemas, web, scripts e sistemas embarcados",
+  "documentacao": "f-8a615e9067",
+  "eventos": [
+    {
+      "evento_id": "origem",
+      "tipo_evento": "primeiro_commit",
+      "data": "2008",
+      "precisao_temporal": "ano",
+      "descricao": "primeiro commit no repositório oficial"
+    }
+  ],
+  "afirmacoes": [
+    {
+      "alvo": "eventos/origem/data",
+      "valor": "2008",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-24",
+      "evidencias": [
+        {
+          "fonte_id": "f-2443dc2a41"
+        }
+      ]
+    },
+    {
+      "alvo": "autoria",
+      "valor": "Andreas Rumpf",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-24",
+      "evidencias": [
+        {
+          "fonte_id": "f-f426920177"
+        }
+      ]
+    }
+  ],
+  "atributos": {
+    "paradigmas": [
+      "Multiparadigma",
+      "Orientado a Objetos",
+      "Funcional",
+      "Procedural"
+    ],
+    "exemplo": "echo \"Hello, World!\"",
+    "recursos": [
+      "Macros",
+      "Type inference",
+      "UFCS"
+    ],
+    "condicional": "if condition:\n  ...\nelif other:\n  ...",
+    "repeticao": "for i in 0..<n:\n  ...",
+    "operadores_matematicos": [
+      "+",
+      "-",
+      "*",
+      "/",
+      "div",
+      "mod",
+      "shl",
+      "shr"
+    ],
+    "operadores_logicos": [
+      "and",
+      "or",
+      "not"
+    ],
+    "ferramentas": [
+      "VS Code",
+      "Nimble"
+    ],
+    "bibliotecas": [
+      "Jester",
+      "Chronos"
+    ]
+  },
+  "publicacao": {
+    "geral": {
+      "posicao": 115,
+      "categoria": "Linguagem",
+      "subgrupo": "Sistemas e baixo nível",
+      "rotulos": {
+        "memoria": "Contagem de referências (ORC); outros modos opcionais",
+        "memoria_grupo": "Contagem de referências",
+        "alvo_compilacao": "C, JavaScript ou código nativo",
+        "ambiente_execucao": "Multiplataforma",
+        "plataformas": [
+          "JavaScript"
+        ]
+      }
+    },
+    "dev": {
+      "posicao": 37,
+      "rotulos": {
+        "memoria": "Contagem de referências"
+      }
+    }
+  }
+}

@@ -1,0 +1,99 @@
+{
+  "item_id": "abap",
+  "nome": "ABAP",
+  "natureza": "linguagem",
+  "dominio": "sistemas-empresariais",
+  "areas_atlas": [
+    "sistemas-corporativos",
+    "arquitetura-e-desenvolvimento"
+  ],
+  "classificacao": "proposta",
+  "autoria": "Gerd Rodé e equipe da SAP",
+  "organizacao": "SAP",
+  "proposito": "ERP, SAP",
+  "documentacao": "f-af98c9ff77",
+  "eventos": [
+    {
+      "evento_id": "origem",
+      "tipo_evento": "inicio_projeto",
+      "data": "1983",
+      "precisao_temporal": "ano",
+      "descricao": "criação"
+    }
+  ],
+  "afirmacoes": [
+    {
+      "alvo": "eventos/origem/data",
+      "valor": "1983",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-24",
+      "evidencias": [
+        {
+          "fonte_id": "f-daac2f5ce4"
+        }
+      ]
+    },
+    {
+      "alvo": "autoria",
+      "valor": "Gerd Rodé e equipe da SAP",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-24",
+      "evidencias": [
+        {
+          "fonte_id": "f-daac2f5ce4"
+        }
+      ]
+    }
+  ],
+  "atributos": {
+    "paradigmas": [
+      "Procedural",
+      "Orientado a Objetos"
+    ],
+    "exemplo": "WRITE 'Hello, world!'.",
+    "recursos": [
+      "Reports",
+      "Classes",
+      "Modules"
+    ],
+    "condicional": "IF cond.\n  ...\nELSE.\n  ...\nENDIF.",
+    "repeticao": "DO n TIMES.\n  ...\nENDDO.",
+    "operadores_matematicos": [
+      "+",
+      "-",
+      "*",
+      "/"
+    ],
+    "operadores_logicos": [
+      "AND",
+      "OR",
+      "NOT"
+    ],
+    "ferramentas": [
+      "SAP GUI",
+      "ABAP Development Tools (Eclipse)"
+    ],
+    "bibliotecas": [
+      "ALV"
+    ]
+  },
+  "publicacao": {
+    "geral": {
+      "posicao": 146,
+      "categoria": "Linguagem",
+      "subgrupo": "Negócios",
+      "rotulos": {
+        "memoria": "GC",
+        "memoria_grupo": "GC"
+      }
+    },
+    "dev": {
+      "posicao": 48,
+      "rotulos": {
+        "memoria": "GC"
+      }
+    }
+  }
+}

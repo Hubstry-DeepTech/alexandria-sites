@@ -1,0 +1,89 @@
+{
+  "item_id": "hcl",
+  "nome": "HCL",
+  "natureza": "linguagem",
+  "dominio": "dados-e-configuracao",
+  "areas_atlas": [
+    "infraestrutura-como-codigo"
+  ],
+  "classificacao": "proposta",
+  "autoria": "Mitchell Hashimoto e equipe da HashiCorp",
+  "organizacao": "HashiCorp",
+  "proposito": "Infraestrutura como código (Terraform), configuração de cloud resources",
+  "documentacao": "f-da341feaea",
+  "eventos": [
+    {
+      "evento_id": "origem",
+      "tipo_evento": "primeiro_commit",
+      "data": "2014",
+      "precisao_temporal": "ano",
+      "descricao": "primeiro commit no repositório oficial"
+    }
+  ],
+  "afirmacoes": [
+    {
+      "alvo": "eventos/origem/data",
+      "valor": "2014",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-24",
+      "evidencias": [
+        {
+          "fonte_id": "f-da341feaea"
+        }
+      ]
+    },
+    {
+      "alvo": "autoria",
+      "valor": "Mitchell Hashimoto e equipe da HashiCorp",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-24",
+      "evidencias": [
+        {
+          "fonte_id": "f-da341feaea"
+        }
+      ]
+    }
+  ],
+  "atributos": {
+    "paradigmas": [
+      "Declarativa"
+    ],
+    "exemplo": "mensagem = \"Hello, World!\"",
+    "recursos": [
+      "Blocks",
+      "Expressions",
+      "Variables"
+    ],
+    "condicional": "condicao ? valor1 : valor2",
+    "repeticao": "[for n in var.nomes : upper(n)]",
+    "operadores_matematicos": [
+      "+",
+      "-",
+      "*",
+      "/",
+      "%"
+    ],
+    "operadores_logicos": [
+      "&&",
+      "||",
+      "!"
+    ],
+    "ferramentas": [
+      "VS Code"
+    ]
+  },
+  "publicacao": {
+    "geral": {
+      "posicao": 138,
+      "categoria": "Linguagem",
+      "subgrupo": "Dados, consulta e configuração",
+      "rotulos": {
+        "memoria": "N/A (configuração declarativa)",
+        "alvo_compilacao": "Lida por ferramentas como o Terraform",
+        "ambiente_execucao": "Bibliotecas em Go; Terraform"
+      }
+    }
+  }
+}

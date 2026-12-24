@@ -1,0 +1,103 @@
+{
+  "item_id": "ocaml",
+  "nome": "OCaml",
+  "natureza": "linguagem",
+  "dominio": "programacao-funcional-e-logica",
+  "areas_atlas": [
+    "arquitetura-e-desenvolvimento"
+  ],
+  "classificacao": "proposta",
+  "autoria": "Xavier Leroy, Jérôme Vouillon, Damien Doligez e Didier Rémy",
+  "organizacao": "INRIA",
+  "proposito": "Compiladores, pesquisa, bancos",
+  "documentacao": "f-0126977694",
+  "eventos": [
+    {
+      "evento_id": "origem",
+      "tipo_evento": "inicio_projeto",
+      "data": "1996",
+      "precisao_temporal": "ano",
+      "descricao": "surgimento da linguagem atual"
+    }
+  ],
+  "afirmacoes": [
+    {
+      "alvo": "eventos/origem/data",
+      "valor": "1996",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-24",
+      "evidencias": [
+        {
+          "fonte_id": "f-98b674fc45"
+        }
+      ]
+    },
+    {
+      "alvo": "autoria",
+      "valor": "Xavier Leroy, Jérôme Vouillon, Damien Doligez e Didier Rémy",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-24",
+      "evidencias": [
+        {
+          "fonte_id": "f-98b674fc45"
+        }
+      ]
+    }
+  ],
+  "atributos": {
+    "paradigmas": [
+      "Funcional",
+      "Imperativa"
+    ],
+    "exemplo": "print_endline \"Hello, world!\";;",
+    "recursos": [
+      "Pattern matching",
+      "Modules",
+      "Functors"
+    ],
+    "condicional": "if cond then ... else ...",
+    "repeticao": "for i = 1 to n do ... done",
+    "operadores_matematicos": [
+      "+",
+      "-",
+      "*",
+      "/",
+      "mod"
+    ],
+    "operadores_logicos": [
+      "&&",
+      "||",
+      "not"
+    ],
+    "ferramentas": [
+      "OCamlTop",
+      "VS Code"
+    ],
+    "bibliotecas": [
+      "Core",
+      "Lwt",
+      "Batteries"
+    ]
+  },
+  "publicacao": {
+    "geral": {
+      "posicao": 18,
+      "categoria": "Linguagem",
+      "subgrupo": "Funcionais e lógicas",
+      "rotulos": {
+        "memoria": "coletor de lixo incremental",
+        "memoria_grupo": "GC",
+        "alvo_compilacao": "código nativo ou bytecode",
+        "ambiente_execucao": "máquina virtual ou SO nativo"
+      }
+    },
+    "dev": {
+      "posicao": 35,
+      "rotulos": {
+        "memoria": "GC"
+      }
+    }
+  }
+}

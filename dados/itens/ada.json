@@ -1,0 +1,107 @@
+{
+  "item_id": "ada",
+  "nome": "Ada",
+  "natureza": "linguagem",
+  "dominio": "sistemas-e-baixo-nivel",
+  "areas_atlas": [
+    "arquitetura-e-desenvolvimento"
+  ],
+  "classificacao": "proposta",
+  "autoria": "Jean Ichbiah e equipe (Ada 83)",
+  "organizacao": "Departamento de Defesa dos EUA",
+  "proposito": "Sistemas críticos, aviação, defesa, ferroviário, espacial",
+  "documentacao": "f-bf30eb24bb",
+  "eventos": [
+    {
+      "evento_id": "origem",
+      "tipo_evento": "especificacao",
+      "data": "1983",
+      "precisao_temporal": "ano",
+      "descricao": "padrão Ada 83"
+    }
+  ],
+  "afirmacoes": [
+    {
+      "alvo": "eventos/origem/data",
+      "valor": "1983",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-24",
+      "evidencias": [
+        {
+          "fonte_id": "f-5c12a3bbe4"
+        }
+      ]
+    },
+    {
+      "alvo": "autoria",
+      "valor": "Jean Ichbiah e equipe (Ada 83)",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-24",
+      "evidencias": [
+        {
+          "fonte_id": "f-4d3948231e"
+        }
+      ]
+    }
+  ],
+  "atributos": {
+    "paradigmas": [
+      "Orientado a Objetos",
+      "Procedural",
+      "Concorrente"
+    ],
+    "exemplo": "with Ada.Text_IO; use Ada.Text_IO;\nprocedure Hello is\nbegin\n    Put_Line (\"Hello, World!\");\nend Hello;",
+    "recursos": [
+      "Packages",
+      "Tasks",
+      "Protected types"
+    ],
+    "condicional": "if Condition then\n  ...\nelsif Other then\n  ...\nend if;",
+    "repeticao": "for I in 1 .. N loop\n  ...\nend loop;",
+    "operadores_matematicos": [
+      "+",
+      "-",
+      "*",
+      "/",
+      "**",
+      "mod",
+      "rem"
+    ],
+    "operadores_logicos": [
+      "and",
+      "or",
+      "not",
+      "and then",
+      "or else"
+    ],
+    "ferramentas": [
+      "GNAT",
+      "GNAT Studio"
+    ],
+    "bibliotecas": [
+      "Ada Web Server",
+      "GNATCOLL"
+    ]
+  },
+  "publicacao": {
+    "geral": {
+      "posicao": 120,
+      "categoria": "Linguagem",
+      "subgrupo": "Sistemas e baixo nível",
+      "rotulos": {
+        "memoria": "Manual",
+        "memoria_grupo": "Manual",
+        "alvo_compilacao": "Código nativo",
+        "ambiente_execucao": "Multiplataforma / Sistemas Embarcados"
+      }
+    },
+    "dev": {
+      "posicao": 30,
+      "rotulos": {
+        "memoria": "Manual"
+      }
+    }
+  }
+}

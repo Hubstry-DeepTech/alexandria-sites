@@ -1,0 +1,53 @@
+{
+  "item_id": "grafana",
+  "nome": "Grafana",
+  "natureza": "software",
+  "subtipo": "ferramenta-de-observabilidade",
+  "dominio": "observabilidade",
+  "areas_atlas": [
+    "operacao"
+  ],
+  "classificacao": "proposta",
+  "autoria": "Torkel Ödegaard",
+  "organizacao": "Grafana Labs",
+  "proposito": "Painéis e visualização de dados",
+  "documentacao": "f-f1987ab569",
+  "eventos": [
+    {
+      "evento_id": "origem",
+      "tipo_evento": "versao_1_0",
+      "data": "2014",
+      "precisao_temporal": "ano",
+      "descricao": "versão 1.0"
+    }
+  ],
+  "afirmacoes": [
+    {
+      "alvo": "eventos/origem/data",
+      "valor": "2014",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-24",
+      "evidencias": [
+        {
+          "fonte_id": "f-e028f50543"
+        }
+      ]
+    },
+    {
+      "alvo": "autoria",
+      "valor": "Torkel Ödegaard",
+      "estado": "a_confirmar",
+      "referencia_editorial": true
+    }
+  ],
+  "atributos": {},
+  "publicacao": {
+    "geral": {
+      "posicao": 85,
+      "categoria": "Observabilidade",
+      "subgrupo": "Métricas e painéis",
+      "rotulos": {}
+    }
+  }
+}

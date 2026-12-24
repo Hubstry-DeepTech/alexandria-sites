@@ -1,0 +1,105 @@
+{
+  "item_id": "haskell",
+  "nome": "Haskell",
+  "natureza": "linguagem",
+  "dominio": "programacao-funcional-e-logica",
+  "areas_atlas": [
+    "arquitetura-e-desenvolvimento"
+  ],
+  "classificacao": "proposta",
+  "autoria": "Simon Peyton Jones, Paul Hudak, Philip Wadler e outros",
+  "organizacao": "Comitê Haskell",
+  "proposito": "Pesquisa, ensino, linguagens de domínio",
+  "documentacao": "f-488575b2b4",
+  "eventos": [
+    {
+      "evento_id": "origem",
+      "tipo_evento": "especificacao",
+      "data": "1990",
+      "precisao_temporal": "ano",
+      "descricao": "relatório da versão 1.0"
+    }
+  ],
+  "afirmacoes": [
+    {
+      "alvo": "eventos/origem/data",
+      "valor": "1990",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-24",
+      "evidencias": [
+        {
+          "fonte_id": "f-d1de16e6d1"
+        }
+      ]
+    },
+    {
+      "alvo": "autoria",
+      "valor": "Simon Peyton Jones, Paul Hudak, Philip Wadler e outros",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-24",
+      "evidencias": [
+        {
+          "fonte_id": "f-bf9a2cf550"
+        }
+      ]
+    }
+  ],
+  "atributos": {
+    "paradigmas": [
+      "Funcional",
+      "Avaliação preguiçosa"
+    ],
+    "exemplo": "main = putStrLn \"Hello, world!\"",
+    "recursos": [
+      "Pattern matching",
+      "Type classes",
+      "Monads"
+    ],
+    "condicional": "if cond then ... else ...",
+    "repeticao": "mapM_ print [1..n]",
+    "operadores_matematicos": [
+      "+",
+      "-",
+      "*",
+      "/",
+      "^",
+      "div",
+      "mod"
+    ],
+    "operadores_logicos": [
+      "&&",
+      "||",
+      "not"
+    ],
+    "ferramentas": [
+      "GHCi",
+      "VS Code"
+    ],
+    "bibliotecas": [
+      "QuickCheck",
+      "Text",
+      "Warp"
+    ]
+  },
+  "publicacao": {
+    "geral": {
+      "posicao": 16,
+      "categoria": "Linguagem",
+      "subgrupo": "Funcionais e lógicas",
+      "rotulos": {
+        "memoria": "coleta de lixo automática",
+        "memoria_grupo": "GC",
+        "alvo_compilacao": "código nativo ou bytecode",
+        "ambiente_execucao": "sistema operacional nativo"
+      }
+    },
+    "dev": {
+      "posicao": 25,
+      "rotulos": {
+        "memoria": "GC"
+      }
+    }
+  }
+}

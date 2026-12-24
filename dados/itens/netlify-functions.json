@@ -1,0 +1,53 @@
+{
+  "item_id": "netlify-functions",
+  "nome": "Netlify Functions",
+  "natureza": "servico_nuvem",
+  "subtipo": "ambiente-de-execucao",
+  "dominio": "computacao-sem-servidor",
+  "areas_atlas": [
+    "nuvem"
+  ],
+  "classificacao": "proposta",
+  "autoria": "Netlify Team",
+  "organizacao": "Netlify",
+  "proposito": "Funções sob demanda integradas a sites Netlify",
+  "documentacao": "f-443ade9619",
+  "eventos": [
+    {
+      "evento_id": "origem",
+      "tipo_evento": "anuncio",
+      "data": "2018",
+      "precisao_temporal": "ano",
+      "descricao": "anúncio público"
+    }
+  ],
+  "afirmacoes": [
+    {
+      "alvo": "eventos/origem/data",
+      "valor": "2018",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-24",
+      "evidencias": [
+        {
+          "fonte_id": "f-1e24f7df79"
+        }
+      ]
+    },
+    {
+      "alvo": "autoria",
+      "valor": "Netlify Team",
+      "estado": "a_confirmar",
+      "referencia_editorial": true
+    }
+  ],
+  "atributos": {},
+  "publicacao": {
+    "geral": {
+      "posicao": 60,
+      "categoria": "Execução",
+      "subgrupo": "Borda e serverless",
+      "rotulos": {}
+    }
+  }
+}

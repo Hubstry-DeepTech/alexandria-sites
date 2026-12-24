@@ -1,0 +1,84 @@
+{
+  "item_id": "scratch",
+  "nome": "Scratch",
+  "natureza": "linguagem",
+  "dominio": "ensino-de-programacao",
+  "areas_atlas": [
+    "arquitetura-e-desenvolvimento"
+  ],
+  "classificacao": "proposta",
+  "autoria": "Mitchel Resnick e equipe",
+  "organizacao": "MIT Media Lab (origem); Scratch Foundation",
+  "proposito": "Ensino, programação visual para crianças",
+  "documentacao": "f-ef7c675bfa",
+  "eventos": [
+    {
+      "evento_id": "origem",
+      "tipo_evento": "primeira_versao",
+      "data": "2007",
+      "precisao_temporal": "ano",
+      "descricao": "lançamento"
+    }
+  ],
+  "afirmacoes": [
+    {
+      "alvo": "eventos/origem/data",
+      "valor": "2007",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-24",
+      "evidencias": [
+        {
+          "fonte_id": "f-ef7c675bfa"
+        }
+      ]
+    },
+    {
+      "alvo": "autoria",
+      "valor": "Mitchel Resnick e equipe",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-24",
+      "evidencias": [
+        {
+          "fonte_id": "f-ef7c675bfa"
+        }
+      ]
+    }
+  ],
+  "atributos": {
+    "paradigmas": [
+      "Visual"
+    ],
+    "exemplo": "Bloco: diga 'Hello, world!' por 2 segundos",
+    "recursos": [
+      "Blocos",
+      "Sprites",
+      "Eventos"
+    ],
+    "condicional": "se <cond> então ... senão ...",
+    "repeticao": "repita n vezes ...",
+    "operadores_matematicos": [
+      "+",
+      "-",
+      "*",
+      "/"
+    ],
+    "operadores_logicos": [
+      "e",
+      "ou",
+      "não"
+    ],
+    "ferramentas": [
+      "Scratch"
+    ]
+  },
+  "publicacao": {
+    "dev": {
+      "posicao": 46,
+      "rotulos": {
+        "memoria": "N/A (Visual)"
+      }
+    }
+  }
+}

@@ -1,0 +1,102 @@
+{
+  "item_id": "lean",
+  "nome": "Lean",
+  "natureza": "linguagem",
+  "dominio": "verificacao-formal",
+  "areas_atlas": [
+    "arquitetura-e-desenvolvimento"
+  ],
+  "classificacao": "proposta",
+  "autoria": "Leonardo de Moura",
+  "organizacao": "Microsoft Research / Carnegie Mellon University",
+  "proposito": "Verificação formal, prova de teoremas, matemática automatizada (Mathlib)",
+  "documentacao": "f-48e9c20eb9",
+  "eventos": [
+    {
+      "evento_id": "origem",
+      "tipo_evento": "primeiro_commit",
+      "data": "2013",
+      "precisao_temporal": "ano",
+      "descricao": "primeiro commit no repositório oficial"
+    }
+  ],
+  "afirmacoes": [
+    {
+      "alvo": "eventos/origem/data",
+      "valor": "2013",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-24",
+      "evidencias": [
+        {
+          "fonte_id": "f-04eb615451"
+        }
+      ]
+    },
+    {
+      "alvo": "autoria",
+      "valor": "Leonardo de Moura",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-24",
+      "evidencias": [
+        {
+          "fonte_id": "f-f69533d3bb"
+        }
+      ]
+    }
+  ],
+  "atributos": {
+    "paradigmas": [
+      "Funcional",
+      "Lógica",
+      "Tipos dependentes"
+    ],
+    "exemplo": "-- Hello world in Lean\n#eval IO.println \"Hello, World!\"",
+    "recursos": [
+      "Tactics",
+      "Type classes",
+      "Dependent types"
+    ],
+    "condicional": "if h : condition then\n  ...\nelse\n  ...",
+    "repeticao": "for i in [0:n] do\n  ...",
+    "operadores_matematicos": [
+      "+",
+      "-",
+      "*",
+      "/",
+      "Nat.add",
+      "Nat.mul"
+    ],
+    "operadores_logicos": [
+      "∧",
+      "∨",
+      "¬",
+      "→",
+      "↔"
+    ],
+    "ferramentas": [
+      "VS Code (Lean extension)",
+      "Lean Infoview",
+      "Emacs"
+    ],
+    "bibliotecas": [
+      "Mathlib",
+      "Batteries",
+      "Aesop"
+    ]
+  },
+  "publicacao": {
+    "geral": {
+      "posicao": 134,
+      "categoria": "Linguagem",
+      "subgrupo": "Prova formal",
+      "rotulos": {
+        "memoria": "Contagem de referências",
+        "memoria_grupo": "Contagem de referências",
+        "alvo_compilacao": "C e código nativo",
+        "ambiente_execucao": "Multiplataforma"
+      }
+    }
+  }
+}

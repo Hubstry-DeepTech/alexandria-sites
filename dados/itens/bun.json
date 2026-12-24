@@ -1,0 +1,53 @@
+{
+  "item_id": "bun",
+  "nome": "Bun",
+  "natureza": "software",
+  "subtipo": "ambiente-de-execucao",
+  "dominio": "execucao-de-codigo",
+  "areas_atlas": [
+    "arquitetura-e-desenvolvimento"
+  ],
+  "classificacao": "proposta",
+  "autoria": "Jarred Sumner",
+  "organizacao": "Oven (origem)",
+  "proposito": "Execução, empacotamento e testes de JavaScript",
+  "documentacao": "f-0e28dbc96a",
+  "eventos": [
+    {
+      "evento_id": "origem",
+      "tipo_evento": "versao_1_0",
+      "data": "2023",
+      "precisao_temporal": "ano",
+      "descricao": "versão 1.0"
+    }
+  ],
+  "afirmacoes": [
+    {
+      "alvo": "eventos/origem/data",
+      "valor": "2023",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-24",
+      "evidencias": [
+        {
+          "fonte_id": "f-b9dc45f4ef"
+        }
+      ]
+    },
+    {
+      "alvo": "autoria",
+      "valor": "Jarred Sumner",
+      "estado": "a_confirmar",
+      "referencia_editorial": true
+    }
+  ],
+  "atributos": {},
+  "publicacao": {
+    "geral": {
+      "posicao": 56,
+      "categoria": "Execução",
+      "subgrupo": "Runtimes",
+      "rotulos": {}
+    }
+  }
+}

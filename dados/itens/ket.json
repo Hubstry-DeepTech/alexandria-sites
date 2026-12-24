@@ -1,0 +1,98 @@
+{
+  "item_id": "ket",
+  "nome": "Ket",
+  "natureza": "linguagem",
+  "dominio": "computacao-quantica",
+  "areas_atlas": [
+    "computacao-quantica",
+    "arquitetura-e-desenvolvimento"
+  ],
+  "classificacao": "proposta",
+  "autoria": "Evandro Chagas Ribeiro da Rosa, Rafael de Santiago",
+  "organizacao": "Universidade Federal de Santa Catarina (UFSC)",
+  "proposito": "Programação quântica embutida em Python; projeto brasileiro",
+  "documentacao": "f-77e24937b2",
+  "eventos": [
+    {
+      "evento_id": "origem",
+      "tipo_evento": "inicio_projeto",
+      "data": "2020",
+      "precisao_temporal": "ano",
+      "descricao": "criação do repositório oficial"
+    }
+  ],
+  "afirmacoes": [
+    {
+      "alvo": "eventos/origem/data",
+      "valor": "2020",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-24",
+      "evidencias": [
+        {
+          "fonte_id": "f-3a811061fb"
+        }
+      ]
+    },
+    {
+      "alvo": "autoria",
+      "valor": "Evandro Chagas Ribeiro da Rosa, Rafael de Santiago",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-24",
+      "evidencias": [
+        {
+          "fonte_id": "f-0f7aff6f8c"
+        }
+      ]
+    }
+  ],
+  "atributos": {
+    "paradigmas": [
+      "Quântico",
+      "Imperativa"
+    ],
+    "exemplo": "from ket import *\n\np = Process()\na, b = p.alloc(2)\nCNOT(H(a), b)\nprint(dump(a + b).show())",
+    "recursos": [
+      "Process",
+      "Portas quânticas",
+      "Medição"
+    ],
+    "condicional": "if cond:\n    ...",
+    "repeticao": "for q in qubits:\n    ...",
+    "operadores_matematicos": [
+      "+",
+      "-",
+      "*",
+      "/",
+      "%"
+    ],
+    "operadores_logicos": [
+      "and",
+      "or",
+      "not"
+    ],
+    "ferramentas": [
+      "VS Code",
+      "Jupyter"
+    ]
+  },
+  "publicacao": {
+    "geral": {
+      "posicao": 151,
+      "categoria": "Linguagem",
+      "subgrupo": "Quânticas",
+      "rotulos": {
+        "memoria": "N/A (Quântico)",
+        "ambiente_execucao": "Python; simulador ou computador quântico"
+      }
+    },
+    "dev": {
+      "posicao": 60,
+      "rotulos": {
+        "memoria": "N/A (Quântico)",
+        "ambiente_execucao": "Python; simulador ou computador quântico"
+      }
+    }
+  }
+}

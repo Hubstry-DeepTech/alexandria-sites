@@ -1,0 +1,78 @@
+{
+  "item_id": "eclipse",
+  "nome": "Eclipse",
+  "natureza": "software",
+  "subtipo": "ambiente-de-desenvolvimento",
+  "dominio": "ferramentas-de-desenvolvimento",
+  "areas_atlas": [
+    "arquitetura-e-desenvolvimento"
+  ],
+  "classificacao": "proposta",
+  "autoria": "Equipe da IBM",
+  "organizacao": "IBM (origem); Eclipse Foundation (mantenedora)",
+  "proposito": "Ambiente extensível, com foco em Java",
+  "documentacao": "f-3d8efeb707",
+  "eventos": [
+    {
+      "evento_id": "origem",
+      "tipo_evento": "inicio_projeto",
+      "data": "2001",
+      "precisao_temporal": "ano",
+      "descricao": "criação do projeto"
+    }
+  ],
+  "afirmacoes": [
+    {
+      "alvo": "eventos/origem/data",
+      "valor": "2001",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-24",
+      "evidencias": [
+        {
+          "fonte_id": "f-e69eac807f"
+        }
+      ]
+    },
+    {
+      "alvo": "autoria",
+      "valor": "Equipe da IBM",
+      "estado": "a_confirmar",
+      "referencia_editorial": true
+    }
+  ],
+  "atributos": {
+    "licenca": "Aberta (EPL)",
+    "sistemas": [
+      "Windows",
+      "macOS",
+      "Linux"
+    ]
+  },
+  "relacoes": [
+    {
+      "tipo": "relacionado_a_linguagem",
+      "destino": "java"
+    },
+    {
+      "tipo": "relacionado_a_linguagem",
+      "destino": "c"
+    },
+    {
+      "tipo": "relacionado_a_linguagem",
+      "destino": "cpp"
+    },
+    {
+      "tipo": "relacionado_a_linguagem",
+      "destino": "php"
+    }
+  ],
+  "publicacao": {
+    "geral": {
+      "posicao": 161,
+      "categoria": "IDE",
+      "subgrupo": "Ambientes completos",
+      "rotulos": {}
+    }
+  }
+}

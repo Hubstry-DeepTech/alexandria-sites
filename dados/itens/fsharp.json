@@ -1,0 +1,108 @@
+{
+  "item_id": "fsharp",
+  "nome": "F#",
+  "natureza": "linguagem",
+  "dominio": "programacao-funcional-e-logica",
+  "areas_atlas": [
+    "arquitetura-e-desenvolvimento"
+  ],
+  "classificacao": "proposta",
+  "autoria": "Don Syme",
+  "organizacao": "Microsoft Research",
+  "proposito": ".NET, ciência de dados e web",
+  "documentacao": "f-ae0c64b065",
+  "eventos": [
+    {
+      "evento_id": "origem",
+      "tipo_evento": "inicio_projeto",
+      "data": "2002",
+      "precisao_temporal": "ano",
+      "descricao": "início do projeto"
+    }
+  ],
+  "afirmacoes": [
+    {
+      "alvo": "eventos/origem/data",
+      "valor": "2002",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-24",
+      "evidencias": [
+        {
+          "fonte_id": "f-62eb74c468"
+        }
+      ]
+    },
+    {
+      "alvo": "autoria",
+      "valor": "Don Syme",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-24",
+      "evidencias": [
+        {
+          "fonte_id": "f-d75fdc669f"
+        }
+      ]
+    }
+  ],
+  "atributos": {
+    "paradigmas": [
+      "Funcional",
+      "Orientado a Objetos"
+    ],
+    "exemplo": "printfn \"Hello, world!\"",
+    "recursos": [
+      "Pattern matching",
+      "Type inference",
+      "Pipelines"
+    ],
+    "condicional": "if cond then ... else ...",
+    "repeticao": "for i in 1..n do ...",
+    "operadores_matematicos": [
+      "+",
+      "-",
+      "*",
+      "/",
+      "%",
+      "**"
+    ],
+    "operadores_logicos": [
+      "&&",
+      "||",
+      "not"
+    ],
+    "ferramentas": [
+      "Visual Studio",
+      "VS Code"
+    ],
+    "bibliotecas": [
+      "FSharp.Data",
+      "Suave",
+      "FsLab"
+    ]
+  },
+  "publicacao": {
+    "geral": {
+      "posicao": 17,
+      "categoria": "Linguagem",
+      "subgrupo": "Funcionais e lógicas",
+      "rotulos": {
+        "memoria": "coletor de lixo .NET",
+        "memoria_grupo": "GC",
+        "alvo_compilacao": "bytecode CIL/.NET",
+        "ambiente_execucao": "runtime .NET CLR",
+        "plataformas": [
+          ".NET"
+        ]
+      }
+    },
+    "dev": {
+      "posicao": 34,
+      "rotulos": {
+        "memoria": "GC",
+        "alvo_compilacao": "CLR"
+      }
+    }
+  }
+}

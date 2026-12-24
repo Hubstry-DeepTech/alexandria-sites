@@ -1,0 +1,105 @@
+{
+  "item_id": "cobol",
+  "nome": "COBOL",
+  "natureza": "linguagem",
+  "dominio": "sistemas-empresariais",
+  "areas_atlas": [
+    "sistemas-corporativos",
+    "arquitetura-e-desenvolvimento"
+  ],
+  "classificacao": "proposta",
+  "autoria": "Comitê CODASYL, com influência da FLOW-MATIC, de Grace Hopper",
+  "organizacao": "CODASYL",
+  "proposito": "Sistemas bancários, seguros e governo",
+  "documentacao": "f-79f4c32267",
+  "eventos": [
+    {
+      "evento_id": "origem",
+      "tipo_evento": "outro",
+      "data": "1959",
+      "precisao_temporal": "ano",
+      "descricao": "formação do comitê CODASYL"
+    }
+  ],
+  "afirmacoes": [
+    {
+      "alvo": "eventos/origem/data",
+      "valor": "1959",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-24",
+      "evidencias": [
+        {
+          "fonte_id": "f-40254e26c2"
+        }
+      ]
+    },
+    {
+      "alvo": "autoria",
+      "valor": "Comitê CODASYL, com influência da FLOW-MATIC, de Grace Hopper",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-24",
+      "evidencias": [
+        {
+          "fonte_id": "f-40254e26c2"
+        }
+      ]
+    }
+  ],
+  "atributos": {
+    "paradigmas": [
+      "Procedural",
+      "Imperativa"
+    ],
+    "exemplo": "IDENTIFICATION DIVISION.\nPROGRAM-ID. HELLO.\nPROCEDURE DIVISION.\n    DISPLAY 'Hello, World!'.\n    STOP RUN.",
+    "recursos": [
+      "Divisions",
+      "Sections",
+      "Paragraphs"
+    ],
+    "condicional": "IF condition THEN\n    ...\nEND-IF",
+    "repeticao": "PERFORM VARYING i FROM 1 BY 1 UNTIL i > n\n    ...\nEND-PERFORM",
+    "operadores_matematicos": [
+      "+",
+      "-",
+      "*",
+      "/",
+      "**"
+    ],
+    "operadores_logicos": [
+      "AND",
+      "OR",
+      "NOT"
+    ],
+    "ferramentas": [
+      "IBM COBOL Compiler",
+      "GnuCOBOL",
+      "Micro Focus COBOL"
+    ],
+    "bibliotecas": [
+      "CICS",
+      "Db2",
+      "IMS"
+    ]
+  },
+  "publicacao": {
+    "geral": {
+      "posicao": 110,
+      "categoria": "Linguagem",
+      "subgrupo": "Negócios",
+      "rotulos": {
+        "memoria": "Estática, em geral",
+        "alvo_compilacao": "Mainframe (z/OS) ou código nativo",
+        "ambiente_execucao": "IBM Z / Mainframe"
+      }
+    },
+    "dev": {
+      "posicao": 52,
+      "rotulos": {
+        "memoria": "Estática",
+        "ambiente_execucao": "Mainframe (z/OS) ou código nativo"
+      }
+    }
+  }
+}

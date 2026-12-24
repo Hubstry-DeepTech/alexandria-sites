@@ -1,0 +1,84 @@
+{
+  "item_id": "graphql",
+  "nome": "GraphQL",
+  "natureza": "linguagem",
+  "dominio": "dados-e-configuracao",
+  "areas_atlas": [
+    "apis-e-integracao"
+  ],
+  "classificacao": "proposta",
+  "autoria": "Lee Byron, Nick Schrock e equipe do Facebook",
+  "organizacao": "Meta (Facebook)",
+  "proposito": "Consulta a APIs com escolha dos campos retornados",
+  "documentacao": "f-5e3893c90e",
+  "eventos": [
+    {
+      "evento_id": "origem",
+      "tipo_evento": "especificacao",
+      "data": "2015",
+      "precisao_temporal": "ano",
+      "descricao": "publicação da especificação"
+    }
+  ],
+  "afirmacoes": [
+    {
+      "alvo": "eventos/origem/data",
+      "valor": "2015",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-24",
+      "evidencias": [
+        {
+          "fonte_id": "f-099f933b95"
+        }
+      ]
+    },
+    {
+      "alvo": "autoria",
+      "valor": "Lee Byron, Nick Schrock e equipe do Facebook",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-24",
+      "evidencias": [
+        {
+          "fonte_id": "f-4a2c698e10"
+        }
+      ]
+    }
+  ],
+  "atributos": {
+    "paradigmas": [
+      "Declarativa"
+    ],
+    "exemplo": "query {\n  hello\n}",
+    "recursos": [
+      "Queries",
+      "Mutations",
+      "Subscriptions",
+      "Schema"
+    ],
+    "condicional": "campo @include(if: $condicao)\ncampo @skip(if: $condicao)",
+    "repeticao": "N/A (query-based)",
+    "ferramentas": [
+      "GraphiQL",
+      "Apollo Studio"
+    ],
+    "bibliotecas": [
+      "Apollo",
+      "Relay",
+      "graphql-js"
+    ]
+  },
+  "publicacao": {
+    "geral": {
+      "posicao": 137,
+      "categoria": "Linguagem",
+      "subgrupo": "Dados, consulta e configuração",
+      "rotulos": {
+        "memoria": "N/A (query language)",
+        "alvo_compilacao": "Resolvers (server-side)",
+        "ambiente_execucao": "Apollo Server / Hasura / AWS AppSync"
+      }
+    }
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "item_id": "appdynamics",
+  "nome": "AppDynamics",
+  "natureza": "software",
+  "subtipo": "ferramenta-de-observabilidade",
+  "dominio": "observabilidade",
+  "areas_atlas": [
+    "operacao"
+  ],
+  "classificacao": "proposta",
+  "autoria": "Jyoti Bansal",
+  "organizacao": "AppDynamics (Cisco)",
+  "proposito": "Monitoramento de desempenho de aplicações",
+  "documentacao": "f-fc6f0ecee9",
+  "eventos": [
+    {
+      "evento_id": "origem",
+      "tipo_evento": "nao_determinado",
+      "data": "2008",
+      "precisao_temporal": "ano"
+    }
+  ],
+  "afirmacoes": [
+    {
+      "alvo": "eventos/origem/data",
+      "valor": "2008",
+      "estado": "a_confirmar",
+      "referencia_editorial": true
+    },
+    {
+      "alvo": "autoria",
+      "valor": "Jyoti Bansal",
+      "estado": "a_confirmar",
+      "referencia_editorial": true
+    }
+  ],
+  "atributos": {},
+  "publicacao": {
+    "geral": {
+      "posicao": 93,
+      "categoria": "Observabilidade",
+      "subgrupo": "Plataformas completas",
+      "rotulos": {}
+    }
+  }
+}

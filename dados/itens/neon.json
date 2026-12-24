@@ -1,0 +1,54 @@
+{
+  "item_id": "neon",
+  "nome": "Neon",
+  "natureza": "servico_nuvem",
+  "subtipo": "banco-de-dados",
+  "dominio": "bancos-de-dados",
+  "areas_atlas": [
+    "arquitetura-de-dados",
+    "nuvem"
+  ],
+  "classificacao": "proposta",
+  "autoria": "Nikita Shamgunov e equipe",
+  "organizacao": "Neon Inc., adquirida pela Databricks em 2025",
+  "proposito": "PostgreSQL gerenciado com escala sob demanda",
+  "documentacao": "f-1ae0911461",
+  "eventos": [
+    {
+      "evento_id": "origem",
+      "tipo_evento": "primeiro_commit",
+      "data": "2021",
+      "precisao_temporal": "ano",
+      "descricao": "primeiro commit"
+    }
+  ],
+  "afirmacoes": [
+    {
+      "alvo": "eventos/origem/data",
+      "valor": "2021",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-24",
+      "evidencias": [
+        {
+          "fonte_id": "f-c6c709155c"
+        }
+      ]
+    },
+    {
+      "alvo": "autoria",
+      "valor": "Nikita Shamgunov e equipe",
+      "estado": "a_confirmar",
+      "referencia_editorial": true
+    }
+  ],
+  "atributos": {},
+  "publicacao": {
+    "geral": {
+      "posicao": 103,
+      "categoria": "Banco de Dados",
+      "subgrupo": "Relacionais",
+      "rotulos": {}
+    }
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "item_id": "android-studio",
+  "nome": "Android Studio",
+  "natureza": "software",
+  "subtipo": "ambiente-de-desenvolvimento",
+  "dominio": "ferramentas-de-desenvolvimento",
+  "areas_atlas": [
+    "arquitetura-e-desenvolvimento"
+  ],
+  "classificacao": "proposta",
+  "autoria": "Google, sobre a base do IntelliJ IDEA",
+  "organizacao": "Google",
+  "proposito": "Desenvolvimento de aplicativos Android",
+  "documentacao": "f-31a6aa9c13",
+  "eventos": [
+    {
+      "evento_id": "origem",
+      "tipo_evento": "anuncio",
+      "data": "2013",
+      "precisao_temporal": "ano",
+      "descricao": "anúncio público"
+    }
+  ],
+  "afirmacoes": [
+    {
+      "alvo": "eventos/origem/data",
+      "valor": "2013",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-24",
+      "evidencias": [
+        {
+          "fonte_id": "f-5659bf7d08"
+        }
+      ]
+    },
+    {
+      "alvo": "autoria",
+      "valor": "Google, sobre a base do IntelliJ IDEA",
+      "estado": "a_confirmar",
+      "referencia_editorial": true
+    }
+  ],
+  "atributos": {
+    "licenca": "Gratuita; base aberta (Apache 2.0)",
+    "sistemas": [
+      "Windows",
+      "macOS",
+      "Linux"
+    ]
+  },
+  "relacoes": [
+    {
+      "tipo": "relacionado_a_linguagem",
+      "destino": "kotlin"
+    },
+    {
+      "tipo": "relacionado_a_linguagem",
+      "destino": "java"
+    },
+    {
+      "tipo": "relacionado_a_linguagem",
+      "destino": "cpp"
+    }
+  ],
+  "publicacao": {
+    "geral": {
+      "posicao": 164,
+      "categoria": "IDE",
+      "subgrupo": "Ambientes completos",
+      "rotulos": {}
+    }
+  }
+}

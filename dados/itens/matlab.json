@@ -1,0 +1,105 @@
+{
+  "item_id": "matlab",
+  "nome": "MATLAB",
+  "natureza": "linguagem",
+  "dominio": "computacao-cientifica",
+  "areas_atlas": [
+    "analise",
+    "arquitetura-e-desenvolvimento"
+  ],
+  "classificacao": "proposta",
+  "autoria": "Cleve Moler",
+  "organizacao": "MathWorks",
+  "proposito": "Engenharia, matemática, simulação",
+  "documentacao": "f-2d8f90cd53",
+  "eventos": [
+    {
+      "evento_id": "origem",
+      "tipo_evento": "primeira_versao",
+      "data": "1984",
+      "precisao_temporal": "ano",
+      "descricao": "primeira versão comercial (PC-MATLAB)"
+    }
+  ],
+  "afirmacoes": [
+    {
+      "alvo": "eventos/origem/data",
+      "valor": "1984",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-24",
+      "evidencias": [
+        {
+          "fonte_id": "f-4db48561e7"
+        }
+      ]
+    },
+    {
+      "alvo": "autoria",
+      "valor": "Cleve Moler",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-24",
+      "evidencias": [
+        {
+          "fonte_id": "f-4db48561e7"
+        }
+      ]
+    }
+  ],
+  "atributos": {
+    "paradigmas": [
+      "Vetorial",
+      "Procedural"
+    ],
+    "exemplo": "disp('Hello, world!')",
+    "recursos": [
+      "Vetorização",
+      "Scripts",
+      "Funções anônimas"
+    ],
+    "condicional": "if cond\n    ...\nelse\n    ...\nend",
+    "repeticao": "for i = 1:n\n    ...\nend",
+    "operadores_matematicos": [
+      "+",
+      "-",
+      "*",
+      "/",
+      "^"
+    ],
+    "operadores_logicos": [
+      "&",
+      "|",
+      "&&",
+      "||",
+      "~"
+    ],
+    "ferramentas": [
+      "MATLAB"
+    ],
+    "bibliotecas": [
+      "Simulink",
+      "Image Processing Toolbox",
+      "Statistics Toolbox"
+    ]
+  },
+  "publicacao": {
+    "geral": {
+      "posicao": 25,
+      "categoria": "Linguagem",
+      "subgrupo": "Científicas e matemáticas",
+      "rotulos": {
+        "memoria": "Automático",
+        "memoria_grupo": "GC",
+        "alvo_compilacao": "bytecode com compilação JIT",
+        "ambiente_execucao": "runtime proprietário MathWorks"
+      }
+    },
+    "dev": {
+      "posicao": 23,
+      "rotulos": {
+        "memoria": "GC"
+      }
+    }
+  }
+}

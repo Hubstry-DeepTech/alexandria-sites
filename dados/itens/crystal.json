@@ -1,0 +1,104 @@
+{
+  "item_id": "crystal",
+  "nome": "Crystal",
+  "natureza": "linguagem",
+  "dominio": "desenvolvimento-geral",
+  "areas_atlas": [
+    "arquitetura-e-desenvolvimento"
+  ],
+  "classificacao": "proposta",
+  "autoria": "Ary Borenszweig, Brian J. Cardiff e equipe da Manas",
+  "organizacao": "Manas Technology (origem); comunidade",
+  "proposito": "Aplicações de alto desempenho com sintaxe similar a Ruby",
+  "documentacao": "f-c85d66e536",
+  "eventos": [
+    {
+      "evento_id": "origem",
+      "tipo_evento": "primeira_versao",
+      "data": "2014",
+      "precisao_temporal": "ano",
+      "descricao": "versão 0.1.0"
+    }
+  ],
+  "afirmacoes": [
+    {
+      "alvo": "eventos/origem/data",
+      "valor": "2014",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-24",
+      "evidencias": [
+        {
+          "fonte_id": "f-2babecf461"
+        }
+      ]
+    },
+    {
+      "alvo": "autoria",
+      "valor": "Ary Borenszweig, Brian J. Cardiff e equipe da Manas",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-24",
+      "evidencias": [
+        {
+          "fonte_id": "f-0cbafdfa38"
+        }
+      ]
+    }
+  ],
+  "atributos": {
+    "paradigmas": [
+      "Orientado a Objetos",
+      "Funcional"
+    ],
+    "exemplo": "puts \"Hello, World!\"",
+    "recursos": [
+      "Macros",
+      "Type inference",
+      "Concurrency fibers"
+    ],
+    "condicional": "if condition\n  ...\nend",
+    "repeticao": "(0...n).each do |i|\n  ...\nend",
+    "operadores_matematicos": [
+      "+",
+      "-",
+      "*",
+      "/",
+      "//",
+      "%",
+      "**"
+    ],
+    "operadores_logicos": [
+      "&&",
+      "||",
+      "!"
+    ],
+    "ferramentas": [
+      "VS Code",
+      "Shards"
+    ],
+    "bibliotecas": [
+      "Kemal",
+      "Lucky"
+    ]
+  },
+  "publicacao": {
+    "geral": {
+      "posicao": 114,
+      "categoria": "Linguagem",
+      "subgrupo": "Propósito geral",
+      "rotulos": {
+        "memoria": "GC (Boehm)",
+        "memoria_grupo": "GC",
+        "alvo_compilacao": "Native",
+        "ambiente_execucao": "Linux / macOS"
+      }
+    },
+    "dev": {
+      "posicao": 36,
+      "rotulos": {
+        "memoria": "GC"
+      }
+    }
+  }
+}

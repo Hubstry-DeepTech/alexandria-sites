@@ -1,0 +1,53 @@
+{
+  "item_id": "circleci",
+  "nome": "CircleCI",
+  "natureza": "servico_nuvem",
+  "subtipo": "ferramenta-de-operacao",
+  "dominio": "integracao-e-entrega-continuas",
+  "areas_atlas": [
+    "operacao"
+  ],
+  "classificacao": "proposta",
+  "autoria": "Paul Biggar, Allen Rohner",
+  "organizacao": "CircleCI",
+  "proposito": "Integração e entrega contínuas na nuvem",
+  "documentacao": "f-1f948e95e9",
+  "eventos": [
+    {
+      "evento_id": "origem",
+      "tipo_evento": "fundacao_organizacao",
+      "data": "2011",
+      "precisao_temporal": "ano",
+      "descricao": "fundação da empresa"
+    }
+  ],
+  "afirmacoes": [
+    {
+      "alvo": "eventos/origem/data",
+      "valor": "2011",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-24",
+      "evidencias": [
+        {
+          "fonte_id": "f-0f92d86ee0"
+        }
+      ]
+    },
+    {
+      "alvo": "autoria",
+      "valor": "Paul Biggar, Allen Rohner",
+      "estado": "a_confirmar",
+      "referencia_editorial": true
+    }
+  ],
+  "atributos": {},
+  "publicacao": {
+    "geral": {
+      "posicao": 74,
+      "categoria": "DevOps",
+      "subgrupo": "Integração e entrega contínuas",
+      "rotulos": {}
+    }
+  }
+}

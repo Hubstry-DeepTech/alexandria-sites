@@ -1,0 +1,101 @@
+{
+  "item_id": "rocq",
+  "nome": "Rocq (antigo Coq)",
+  "natureza": "linguagem",
+  "dominio": "verificacao-formal",
+  "areas_atlas": [
+    "arquitetura-e-desenvolvimento"
+  ],
+  "classificacao": "proposta",
+  "autoria": "Thierry Coquand, Gérard Huet",
+  "organizacao": "INRIA",
+  "proposito": "Verificação formal de software, prova de teoremas, matemática assistida por computador",
+  "documentacao": "f-464b5c6da7",
+  "eventos": [
+    {
+      "evento_id": "origem",
+      "tipo_evento": "primeira_versao",
+      "data": "1989",
+      "precisao_temporal": "ano",
+      "descricao": "versão 4.10, a primeira distribuída"
+    }
+  ],
+  "afirmacoes": [
+    {
+      "alvo": "eventos/origem/data",
+      "valor": "1989",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-24",
+      "evidencias": [
+        {
+          "fonte_id": "f-0d2f9cf85a"
+        }
+      ]
+    },
+    {
+      "alvo": "autoria",
+      "valor": "Thierry Coquand, Gérard Huet",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-24",
+      "evidencias": [
+        {
+          "fonte_id": "f-0d2f9cf85a"
+        }
+      ]
+    }
+  ],
+  "atributos": {
+    "paradigmas": [
+      "Funcional",
+      "Lógica"
+    ],
+    "exemplo": "Theorem hello : True.\nProof.\n  trivial.\nQed.",
+    "recursos": [
+      "Tactics",
+      "Inductive types",
+      "Dependent types"
+    ],
+    "condicional": "if condition then\n  ...\nelse\n  ...",
+    "repeticao": "N/A (recursão estrutural via Fixpoint)",
+    "operadores_matematicos": [
+      "+",
+      "-",
+      "*",
+      "/",
+      "Nat.add",
+      "Nat.mul"
+    ],
+    "operadores_logicos": [
+      "/\\",
+      "\\/",
+      "~",
+      "->"
+    ],
+    "ferramentas": [
+      "RocqIDE",
+      "Proof General",
+      "VS Code"
+    ],
+    "bibliotecas": [
+      "MathComp",
+      "Stdlib",
+      "Coquelicot",
+      "Flocq"
+    ]
+  },
+  "publicacao": {
+    "geral": {
+      "posicao": 133,
+      "categoria": "Linguagem",
+      "subgrupo": "Prova formal",
+      "rotulos": {
+        "memoria": "GC (OCaml)",
+        "memoria_grupo": "GC",
+        "alvo_compilacao": "Interpretado (Coq VM)",
+        "ambiente_execucao": "Linux / macOS / Windows"
+      }
+    }
+  }
+}

@@ -1,0 +1,105 @@
+{
+  "item_id": "perl",
+  "nome": "Perl",
+  "natureza": "linguagem",
+  "dominio": "automacao",
+  "areas_atlas": [
+    "arquitetura-e-desenvolvimento"
+  ],
+  "classificacao": "proposta",
+  "autoria": "Larry Wall",
+  "organizacao": "Larry Wall (origem); The Perl and Raku Foundation (apoio)",
+  "proposito": "Scripts, processamento de texto, automação",
+  "documentacao": "f-b75c16dc55",
+  "eventos": [
+    {
+      "evento_id": "origem",
+      "tipo_evento": "versao_1_0",
+      "data": "1987",
+      "precisao_temporal": "ano",
+      "descricao": "versão 1.0"
+    }
+  ],
+  "afirmacoes": [
+    {
+      "alvo": "eventos/origem/data",
+      "valor": "1987",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-24",
+      "evidencias": [
+        {
+          "fonte_id": "f-9b9e1ca736"
+        }
+      ]
+    },
+    {
+      "alvo": "autoria",
+      "valor": "Larry Wall",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-24",
+      "evidencias": [
+        {
+          "fonte_id": "f-454c8ccfcb"
+        }
+      ]
+    }
+  ],
+  "atributos": {
+    "paradigmas": [
+      "Procedural",
+      "Orientado a Objetos",
+      "Funcional"
+    ],
+    "exemplo": "print \"Hello, world!\\n\";",
+    "recursos": [
+      "Regex",
+      "References",
+      "Hashes"
+    ],
+    "condicional": "if ($cond) { ... } else { ... }",
+    "repeticao": "for (my $i = 0; $i < $n; $i++) { ... }",
+    "operadores_matematicos": [
+      "+",
+      "-",
+      "*",
+      "/",
+      "%",
+      "**"
+    ],
+    "operadores_logicos": [
+      "&&",
+      "||",
+      "!"
+    ],
+    "ferramentas": [
+      "Padre",
+      "VS Code"
+    ],
+    "bibliotecas": [
+      "Moose",
+      "DBI",
+      "Dancer"
+    ]
+  },
+  "publicacao": {
+    "geral": {
+      "posicao": 21,
+      "categoria": "Linguagem",
+      "subgrupo": "Scripts e automação",
+      "rotulos": {
+        "memoria": "contagem de referências automática",
+        "memoria_grupo": "Contagem de referências",
+        "alvo_compilacao": "bytecode interno interpretado",
+        "ambiente_execucao": "interpretador Perl nativo"
+      }
+    },
+    "dev": {
+      "posicao": 21,
+      "rotulos": {
+        "memoria": "Contagem de referências"
+      }
+    }
+  }
+}

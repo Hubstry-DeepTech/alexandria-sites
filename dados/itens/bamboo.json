@@ -1,0 +1,46 @@
+{
+  "item_id": "bamboo",
+  "nome": "Bamboo",
+  "natureza": "software",
+  "subtipo": "ferramenta-de-operacao",
+  "dominio": "integracao-e-entrega-continuas",
+  "areas_atlas": [
+    "operacao"
+  ],
+  "classificacao": "proposta",
+  "autoria": "Atlassian Team",
+  "organizacao": "Atlassian",
+  "proposito": "Integração e entrega contínuas da Atlassian",
+  "documentacao": "f-4de4cfb724",
+  "eventos": [
+    {
+      "evento_id": "origem",
+      "tipo_evento": "nao_determinado",
+      "data": "2007",
+      "precisao_temporal": "ano"
+    }
+  ],
+  "afirmacoes": [
+    {
+      "alvo": "eventos/origem/data",
+      "valor": "2007",
+      "estado": "a_confirmar",
+      "referencia_editorial": true
+    },
+    {
+      "alvo": "autoria",
+      "valor": "Atlassian Team",
+      "estado": "a_confirmar",
+      "referencia_editorial": true
+    }
+  ],
+  "atributos": {},
+  "publicacao": {
+    "geral": {
+      "posicao": 77,
+      "categoria": "DevOps",
+      "subgrupo": "Integração e entrega contínuas",
+      "rotulos": {}
+    }
+  }
+}

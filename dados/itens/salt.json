@@ -1,0 +1,53 @@
+{
+  "item_id": "salt",
+  "nome": "Salt",
+  "natureza": "software",
+  "subtipo": "ferramenta-de-operacao",
+  "dominio": "infraestrutura-como-codigo",
+  "areas_atlas": [
+    "infraestrutura-como-codigo"
+  ],
+  "classificacao": "proposta",
+  "autoria": "Thomas Hatch",
+  "organizacao": "VMware (SaltStack)",
+  "proposito": "Automação e execução remota",
+  "documentacao": "f-a61ad3ac6d",
+  "eventos": [
+    {
+      "evento_id": "origem",
+      "tipo_evento": "primeiro_commit",
+      "data": "2011",
+      "precisao_temporal": "ano",
+      "descricao": "primeiro commit no repositório oficial"
+    }
+  ],
+  "afirmacoes": [
+    {
+      "alvo": "eventos/origem/data",
+      "valor": "2011",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-24",
+      "evidencias": [
+        {
+          "fonte_id": "f-47bcb416f6"
+        }
+      ]
+    },
+    {
+      "alvo": "autoria",
+      "valor": "Thomas Hatch",
+      "estado": "a_confirmar",
+      "referencia_editorial": true
+    }
+  ],
+  "atributos": {},
+  "publicacao": {
+    "geral": {
+      "posicao": 70,
+      "categoria": "DevOps",
+      "subgrupo": "Infraestrutura e configuração",
+      "rotulos": {}
+    }
+  }
+}

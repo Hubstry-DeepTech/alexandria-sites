@@ -1,0 +1,53 @@
+{
+  "item_id": "jenkins",
+  "nome": "Jenkins",
+  "natureza": "software",
+  "subtipo": "ferramenta-de-operacao",
+  "dominio": "integracao-e-entrega-continuas",
+  "areas_atlas": [
+    "operacao"
+  ],
+  "classificacao": "proposta",
+  "autoria": "Kohsuke Kawaguchi",
+  "organizacao": "Jenkins Project (anteriormente Oracle)",
+  "proposito": "Servidor de automação para integração contínua",
+  "documentacao": "f-9a80c85856",
+  "eventos": [
+    {
+      "evento_id": "origem",
+      "tipo_evento": "adocao_nome",
+      "data": "2011",
+      "precisao_temporal": "ano",
+      "descricao": "adoção do nome atual (antes, Hudson)"
+    }
+  ],
+  "afirmacoes": [
+    {
+      "alvo": "eventos/origem/data",
+      "valor": "2011",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-24",
+      "evidencias": [
+        {
+          "fonte_id": "f-9f6e39acd7"
+        }
+      ]
+    },
+    {
+      "alvo": "autoria",
+      "valor": "Kohsuke Kawaguchi",
+      "estado": "a_confirmar",
+      "referencia_editorial": true
+    }
+  ],
+  "atributos": {},
+  "publicacao": {
+    "geral": {
+      "posicao": 71,
+      "categoria": "DevOps",
+      "subgrupo": "Integração e entrega contínuas",
+      "rotulos": {}
+    }
+  }
+}

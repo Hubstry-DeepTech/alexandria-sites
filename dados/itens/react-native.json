@@ -1,0 +1,53 @@
+{
+  "item_id": "react-native",
+  "nome": "React Native",
+  "natureza": "software",
+  "subtipo": "framework",
+  "dominio": "aplicativos-moveis",
+  "areas_atlas": [
+    "arquitetura-e-desenvolvimento"
+  ],
+  "classificacao": "proposta",
+  "autoria": "Equipe do Facebook",
+  "organizacao": "Meta (origem); React Foundation",
+  "proposito": "Aplicativos móveis nativos com React",
+  "documentacao": "f-946708b769",
+  "eventos": [
+    {
+      "evento_id": "origem",
+      "tipo_evento": "abertura_codigo",
+      "data": "2015",
+      "precisao_temporal": "ano",
+      "descricao": "abertura do código"
+    }
+  ],
+  "afirmacoes": [
+    {
+      "alvo": "eventos/origem/data",
+      "valor": "2015",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-24",
+      "evidencias": [
+        {
+          "fonte_id": "f-41c334771a"
+        }
+      ]
+    },
+    {
+      "alvo": "autoria",
+      "valor": "Equipe do Facebook",
+      "estado": "a_confirmar",
+      "referencia_editorial": true
+    }
+  ],
+  "atributos": {},
+  "publicacao": {
+    "geral": {
+      "posicao": 29,
+      "categoria": "Framework",
+      "subgrupo": "Mobile",
+      "rotulos": {}
+    }
+  }
+}

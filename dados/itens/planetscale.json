@@ -1,0 +1,54 @@
+{
+  "item_id": "planetscale",
+  "nome": "PlanetScale",
+  "natureza": "servico_nuvem",
+  "subtipo": "banco-de-dados",
+  "dominio": "bancos-de-dados",
+  "areas_atlas": [
+    "arquitetura-de-dados",
+    "nuvem"
+  ],
+  "classificacao": "proposta",
+  "autoria": "Jiten Vaidya, Sugu Sougoumarane",
+  "organizacao": "PlanetScale",
+  "proposito": "Banco MySQL gerenciado sobre Vitess",
+  "documentacao": "f-c7f5478749",
+  "eventos": [
+    {
+      "evento_id": "origem",
+      "tipo_evento": "fundacao_organizacao",
+      "data": "2018",
+      "precisao_temporal": "ano",
+      "descricao": "fundação da empresa"
+    }
+  ],
+  "afirmacoes": [
+    {
+      "alvo": "eventos/origem/data",
+      "valor": "2018",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-24",
+      "evidencias": [
+        {
+          "fonte_id": "f-e22d14b291"
+        }
+      ]
+    },
+    {
+      "alvo": "autoria",
+      "valor": "Jiten Vaidya, Sugu Sougoumarane",
+      "estado": "a_confirmar",
+      "referencia_editorial": true
+    }
+  ],
+  "atributos": {},
+  "publicacao": {
+    "geral": {
+      "posicao": 102,
+      "categoria": "Banco de Dados",
+      "subgrupo": "Relacionais",
+      "rotulos": {}
+    }
+  }
+}

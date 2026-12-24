@@ -1,0 +1,96 @@
+{
+  "item_id": "vhdl",
+  "nome": "VHDL",
+  "natureza": "linguagem",
+  "dominio": "projeto-de-hardware",
+  "areas_atlas": [
+    "arquitetura-e-desenvolvimento"
+  ],
+  "classificacao": "proposta",
+  "autoria": "Intermetrics, IBM e Texas Instruments; padronização do IEEE",
+  "organizacao": "Departamento de Defesa dos EUA (origem); IEEE",
+  "proposito": "Projeto de hardware digital, FPGA, ASIC, circuitos integrados",
+  "documentacao": "f-0683be58cd",
+  "eventos": [
+    {
+      "evento_id": "origem",
+      "tipo_evento": "especificacao",
+      "data": "1987",
+      "precisao_temporal": "ano",
+      "descricao": "padrão IEEE 1076-1987"
+    }
+  ],
+  "afirmacoes": [
+    {
+      "alvo": "eventos/origem/data",
+      "valor": "1987",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-24",
+      "evidencias": [
+        {
+          "fonte_id": "f-cc44602cf8"
+        }
+      ]
+    },
+    {
+      "alvo": "autoria",
+      "valor": "Intermetrics, IBM e Texas Instruments; padronização do IEEE",
+      "estado": "a_confirmar",
+      "referencia_editorial": true
+    }
+  ],
+  "atributos": {
+    "paradigmas": [
+      "Concorrente",
+      "Declarativa"
+    ],
+    "exemplo": "library IEEE;\nuse IEEE.STD_LOGIC_1164.ALL;\nentity HelloWorld is\nend entity;\narchitecture RTL of HelloWorld is\nbegin\n  process\n  begin\n    report \"Hello, World!\";\n    wait;\n  end process;\nend architecture;",
+    "recursos": [
+      "Entity-Architecture",
+      "Processes",
+      "Generics"
+    ],
+    "condicional": "if condition then\n  ...\nelsif other then\n  ...\nend if;",
+    "repeticao": "for i in 0 to n-1 loop\n  ...\nend loop;",
+    "operadores_matematicos": [
+      "+",
+      "-",
+      "*",
+      "/",
+      "mod",
+      "rem"
+    ],
+    "operadores_logicos": [
+      "and",
+      "or",
+      "not",
+      "xor",
+      "nand",
+      "nor",
+      "xnor"
+    ],
+    "ferramentas": [
+      "GHDL",
+      "ModelSim",
+      "Xilinx Vivado",
+      "Intel Quartus"
+    ],
+    "bibliotecas": [
+      "IEEE.STD_LOGIC_1164",
+      "IEEE.NUMERIC_STD"
+    ]
+  },
+  "publicacao": {
+    "geral": {
+      "posicao": 139,
+      "categoria": "Linguagem",
+      "subgrupo": "Hardware",
+      "rotulos": {
+        "memoria": "N/A (hardware description)",
+        "alvo_compilacao": "FPGA bitstream / ASIC layout",
+        "ambiente_execucao": "Simuladores / FPGA hardware"
+      }
+    }
+  }
+}

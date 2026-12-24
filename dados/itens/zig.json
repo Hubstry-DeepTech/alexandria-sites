@@ -1,0 +1,101 @@
+{
+  "item_id": "zig",
+  "nome": "Zig",
+  "natureza": "linguagem",
+  "dominio": "sistemas-e-baixo-nivel",
+  "areas_atlas": [
+    "arquitetura-e-desenvolvimento"
+  ],
+  "classificacao": "proposta",
+  "autoria": "Andrew Kelley",
+  "organizacao": "Zig Software Foundation",
+  "proposito": "Sistemas de baixo nível, alternativa ao C, desempenho crítico",
+  "documentacao": "f-31fb4c7d9a",
+  "eventos": [
+    {
+      "evento_id": "origem",
+      "tipo_evento": "anuncio",
+      "data": "2016",
+      "precisao_temporal": "ano",
+      "descricao": "anúncio público"
+    }
+  ],
+  "afirmacoes": [
+    {
+      "alvo": "eventos/origem/data",
+      "valor": "2016",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-24",
+      "evidencias": [
+        {
+          "fonte_id": "f-b85e91dd3f"
+        }
+      ]
+    },
+    {
+      "alvo": "autoria",
+      "valor": "Andrew Kelley",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-24",
+      "evidencias": [
+        {
+          "fonte_id": "f-b85e91dd3f"
+        }
+      ]
+    }
+  ],
+  "atributos": {
+    "paradigmas": [
+      "Imperativa",
+      "Procedural"
+    ],
+    "exemplo": "const std = @import(\"std\");\n\npub fn main() void {\n    std.debug.print(\"Hello, World!\\n\", .{});\n}",
+    "recursos": [
+      "Comptime",
+      "Defer",
+      "Error handling"
+    ],
+    "condicional": "if (condition) {\n  ...\n} else {\n  ...\n}",
+    "repeticao": "for (items) |item| {\n  ...\n}",
+    "operadores_matematicos": [
+      "+",
+      "-",
+      "*",
+      "/",
+      "%"
+    ],
+    "operadores_logicos": [
+      "and",
+      "or",
+      "!"
+    ],
+    "ferramentas": [
+      "VS Code (zig extension)",
+      "ZLS (language server)"
+    ],
+    "bibliotecas": [
+      "Biblioteca padrão (std)"
+    ]
+  },
+  "publicacao": {
+    "geral": {
+      "posicao": 116,
+      "categoria": "Linguagem",
+      "subgrupo": "Sistemas e baixo nível",
+      "rotulos": {
+        "memoria": "Manual (allocators explícitos)",
+        "memoria_grupo": "Manual",
+        "alvo_compilacao": "Código nativo",
+        "ambiente_execucao": "Multiplataforma"
+      }
+    },
+    "dev": {
+      "posicao": 40,
+      "rotulos": {
+        "memoria": "Manual"
+      }
+    }
+  }
+}

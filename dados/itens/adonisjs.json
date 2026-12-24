@@ -1,0 +1,53 @@
+{
+  "item_id": "adonisjs",
+  "nome": "AdonisJS",
+  "natureza": "software",
+  "subtipo": "framework",
+  "dominio": "servidores-e-apis",
+  "areas_atlas": [
+    "arquitetura-e-desenvolvimento"
+  ],
+  "classificacao": "proposta",
+  "autoria": "Harminder Virk",
+  "organizacao": "Harminder Virk (comunidade)",
+  "proposito": "Framework MVC completo para Node.js",
+  "documentacao": "f-bccaf297d4",
+  "eventos": [
+    {
+      "evento_id": "origem",
+      "tipo_evento": "inicio_projeto",
+      "data": "2015",
+      "precisao_temporal": "ano",
+      "descricao": "início do projeto"
+    }
+  ],
+  "afirmacoes": [
+    {
+      "alvo": "eventos/origem/data",
+      "valor": "2015",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-24",
+      "evidencias": [
+        {
+          "fonte_id": "f-266bb3053c"
+        }
+      ]
+    },
+    {
+      "alvo": "autoria",
+      "valor": "Harminder Virk",
+      "estado": "a_confirmar",
+      "referencia_editorial": true
+    }
+  ],
+  "atributos": {},
+  "publicacao": {
+    "geral": {
+      "posicao": 41,
+      "categoria": "Framework",
+      "subgrupo": "Back-end",
+      "rotulos": {}
+    }
+  }
+}

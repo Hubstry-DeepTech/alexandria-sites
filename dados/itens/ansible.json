@@ -1,0 +1,53 @@
+{
+  "item_id": "ansible",
+  "nome": "Ansible",
+  "natureza": "software",
+  "subtipo": "ferramenta-de-operacao",
+  "dominio": "infraestrutura-como-codigo",
+  "areas_atlas": [
+    "infraestrutura-como-codigo"
+  ],
+  "classificacao": "proposta",
+  "autoria": "Michael DeHaan",
+  "organizacao": "Red Hat (IBM)",
+  "proposito": "Automação de configuração sem agente",
+  "documentacao": "f-586c239243",
+  "eventos": [
+    {
+      "evento_id": "origem",
+      "tipo_evento": "primeiro_commit",
+      "data": "2012",
+      "precisao_temporal": "ano",
+      "descricao": "primeiro commit no repositório oficial"
+    }
+  ],
+  "afirmacoes": [
+    {
+      "alvo": "eventos/origem/data",
+      "valor": "2012",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-24",
+      "evidencias": [
+        {
+          "fonte_id": "f-c2d6574135"
+        }
+      ]
+    },
+    {
+      "alvo": "autoria",
+      "valor": "Michael DeHaan",
+      "estado": "a_confirmar",
+      "referencia_editorial": true
+    }
+  ],
+  "atributos": {},
+  "publicacao": {
+    "geral": {
+      "posicao": 67,
+      "categoria": "DevOps",
+      "subgrupo": "Infraestrutura e configuração",
+      "rotulos": {}
+    }
+  }
+}

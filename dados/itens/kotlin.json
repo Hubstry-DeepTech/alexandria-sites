@@ -1,0 +1,101 @@
+{
+  "item_id": "kotlin",
+  "nome": "Kotlin",
+  "natureza": "linguagem",
+  "dominio": "desenvolvimento-geral",
+  "areas_atlas": [
+    "arquitetura-e-desenvolvimento"
+  ],
+  "classificacao": "proposta",
+  "autoria": "Andrey Breslav e equipe da JetBrains",
+  "organizacao": "JetBrains",
+  "proposito": "Android, JVM, multiplataforma",
+  "documentacao": "f-502553e760",
+  "eventos": [
+    {
+      "evento_id": "origem",
+      "tipo_evento": "anuncio",
+      "data": "2011",
+      "precisao_temporal": "ano",
+      "descricao": "anúncio público"
+    }
+  ],
+  "afirmacoes": [
+    {
+      "alvo": "eventos/origem/data",
+      "valor": "2011",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-24",
+      "evidencias": [
+        {
+          "fonte_id": "f-a011673b48"
+        }
+      ]
+    },
+    {
+      "alvo": "autoria",
+      "valor": "Andrey Breslav e equipe da JetBrains",
+      "estado": "a_confirmar",
+      "referencia_editorial": true
+    }
+  ],
+  "atributos": {
+    "paradigmas": [
+      "Orientado a Objetos",
+      "Funcional"
+    ],
+    "exemplo": "fun main() { println(\"Hello, world!\") }",
+    "recursos": [
+      "Null safety",
+      "Data classes",
+      "Coroutines"
+    ],
+    "condicional": "if (cond) { ... } else { ... }",
+    "repeticao": "for (i in 0 until n) { ... }",
+    "operadores_matematicos": [
+      "+",
+      "-",
+      "*",
+      "/",
+      "%"
+    ],
+    "operadores_logicos": [
+      "&&",
+      "||",
+      "!"
+    ],
+    "ferramentas": [
+      "IntelliJ IDEA",
+      "Android Studio"
+    ],
+    "bibliotecas": [
+      "Ktor",
+      "Exposed",
+      "Kotlinx.coroutines"
+    ]
+  },
+  "publicacao": {
+    "geral": {
+      "posicao": 9,
+      "categoria": "Linguagem",
+      "subgrupo": "Propósito geral",
+      "rotulos": {
+        "memoria": "Garbage Collector da JVM",
+        "memoria_grupo": "GC",
+        "alvo_compilacao": "JVM, JavaScript, WebAssembly e código nativo",
+        "ambiente_execucao": "JVM, navegador ou sistema operacional",
+        "plataformas": [
+          "JVM"
+        ]
+      }
+    },
+    "dev": {
+      "posicao": 3,
+      "rotulos": {
+        "memoria": "GC",
+        "alvo_compilacao": "JVM"
+      }
+    }
+  }
+}

@@ -1,0 +1,106 @@
+{
+  "item_id": "elm",
+  "nome": "Elm",
+  "natureza": "linguagem",
+  "dominio": "programacao-funcional-e-logica",
+  "areas_atlas": [
+    "arquitetura-e-desenvolvimento"
+  ],
+  "classificacao": "proposta",
+  "autoria": "Evan Czaplicki",
+  "organizacao": "Evan Czaplicki (independente)",
+  "proposito": "Interfaces web com tipagem estática",
+  "documentacao": "f-eaeddcea15",
+  "eventos": [
+    {
+      "evento_id": "origem",
+      "tipo_evento": "primeiro_artigo",
+      "data": "2012",
+      "precisao_temporal": "ano",
+      "descricao": "trabalho de apresentação"
+    }
+  ],
+  "afirmacoes": [
+    {
+      "alvo": "eventos/origem/data",
+      "valor": "2012",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-24",
+      "evidencias": [
+        {
+          "fonte_id": "f-724da64a14"
+        }
+      ]
+    },
+    {
+      "alvo": "autoria",
+      "valor": "Evan Czaplicki",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-24",
+      "evidencias": [
+        {
+          "fonte_id": "f-724da64a14"
+        }
+      ]
+    }
+  ],
+  "atributos": {
+    "paradigmas": [
+      "Funcional"
+    ],
+    "exemplo": "module Main exposing (main)\n\nimport Html exposing (text)\n\nmain =\n    text \"Hello, World!\"",
+    "recursos": [
+      "Union types",
+      "Pattern matching",
+      "Architecture (TEA)"
+    ],
+    "condicional": "if condition then\n  ...\nelse\n  ...",
+    "repeticao": "List.map (\\x -> x * 2) list",
+    "operadores_matematicos": [
+      "+",
+      "-",
+      "*",
+      "/",
+      "//",
+      "^"
+    ],
+    "operadores_logicos": [
+      "&&",
+      "||",
+      "not"
+    ],
+    "ferramentas": [
+      "VS Code"
+    ],
+    "bibliotecas": [
+      "elm/html",
+      "elm/json",
+      "elm/http"
+    ]
+  },
+  "publicacao": {
+    "geral": {
+      "posicao": 122,
+      "categoria": "Linguagem",
+      "subgrupo": "Funcionais e lógicas",
+      "rotulos": {
+        "memoria": "GC (JavaScript)",
+        "memoria_grupo": "GC",
+        "alvo_compilacao": "JavaScript",
+        "ambiente_execucao": "Browser",
+        "plataformas": [
+          "JavaScript"
+        ]
+      }
+    },
+    "dev": {
+      "posicao": 7,
+      "rotulos": {
+        "memoria": "GC",
+        "alvo_compilacao": "JavaScript"
+      }
+    }
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "item_id": "prometheus",
+  "nome": "Prometheus",
+  "natureza": "software",
+  "subtipo": "ferramenta-de-observabilidade",
+  "dominio": "observabilidade",
+  "areas_atlas": [
+    "operacao"
+  ],
+  "classificacao": "proposta",
+  "autoria": "Matt T. Proud, Julius Volz e equipe da SoundCloud",
+  "organizacao": "SoundCloud (origem); CNCF",
+  "proposito": "Coleta de métricas e alertas",
+  "documentacao": "f-a98232d671",
+  "eventos": [
+    {
+      "evento_id": "origem",
+      "tipo_evento": "inicio_projeto",
+      "data": "2012",
+      "precisao_temporal": "ano",
+      "descricao": "início do projeto"
+    }
+  ],
+  "afirmacoes": [
+    {
+      "alvo": "eventos/origem/data",
+      "valor": "2012",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-24",
+      "evidencias": [
+        {
+          "fonte_id": "f-e7be7b9211"
+        }
+      ]
+    },
+    {
+      "alvo": "autoria",
+      "valor": "Matt T. Proud, Julius Volz e equipe da SoundCloud",
+      "estado": "a_confirmar",
+      "referencia_editorial": true
+    }
+  ],
+  "atributos": {},
+  "publicacao": {
+    "geral": {
+      "posicao": 84,
+      "categoria": "Observabilidade",
+      "subgrupo": "Métricas e painéis",
+      "rotulos": {}
+    }
+  }
+}

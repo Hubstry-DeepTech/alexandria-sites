@@ -1,0 +1,53 @@
+{
+  "item_id": "koa",
+  "nome": "Koa",
+  "natureza": "software",
+  "subtipo": "framework",
+  "dominio": "servidores-e-apis",
+  "areas_atlas": [
+    "arquitetura-e-desenvolvimento"
+  ],
+  "classificacao": "proposta",
+  "autoria": "TJ Holowaychuk",
+  "organizacao": "TJ Holowaychuk (comunidade)",
+  "proposito": "Servidores web em Node.js com async/await",
+  "documentacao": "f-de2d3f3314",
+  "eventos": [
+    {
+      "evento_id": "origem",
+      "tipo_evento": "primeira_versao",
+      "data": "2013",
+      "precisao_temporal": "ano",
+      "descricao": "primeira versão no npm"
+    }
+  ],
+  "afirmacoes": [
+    {
+      "alvo": "eventos/origem/data",
+      "valor": "2013",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-24",
+      "evidencias": [
+        {
+          "fonte_id": "f-077340dcef"
+        }
+      ]
+    },
+    {
+      "alvo": "autoria",
+      "valor": "TJ Holowaychuk",
+      "estado": "a_confirmar",
+      "referencia_editorial": true
+    }
+  ],
+  "atributos": {},
+  "publicacao": {
+    "geral": {
+      "posicao": 37,
+      "categoria": "Framework",
+      "subgrupo": "Back-end",
+      "rotulos": {}
+    }
+  }
+}

@@ -1,0 +1,108 @@
+{
+  "item_id": "r",
+  "nome": "R",
+  "natureza": "linguagem",
+  "dominio": "computacao-cientifica",
+  "areas_atlas": [
+    "analise",
+    "arquitetura-e-desenvolvimento"
+  ],
+  "classificacao": "proposta",
+  "autoria": "Ross Ihaka, Robert Gentleman",
+  "organizacao": "Universidade de Auckland (origem); R Foundation (mantenedora)",
+  "proposito": "Estatística, ciência de dados e gráficos",
+  "documentacao": "f-bfef94429a",
+  "eventos": [
+    {
+      "evento_id": "origem",
+      "tipo_evento": "anuncio",
+      "data": "1993",
+      "precisao_temporal": "ano",
+      "descricao": "primeiro anúncio público"
+    }
+  ],
+  "afirmacoes": [
+    {
+      "alvo": "eventos/origem/data",
+      "valor": "1993",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-24",
+      "evidencias": [
+        {
+          "fonte_id": "f-340fd209c9"
+        }
+      ]
+    },
+    {
+      "alvo": "autoria",
+      "valor": "Ross Ihaka, Robert Gentleman",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-24",
+      "evidencias": [
+        {
+          "fonte_id": "f-b526cc9135"
+        }
+      ]
+    }
+  ],
+  "atributos": {
+    "paradigmas": [
+      "Funcional",
+      "Vetorial"
+    ],
+    "exemplo": "print('Hello, world!')",
+    "recursos": [
+      "Vetorização",
+      "Data frames",
+      "Formula notation"
+    ],
+    "condicional": "if (cond) { ... } else { ... }",
+    "repeticao": "for (i in 1:n) { ... }",
+    "operadores_matematicos": [
+      "+",
+      "-",
+      "*",
+      "/",
+      "^",
+      "%%",
+      "%/%"
+    ],
+    "operadores_logicos": [
+      "&",
+      "|",
+      "&&",
+      "||",
+      "!"
+    ],
+    "ferramentas": [
+      "RStudio",
+      "VS Code"
+    ],
+    "bibliotecas": [
+      "ggplot2",
+      "dplyr",
+      "shiny"
+    ]
+  },
+  "publicacao": {
+    "geral": {
+      "posicao": 24,
+      "categoria": "Linguagem",
+      "subgrupo": "Científicas e matemáticas",
+      "rotulos": {
+        "memoria": "coleta de lixo automática",
+        "memoria_grupo": "GC",
+        "alvo_compilacao": "bytecode interpretado internamente",
+        "ambiente_execucao": "máquina virtual R"
+      }
+    },
+    "dev": {
+      "posicao": 22,
+      "rotulos": {
+        "memoria": "GC"
+      }
+    }
+  }
+}

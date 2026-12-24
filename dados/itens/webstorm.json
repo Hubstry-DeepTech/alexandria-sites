@@ -1,0 +1,70 @@
+{
+  "item_id": "webstorm",
+  "nome": "WebStorm",
+  "natureza": "software",
+  "subtipo": "ambiente-de-desenvolvimento",
+  "dominio": "ferramentas-de-desenvolvimento",
+  "areas_atlas": [
+    "arquitetura-e-desenvolvimento"
+  ],
+  "classificacao": "proposta",
+  "autoria": "Equipe da JetBrains",
+  "organizacao": "JetBrains",
+  "proposito": "Ambiente completo para JavaScript e TypeScript",
+  "documentacao": "f-b02a7b781f",
+  "eventos": [
+    {
+      "evento_id": "origem",
+      "tipo_evento": "versao_1_0",
+      "data": "2010",
+      "precisao_temporal": "ano",
+      "descricao": "versão 1.0"
+    }
+  ],
+  "afirmacoes": [
+    {
+      "alvo": "eventos/origem/data",
+      "valor": "2010",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-24",
+      "evidencias": [
+        {
+          "fonte_id": "f-91663de8e1"
+        }
+      ]
+    },
+    {
+      "alvo": "autoria",
+      "valor": "Equipe da JetBrains",
+      "estado": "a_confirmar",
+      "referencia_editorial": true
+    }
+  ],
+  "atributos": {
+    "licenca": "Comercial",
+    "sistemas": [
+      "Windows",
+      "macOS",
+      "Linux"
+    ]
+  },
+  "relacoes": [
+    {
+      "tipo": "relacionado_a_linguagem",
+      "destino": "javascript"
+    },
+    {
+      "tipo": "relacionado_a_linguagem",
+      "destino": "typescript"
+    }
+  ],
+  "publicacao": {
+    "geral": {
+      "posicao": 160,
+      "categoria": "IDE",
+      "subgrupo": "Ambientes completos",
+      "rotulos": {}
+    }
+  }
+}

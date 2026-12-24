@@ -1,0 +1,106 @@
+{
+  "item_id": "julia",
+  "nome": "Julia",
+  "natureza": "linguagem",
+  "dominio": "computacao-cientifica",
+  "areas_atlas": [
+    "analise",
+    "arquitetura-e-desenvolvimento"
+  ],
+  "classificacao": "proposta",
+  "autoria": "Jeff Bezanson, Stefan Karpinski, Viral Shah, Alan Edelman",
+  "organizacao": "MIT (origem); comunidade",
+  "proposito": "Ciência de dados, alta performance",
+  "documentacao": "f-df17ab261d",
+  "eventos": [
+    {
+      "evento_id": "origem",
+      "tipo_evento": "anuncio",
+      "data": "2012",
+      "precisao_temporal": "ano",
+      "descricao": "anúncio público"
+    }
+  ],
+  "afirmacoes": [
+    {
+      "alvo": "eventos/origem/data",
+      "valor": "2012",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-24",
+      "evidencias": [
+        {
+          "fonte_id": "f-5ec208621c"
+        }
+      ]
+    },
+    {
+      "alvo": "autoria",
+      "valor": "Jeff Bezanson, Stefan Karpinski, Viral Shah, Alan Edelman",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-24",
+      "evidencias": [
+        {
+          "fonte_id": "f-5ec208621c"
+        }
+      ]
+    }
+  ],
+  "atributos": {
+    "paradigmas": [
+      "Multiparadigma",
+      "Funcional"
+    ],
+    "exemplo": "println(\"Hello, world!\")",
+    "recursos": [
+      "Multiple dispatch",
+      "Macros",
+      "Comprehensions"
+    ],
+    "condicional": "if cond\n    ...\nelse\n    ...\nend",
+    "repeticao": "for i = 1:n\n    ...\nend",
+    "operadores_matematicos": [
+      "+",
+      "-",
+      "*",
+      "/",
+      "÷",
+      "%",
+      "^"
+    ],
+    "operadores_logicos": [
+      "&&",
+      "||",
+      "!"
+    ],
+    "ferramentas": [
+      "VS Code",
+      "Pluto"
+    ],
+    "bibliotecas": [
+      "Flux",
+      "Plots",
+      "DataFrames"
+    ]
+  },
+  "publicacao": {
+    "geral": {
+      "posicao": 26,
+      "categoria": "Linguagem",
+      "subgrupo": "Científicas e matemáticas",
+      "rotulos": {
+        "memoria": "coletor de lixo automático",
+        "memoria_grupo": "GC",
+        "alvo_compilacao": "código nativo via LLVM",
+        "ambiente_execucao": "runtime Julia com JIT LLVM"
+      }
+    },
+    "dev": {
+      "posicao": 28,
+      "rotulos": {
+        "memoria": "GC"
+      }
+    }
+  }
+}

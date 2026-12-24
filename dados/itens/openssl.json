@@ -1,0 +1,61 @@
+{
+  "item_id": "openssl",
+  "nome": "OpenSSL",
+  "natureza": "software",
+  "subtipo": "biblioteca",
+  "dominio": "criptografia",
+  "areas_atlas": [
+    "controles-de-protecao"
+  ],
+  "classificacao": "proposta",
+  "autoria": "Mark Cox, Ralf Engelschall, Stephen Henson, Ben Laurie e outros",
+  "organizacao": "Projeto OpenSSL",
+  "proposito": "Criptografia e conexões seguras (TLS)",
+  "documentacao": "f-211b1e6e4a",
+  "eventos": [
+    {
+      "evento_id": "origem",
+      "tipo_evento": "primeiro_commit",
+      "data": "1998",
+      "precisao_temporal": "ano",
+      "descricao": "primeiro commit no repositório oficial"
+    }
+  ],
+  "afirmacoes": [
+    {
+      "alvo": "eventos/origem/data",
+      "valor": "1998",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-24",
+      "evidencias": [
+        {
+          "fonte_id": "f-0655255815"
+        }
+      ]
+    },
+    {
+      "alvo": "autoria",
+      "valor": "Mark Cox, Ralf Engelschall, Stephen Henson, Ben Laurie e outros",
+      "estado": "a_confirmar",
+      "referencia_editorial": true
+    }
+  ],
+  "atributos": {
+    "licenca": "Apache 2.0"
+  },
+  "relacoes": [
+    {
+      "tipo": "relacionado_a_linguagem",
+      "destino": "c"
+    }
+  ],
+  "publicacao": {
+    "geral": {
+      "posicao": 181,
+      "categoria": "Biblioteca",
+      "subgrupo": "Sistemas, rede e banco",
+      "rotulos": {}
+    }
+  }
+}

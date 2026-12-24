@@ -1,0 +1,107 @@
+{
+  "item_id": "java",
+  "nome": "Java",
+  "natureza": "linguagem",
+  "dominio": "desenvolvimento-geral",
+  "areas_atlas": [
+    "arquitetura-e-desenvolvimento"
+  ],
+  "classificacao": "proposta",
+  "autoria": "James Gosling",
+  "organizacao": "Sun Microsystems (origem); Oracle",
+  "proposito": "Web, sistemas empresariais e Android",
+  "documentacao": "f-5b7f16a6a3",
+  "eventos": [
+    {
+      "evento_id": "origem",
+      "tipo_evento": "primeira_versao",
+      "data": "1995",
+      "precisao_temporal": "ano",
+      "descricao": "lançamento original"
+    }
+  ],
+  "afirmacoes": [
+    {
+      "alvo": "eventos/origem/data",
+      "valor": "1995",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-24",
+      "evidencias": [
+        {
+          "fonte_id": "f-849ca6135b"
+        }
+      ]
+    },
+    {
+      "alvo": "autoria",
+      "valor": "James Gosling",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-24",
+      "evidencias": [
+        {
+          "fonte_id": "f-c85d753efc"
+        }
+      ]
+    }
+  ],
+  "atributos": {
+    "paradigmas": [
+      "Orientado a Objetos"
+    ],
+    "exemplo": "public class Hello { public static void main(String[] a){ System.out.println(\"Hello, world!\"); } }",
+    "recursos": [
+      "Classes",
+      "Interfaces",
+      "Generics"
+    ],
+    "condicional": "if (cond) { ... } else { ... }",
+    "repeticao": "for (int i = 0; i < n; i++) { ... }",
+    "operadores_matematicos": [
+      "+",
+      "-",
+      "*",
+      "/",
+      "%"
+    ],
+    "operadores_logicos": [
+      "&&",
+      "||",
+      "!"
+    ],
+    "ferramentas": [
+      "IntelliJ IDEA",
+      "Eclipse",
+      "NetBeans"
+    ],
+    "bibliotecas": [
+      "Spring",
+      "Hibernate",
+      "JUnit"
+    ]
+  },
+  "publicacao": {
+    "geral": {
+      "posicao": 1,
+      "categoria": "Linguagem",
+      "subgrupo": "Propósito geral",
+      "rotulos": {
+        "memoria": "GC",
+        "memoria_grupo": "GC",
+        "alvo_compilacao": "JVM",
+        "ambiente_execucao": "JVM",
+        "plataformas": [
+          "JVM"
+        ]
+      }
+    },
+    "dev": {
+      "posicao": 1,
+      "rotulos": {
+        "memoria": "GC",
+        "alvo_compilacao": "JVM"
+      }
+    }
+  }
+}

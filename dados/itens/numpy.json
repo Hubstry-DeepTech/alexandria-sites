@@ -1,0 +1,61 @@
+{
+  "item_id": "numpy",
+  "nome": "NumPy",
+  "natureza": "software",
+  "subtipo": "biblioteca",
+  "dominio": "computacao-cientifica",
+  "areas_atlas": [
+    "analise"
+  ],
+  "classificacao": "proposta",
+  "autoria": "Travis Oliphant",
+  "organizacao": "Comunidade (NumFOCUS)",
+  "proposito": "Vetores e matrizes multidimensionais",
+  "documentacao": "f-c3167dc952",
+  "eventos": [
+    {
+      "evento_id": "origem",
+      "tipo_evento": "inicio_projeto",
+      "data": "2005",
+      "precisao_temporal": "ano",
+      "descricao": "criação"
+    }
+  ],
+  "afirmacoes": [
+    {
+      "alvo": "eventos/origem/data",
+      "valor": "2005",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-24",
+      "evidencias": [
+        {
+          "fonte_id": "f-ba713c4b87"
+        }
+      ]
+    },
+    {
+      "alvo": "autoria",
+      "valor": "Travis Oliphant",
+      "estado": "a_confirmar",
+      "referencia_editorial": true
+    }
+  ],
+  "atributos": {
+    "licenca": "BSD"
+  },
+  "relacoes": [
+    {
+      "tipo": "relacionado_a_linguagem",
+      "destino": "python"
+    }
+  ],
+  "publicacao": {
+    "geral": {
+      "posicao": 174,
+      "categoria": "Biblioteca",
+      "subgrupo": "Dados e cálculo",
+      "rotulos": {}
+    }
+  }
+}

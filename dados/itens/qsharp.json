@@ -1,0 +1,100 @@
+{
+  "item_id": "qsharp",
+  "nome": "Q#",
+  "natureza": "linguagem",
+  "dominio": "computacao-quantica",
+  "areas_atlas": [
+    "computacao-quantica",
+    "arquitetura-e-desenvolvimento"
+  ],
+  "classificacao": "proposta",
+  "autoria": "Equipe da Microsoft",
+  "organizacao": "Microsoft",
+  "proposito": "Computação quântica, algoritmos quânticos, simulação de sistemas quânticos",
+  "documentacao": "f-d9bac7bd4a",
+  "eventos": [
+    {
+      "evento_id": "origem",
+      "tipo_evento": "anuncio",
+      "data": "2017",
+      "precisao_temporal": "ano",
+      "descricao": "anúncio público"
+    }
+  ],
+  "afirmacoes": [
+    {
+      "alvo": "eventos/origem/data",
+      "valor": "2017",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-24",
+      "evidencias": [
+        {
+          "fonte_id": "f-52024c78b5"
+        }
+      ]
+    },
+    {
+      "alvo": "autoria",
+      "valor": "Equipe da Microsoft",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-24",
+      "evidencias": [
+        {
+          "fonte_id": "f-52024c78b5"
+        }
+      ]
+    }
+  ],
+  "atributos": {
+    "paradigmas": [
+      "Quântico",
+      "Imperativa",
+      "Funcional"
+    ],
+    "exemplo": "operation Hello() : Unit {\n    Message(\"Hello, world!\");\n}",
+    "recursos": [
+      "Qubits",
+      "Operations",
+      "Adjoints"
+    ],
+    "condicional": "if condition { ... } else { ... }",
+    "repeticao": "for i in 0..N - 1 { ... }",
+    "operadores_matematicos": [
+      "+",
+      "-",
+      "*",
+      "/",
+      "%",
+      "^"
+    ],
+    "operadores_logicos": [
+      "and",
+      "or",
+      "not"
+    ],
+    "ferramentas": [
+      "VS Code (QDK)",
+      "Jupyter"
+    ]
+  },
+  "publicacao": {
+    "geral": {
+      "posicao": 104,
+      "categoria": "Linguagem",
+      "subgrupo": "Quânticas",
+      "rotulos": {
+        "memoria": "Gerenciado (Qubits alocados/liberados explicitamente)",
+        "alvo_compilacao": "Simulador ou computador quântico",
+        "ambiente_execucao": "Quantum Development Kit; Azure Quantum"
+      }
+    },
+    "dev": {
+      "posicao": 51,
+      "rotulos": {
+        "memoria": "N/A (Quântico)"
+      }
+    }
+  }
+}

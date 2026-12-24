@@ -1,0 +1,108 @@
+{
+  "item_id": "typescript",
+  "nome": "TypeScript",
+  "natureza": "linguagem",
+  "dominio": "desenvolvimento-geral",
+  "areas_atlas": [
+    "arquitetura-e-desenvolvimento"
+  ],
+  "classificacao": "proposta",
+  "autoria": "Anders Hejlsberg",
+  "organizacao": "Microsoft",
+  "proposito": "Desenvolvimento web, aplicações JavaScript tipadas",
+  "documentacao": "f-d1ea49db35",
+  "eventos": [
+    {
+      "evento_id": "origem",
+      "tipo_evento": "anuncio",
+      "data": "2012",
+      "precisao_temporal": "ano",
+      "descricao": "anúncio público"
+    }
+  ],
+  "afirmacoes": [
+    {
+      "alvo": "eventos/origem/data",
+      "valor": "2012",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-24",
+      "evidencias": [
+        {
+          "fonte_id": "f-a5ba3162dc"
+        }
+      ]
+    },
+    {
+      "alvo": "autoria",
+      "valor": "Anders Hejlsberg",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-24",
+      "evidencias": [
+        {
+          "fonte_id": "f-13a87dbd4b"
+        }
+      ]
+    }
+  ],
+  "atributos": {
+    "paradigmas": [
+      "Orientado a Objetos",
+      "Funcional"
+    ],
+    "exemplo": "console.log('Hello, world!');",
+    "recursos": [
+      "Interfaces",
+      "Generics",
+      "Enums"
+    ],
+    "condicional": "if (cond) { ... } else { ... }",
+    "repeticao": "for (let i = 0; i < n; i++) { ... }",
+    "operadores_matematicos": [
+      "+",
+      "-",
+      "*",
+      "/",
+      "%",
+      "**"
+    ],
+    "operadores_logicos": [
+      "&&",
+      "||",
+      "!"
+    ],
+    "ferramentas": [
+      "VS Code",
+      "WebStorm"
+    ],
+    "bibliotecas": [
+      "Angular",
+      "NestJS",
+      "RxJS"
+    ]
+  },
+  "publicacao": {
+    "geral": {
+      "posicao": 10,
+      "categoria": "Linguagem",
+      "subgrupo": "Propósito geral",
+      "rotulos": {
+        "memoria": "Garbage collector do JavaScript",
+        "memoria_grupo": "GC",
+        "alvo_compilacao": "JavaScript",
+        "ambiente_execucao": "Node.js ou navegador",
+        "plataformas": [
+          "JavaScript"
+        ]
+      }
+    },
+    "dev": {
+      "posicao": 6,
+      "rotulos": {
+        "memoria": "GC",
+        "alvo_compilacao": "JavaScript"
+      }
+    }
+  }
+}
