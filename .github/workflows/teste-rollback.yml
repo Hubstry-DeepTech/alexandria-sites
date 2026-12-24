@@ -1,0 +1,48 @@
+name: Teste real de volta à versão anterior
+on:
+  workflow_dispatch:
+    inputs:
+      confirmar:
+        description: 'Mexe nos dois sites no ar por alguns minutos. Escreva TESTAR'
+        required: true
+permissions:
+  contents: read
+jobs:
+  teste:
+    if: github.ref == 'refs/heads/main' && inputs.confirmar == 'TESTAR'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env: { ALEXANDRIA_TESTE_ROLLBACK: sim }
+    concurrency: publicar-alexandria
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - name: Guardar a versão no ar
+        run: bash testes/rollback-real.sh preparar evidencias
+      - name: Salvar a cópia fora desta máquina, antes de qualquer escrita na AWS
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: copia-antes-do-teste
+          path: evidencias
+          if-no-files-found: error
+          retention-days: 30
+      - name: Mostrar como este fluxo se identifica à AWS
+        run: bash infra/aws/mostrar-identidade.sh
+      - uses: aws-actions/configure-aws-credentials@789683517d297d8e6dae7a179e3ab5483a61a739 # v6
+        with:
+          role-to-assume: arn:aws:iam::000185047928:role/github-alexandria-sites
+          aws-region: us-east-1
+      - name: Testar
+        id: testar
+        run: bash testes/rollback-real.sh testar evidencias
+      - name: Contingência, se a restauração automática não for comprovada
+        if: always() && (steps.testar.outcome == 'failure' || steps.testar.outcome == 'cancelled')
+        run: bash testes/rollback-real.sh contingencia evidencias
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: teste-rollback
+          path: evidencias
+          retention-days: 30
