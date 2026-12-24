@@ -1,0 +1,16 @@
+name: Conferir links da documentação
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 9 1 * *'
+  pull_request:
+    paths: ['testes/links.js', 'sites/geral/linguagens.json']
+permissions:
+  contents: read
+jobs:
+  links:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - run: node testes/links.js
