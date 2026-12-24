@@ -53,4 +53,10 @@ Para desfazer uma mudança já publicada, reverta o commit na `main`.
 
 O acesso do GitHub à AWS não usa senha guardada. Ele foi criado por `infra/aws/criar-acesso-github.sh` e só alcança os arquivos destes dois sites. A política em `infra/aws/confianca-github.json` libera só o fluxo `publicar.yml`, na `main`; quem a aplica é `infra/aws/restringir-acesso-github.sh`. Mudar o nome desse arquivo exige atualizar a política antes.
 
-Com a restrição ativa, `teste-rollback.yml` deixa de entrar na AWS. O teste real de volta à versão anterior foi aprovado em 24/12/2026 ([execução](https://github.com/Hubstry-DeepTech/alexandria-sites/actions/runs/51588309440)). Para repeti-lo, é preciso liberar o fluxo na política por um período curto.
+Com a restrição ativa, `teste-rollback.yml` deixa de entrar na AWS. O teste real de volta à versão anterior foi aprovado em 24/12/2026, e o registro está em `evidencias/`. Para repeti-lo, é preciso liberar o fluxo na política por um período curto.
+
+## Proteção da `main`
+
+As regras estão em `infra/github/protecao-main.json`. Toda mudança entra por pull request, com os testes `verificar` e `banco` aprovados. Não é exigida a aprovação de outra pessoa. Ficam bloqueados o envio forçado e a exclusão do ramo, também para administradores.
+
+Em emergência, um administrador pode desativar a regra em Settings, Rules, fazer a correção e reativá-la. Registre o motivo no pull request seguinte.
