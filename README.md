@@ -29,7 +29,18 @@ Cada item tem um arquivo em `dados/itens/`, com identificador fixo (`item_id`). 
 - **Três perguntas separadas.** Que tipo de fonte é (`tipo_fonte`), se a página abre (`verificacao_automatica`) e se ela sustenta a informação (`estado` da afirmação). Uma não responde à outra.
 - **Taxonomia.** `dados/taxonomia/` guarda uma versão do Atlas de Gestão de TI, com commit e SHA-256. Não edite: corrija no Atlas e rode `ferramentas/importar_atlas.py`.
 
-Conferência: `python3 ferramentas/validar.py`. Até a etapa 3, os arquivos em `sites/` ainda são editados à mão. Toda mudança precisa ser feita também em `dados/`, e o teste recusa diferenças.
+Para mudar uma ficha, edite o arquivo em `dados/itens/` e rode `python3 ferramentas/validar.py gerar`. Os arquivos `linguagens.json` dos sites são gerados; não os edite.
+
+## Banco de dados em Docker
+
+O PostgreSQL é montado do zero a partir de `dados/`, a cada execução, e descartado no fim. Ele não é fonte de verdade, e os sites não dependem dele.
+
+- `banco/esquema.sql`: tabelas, tipos e regras.
+- `ferramentas/banco.py`: cria, importa numa única transação e gera os arquivos a partir do banco.
+- `testes/banco-docker.sh`: monta o banco duas vezes, compara os resultados e confere o contêiner dos sites. Roda no GitHub Actions a cada pull request; não é preciso ter Docker no notebook.
+- `manifesto.json`, em `saida/`: commit, versões, número de registros por tabela e SHA-256 de cada arquivo.
+
+A senha do banco é sorteada a cada execução, e nenhuma porta dele é publicada.
 
 ## Como publicar
 
