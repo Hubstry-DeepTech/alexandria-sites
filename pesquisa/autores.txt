@@ -1,89 +1,28 @@
-Java|Gosling|https://docs.oracle.com/javase/specs/jls/se6/html/j.preface.html
-Scala|Odersky|https://www.scala-lang.org/old/node/239
-Kotlin|Breslav|https://blog.jetbrains.com/kotlin/2016/02/kotlin-1-0-released-pragmatic-language-for-jvm-and-android/ https://kotlinlang.org/docs/faq.html
-Groovy|Strachan|https://docs.groovy-lang.org/latest/html/documentation/ https://groovy-lang.org/groovy-dev-kit.html https://groovy.apache.org/blog/groovy-birthday https://raw.githubusercontent.com/apache/groovy/master/NOTICE https://dl.acm.org/doi/10.1145/3386326
-Clojure|Hickey|https://clojure.org/about/rationale https://clojure.org/about/history
-TypeScript|Hejlsberg|https://devblogs.microsoft.com/typescript/ten-years-of-typescript/ https://devblogs.microsoft.com/typescript/announcing-typescript-1-0/ https://devblogs.microsoft.com/typescript/typescript-native-port/ https://www.microsoft.com/en-us/research/people/anders/
-Elm|Czaplicki|https://elm-lang.org/assets/papers/concurrent-frp.pdf
-Dart|Bak;Lund|https://googlecode.blogspot.com/2011/10/dart-language-for-structured-web.html https://web.archive.org/web/2012/http://googlecode.blogspot.com/2011/10/dart-language-for-structured-web.html
-JavaScript|Eich|https://tc39.es/ecma262/multipage/
-Solidity|Wood;Reitwiessner|https://www.soliditylang.org/about/ https://docs.soliditylang.org/en/latest/
-Vyper|Buterin|https://github.com/vyperlang/vyper https://docs.vyperlang.org/en/stable/ https://blog.vyperlang.org/ https://raw.githubusercontent.com/vyperlang/vyper/master/README.md
-Elixir|Valim|https://elixir-lang.org/blog/2013/08/08/elixir-design-goals/ https://elixir-lang.org/blog/2012/04/21/ https://dashbit.co/blog/ten-years-of-elixir https://elixir-lang.org/blog/2014/09/18/elixir-v1-0-0-released/ https://elixir-lang.org/community/
-Erlang|Armstrong;Virding;Williams|https://www.erlang.org/faq/academic.html https://www.erlang.org/faq/introduction.html https://www.erlang.org/doc/system/reference_manual.html
-PHP|Lerdorf|https://www.php.net/manual/en/history.php.php
-Python|Rossum|https://docs.python.org/3/license.html
-C|Ritchie|https://9p.io/who/dmr/chist.html
-C++|Stroustrup|https://www.stroustrup.com/bs_faq.html
-C#|Hejlsberg;Wiltamuth;Golde|https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/language-specification/introduction
-Go|Pike;Thompson;Griesemer|https://go.dev/doc/faq
-Ruby|Matsumoto|https://www.ruby-lang.org/en/about/
-Perl|Larry Wall|https://perldoc.perl.org/perlhist https://perldoc.perl.org/perlfaq1
-R|Ihaka;Gentleman|https://www.r-project.org/contributors.html https://cran.r-project.org/doc/FAQ/R-FAQ.html
-MATLAB|Moler|https://web.archive.org/web/2023/https://www.mathworks.com/company/technical-articles/a-brief-history-of-matlab.html
-Objective-C|Cox;Love|https://hopl4.sigplan.org/details/hopl-4-papers/18/The-Origins-of-Objective-C-at-PPI-Stepstone-and-its-Evolution-at-NeXT
-Haskell|Jones;Hudak;Wadler|https://www.haskell.org/onlinereport/haskell2010/haskellli2.html
-Lua|Ierusalimschy;Celes;Figueiredo|https://www.lua.org/authors.html
-Fortran|Backus|https://www.ibm.com/history/fortran
-Julia|Bezanson;Karpinski;Shah;Edelman|https://julialang.org/blog/2012/02/why-we-created-julia/
-Pascal|Wirth|https://cacm.acm.org/opinion/50-years-of-pascal/ https://people.inf.ethz.ch/wirth/ https://www.research-collection.ethz.ch/handle/20.500.11850/68712 https://doi.org/10.3929/ethz-a-004150844
-Ada|Ichbiah|https://www.adaic.org/advantages/ada-overview/
-Smalltalk|Kay;Ingalls;Goldberg|https://worrydream.com/EarlyHistoryOfSmalltalk/
-Lisp|McCarthy|https://www-formal.stanford.edu/jmc/history/lisp/lisp.html
-Scheme|Sussman;Steele|https://research.scheme.org/lambda-papers/ https://dspace.mit.edu/handle/1721.1/5794
-F#|Syme|https://fsharp.org/history/
-OCaml|Leroy;Vouillon;Doligez;Rémy|https://ocaml.org/about
-Crystal|Bor?enszweig|Wajnerman|https://crystal-lang.org/team/ https://crystal-lang.org/2014/06/19/crystal-0.1.0-released/ https://manas.tech/projects/crystal/ https://crystal-lang.org/2016/07/15/fibonacci-benchmark/ https://github.com/crystal-lang/crystal https://crystal-lang.org/2013/07/13/null-pointer-exception/
-Nim|Rumpf|https://nim-lang.org/docs/manual.html https://nim-lang.org/faq.html
-D|Bright|https://dlang.org/spec/intro.html https://digitalmars.com/d/1.0/overview.html https://dlang.org/foundation/about.html https://dlang.org/foundation_council.html https://dlang.org/blog/the-d-and-c-series/ https://digitalmars.com/articles/index.html
-V|Medvednikov|https://vlang.io/ https://raw.githubusercontent.com/vlang/v/master/LICENSE https://github.com/medvednikov https://blog.vlang.io/ https://raw.githubusercontent.com/vlang/v/master/README.md
-Zig|Kelley|https://andrewkelley.me/post/intro-to-zig.html
-Hack|Verlaguet;Menghrajani|https://engineering.fb.com/2014/03/20/developer-tools/hack-a-new-programming-language-for-hhvm/
-Assembly|Wilkes;Wheeler|https://www.computer.org/profiles/david-wheeler https://www.cl.cam.ac.uk/events/EDSAC99/history.html
-Bash|Fox|https://aosabook.org/en/v1/bash.html https://tiswww.case.edu/php/chet/bash/FAQ
-Visual Basic|Cooper|https://learn.microsoft.com/en-us/archive/blogs/amb/happy-birthday-visual-basic https://devblogs.microsoft.com/vbteam/happy-20th-birthday-visual-basic/ https://computerhistory.org/profile/alan-cooper/
-Logo|Feurzeig;Papert;Solomon|https://el.media.mit.edu/logo-foundation/what_is_logo/history.html
-Scratch|Resnick|https://www.scratchfoundation.org/home
-LabVIEW|Kodosky|https://www.ni.com/en/about-ni.html https://online-journals.org/index.php/i-joe/article/download/371/330/1293
-ABAP|Rodé|https://news.sap.com/2023/10/celebrating-abap-programming-language-turns-40/
-COBOL|CODASYL;Hopper;FLOW-MATIC|https://www.ibm.com/think/topics/cobol
-SQL|Chamberlin;Boyce|https://www.ibm.com/history/relational-database
-Prolog|Colmerauer;Roussel;Kowalski|https://softwarepreservation.computerhistory.org/prolog/
-Rust|Hoare|https://blog.rust-lang.org/2015/05/15/Rust-1.0/
-Swift|Lattner|https://www.nondot.org/sabre/
-PowerShell|Snover|https://devblogs.microsoft.com/powershell/its-a-wrap-windows-powershell-1-0-released/ https://learn.microsoft.com/en-us/powershell/scripting/overview
-BASIC|Kemeny;Kurtz|https://www.dartmouth.edu/basicfifty/basic.html
-Delphi|Hejlsberg|https://delphi.embarcadero.com/
-Ket|Rosa;Santiago|https://quantumket.org/ https://arxiv.org/abs/2006.00131
-ALGOL 60|Naur;Backus|https://www.masswerk.at/algol60/report.htm
-Simula|Dahl;Nygaard|https://www.uio.no/om/aktuelt/rektorbloggen/2017/50-years-anniversary-of-simula-the-first-object-or.html https://ethw.org/Milestones:Object-Oriented_Programming,_1961-1967
-Forth|Moore|https://www.forth.com/resources/forth-programming-language/
-Silq|Bichsel;Gehr|https://ethz.ch/en/news-and-events/eth-news/news/2020/06/the-first-intuitive-programming-language-for-quantum-computers.html https://silq.ethz.ch/ https://www.sri.inf.ethz.ch/publications/bichsel2020silq
-PureScript|Freeman|https://leanpub.com/purescript/read https://raw.githubusercontent.com/purescript/purescript/master/LICENSE https://book.purescript.org/
-ReasonML|Walke|https://reasonml.github.io/blog/ https://reasonml.github.io/docs/en/what-and-why https://github.com/reasonml/reason https://raw.githubusercontent.com/reasonml/reason/master/README.md
-LaTeX|Lamport;Knuth|https://www.latex-project.org/about/ https://www.latex-project.org/about/team/ https://lamport.azurewebsites.net/pubs/pubs.html
-Wolfram Language|Wolfram|https://writings.stephenwolfram.com/2013/06/there-was-a-time-before-mathematica/
-GNU Octave|Eaton|https://octave.org/about
-SageMath|Stein|https://www.sagemath.org/library-press.html
-Scilab|INRIA|https://www.scilab.org/about/company/history
-OWL|Working Group|https://www.w3.org/TR/2004/REC-owl-features-20040210/
-SPARQL|Data Access Working Group|https://www.w3.org/TR/2008/REC-rdf-sparql-query-20080115/
-Rocq (antigo Coq)|Coquand;Huet|https://rocq-prover.org/refman/history.html
-Lean|Moura|https://lean-lang.org/learn/ https://lean-lang.org/ https://lean-fro.org/about/ https://leodemoura.github.io/about.html https://leodemoura.github.io/
-Agda|Norell|https://www.cse.chalmers.se/~ulfn/papers/thesis.pdf
-GraphQL|Byron;Schrock|https://graphql.org/blog/2015-09-14-graphql/ https://graphql.org/conf/2025/ https://graphql.org/blog/2019-10-31-linux-foundation-training/ https://graphql.org/foundation/
-HCL|Hashimoto;Dadgar|https://github.com/hashicorp/hcl https://raw.githubusercontent.com/hashicorp/hcl/main/README.md
-VHDL|Intermetrics;Texas Instruments|https://standards.ieee.org/ieee/1076/1609/ https://archive.computerhistory.org/resources/access/text/2013/11/102746653-05-01-acc.pdf https://ieeexplore.ieee.org/document/26487
-Verilog|Moorby;Goel|https://computerhistory.org/profile/philip-moorby/
-Move|Blackshear;Cheng;Nowacki|https://diem-developers-components.netlify.app/papers/diem-move-a-language-with-programmable-resources/2020-05-26.pdf https://move-book.com/foreword/
-Gherkin|Sassak;Hnatiuk;Hellesøy|https://rubygems.org/api/v1/versions/gherkin.json https://rubygems.org/gems/gherkin/versions/1.0.0
-#ANO Clojure|200[67]|https://clojure.org/about/history https://groups.google.com/g/clojure https://github.com/clojure/clojure/commits/master/?after=1 https://clojure.org/community/resources https://sourceforge.net/projects/clojure/ https://sourceforge.net/projects/clojure/files/clojure/ https://clojure.org/news/2022/10/16/clojure-15 https://clojure.org/news/archive https://insideclojure.org/2017/10/16/clojure-10-years/
-#ANO Google Cloud Functions|2016|https://cloud.google.com/blog/products/gcp/google-cloud-functions-serverless-environment-to-build-and-connect-cloud-services_13 https://docs.cloud.google.com/functions/docs/release-notes https://groups.google.com/g/google-cloud-functions-announce
-#ANO Bamboo|200[67]|https://confluence.atlassian.com/bamboo/bamboo-1-0-release-notes-289277158.html https://confluence.atlassian.com/bamreleases/bamboo-1-0-release-notes-1189783548.html https://confluence.atlassian.com/bamreleases https://www.atlassian.com/company https://www.atlassian.com/blog/archives/bamboo_10_released https://www.atlassian.com/blog/bamboo https://confluence.atlassian.com/bamboo/bamboo-1-0-release-notes-289277253.html
-#ANO New Relic|2008|https://newrelic.com/about https://www.sec.gov/Archives/edgar/data/1448056/000119312514427143/d749640ds1a.htm https://newrelic.com/blog/news/new-relic-10-year-anniversary https://newrelic.com/press-release/20140204
-#ANO AppDynamics|2008|https://www.sec.gov/Archives/edgar/data/1423774/000119312516806007/d217423ds1.htm https://newsroom.cisco.com/c/r/newsroom/en/us/a/y2017/m03/cisco-completes-acquisition-of-appdynamics.html https://www.splunk.com/en_us/appdynamics-joins-splunk.html
-#ANO MySQL|199[45]|https://dev.mysql.com/doc/refman/8.4/en/history.html https://dev.mysql.com/doc/refman/8.4/en/preface.html https://mariadb.org/history/ https://mariadb.com/kb/en/what-is-in-a-name/ https://www.oracle.com/mysql/what-is-mysql/ https://monty-says.blogspot.com/ https://blogs.oracle.com/mysql/post/mysql-25-years
-#ANO LaTeX|198[3-6]|https://lamport.azurewebsites.net/pubs/pubs.html https://www.latex-project.org/publications/ https://tug.org/TUGboat/tb05-1/latex.pdf https://www.tug.org/TUGboat/Contents/contents5-1.html https://ctan.org/pkg/latex209 https://www.latex-project.org/publications/2020-FMi-TUB-tb128mitt-history.pdf https://www.tug.org/whatis.html https://tug.org/interviews/lamport.html https://www.latex-project.org/help/books/
-#ANO Datalog|19(7[7-9]|8[0-9])|https://souffle-lang.github.io/ https://docs.datomic.com/query/query-data-reference.html https://souffle-lang.github.io/docs.html https://webdam.inria.fr/Alice/pdfs/Chapter-12.pdf https://webdam.inria.fr/Alice/pdfs/all.pdf
-#ANO Objective-C|198[1-6]|https://hopl4.sigplan.org/details/hopl-4-papers/18/The-Origins-of-Objective-C-at-PPI-Stepstone-and-its-Evolution-at-NeXT https://dl.acm.org/doi/pdf/10.1145/3386332 https://computerhistory.org/blog/the-deep-history-of-your-apps-steve-jobs-nextstep-and-early-object-oriented-programming/ https://medium.com/chmcore/a-short-history-of-objective-c-aff9d2bde8dd https://archive.computerhistory.org/resources/access/text/2015/06/102655361-05-01-acc.pdf
-#ANO PL/SQL|1988|https://docs.oracle.com/en/database/oracle/oracle-database/19/cncpt/introduction-to-oracle-database.html https://docs.oracle.com/cd/E11882_01/server.112/e40540/intro.htm https://docs.oracle.com/database/121/CNCPT/intro.htm https://docs.oracle.com/en/database/oracle/oracle-database/23/cncpt/introduction-to-oracle-database.html
+#ANO Kotlin|Breslav|https://blog.jetbrains.com/kotlin/2016/02/kotlin-1-0-released-pragmatic-language-for-jvm-and-android/ https://blog.jetbrains.com/kotlin/2020/11/the-next-chapter-for-kotlin/ https://blog.jetbrains.com/kotlin/author/abreslav/ https://blog.jetbrains.com/kotlin/2011/08/why-jetbrains-needs-kotlin/
+#ANO Erlang|Virding|https://www.erlang.org/faq/academic.html
+#ANO Haskell|Hudak|https://www.haskell.org/onlinereport/haskell2010/haskellli2.html
+#ANO Lisp|McCarthy|https://www-formal.stanford.edu/jmc/history/lisp/lisp.html https://www-formal.stanford.edu/jmc/history/lisp/node1.html https://www-formal.stanford.edu/jmc/recursive.html
+#ANO Zig|Zig|https://andrewkelley.me/post/intro-to-zig.html
+#ANO Delphi|Hejlsberg|https://delphi.embarcadero.com/
+#ANO Rust|Hoare|https://blog.rust-lang.org/2015/05/15/Rust-1.0/ https://graydon2.dreamwidth.org/307291.html https://prev.rust-lang.org/en-US/faq.html https://rustc-dev-guide.rust-lang.org/ https://github.com/graydon/rust-prehistory
+#ANO C++|(designed|invent|creator|created|I (started|wrote))|https://www.stroustrup.com/bs_faq.html https://www.stroustrup.com/
+#ANO Crystal|(Borenszweig|Borenzweig|Ary)|https://crystal-lang.org/team/ https://crystal-lang.org/2014/06/19/crystal-0.1.0-released/ https://manas.tech/blog/ https://github.com/asterite https://raw.githubusercontent.com/crystal-lang/crystal/master/NOTICE.md https://crystal-lang.org/2021/03/22/crystal-1.0-what-to-expect/
+#ANO Groovy|Strachan|https://groovy.apache.org/team.html https://groovy-lang.org/community.html https://groovy.apache.org/community.html https://github.com/jstrachan https://projects.apache.org/committee.html?groovy https://groovy-lang.org/objectorientation.html https://groovy.apache.org/blog/ https://groovy.apache.org/blog/groovy-20-years https://web.archive.org/web/2009/http://radio.weblogs.com/0112098/2003/08/29.html
+#ANO Solidity|(Gavin|Reitwie|Christian)|https://www.soliditylang.org/about/ https://www.soliditylang.org/ https://blog.ethereum.org/2020/07/08/solidity-0-7-0 https://gavwood.com/ https://github.com/chriseth https://www.soliditylang.org/blog/2021/02/ https://ethereum.org/en/developers/docs/smart-contracts/languages/ https://github.com/argotorg/solidity/graphs/contributors
+#ANO Vyper|(Vitalik|Buterin)|https://github.com/ethereum/vyper https://ethereum.org/en/developers/docs/smart-contracts/languages/ https://docs.vyperlang.org/en/latest/release-notes.html https://blog.ethereum.org/2017/12/31/ https://vyperlang.org/
+#ANO TypeScript|Hejlsberg|https://devblogs.microsoft.com/typescript/typescript-native-port/ https://github.com/microsoft/TypeScript https://code.visualstudio.com/docs/languages/typescript https://learn.microsoft.com/en-us/shows/seth-juarez/anders-hejlsberg-on-modern-compiler-construction https://news.microsoft.com/source/features/innovation/anders-hejlsberg/ https://github.blog/developer-skills/programming-languages-and-frameworks/typescripts-rise-in-the-ai-era-insights-from-lead-architect-anders-hejlsberg/ https://www.microsoft.com/en-us/research/video/introducing-typescript/ https://computerhistory.org/profile/anders-hejlsberg/
+#ANO GraphQL|(Schrock|co-creat)|https://graphql.org/community/foundation/ https://engineering.fb.com/2015/09/14/core-infra/graphql-a-data-query-language/ https://graphql.org/learn/introduction/ https://medium.com/@nickschrock https://www.linuxfoundation.org/press/press-release/intent_to_form_graphql https://dagster.io/about https://spec.graphql.org/October2021/
+#ANO ReasonML|(Walke|Jordan)|https://react.dev/community/acknowledgements https://github.com/jordwalke https://reasonml.github.io/blog/ https://reasonml.github.io/en/faq https://github.com/reasonml/reason/blob/master/ORIGINS.md https://engineering.fb.com/2017/09/08/web/rapid-release-at-massive-scale/ https://reasonml.github.io/docs/en/faq https://opam.ocaml.org/packages/reason/
+#ANO Simula|(Nygaard|Simula)|https://www.uio.no/om/aktuelt/rektorbloggen/2017/50-years-anniversary-of-simula-the-first-object-or.html
+#ANO LabVIEW|Kodosky|https://www.ni.com/en/about-ni.html https://www.automation.com/article/national-instruments-celebrates-30th-company-anniv
+#ANO Clojure|(designed|author|created|I |creator)|https://clojure.org/about/rationale https://clojure.org/community/license https://clojure.org/dev/dev
+#ANO Lean|(launched|started|created|develop)[^.]{0,80}(Moura|Lean)|https://lean-lang.org/learn/ https://lean-fro.org/about/ https://leodemoura.github.io/ https://lean-lang.org/lean4/doc/ https://lean-lang.org/theorem_proving_in_lean4/Introduction/ https://lean-lang.org/theorem_proving_in_lean4/introduction.html
+#ANO Scilab|(INRIA|Inria|founder|created|1982|1990)|https://www.scilab.org/about/company/history https://www.scilab.org/about/scilab-open-source-software
+#ANO BASIC|(Kemeny|Kurtz)|https://www.dartmouth.edu/basicfifty/basic.html
+#ANO Assembly|(Booth|initial orders|assembl)|https://www.computer.org/profiles/david-wheeler https://www.computer.org/profiles/kathleen-booth https://www.cl.cam.ac.uk/events/EDSAC99/history.html
+#ANO PureScript|Freeman|https://raw.githubusercontent.com/purescript/purescript/master/LICENSE https://book.purescript.org/ https://leanpub.com/purescript/read https://functorial.com/ https://discourse.purescript.org/
+#ANO Verilog|Goel|https://computerhistory.org/profile/philip-moorby/
+#ANO VHDL|(Intermetrics|DoD|Department of Defense|VHSIC)|https://standards.ieee.org/ieee/1076/1609/ https://www.accellera.org/downloads/ieee https://ieeexplore.ieee.org/document/26487
+#ANO Silq|Gehr|https://www.sri.inf.ethz.ch/publications/bichsel2020silq
+#ANO Objective-C|Cox|https://hopl4.sigplan.org/details/hopl-4-papers/18/The-Origins-of-Objective-C-at-PPI-Stepstone-and-its-Evolution-at-NeXT
+#ANO Dart|(Lund|Bak)|https://dart.dev/community https://web.archive.org/web/2012/http://googlecode.blogspot.com/2011/10/dart-language-for-structured-web.html https://www.toitlang.org/ https://toit.io/company/about https://goto.dk/aarhus-2011/speaker/Kasper+Lund https://medium.com/dartlang/announcing-dart-2-80ba01f43b6
