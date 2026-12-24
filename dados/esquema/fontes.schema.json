@@ -1,0 +1,93 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Fontes do acervo Alexandria",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "fonte_id",
+      "endereco",
+      "tipo_fonte",
+      "verificacao_automatica"
+    ],
+    "properties": {
+      "fonte_id": {
+        "type": "string",
+        "pattern": "^f-[0-9a-f]{10}$"
+      },
+      "endereco": {
+        "type": "string",
+        "pattern": "^https?://"
+      },
+      "titulo": {
+        "type": "string",
+        "minLength": 1
+      },
+      "organizacao": {
+        "type": "string",
+        "minLength": 1
+      },
+      "tipo_fonte": {
+        "enum": [
+          "primaria",
+          "secundaria",
+          "terciaria",
+          "nao_classificada"
+        ]
+      },
+      "classificacao": {
+        "enum": [
+          "inferida",
+          "revisada"
+        ]
+      },
+      "data_acesso": {
+        "type": "string",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+      },
+      "verificacao_automatica": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "estado",
+          "data"
+        ],
+        "properties": {
+          "estado": {
+            "enum": [
+              "acessivel",
+              "nao_verificada",
+              "quebrada",
+              "recusada"
+            ]
+          },
+          "data": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          },
+          "codigo": {
+            "type": "integer"
+          }
+        }
+      }
+    },
+    "if": {
+      "properties": {
+        "tipo_fonte": {
+          "const": "nao_classificada"
+        }
+      }
+    },
+    "then": {
+      "properties": {
+        "classificacao": false
+      }
+    },
+    "else": {
+      "required": [
+        "classificacao"
+      ]
+    }
+  }
+}

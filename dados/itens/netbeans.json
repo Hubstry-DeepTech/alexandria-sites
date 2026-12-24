@@ -1,0 +1,74 @@
+{
+  "item_id": "netbeans",
+  "nome": "NetBeans",
+  "natureza": "software",
+  "subtipo": "ambiente-de-desenvolvimento",
+  "dominio": "ferramentas-de-desenvolvimento",
+  "areas_atlas": [
+    "arquitetura-e-desenvolvimento"
+  ],
+  "classificacao": "proposta",
+  "autoria": "Projeto de estudantes em Praga",
+  "organizacao": "Sun e Oracle (antes); Apache Software Foundation (mantenedora)",
+  "proposito": "Ambiente completo para Java",
+  "documentacao": "f-d85d255ab3",
+  "eventos": [
+    {
+      "evento_id": "origem",
+      "tipo_evento": "inicio_projeto",
+      "data": "1996",
+      "precisao_temporal": "ano",
+      "descricao": "projeto de estudantes (Xelfi)"
+    }
+  ],
+  "afirmacoes": [
+    {
+      "alvo": "eventos/origem/data",
+      "valor": "1996",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-24",
+      "evidencias": [
+        {
+          "fonte_id": "f-9629851e25"
+        }
+      ]
+    },
+    {
+      "alvo": "autoria",
+      "valor": "Projeto de estudantes em Praga",
+      "estado": "a_confirmar",
+      "referencia_editorial": true
+    }
+  ],
+  "atributos": {
+    "licenca": "Aberta (Apache 2.0)",
+    "sistemas": [
+      "Windows",
+      "macOS",
+      "Linux"
+    ]
+  },
+  "relacoes": [
+    {
+      "tipo": "relacionado_a_linguagem",
+      "destino": "java"
+    },
+    {
+      "tipo": "relacionado_a_linguagem",
+      "destino": "php"
+    },
+    {
+      "tipo": "relacionado_a_linguagem",
+      "destino": "javascript"
+    }
+  ],
+  "publicacao": {
+    "geral": {
+      "posicao": 162,
+      "categoria": "IDE",
+      "subgrupo": "Ambientes completos",
+      "rotulos": {}
+    }
+  }
+}

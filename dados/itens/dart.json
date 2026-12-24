@@ -1,0 +1,101 @@
+{
+  "item_id": "dart",
+  "nome": "Dart",
+  "natureza": "linguagem",
+  "dominio": "desenvolvimento-geral",
+  "areas_atlas": [
+    "arquitetura-e-desenvolvimento"
+  ],
+  "classificacao": "proposta",
+  "autoria": "Lars Bak, Kasper Lund",
+  "organizacao": "Google",
+  "proposito": "Flutter, aplicações web/mobile",
+  "documentacao": "f-fa3aa848d3",
+  "eventos": [
+    {
+      "evento_id": "origem",
+      "tipo_evento": "anuncio",
+      "data": "2011",
+      "precisao_temporal": "ano",
+      "descricao": "anúncio público"
+    }
+  ],
+  "afirmacoes": [
+    {
+      "alvo": "eventos/origem/data",
+      "valor": "2011",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-24",
+      "evidencias": [
+        {
+          "fonte_id": "f-f1006f99ac"
+        }
+      ]
+    },
+    {
+      "alvo": "autoria",
+      "valor": "Lars Bak, Kasper Lund",
+      "estado": "a_confirmar",
+      "referencia_editorial": true
+    }
+  ],
+  "atributos": {
+    "paradigmas": [
+      "Orientado a Objetos"
+    ],
+    "exemplo": "void main() { print('Hello, world!'); }",
+    "recursos": [
+      "Classes",
+      "Mixins",
+      "Async/await"
+    ],
+    "condicional": "if (cond) { ... } else { ... }",
+    "repeticao": "for (var i = 0; i < n; i++) { ... }",
+    "operadores_matematicos": [
+      "+",
+      "-",
+      "*",
+      "/",
+      "~/",
+      "%"
+    ],
+    "operadores_logicos": [
+      "&&",
+      "||",
+      "!"
+    ],
+    "ferramentas": [
+      "Android Studio",
+      "VS Code"
+    ],
+    "bibliotecas": [
+      "Flutter",
+      "Dart:core",
+      "Dart:io"
+    ]
+  },
+  "publicacao": {
+    "geral": {
+      "posicao": 27,
+      "categoria": "Linguagem",
+      "subgrupo": "Propósito geral",
+      "rotulos": {
+        "memoria": "coleta de lixo automática",
+        "memoria_grupo": "GC",
+        "alvo_compilacao": "código nativo ou JavaScript",
+        "ambiente_execucao": "Dart VM ou navegador",
+        "plataformas": [
+          "JavaScript"
+        ]
+      }
+    },
+    "dev": {
+      "posicao": 8,
+      "rotulos": {
+        "memoria": "GC",
+        "alvo_compilacao": "JavaScript"
+      }
+    }
+  }
+}

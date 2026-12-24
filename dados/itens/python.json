@@ -1,0 +1,107 @@
+{
+  "item_id": "python",
+  "nome": "Python",
+  "natureza": "linguagem",
+  "dominio": "desenvolvimento-geral",
+  "areas_atlas": [
+    "arquitetura-e-desenvolvimento"
+  ],
+  "classificacao": "proposta",
+  "autoria": "Guido van Rossum",
+  "organizacao": "CWI (origem); Python Software Foundation (mantenedora)",
+  "proposito": "Web, ciência de dados, inteligência artificial, automação e scripts",
+  "documentacao": "f-5163f1c10a",
+  "eventos": [
+    {
+      "evento_id": "origem",
+      "tipo_evento": "primeira_versao",
+      "data": "1991",
+      "precisao_temporal": "ano",
+      "descricao": "primeira publicação"
+    }
+  ],
+  "afirmacoes": [
+    {
+      "alvo": "eventos/origem/data",
+      "valor": "1991",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-24",
+      "evidencias": [
+        {
+          "fonte_id": "f-573c49e4f0"
+        }
+      ]
+    },
+    {
+      "alvo": "autoria",
+      "valor": "Guido van Rossum",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-24",
+      "evidencias": [
+        {
+          "fonte_id": "f-1a17fc7d3e"
+        }
+      ]
+    }
+  ],
+  "atributos": {
+    "paradigmas": [
+      "Multiparadigma",
+      "Orientado a Objetos",
+      "Funcional"
+    ],
+    "exemplo": "print(\"Hello, world!\")",
+    "recursos": [
+      "Indentação",
+      "Dynamic typing",
+      "List comprehensions"
+    ],
+    "condicional": "if cond: ... elif cond2: ... else: ...",
+    "repeticao": "for item in items: ...",
+    "operadores_matematicos": [
+      "+",
+      "-",
+      "*",
+      "/",
+      "//",
+      "%",
+      "**"
+    ],
+    "operadores_logicos": [
+      "and",
+      "or",
+      "not"
+    ],
+    "ferramentas": [
+      "PyCharm",
+      "VS Code",
+      "Jupyter"
+    ],
+    "bibliotecas": [
+      "Django",
+      "NumPy",
+      "Pandas"
+    ]
+  },
+  "publicacao": {
+    "geral": {
+      "posicao": 2,
+      "categoria": "Linguagem",
+      "subgrupo": "Propósito geral",
+      "rotulos": {
+        "memoria": "contagem de referências e GC",
+        "memoria_grupo": "Contagem de referências",
+        "alvo_compilacao": "bytecode interpretado (.pyc)",
+        "ambiente_execucao": "máquina virtual CPython"
+      }
+    },
+    "dev": {
+      "posicao": 15,
+      "rotulos": {
+        "memoria": "Contagem de referências e GC"
+      }
+    }
+  }
+}

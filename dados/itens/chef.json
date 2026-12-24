@@ -1,0 +1,53 @@
+{
+  "item_id": "chef",
+  "nome": "Chef",
+  "natureza": "software",
+  "subtipo": "ferramenta-de-operacao",
+  "dominio": "infraestrutura-como-codigo",
+  "areas_atlas": [
+    "infraestrutura-como-codigo"
+  ],
+  "classificacao": "proposta",
+  "autoria": "Adam Jacob",
+  "organizacao": "Chef Software (Progress Software)",
+  "proposito": "Gestão de configuração",
+  "documentacao": "f-1f9c2d267f",
+  "eventos": [
+    {
+      "evento_id": "origem",
+      "tipo_evento": "anuncio",
+      "data": "2009",
+      "precisao_temporal": "ano",
+      "descricao": "anúncio público"
+    }
+  ],
+  "afirmacoes": [
+    {
+      "alvo": "eventos/origem/data",
+      "valor": "2009",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-24",
+      "evidencias": [
+        {
+          "fonte_id": "f-46f1ee2523"
+        }
+      ]
+    },
+    {
+      "alvo": "autoria",
+      "valor": "Adam Jacob",
+      "estado": "a_confirmar",
+      "referencia_editorial": true
+    }
+  ],
+  "atributos": {},
+  "publicacao": {
+    "geral": {
+      "posicao": 68,
+      "categoria": "DevOps",
+      "subgrupo": "Infraestrutura e configuração",
+      "rotulos": {}
+    }
+  }
+}

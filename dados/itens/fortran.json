@@ -1,0 +1,105 @@
+{
+  "item_id": "fortran",
+  "nome": "Fortran",
+  "natureza": "linguagem",
+  "dominio": "computacao-cientifica",
+  "areas_atlas": [
+    "analise",
+    "arquitetura-e-desenvolvimento"
+  ],
+  "classificacao": "proposta",
+  "autoria": "John Backus",
+  "organizacao": "IBM",
+  "proposito": "Computação científica e simulação numérica",
+  "documentacao": "f-0aaab34c92",
+  "eventos": [
+    {
+      "evento_id": "origem",
+      "tipo_evento": "primeira_versao",
+      "data": "1957",
+      "precisao_temporal": "ano",
+      "descricao": "lançamento comercial"
+    }
+  ],
+  "afirmacoes": [
+    {
+      "alvo": "eventos/origem/data",
+      "valor": "1957",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-24",
+      "evidencias": [
+        {
+          "fonte_id": "f-f856dd8e17"
+        }
+      ]
+    },
+    {
+      "alvo": "autoria",
+      "valor": "John Backus",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-24",
+      "evidencias": [
+        {
+          "fonte_id": "f-f856dd8e17"
+        }
+      ]
+    }
+  ],
+  "atributos": {
+    "paradigmas": [
+      "Procedural",
+      "Imperativa"
+    ],
+    "exemplo": "program hello\n    print *, \"Hello, World!\"\nend program hello",
+    "recursos": [
+      "Array-oriented",
+      "Modules",
+      "Derived types"
+    ],
+    "condicional": "if (condition) then\n  ...\nend if",
+    "repeticao": "do i = 1, n\n  ...\nend do",
+    "operadores_matematicos": [
+      "+",
+      "-",
+      "*",
+      "/",
+      "**"
+    ],
+    "operadores_logicos": [
+      ".and.",
+      ".or.",
+      ".not."
+    ],
+    "ferramentas": [
+      "VS Code (Modern Fortran)",
+      "gfortran",
+      "ifort (Intel)"
+    ],
+    "bibliotecas": [
+      "BLAS",
+      "LAPACK",
+      "FFTW"
+    ]
+  },
+  "publicacao": {
+    "geral": {
+      "posicao": 109,
+      "categoria": "Linguagem",
+      "subgrupo": "Científicas e matemáticas",
+      "rotulos": {
+        "memoria": "Manual, com liberação automática de arrays locais",
+        "memoria_grupo": "Manual",
+        "alvo_compilacao": "Código nativo",
+        "ambiente_execucao": "Clusters de alto desempenho ou máquina local"
+      }
+    },
+    "dev": {
+      "posicao": 27,
+      "rotulos": {
+        "memoria": "Manual"
+      }
+    }
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "item_id": "redis",
+  "nome": "Redis",
+  "natureza": "software",
+  "subtipo": "banco-de-dados",
+  "dominio": "bancos-de-dados",
+  "areas_atlas": [
+    "arquitetura-de-dados"
+  ],
+  "classificacao": "proposta",
+  "autoria": "Salvatore Sanfilippo",
+  "organizacao": "Redis Ltd.",
+  "proposito": "Armazenamento em memória, cache e filas",
+  "documentacao": "f-f8e79e2032",
+  "eventos": [
+    {
+      "evento_id": "origem",
+      "tipo_evento": "primeiro_commit",
+      "data": "2009",
+      "precisao_temporal": "ano",
+      "descricao": "primeiro commit no repositório oficial"
+    }
+  ],
+  "afirmacoes": [
+    {
+      "alvo": "eventos/origem/data",
+      "valor": "2009",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-24",
+      "evidencias": [
+        {
+          "fonte_id": "f-8985d30578"
+        }
+      ]
+    },
+    {
+      "alvo": "autoria",
+      "valor": "Salvatore Sanfilippo",
+      "estado": "a_confirmar",
+      "referencia_editorial": true
+    }
+  ],
+  "atributos": {},
+  "publicacao": {
+    "geral": {
+      "posicao": 97,
+      "categoria": "Banco de Dados",
+      "subgrupo": "NoSQL",
+      "rotulos": {}
+    }
+  }
+}

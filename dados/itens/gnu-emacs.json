@@ -1,0 +1,82 @@
+{
+  "item_id": "gnu-emacs",
+  "nome": "GNU Emacs",
+  "natureza": "software",
+  "subtipo": "ambiente-de-desenvolvimento",
+  "dominio": "ferramentas-de-desenvolvimento",
+  "areas_atlas": [
+    "arquitetura-e-desenvolvimento"
+  ],
+  "classificacao": "proposta",
+  "autoria": "Richard Stallman",
+  "organizacao": "GNU Project",
+  "proposito": "Editor extensível, programável em Lisp",
+  "documentacao": "f-bde7670b5a",
+  "eventos": [
+    {
+      "evento_id": "origem",
+      "tipo_evento": "primeira_versao",
+      "data": "1985",
+      "precisao_temporal": "ano",
+      "descricao": "primeiras versões registradas"
+    }
+  ],
+  "afirmacoes": [
+    {
+      "alvo": "eventos/origem/data",
+      "valor": "1985",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-24",
+      "evidencias": [
+        {
+          "fonte_id": "f-7fdfebc1ca"
+        }
+      ]
+    },
+    {
+      "alvo": "autoria",
+      "valor": "Richard Stallman",
+      "estado": "a_confirmar",
+      "referencia_editorial": true
+    }
+  ],
+  "atributos": {
+    "licenca": "Aberta (GPL)",
+    "sistemas": [
+      "Windows",
+      "macOS",
+      "Linux"
+    ]
+  },
+  "relacoes": [
+    {
+      "tipo": "relacionado_a_linguagem",
+      "destino": "lisp"
+    },
+    {
+      "tipo": "relacionado_a_linguagem",
+      "destino": "scheme"
+    },
+    {
+      "tipo": "relacionado_a_linguagem",
+      "destino": "agda"
+    },
+    {
+      "tipo": "relacionado_a_linguagem",
+      "destino": "haskell"
+    },
+    {
+      "tipo": "relacionado_a_linguagem",
+      "destino": "c"
+    }
+  ],
+  "publicacao": {
+    "geral": {
+      "posicao": 166,
+      "categoria": "IDE",
+      "subgrupo": "Editores",
+      "rotulos": {}
+    }
+  }
+}

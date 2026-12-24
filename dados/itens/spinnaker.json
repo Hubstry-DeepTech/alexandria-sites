@@ -1,0 +1,53 @@
+{
+  "item_id": "spinnaker",
+  "nome": "Spinnaker",
+  "natureza": "software",
+  "subtipo": "ferramenta-de-operacao",
+  "dominio": "integracao-e-entrega-continuas",
+  "areas_atlas": [
+    "operacao"
+  ],
+  "classificacao": "proposta",
+  "autoria": "Equipe da Netflix",
+  "organizacao": "Netflix (origem); Continuous Delivery Foundation",
+  "proposito": "Entrega contínua em várias nuvens",
+  "documentacao": "f-8b796ceddc",
+  "eventos": [
+    {
+      "evento_id": "origem",
+      "tipo_evento": "abertura_codigo",
+      "data": "2015",
+      "precisao_temporal": "ano",
+      "descricao": "abertura do código"
+    }
+  ],
+  "afirmacoes": [
+    {
+      "alvo": "eventos/origem/data",
+      "valor": "2015",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-24",
+      "evidencias": [
+        {
+          "fonte_id": "f-d483b7bd7d"
+        }
+      ]
+    },
+    {
+      "alvo": "autoria",
+      "valor": "Equipe da Netflix",
+      "estado": "a_confirmar",
+      "referencia_editorial": true
+    }
+  ],
+  "atributos": {},
+  "publicacao": {
+    "geral": {
+      "posicao": 81,
+      "categoria": "DevOps",
+      "subgrupo": "Integração e entrega contínuas",
+      "rotulos": {}
+    }
+  }
+}

@@ -1,0 +1,95 @@
+{
+  "item_id": "wolfram-language",
+  "nome": "Wolfram Language",
+  "natureza": "linguagem",
+  "dominio": "computacao-cientifica",
+  "areas_atlas": [
+    "analise",
+    "arquitetura-e-desenvolvimento"
+  ],
+  "classificacao": "proposta",
+  "autoria": "Stephen Wolfram",
+  "organizacao": "Wolfram Research",
+  "proposito": "Computação simbólica, conhecimento computável, IA, ciência de dados, matemática",
+  "documentacao": "f-b0434a40d1",
+  "eventos": [
+    {
+      "evento_id": "origem",
+      "tipo_evento": "primeira_versao",
+      "data": "1988",
+      "precisao_temporal": "ano",
+      "descricao": "lançamento do Mathematica"
+    }
+  ],
+  "afirmacoes": [
+    {
+      "alvo": "eventos/origem/data",
+      "valor": "1988",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-24",
+      "evidencias": [
+        {
+          "fonte_id": "f-93ae808383"
+        }
+      ]
+    },
+    {
+      "alvo": "autoria",
+      "valor": "Stephen Wolfram",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-24",
+      "evidencias": [
+        {
+          "fonte_id": "f-93ae808383"
+        }
+      ]
+    }
+  ],
+  "atributos": {
+    "paradigmas": [
+      "Multiparadigma",
+      "Funcional",
+      "Simbólica"
+    ],
+    "exemplo": "Print[\"Hello, World!\"]",
+    "recursos": [
+      "Symbolic expressions",
+      "Entity framework",
+      "Pattern matching"
+    ],
+    "condicional": "If[condition,\n  ...\n  ,\n  ...\n]",
+    "repeticao": "Do[..., {i, 1, n}]",
+    "operadores_matematicos": [
+      "+",
+      "-",
+      "*",
+      "/",
+      "^",
+      "Mod"
+    ],
+    "operadores_logicos": [
+      "&&",
+      "||",
+      "!"
+    ],
+    "ferramentas": [
+      "Mathematica Notebook",
+      "Wolfram Cloud",
+      "VS Code (Wolfram extension)"
+    ]
+  },
+  "publicacao": {
+    "geral": {
+      "posicao": 126,
+      "categoria": "Linguagem",
+      "subgrupo": "Científicas e matemáticas",
+      "rotulos": {
+        "memoria": "Automático",
+        "alvo_compilacao": "Wolfram Kernel (interpretado/compilado)",
+        "ambiente_execucao": "Desktop / Wolfram Cloud / Raspberry Pi"
+      }
+    }
+  }
+}

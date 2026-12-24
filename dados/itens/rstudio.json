@@ -1,0 +1,70 @@
+{
+  "item_id": "rstudio",
+  "nome": "RStudio",
+  "natureza": "software",
+  "subtipo": "ambiente-de-desenvolvimento",
+  "dominio": "ferramentas-de-desenvolvimento",
+  "areas_atlas": [
+    "arquitetura-e-desenvolvimento"
+  ],
+  "classificacao": "proposta",
+  "autoria": "J. J. Allaire e equipe",
+  "organizacao": "Posit (antiga RStudio)",
+  "proposito": "Ambiente para análise de dados em R",
+  "documentacao": "f-aac01b8a3c",
+  "eventos": [
+    {
+      "evento_id": "origem",
+      "tipo_evento": "anuncio",
+      "data": "2011",
+      "precisao_temporal": "ano",
+      "descricao": "anúncio público"
+    }
+  ],
+  "afirmacoes": [
+    {
+      "alvo": "eventos/origem/data",
+      "valor": "2011",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-24",
+      "evidencias": [
+        {
+          "fonte_id": "f-dc04e73e66"
+        }
+      ]
+    },
+    {
+      "alvo": "autoria",
+      "valor": "J. J. Allaire e equipe",
+      "estado": "a_confirmar",
+      "referencia_editorial": true
+    }
+  ],
+  "atributos": {
+    "licenca": "Aberta (AGPL) e comercial",
+    "sistemas": [
+      "Windows",
+      "macOS",
+      "Linux"
+    ]
+  },
+  "relacoes": [
+    {
+      "tipo": "relacionado_a_linguagem",
+      "destino": "r"
+    },
+    {
+      "tipo": "relacionado_a_linguagem",
+      "destino": "python"
+    }
+  ],
+  "publicacao": {
+    "geral": {
+      "posicao": 168,
+      "categoria": "IDE",
+      "subgrupo": "Ciência de dados",
+      "rotulos": {}
+    }
+  }
+}

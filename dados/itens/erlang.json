@@ -1,0 +1,109 @@
+{
+  "item_id": "erlang",
+  "nome": "Erlang",
+  "natureza": "linguagem",
+  "dominio": "programacao-funcional-e-logica",
+  "areas_atlas": [
+    "arquitetura-e-desenvolvimento"
+  ],
+  "classificacao": "proposta",
+  "autoria": "Joe Armstrong, Robert Virding e Mike Williams",
+  "organizacao": "Ericsson",
+  "proposito": "Telecom, sistemas tolerantes a falhas, BEAM",
+  "documentacao": "f-1b223ca293",
+  "eventos": [
+    {
+      "evento_id": "origem",
+      "tipo_evento": "inicio_projeto",
+      "data": "1987",
+      "precisao_temporal": "ano",
+      "descricao": "primeiros experimentos"
+    }
+  ],
+  "afirmacoes": [
+    {
+      "alvo": "eventos/origem/data",
+      "valor": "1987",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-24",
+      "evidencias": [
+        {
+          "fonte_id": "f-214c72aa3b"
+        }
+      ]
+    },
+    {
+      "alvo": "autoria",
+      "valor": "Joe Armstrong, Robert Virding e Mike Williams",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-24",
+      "evidencias": [
+        {
+          "fonte_id": "f-8501f84dd9"
+        }
+      ]
+    }
+  ],
+  "atributos": {
+    "paradigmas": [
+      "Funcional",
+      "Concorrente"
+    ],
+    "exemplo": "io:format(\"Hello, world!~n\").",
+    "recursos": [
+      "Pattern matching",
+      "Processes",
+      "Supervision trees"
+    ],
+    "condicional": "if Cond -> ...; true -> ... end.",
+    "repeticao": "lists:foreach(fun(I) -> ... end, lists:seq(1, N)).",
+    "operadores_matematicos": [
+      "+",
+      "-",
+      "*",
+      "/",
+      "div",
+      "rem"
+    ],
+    "operadores_logicos": [
+      "and",
+      "or",
+      "not",
+      "andalso",
+      "orelse"
+    ],
+    "ferramentas": [
+      "VS Code",
+      "Rebar3"
+    ],
+    "bibliotecas": [
+      "OTP",
+      "Cowboy"
+    ]
+  },
+  "publicacao": {
+    "geral": {
+      "posicao": 19,
+      "categoria": "Linguagem",
+      "subgrupo": "Funcionais e lógicas",
+      "rotulos": {
+        "memoria": "coleta de lixo por processo",
+        "memoria_grupo": "GC",
+        "alvo_compilacao": "bytecode BEAM",
+        "ambiente_execucao": "máquina virtual BEAM",
+        "plataformas": [
+          "BEAM"
+        ]
+      }
+    },
+    "dev": {
+      "posicao": 13,
+      "rotulos": {
+        "memoria": "GC",
+        "alvo_compilacao": "BEAM"
+      }
+    }
+  }
+}

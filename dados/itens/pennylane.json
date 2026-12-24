@@ -1,0 +1,96 @@
+{
+  "item_id": "pennylane",
+  "nome": "PennyLane",
+  "natureza": "software",
+  "subtipo": "biblioteca",
+  "dominio": "computacao-quantica",
+  "areas_atlas": [
+    "computacao-quantica"
+  ],
+  "classificacao": "proposta",
+  "autoria": "Nathan Killoran",
+  "organizacao": "Xanadu",
+  "proposito": "Aprendizado de máquina quântico, diferenciação automática de circuitos quânticos",
+  "documentacao": "f-cacac8c18a",
+  "eventos": [
+    {
+      "evento_id": "origem",
+      "tipo_evento": "primeiro_artigo",
+      "data": "2018",
+      "precisao_temporal": "ano",
+      "descricao": "artigo de apresentação"
+    }
+  ],
+  "afirmacoes": [
+    {
+      "alvo": "eventos/origem/data",
+      "valor": "2018",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-24",
+      "evidencias": [
+        {
+          "fonte_id": "f-49a55e7a58"
+        }
+      ]
+    },
+    {
+      "alvo": "autoria",
+      "valor": "Nathan Killoran",
+      "estado": "a_confirmar",
+      "referencia_editorial": true
+    }
+  ],
+  "atributos": {
+    "paradigmas": [
+      "Funcional"
+    ],
+    "exemplo": "import pennylane as qml\ndev = qml.device('default.qubit', wires=1)\n@qml.qnode(dev)\ndef circuit():\n    qml.PauliX(wires=0)\n    return qml.expval(qml.PauliZ(0))",
+    "recursos": [
+      "QNodes",
+      "Operations",
+      "Templates"
+    ],
+    "condicional": "if condition: ...",
+    "repeticao": "for i in range(n): ...",
+    "operadores_matematicos": [
+      "+",
+      "-",
+      "*",
+      "/"
+    ],
+    "operadores_logicos": [
+      "and",
+      "or",
+      "not"
+    ],
+    "ferramentas": [
+      "Jupyter Notebooks",
+      "Google Colab",
+      "VS Code"
+    ],
+    "bibliotecas": [
+      "PennyLane-Lightning",
+      "PennyLane-Qiskit",
+      "PennyLane-Cirq"
+    ]
+  },
+  "relacoes": [
+    {
+      "tipo": "relacionado_a_linguagem",
+      "destino": "python"
+    }
+  ],
+  "publicacao": {
+    "geral": {
+      "posicao": 107,
+      "categoria": "Biblioteca",
+      "subgrupo": "Kits quânticos",
+      "rotulos": {
+        "memoria": "Gerenciado (Python)",
+        "alvo_compilacao": "Múltiplos backends quânticos",
+        "ambiente_execucao": "Simuladores / Hardware QPU"
+      }
+    }
+  }
+}

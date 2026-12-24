@@ -1,0 +1,99 @@
+{
+  "item_id": "vyper",
+  "nome": "Vyper",
+  "natureza": "linguagem",
+  "dominio": "contratos-inteligentes",
+  "areas_atlas": [
+    "arquitetura-e-desenvolvimento"
+  ],
+  "classificacao": "proposta",
+  "autoria": "Vitalik Buterin e comunidade",
+  "organizacao": "Ethereum Foundation",
+  "proposito": "Contratos inteligentes na Ethereum, com foco em auditoria",
+  "documentacao": "f-a3102b159e",
+  "eventos": [
+    {
+      "evento_id": "origem",
+      "tipo_evento": "primeiro_commit",
+      "data": "2016",
+      "precisao_temporal": "ano",
+      "descricao": "primeiro commit no repositório oficial"
+    }
+  ],
+  "afirmacoes": [
+    {
+      "alvo": "eventos/origem/data",
+      "valor": "2016",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-24",
+      "evidencias": [
+        {
+          "fonte_id": "f-fdd1f9ba53"
+        }
+      ]
+    },
+    {
+      "alvo": "autoria",
+      "valor": "Vitalik Buterin e comunidade",
+      "estado": "a_confirmar",
+      "referencia_editorial": true
+    }
+  ],
+  "atributos": {
+    "paradigmas": [
+      "Imperativa",
+      "Orientado a contratos"
+    ],
+    "exemplo": "# pragma version ^0.4.0\n\n@external\n@pure\ndef say_hello() -> String[13]:\n    return \"Hello, World!\"",
+    "recursos": [
+      "Decorators",
+      "Type safety",
+      "Restricted features"
+    ],
+    "condicional": "if condition:\n    ...",
+    "repeticao": "for i: uint256 in range(10):\n    ...",
+    "operadores_matematicos": [
+      "+",
+      "-",
+      "*",
+      "/",
+      "%",
+      "**"
+    ],
+    "operadores_logicos": [
+      "and",
+      "or",
+      "not"
+    ],
+    "ferramentas": [
+      "Titanoboa",
+      "Ape"
+    ],
+    "bibliotecas": [
+      "Snekmate"
+    ]
+  },
+  "publicacao": {
+    "geral": {
+      "posicao": 119,
+      "categoria": "Linguagem",
+      "subgrupo": "Contratos inteligentes",
+      "rotulos": {
+        "memoria": "Memória da EVM, sem coletor de lixo",
+        "alvo_compilacao": "EVM",
+        "ambiente_execucao": "Ethereum / redes compatíveis com a EVM",
+        "plataformas": [
+          "EVM"
+        ]
+      }
+    },
+    "dev": {
+      "posicao": 11,
+      "rotulos": {
+        "memoria": "Manual",
+        "alvo_compilacao": "EVM"
+      }
+    }
+  }
+}

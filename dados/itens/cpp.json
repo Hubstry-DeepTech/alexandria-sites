@@ -1,0 +1,108 @@
+{
+  "item_id": "cpp",
+  "nome": "C++",
+  "natureza": "linguagem",
+  "dominio": "sistemas-e-baixo-nivel",
+  "areas_atlas": [
+    "arquitetura-e-desenvolvimento"
+  ],
+  "classificacao": "proposta",
+  "autoria": "Bjarne Stroustrup",
+  "organizacao": "Bell Labs (AT&T)",
+  "proposito": "Sistemas, jogos, aplicações de alto desempenho",
+  "documentacao": "f-7a6848a039",
+  "eventos": [
+    {
+      "evento_id": "origem",
+      "tipo_evento": "primeira_versao",
+      "data": "1985",
+      "precisao_temporal": "ano",
+      "descricao": "primeira versão comercial"
+    }
+  ],
+  "afirmacoes": [
+    {
+      "alvo": "eventos/origem/data",
+      "valor": "1985",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-24",
+      "evidencias": [
+        {
+          "fonte_id": "f-6d78140a0c"
+        }
+      ]
+    },
+    {
+      "alvo": "autoria",
+      "valor": "Bjarne Stroustrup",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-24",
+      "evidencias": [
+        {
+          "fonte_id": "f-9e686aadc2"
+        }
+      ]
+    }
+  ],
+  "atributos": {
+    "paradigmas": [
+      "Multiparadigma",
+      "Orientado a Objetos",
+      "Procedural"
+    ],
+    "exemplo": "#include <iostream>\nint main() { std::cout << \"Hello, world!\" << std::endl; return 0; }",
+    "recursos": [
+      "Templates",
+      "STL",
+      "RAII"
+    ],
+    "condicional": "if (cond) { ... } else { ... }",
+    "repeticao": "for (int i = 0; i < n; i++) { ... }",
+    "operadores_matematicos": [
+      "+",
+      "-",
+      "*",
+      "/",
+      "%",
+      "++",
+      "--"
+    ],
+    "operadores_logicos": [
+      "&&",
+      "||",
+      "!"
+    ],
+    "ferramentas": [
+      "Visual Studio",
+      "CLion",
+      "Code::Blocks"
+    ],
+    "bibliotecas": [
+      "Qt",
+      "Boost",
+      "OpenGL",
+      "SFML"
+    ]
+  },
+  "publicacao": {
+    "geral": {
+      "posicao": 4,
+      "categoria": "Linguagem",
+      "subgrupo": "Sistemas e baixo nível",
+      "rotulos": {
+        "memoria": "manual pelo programador",
+        "memoria_grupo": "Manual",
+        "alvo_compilacao": "código de máquina nativo",
+        "ambiente_execucao": "sistema operacional diretamente"
+      }
+    },
+    "dev": {
+      "posicao": 17,
+      "rotulos": {
+        "memoria": "Manual"
+      }
+    }
+  }
+}

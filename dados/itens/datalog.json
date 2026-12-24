@@ -1,0 +1,80 @@
+{
+  "item_id": "datalog",
+  "nome": "Datalog",
+  "natureza": "linguagem",
+  "dominio": "dados-e-configuracao",
+  "areas_atlas": [
+    "arquitetura-de-dados"
+  ],
+  "classificacao": "proposta",
+  "autoria": "Vários pesquisadores de bancos de dados dedutivos",
+  "organizacao": "Origem acadêmica",
+  "proposito": "Banco de dados dedutivo, consultas recursivas, análise de dados",
+  "documentacao": "f-1c46816569",
+  "eventos": [
+    {
+      "evento_id": "origem",
+      "tipo_evento": "nao_determinado",
+      "data": "1977",
+      "precisao_temporal": "ano"
+    }
+  ],
+  "afirmacoes": [
+    {
+      "alvo": "eventos/origem/data",
+      "valor": "1977",
+      "estado": "a_confirmar",
+      "referencia_editorial": true
+    },
+    {
+      "alvo": "autoria",
+      "valor": "Vários pesquisadores de bancos de dados dedutivos",
+      "estado": "a_confirmar",
+      "referencia_editorial": true
+    }
+  ],
+  "atributos": {
+    "paradigmas": [
+      "Lógica",
+      "Declarativa"
+    ],
+    "exemplo": "parent(alice, bob).\nparent(bob, charlie).\nancestor(X, Y) :- parent(X, Y).\nancestor(X, Y) :- parent(X, Z), ancestor(Z, Y).",
+    "recursos": [
+      "Fatos",
+      "Regras",
+      "Consultas recursivas"
+    ],
+    "condicional": "(conditional rules)",
+    "repeticao": "N/A (recursão declarativa)",
+    "operadores_matematicos": [
+      "+",
+      "-",
+      "*",
+      "/",
+      "<",
+      ">",
+      "="
+    ],
+    "operadores_logicos": [
+      ", (E)",
+      "; (OU, em algumas implementações)",
+      "not ou ! (NÃO)"
+    ],
+    "ferramentas": [
+      "Soufflé",
+      "Datomic"
+    ]
+  },
+  "publicacao": {
+    "geral": {
+      "posicao": 132,
+      "categoria": "Linguagem",
+      "subgrupo": "Dados, consulta e configuração",
+      "rotulos": {
+        "memoria": "Gerenciada pelo mecanismo",
+        "alvo_compilacao": "Interpretado / Compilado para bytecode",
+        "ambiente_execucao": "Datomic / Souffle / outros mecanismos"
+      }
+    }
+  }
+}

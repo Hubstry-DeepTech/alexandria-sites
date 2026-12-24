@@ -1,0 +1,101 @@
+{
+  "item_id": "solidity",
+  "nome": "Solidity",
+  "natureza": "linguagem",
+  "dominio": "contratos-inteligentes",
+  "areas_atlas": [
+    "arquitetura-e-desenvolvimento"
+  ],
+  "classificacao": "proposta",
+  "autoria": "Gavin Wood, Christian Reitwiessner e outros",
+  "organizacao": "Ethereum Foundation",
+  "proposito": "Contratos inteligentes na Ethereum",
+  "documentacao": "f-f79f10d90e",
+  "eventos": [
+    {
+      "evento_id": "origem",
+      "tipo_evento": "primeira_versao",
+      "data": "2015",
+      "precisao_temporal": "ano",
+      "descricao": "primeira versão numerada"
+    }
+  ],
+  "afirmacoes": [
+    {
+      "alvo": "eventos/origem/data",
+      "valor": "2015",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-24",
+      "evidencias": [
+        {
+          "fonte_id": "f-290b3453b4"
+        }
+      ]
+    },
+    {
+      "alvo": "autoria",
+      "valor": "Gavin Wood, Christian Reitwiessner e outros",
+      "estado": "a_confirmar",
+      "referencia_editorial": true
+    }
+  ],
+  "atributos": {
+    "paradigmas": [
+      "Imperativa",
+      "Orientado a Objetos",
+      "Orientado a contratos"
+    ],
+    "exemplo": "// SPDX-License-Identifier: MIT\npragma solidity ^0.8.0;\ncontract HelloWorld {\n    function sayHello() public pure returns (string memory) {\n        return \"Hello, World!\";\n    }\n}",
+    "recursos": [
+      "Contracts",
+      "Modifiers",
+      "Events"
+    ],
+    "condicional": "if (condition) { ... } else { ... }",
+    "repeticao": "for (uint i = 0; i < n; i++) { ... }",
+    "operadores_matematicos": [
+      "+",
+      "-",
+      "*",
+      "/",
+      "%",
+      "**"
+    ],
+    "operadores_logicos": [
+      "&&",
+      "||",
+      "!"
+    ],
+    "ferramentas": [
+      "Remix IDE",
+      "Hardhat",
+      "Foundry"
+    ],
+    "bibliotecas": [
+      "OpenZeppelin Contracts"
+    ]
+  },
+  "publicacao": {
+    "geral": {
+      "posicao": 118,
+      "categoria": "Linguagem",
+      "subgrupo": "Contratos inteligentes",
+      "rotulos": {
+        "memoria": "Memória da EVM, sem coletor de lixo",
+        "alvo_compilacao": "EVM (Ethereum Virtual Machine)",
+        "ambiente_execucao": "Ethereum / redes compatíveis com a EVM",
+        "plataformas": [
+          "EVM"
+        ]
+      }
+    },
+    "dev": {
+      "posicao": 10,
+      "rotulos": {
+        "memoria": "Manual",
+        "alvo_compilacao": "EVM"
+      }
+    }
+  }
+}

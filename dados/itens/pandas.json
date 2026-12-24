@@ -1,0 +1,61 @@
+{
+  "item_id": "pandas",
+  "nome": "Pandas",
+  "natureza": "software",
+  "subtipo": "biblioteca",
+  "dominio": "computacao-cientifica",
+  "areas_atlas": [
+    "analise"
+  ],
+  "classificacao": "proposta",
+  "autoria": "Wes McKinney",
+  "organizacao": "Comunidade (NumFOCUS)",
+  "proposito": "Análise de dados em tabelas",
+  "documentacao": "f-27f6ddca9c",
+  "eventos": [
+    {
+      "evento_id": "origem",
+      "tipo_evento": "inicio_projeto",
+      "data": "2008",
+      "precisao_temporal": "ano",
+      "descricao": "início do desenvolvimento"
+    }
+  ],
+  "afirmacoes": [
+    {
+      "alvo": "eventos/origem/data",
+      "valor": "2008",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-24",
+      "evidencias": [
+        {
+          "fonte_id": "f-6a7f525f84"
+        }
+      ]
+    },
+    {
+      "alvo": "autoria",
+      "valor": "Wes McKinney",
+      "estado": "a_confirmar",
+      "referencia_editorial": true
+    }
+  ],
+  "atributos": {
+    "licenca": "BSD"
+  },
+  "relacoes": [
+    {
+      "tipo": "relacionado_a_linguagem",
+      "destino": "python"
+    }
+  ],
+  "publicacao": {
+    "geral": {
+      "posicao": 175,
+      "categoria": "Biblioteca",
+      "subgrupo": "Dados e cálculo",
+      "rotulos": {}
+    }
+  }
+}

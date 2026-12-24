@@ -1,0 +1,53 @@
+{
+  "item_id": "zipkin",
+  "nome": "Zipkin",
+  "natureza": "software",
+  "subtipo": "ferramenta-de-observabilidade",
+  "dominio": "observabilidade",
+  "areas_atlas": [
+    "operacao"
+  ],
+  "classificacao": "proposta",
+  "autoria": "Equipe do Twitter",
+  "organizacao": "Twitter (origem); OpenZipkin (comunidade)",
+  "proposito": "Rastreamento distribuído",
+  "documentacao": "f-e9af5c050f",
+  "eventos": [
+    {
+      "evento_id": "origem",
+      "tipo_evento": "abertura_codigo",
+      "data": "2012",
+      "precisao_temporal": "ano",
+      "descricao": "abertura do código"
+    }
+  ],
+  "afirmacoes": [
+    {
+      "alvo": "eventos/origem/data",
+      "valor": "2012",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-24",
+      "evidencias": [
+        {
+          "fonte_id": "f-d1fadfadc7"
+        }
+      ]
+    },
+    {
+      "alvo": "autoria",
+      "valor": "Equipe do Twitter",
+      "estado": "a_confirmar",
+      "referencia_editorial": true
+    }
+  ],
+  "atributos": {},
+  "publicacao": {
+    "geral": {
+      "posicao": 87,
+      "categoria": "Observabilidade",
+      "subgrupo": "Rastreamento",
+      "rotulos": {}
+    }
+  }
+}

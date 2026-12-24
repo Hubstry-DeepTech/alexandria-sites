@@ -1,0 +1,53 @@
+{
+  "item_id": "jaeger",
+  "nome": "Jaeger",
+  "natureza": "software",
+  "subtipo": "ferramenta-de-observabilidade",
+  "dominio": "observabilidade",
+  "areas_atlas": [
+    "operacao"
+  ],
+  "classificacao": "proposta",
+  "autoria": "Yuri Shkuro e equipe da Uber",
+  "organizacao": "Uber (origem); CNCF",
+  "proposito": "Rastreamento distribuído",
+  "documentacao": "f-4f6b7e1d9b",
+  "eventos": [
+    {
+      "evento_id": "origem",
+      "tipo_evento": "inicio_projeto",
+      "data": "2015",
+      "precisao_temporal": "ano",
+      "descricao": "criação na Uber"
+    }
+  ],
+  "afirmacoes": [
+    {
+      "alvo": "eventos/origem/data",
+      "valor": "2015",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-24",
+      "evidencias": [
+        {
+          "fonte_id": "f-722867ebf5"
+        }
+      ]
+    },
+    {
+      "alvo": "autoria",
+      "valor": "Yuri Shkuro e equipe da Uber",
+      "estado": "a_confirmar",
+      "referencia_editorial": true
+    }
+  ],
+  "atributos": {},
+  "publicacao": {
+    "geral": {
+      "posicao": 86,
+      "categoria": "Observabilidade",
+      "subgrupo": "Rastreamento",
+      "rotulos": {}
+    }
+  }
+}

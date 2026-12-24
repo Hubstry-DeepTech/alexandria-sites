@@ -1,0 +1,54 @@
+{
+  "item_id": "firebase",
+  "nome": "Firebase",
+  "natureza": "servico_nuvem",
+  "subtipo": "banco-de-dados",
+  "dominio": "bancos-de-dados",
+  "areas_atlas": [
+    "arquitetura-de-dados",
+    "nuvem"
+  ],
+  "classificacao": "proposta",
+  "autoria": "James Tamplin, Andrew Lee",
+  "organizacao": "Google (anteriormente Firebase Inc.)",
+  "proposito": "Plataforma de aplicativos com banco em tempo real",
+  "documentacao": "f-aa5b0b1134",
+  "eventos": [
+    {
+      "evento_id": "origem",
+      "tipo_evento": "fundacao_organizacao",
+      "data": "2011",
+      "precisao_temporal": "ano",
+      "descricao": "início da empresa (três anos antes de outubro de 2014, segundo a fonte)"
+    }
+  ],
+  "afirmacoes": [
+    {
+      "alvo": "eventos/origem/data",
+      "valor": "2011",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-24",
+      "evidencias": [
+        {
+          "fonte_id": "f-9993d4baa4"
+        }
+      ]
+    },
+    {
+      "alvo": "autoria",
+      "valor": "James Tamplin, Andrew Lee",
+      "estado": "a_confirmar",
+      "referencia_editorial": true
+    }
+  ],
+  "atributos": {},
+  "publicacao": {
+    "geral": {
+      "posicao": 100,
+      "categoria": "Banco de Dados",
+      "subgrupo": "Plataformas",
+      "rotulos": {}
+    }
+  }
+}

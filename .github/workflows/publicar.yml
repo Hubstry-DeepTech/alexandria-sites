@@ -15,6 +15,12 @@ jobs:
       - run: npm ci --ignore-scripts --no-audit --no-fund && npm test
         working-directory: testes
       - run: bash testes/publicar.sh
+      - name: Conferir o modelo canônico e a igualdade com os sites
+        run: |
+          python3 -m venv /tmp/venv
+          /tmp/venv/bin/pip install -q --require-hashes --only-binary :all: -r ferramentas/requisitos.txt
+          /tmp/venv/bin/python ferramentas/validar.py
+          /tmp/venv/bin/python testes/test_modelo.py
   publicar:
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     needs: verificar

@@ -1,0 +1,53 @@
+{
+  "item_id": "cassandra",
+  "nome": "Cassandra",
+  "natureza": "software",
+  "subtipo": "banco-de-dados",
+  "dominio": "bancos-de-dados",
+  "areas_atlas": [
+    "arquitetura-de-dados"
+  ],
+  "classificacao": "proposta",
+  "autoria": "Avinash Lakshman, Prashant Malik",
+  "organizacao": "Apache Software Foundation (anteriormente Facebook)",
+  "proposito": "Banco distribuído de colunas largas",
+  "documentacao": "f-7146c23022",
+  "eventos": [
+    {
+      "evento_id": "origem",
+      "tipo_evento": "anuncio",
+      "data": "2008",
+      "precisao_temporal": "ano",
+      "descricao": "anúncio público"
+    }
+  ],
+  "afirmacoes": [
+    {
+      "alvo": "eventos/origem/data",
+      "valor": "2008",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-24",
+      "evidencias": [
+        {
+          "fonte_id": "f-9369e4f98e"
+        }
+      ]
+    },
+    {
+      "alvo": "autoria",
+      "valor": "Avinash Lakshman, Prashant Malik",
+      "estado": "a_confirmar",
+      "referencia_editorial": true
+    }
+  ],
+  "atributos": {},
+  "publicacao": {
+    "geral": {
+      "posicao": 98,
+      "categoria": "Banco de Dados",
+      "subgrupo": "NoSQL",
+      "rotulos": {}
+    }
+  }
+}

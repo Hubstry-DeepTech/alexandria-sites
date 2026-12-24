@@ -1,0 +1,104 @@
+{
+  "item_id": "go",
+  "nome": "Go",
+  "natureza": "linguagem",
+  "dominio": "desenvolvimento-geral",
+  "areas_atlas": [
+    "arquitetura-e-desenvolvimento"
+  ],
+  "classificacao": "proposta",
+  "autoria": "Rob Pike, Ken Thompson, Robert Griesemer",
+  "organizacao": "Google",
+  "proposito": "Serviços web, nuvem e sistemas distribuídos",
+  "documentacao": "f-f6886b0abd",
+  "eventos": [
+    {
+      "evento_id": "origem",
+      "tipo_evento": "abertura_codigo",
+      "data": "2009",
+      "precisao_temporal": "ano",
+      "descricao": "abertura do código"
+    }
+  ],
+  "afirmacoes": [
+    {
+      "alvo": "eventos/origem/data",
+      "valor": "2009",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-24",
+      "evidencias": [
+        {
+          "fonte_id": "f-a442fae7b0"
+        }
+      ]
+    },
+    {
+      "alvo": "autoria",
+      "valor": "Rob Pike, Ken Thompson, Robert Griesemer",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-24",
+      "evidencias": [
+        {
+          "fonte_id": "f-a442fae7b0"
+        }
+      ]
+    }
+  ],
+  "atributos": {
+    "paradigmas": [
+      "Concorrente",
+      "Imperativa"
+    ],
+    "exemplo": "package main\nimport \"fmt\"\nfunc main() { fmt.Println(\"Hello, world!\") }",
+    "recursos": [
+      "Goroutines",
+      "Interfaces",
+      "Channels"
+    ],
+    "condicional": "if cond { ... } else { ... }",
+    "repeticao": "for i := 0; i < n; i++ { ... }",
+    "operadores_matematicos": [
+      "+",
+      "-",
+      "*",
+      "/",
+      "%"
+    ],
+    "operadores_logicos": [
+      "&&",
+      "||",
+      "!"
+    ],
+    "ferramentas": [
+      "GoLand",
+      "VS Code"
+    ],
+    "bibliotecas": [
+      "Gin",
+      "Beego",
+      "Echo"
+    ]
+  },
+  "publicacao": {
+    "geral": {
+      "posicao": 6,
+      "categoria": "Linguagem",
+      "subgrupo": "Propósito geral",
+      "rotulos": {
+        "memoria": "coletor de lixo automático",
+        "memoria_grupo": "GC",
+        "alvo_compilacao": "código de máquina nativo",
+        "ambiente_execucao": "diretamente no sistema operacional"
+      }
+    },
+    "dev": {
+      "posicao": 19,
+      "rotulos": {
+        "memoria": "GC",
+        "ambiente_execucao": "Go Runtime"
+      }
+    }
+  }
+}

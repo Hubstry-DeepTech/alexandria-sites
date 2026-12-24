@@ -1,0 +1,53 @@
+{
+  "item_id": "azure-functions",
+  "nome": "Azure Functions",
+  "natureza": "servico_nuvem",
+  "subtipo": "ambiente-de-execucao",
+  "dominio": "computacao-sem-servidor",
+  "areas_atlas": [
+    "nuvem"
+  ],
+  "classificacao": "proposta",
+  "autoria": "Microsoft Team",
+  "organizacao": "Microsoft",
+  "proposito": "Funções sob demanda na Azure",
+  "documentacao": "f-9e72b6ba42",
+  "eventos": [
+    {
+      "evento_id": "origem",
+      "tipo_evento": "anuncio",
+      "data": "2016",
+      "precisao_temporal": "ano",
+      "descricao": "anúncio público"
+    }
+  ],
+  "afirmacoes": [
+    {
+      "alvo": "eventos/origem/data",
+      "valor": "2016",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-24",
+      "evidencias": [
+        {
+          "fonte_id": "f-edbe71364c"
+        }
+      ]
+    },
+    {
+      "alvo": "autoria",
+      "valor": "Microsoft Team",
+      "estado": "a_confirmar",
+      "referencia_editorial": true
+    }
+  ],
+  "atributos": {},
+  "publicacao": {
+    "geral": {
+      "posicao": 62,
+      "categoria": "Execução",
+      "subgrupo": "Borda e serverless",
+      "rotulos": {}
+    }
+  }
+}

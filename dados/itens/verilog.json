@@ -1,0 +1,96 @@
+{
+  "item_id": "verilog",
+  "nome": "Verilog",
+  "natureza": "linguagem",
+  "dominio": "projeto-de-hardware",
+  "areas_atlas": [
+    "arquitetura-e-desenvolvimento"
+  ],
+  "classificacao": "proposta",
+  "autoria": "Phil Moorby, Prabhu Goel e outros",
+  "organizacao": "Gateway Design Automation (origem); IEEE",
+  "proposito": "Projeto de hardware digital, FPGA, ASIC, verificação de circuitos",
+  "documentacao": "f-8689c92836",
+  "eventos": [
+    {
+      "evento_id": "origem",
+      "tipo_evento": "inicio_projeto",
+      "data": "1984",
+      "precisao_temporal": "ano",
+      "descricao": "criação do simulador, vendido desde 1985"
+    }
+  ],
+  "afirmacoes": [
+    {
+      "alvo": "eventos/origem/data",
+      "valor": "1984",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-24",
+      "evidencias": [
+        {
+          "fonte_id": "f-0518527cc9"
+        }
+      ]
+    },
+    {
+      "alvo": "autoria",
+      "valor": "Phil Moorby, Prabhu Goel e outros",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-24",
+      "evidencias": [
+        {
+          "fonte_id": "f-0518527cc9"
+        }
+      ]
+    }
+  ],
+  "atributos": {
+    "paradigmas": [
+      "Concorrente",
+      "Imperativa"
+    ],
+    "exemplo": "module Hello;\n  initial begin\n    $display(\"Hello, World!\");\n    $finish;\n  end\nendmodule",
+    "recursos": [
+      "Modules",
+      "Always blocks",
+      "Wire/Reg"
+    ],
+    "condicional": "if (condition) begin\n  ...\nend else begin\n  ...\nend",
+    "repeticao": "for (i = 0; i < n; i = i + 1) begin\n  ...\nend",
+    "operadores_matematicos": [
+      "+",
+      "-",
+      "*",
+      "/",
+      "%"
+    ],
+    "operadores_logicos": [
+      "&&",
+      "||",
+      "!",
+      "&",
+      "|",
+      "^",
+      "~"
+    ],
+    "ferramentas": [
+      "Icarus Verilog",
+      "Verilator",
+      "Xilinx Vivado"
+    ]
+  },
+  "publicacao": {
+    "geral": {
+      "posicao": 140,
+      "categoria": "Linguagem",
+      "subgrupo": "Hardware",
+      "rotulos": {
+        "memoria": "N/A (hardware description)",
+        "alvo_compilacao": "FPGA bitstream / ASIC layout",
+        "ambiente_execucao": "Simuladores / FPGA hardware"
+      }
+    }
+  }
+}

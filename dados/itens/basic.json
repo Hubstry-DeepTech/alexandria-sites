@@ -1,0 +1,97 @@
+{
+  "item_id": "basic",
+  "nome": "BASIC",
+  "natureza": "linguagem",
+  "dominio": "desenvolvimento-geral",
+  "areas_atlas": [
+    "arquitetura-e-desenvolvimento"
+  ],
+  "classificacao": "proposta",
+  "autoria": "John Kemeny, Thomas Kurtz",
+  "organizacao": "Dartmouth College",
+  "proposito": "Ensino de programação, primeiros microcomputadores",
+  "documentacao": "f-0f4d94ffc1",
+  "eventos": [
+    {
+      "evento_id": "origem",
+      "tipo_evento": "primeira_versao",
+      "data": "1964",
+      "precisao_temporal": "ano",
+      "descricao": "primeira execução"
+    }
+  ],
+  "afirmacoes": [
+    {
+      "alvo": "eventos/origem/data",
+      "valor": "1964",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-24",
+      "evidencias": [
+        {
+          "fonte_id": "f-9508cd23f1"
+        }
+      ]
+    },
+    {
+      "alvo": "autoria",
+      "valor": "John Kemeny, Thomas Kurtz",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-24",
+      "evidencias": [
+        {
+          "fonte_id": "f-9508cd23f1"
+        }
+      ]
+    }
+  ],
+  "atributos": {
+    "paradigmas": [
+      "Imperativa",
+      "Procedural"
+    ],
+    "exemplo": "10 PRINT \"HELLO, WORLD!\"\n20 END",
+    "recursos": [
+      "Linhas numeradas",
+      "GOTO",
+      "GOSUB"
+    ],
+    "condicional": "IF cond THEN ...",
+    "repeticao": "FOR I = 1 TO N\n...\nNEXT I",
+    "operadores_matematicos": [
+      "+",
+      "-",
+      "*",
+      "/",
+      "^"
+    ],
+    "operadores_logicos": [
+      "AND",
+      "OR",
+      "NOT"
+    ],
+    "ferramentas": [
+      "QB64",
+      "FreeBASIC"
+    ]
+  },
+  "publicacao": {
+    "geral": {
+      "posicao": 149,
+      "categoria": "Linguagem",
+      "subgrupo": "Históricas",
+      "rotulos": {
+        "memoria": "Automático (varia por dialeto)",
+        "ambiente_execucao": "Interpretado ou compilado, conforme o dialeto"
+      }
+    },
+    "dev": {
+      "posicao": 58,
+      "rotulos": {
+        "memoria": "Automático (varia por dialeto)",
+        "ambiente_execucao": "Interpretado ou compilado, conforme o dialeto"
+      }
+    }
+  }
+}

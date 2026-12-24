@@ -1,0 +1,98 @@
+{
+  "item_id": "simula",
+  "nome": "Simula",
+  "natureza": "linguagem",
+  "dominio": "desenvolvimento-geral",
+  "areas_atlas": [
+    "arquitetura-e-desenvolvimento"
+  ],
+  "classificacao": "proposta",
+  "autoria": "Ole-Johan Dahl, Kristen Nygaard",
+  "organizacao": "Norwegian Computing Center",
+  "proposito": "Simulação de sistemas; origem de classes e objetos",
+  "documentacao": "f-bf669ea91c",
+  "eventos": [
+    {
+      "evento_id": "origem",
+      "tipo_evento": "especificacao",
+      "data": "1967",
+      "precisao_temporal": "ano",
+      "descricao": "definição da Simula 67"
+    }
+  ],
+  "afirmacoes": [
+    {
+      "alvo": "eventos/origem/data",
+      "valor": "1967",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-24",
+      "evidencias": [
+        {
+          "fonte_id": "f-1ac307b7e7"
+        }
+      ]
+    },
+    {
+      "alvo": "autoria",
+      "valor": "Ole-Johan Dahl, Kristen Nygaard",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-24",
+      "evidencias": [
+        {
+          "fonte_id": "f-ea15fe4924"
+        }
+      ]
+    }
+  ],
+  "atributos": {
+    "paradigmas": [
+      "Orientado a Objetos",
+      "Procedural"
+    ],
+    "exemplo": "Begin\n  OutText(\"Hello, world!\");\n  OutImage;\nEnd;",
+    "recursos": [
+      "Classes",
+      "Herança",
+      "Corrotinas"
+    ],
+    "condicional": "If cond Then ... Else ...;",
+    "repeticao": "For i := 1 Step 1 Until n Do ...;",
+    "operadores_matematicos": [
+      "+",
+      "-",
+      "*",
+      "/",
+      "//"
+    ],
+    "operadores_logicos": [
+      "And",
+      "Or",
+      "Not"
+    ],
+    "bibliotecas": [
+      "Simset",
+      "Simulation"
+    ]
+  },
+  "publicacao": {
+    "geral": {
+      "posicao": 153,
+      "categoria": "Linguagem",
+      "subgrupo": "Históricas",
+      "rotulos": {
+        "memoria": "GC",
+        "memoria_grupo": "GC",
+        "ambiente_execucao": "Compilado"
+      }
+    },
+    "dev": {
+      "posicao": 62,
+      "rotulos": {
+        "memoria": "GC",
+        "ambiente_execucao": "Compilado"
+      }
+    }
+  }
+}

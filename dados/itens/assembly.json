@@ -1,0 +1,96 @@
+{
+  "item_id": "assembly",
+  "nome": "Assembly",
+  "natureza": "linguagem",
+  "dominio": "sistemas-e-baixo-nivel",
+  "areas_atlas": [
+    "arquitetura-e-desenvolvimento"
+  ],
+  "classificacao": "proposta",
+  "autoria": "Maurice Wilkes, David Wheeler, Kathleen Booth e outros",
+  "organizacao": "Varia por arquitetura",
+  "proposito": "Programação de baixo nível, drivers, sistemas operacionais, desempenho crítico",
+  "documentacao": "f-2f16af9eb4",
+  "eventos": [
+    {
+      "evento_id": "origem",
+      "tipo_evento": "outro",
+      "data": "1949",
+      "precisao_temporal": "ano",
+      "descricao": "primeiro programa no computador EDSAC"
+    }
+  ],
+  "afirmacoes": [
+    {
+      "alvo": "eventos/origem/data",
+      "valor": "1949",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-24",
+      "evidencias": [
+        {
+          "fonte_id": "f-42e3b9d335"
+        }
+      ]
+    },
+    {
+      "alvo": "autoria",
+      "valor": "Maurice Wilkes, David Wheeler, Kathleen Booth e outros",
+      "estado": "a_confirmar",
+      "referencia_editorial": true
+    }
+  ],
+  "atributos": {
+    "paradigmas": [
+      "Imperativa"
+    ],
+    "exemplo": "; x86 Linux NASM\nsection .data\n    msg db 'Hello, World!', 0xa\n    len equ $ - msg\nsection .text\n    global _start\n_start:\n    mov eax, 4\n    mov ebx, 1\n    mov ecx, msg\n    mov edx, len\n    int 0x80\n    mov eax, 1\n    xor ebx, ebx\n    int 0x80",
+    "recursos": [
+      "Registradores",
+      "Interrupções",
+      "Diretivas"
+    ],
+    "condicional": "cmp eax, 0\nje label_eq\njne label_ne",
+    "repeticao": "mov ecx, n\nloop_start:\n  ...\n  loop loop_start",
+    "operadores_matematicos": [
+      "ADD",
+      "SUB",
+      "MUL",
+      "DIV",
+      "INC",
+      "DEC"
+    ],
+    "operadores_logicos": [
+      "AND",
+      "OR",
+      "XOR",
+      "NOT",
+      "SHL",
+      "SHR"
+    ],
+    "ferramentas": [
+      "NASM",
+      "MASM",
+      "GDB"
+    ]
+  },
+  "publicacao": {
+    "geral": {
+      "posicao": 112,
+      "categoria": "Linguagem",
+      "subgrupo": "Sistemas e baixo nível",
+      "rotulos": {
+        "memoria": "Manual",
+        "memoria_grupo": "Manual",
+        "alvo_compilacao": "Código de máquina",
+        "ambiente_execucao": "Hardware / Emuladores (QEMU, Bochs)"
+      }
+    },
+    "dev": {
+      "posicao": 42,
+      "rotulos": {
+        "memoria": "Manual"
+      }
+    }
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "item_id": "express-js",
+  "nome": "Express.js",
+  "natureza": "software",
+  "subtipo": "framework",
+  "dominio": "servidores-e-apis",
+  "areas_atlas": [
+    "arquitetura-e-desenvolvimento"
+  ],
+  "classificacao": "proposta",
+  "autoria": "TJ Holowaychuk",
+  "organizacao": "TJ Holowaychuk (origem); OpenJS Foundation",
+  "proposito": "Servidores e APIs web minimalistas em Node.js",
+  "documentacao": "f-132973a472",
+  "eventos": [
+    {
+      "evento_id": "origem",
+      "tipo_evento": "versao_1_0",
+      "data": "2010",
+      "precisao_temporal": "ano",
+      "descricao": "versão 1.0"
+    }
+  ],
+  "afirmacoes": [
+    {
+      "alvo": "eventos/origem/data",
+      "valor": "2010",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-24",
+      "evidencias": [
+        {
+          "fonte_id": "f-abb2549414"
+        }
+      ]
+    },
+    {
+      "alvo": "autoria",
+      "valor": "TJ Holowaychuk",
+      "estado": "a_confirmar",
+      "referencia_editorial": true
+    }
+  ],
+  "atributos": {},
+  "publicacao": {
+    "geral": {
+      "posicao": 36,
+      "categoria": "Framework",
+      "subgrupo": "Back-end",
+      "rotulos": {}
+    }
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "item_id": "supabase",
+  "nome": "Supabase",
+  "natureza": "servico_nuvem",
+  "subtipo": "banco-de-dados",
+  "dominio": "bancos-de-dados",
+  "areas_atlas": [
+    "arquitetura-de-dados",
+    "nuvem"
+  ],
+  "classificacao": "proposta",
+  "autoria": "Paul Copplestone, Ant Wilson",
+  "organizacao": "Supabase Inc.",
+  "proposito": "Plataforma de aplicativos sobre PostgreSQL",
+  "documentacao": "f-bce031a976",
+  "eventos": [
+    {
+      "evento_id": "origem",
+      "tipo_evento": "primeira_versao",
+      "data": "2020",
+      "precisao_temporal": "ano",
+      "descricao": "versão alfa"
+    }
+  ],
+  "afirmacoes": [
+    {
+      "alvo": "eventos/origem/data",
+      "valor": "2020",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-24",
+      "evidencias": [
+        {
+          "fonte_id": "f-16c6b32c08"
+        }
+      ]
+    },
+    {
+      "alvo": "autoria",
+      "valor": "Paul Copplestone, Ant Wilson",
+      "estado": "a_confirmar",
+      "referencia_editorial": true
+    }
+  ],
+  "atributos": {},
+  "publicacao": {
+    "geral": {
+      "posicao": 101,
+      "categoria": "Banco de Dados",
+      "subgrupo": "Plataformas",
+      "rotulos": {}
+    }
+  }
+}

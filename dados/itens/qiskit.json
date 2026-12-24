@@ -1,0 +1,96 @@
+{
+  "item_id": "qiskit",
+  "nome": "Qiskit",
+  "natureza": "software",
+  "subtipo": "biblioteca",
+  "dominio": "computacao-quantica",
+  "areas_atlas": [
+    "computacao-quantica"
+  ],
+  "classificacao": "proposta",
+  "autoria": "IBM Quantum Team",
+  "organizacao": "IBM",
+  "proposito": "Computação quântica, construção e execução de circuitos quânticos",
+  "documentacao": "f-bafb73578f",
+  "eventos": [
+    {
+      "evento_id": "origem",
+      "tipo_evento": "primeira_versao",
+      "data": "2017",
+      "precisao_temporal": "ano",
+      "descricao": "primeira versão no PyPI"
+    }
+  ],
+  "afirmacoes": [
+    {
+      "alvo": "eventos/origem/data",
+      "valor": "2017",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-24",
+      "evidencias": [
+        {
+          "fonte_id": "f-4fa8b9ed0a"
+        }
+      ]
+    },
+    {
+      "alvo": "autoria",
+      "valor": "IBM Quantum Team",
+      "estado": "a_confirmar",
+      "referencia_editorial": true
+    }
+  ],
+  "atributos": {
+    "paradigmas": [
+      "Orientado a Objetos",
+      "Funcional"
+    ],
+    "exemplo": "from qiskit import QuantumCircuit\nqc = QuantumCircuit(2, 2)\nqc.h(0)\nqc.cx(0, 1)\nqc.measure([0,1], [0,1])\nprint(qc.draw())",
+    "recursos": [
+      "Circuitos",
+      "Transpiladores",
+      "Providers"
+    ],
+    "condicional": "if condition: ...",
+    "repeticao": "for i in range(n): ...",
+    "operadores_matematicos": [
+      "+",
+      "-",
+      "*",
+      "/"
+    ],
+    "operadores_logicos": [
+      "and",
+      "or",
+      "not"
+    ],
+    "ferramentas": [
+      "Jupyter",
+      "VS Code"
+    ],
+    "bibliotecas": [
+      "Qiskit Nature",
+      "Qiskit Finance",
+      "Qiskit Machine Learning"
+    ]
+  },
+  "relacoes": [
+    {
+      "tipo": "relacionado_a_linguagem",
+      "destino": "python"
+    }
+  ],
+  "publicacao": {
+    "geral": {
+      "posicao": 108,
+      "categoria": "Biblioteca",
+      "subgrupo": "Kits quânticos",
+      "rotulos": {
+        "memoria": "Gerenciado (Python)",
+        "alvo_compilacao": "IBM Quantum Hardware / Simulador",
+        "ambiente_execucao": "IBM Quantum / Aer Simulator"
+      }
+    }
+  }
+}

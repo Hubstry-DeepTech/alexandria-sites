@@ -1,0 +1,53 @@
+{
+  "item_id": "docker",
+  "nome": "Docker",
+  "natureza": "software",
+  "subtipo": "ferramenta-de-operacao",
+  "dominio": "conteineres",
+  "areas_atlas": [
+    "conteineres-e-orquestracao"
+  ],
+  "classificacao": "proposta",
+  "autoria": "Solomon Hykes",
+  "organizacao": "Docker Inc.",
+  "proposito": "Criação e execução de contêineres",
+  "documentacao": "f-7aa56c980a",
+  "eventos": [
+    {
+      "evento_id": "origem",
+      "tipo_evento": "anuncio",
+      "data": "2013",
+      "precisao_temporal": "ano",
+      "descricao": "primeira demonstração pública"
+    }
+  ],
+  "afirmacoes": [
+    {
+      "alvo": "eventos/origem/data",
+      "valor": "2013",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-24",
+      "evidencias": [
+        {
+          "fonte_id": "f-2f9574b896"
+        }
+      ]
+    },
+    {
+      "alvo": "autoria",
+      "valor": "Solomon Hykes",
+      "estado": "a_confirmar",
+      "referencia_editorial": true
+    }
+  ],
+  "atributos": {},
+  "publicacao": {
+    "geral": {
+      "posicao": 64,
+      "categoria": "DevOps",
+      "subgrupo": "Contêineres",
+      "rotulos": {}
+    }
+  }
+}

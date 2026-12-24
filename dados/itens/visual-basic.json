@@ -1,0 +1,100 @@
+{
+  "item_id": "visual-basic",
+  "nome": "Visual Basic",
+  "natureza": "linguagem",
+  "dominio": "desenvolvimento-geral",
+  "areas_atlas": [
+    "arquitetura-e-desenvolvimento"
+  ],
+  "classificacao": "proposta",
+  "autoria": "Alan Cooper (protótipo) e equipe da Microsoft",
+  "organizacao": "Microsoft",
+  "proposito": "Desktop, automação, macros do Office (versão clássica; a versão .NET usa coletor de lixo)",
+  "documentacao": "f-111b24c9a8",
+  "eventos": [
+    {
+      "evento_id": "origem",
+      "tipo_evento": "versao_1_0",
+      "data": "1991",
+      "precisao_temporal": "ano",
+      "descricao": "apresentação da versão 1.0"
+    }
+  ],
+  "afirmacoes": [
+    {
+      "alvo": "eventos/origem/data",
+      "valor": "1991",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-24",
+      "evidencias": [
+        {
+          "fonte_id": "f-642a473932"
+        }
+      ]
+    },
+    {
+      "alvo": "autoria",
+      "valor": "Alan Cooper (protótipo) e equipe da Microsoft",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-24",
+      "evidencias": [
+        {
+          "fonte_id": "f-c3d62d2a51"
+        }
+      ]
+    }
+  ],
+  "atributos": {
+    "paradigmas": [
+      "Orientado a Objetos",
+      "Orientado a eventos"
+    ],
+    "exemplo": "Sub Main()\n  MsgBox \"Hello, world!\"\nEnd Sub",
+    "recursos": [
+      "Eventos",
+      "Formulários",
+      "Procedures"
+    ],
+    "condicional": "If cond Then ... Else ... End If",
+    "repeticao": "For i = 1 To n\n  ...\nNext",
+    "operadores_matematicos": [
+      "+",
+      "-",
+      "*",
+      "/"
+    ],
+    "operadores_logicos": [
+      "And",
+      "Or",
+      "Not"
+    ],
+    "ferramentas": [
+      "Visual Studio"
+    ],
+    "bibliotecas": [
+      "Windows Forms (versão .NET)"
+    ]
+  },
+  "publicacao": {
+    "geral": {
+      "posicao": 145,
+      "categoria": "Linguagem",
+      "subgrupo": "Propósito geral",
+      "rotulos": {
+        "memoria": "Contagem de referências",
+        "memoria_grupo": "Contagem de referências",
+        "plataformas": [
+          ".NET"
+        ]
+      }
+    },
+    "dev": {
+      "posicao": 44,
+      "rotulos": {
+        "memoria": "Contagem de referências"
+      }
+    }
+  }
+}

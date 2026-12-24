@@ -1,0 +1,102 @@
+{
+  "item_id": "c",
+  "nome": "C",
+  "natureza": "linguagem",
+  "dominio": "sistemas-e-baixo-nivel",
+  "areas_atlas": [
+    "arquitetura-e-desenvolvimento"
+  ],
+  "classificacao": "proposta",
+  "autoria": "Dennis Ritchie",
+  "organizacao": "Bell Labs",
+  "proposito": "Sistemas operacionais, embarcados",
+  "documentacao": "f-766c1efd13",
+  "eventos": [
+    {
+      "evento_id": "origem",
+      "tipo_evento": "inicio_projeto",
+      "data": "1972",
+      "precisao_temporal": "ano",
+      "descricao": "período principal de criação"
+    }
+  ],
+  "afirmacoes": [
+    {
+      "alvo": "eventos/origem/data",
+      "valor": "1972",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-24",
+      "evidencias": [
+        {
+          "fonte_id": "f-ba376c371f"
+        }
+      ]
+    },
+    {
+      "alvo": "autoria",
+      "valor": "Dennis Ritchie",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-24",
+      "evidencias": [
+        {
+          "fonte_id": "f-ba376c371f"
+        }
+      ]
+    }
+  ],
+  "atributos": {
+    "paradigmas": [
+      "Imperativa",
+      "Procedural"
+    ],
+    "exemplo": "#include <stdio.h>\n\nint main(void) {\n    printf(\"Hello, world!\\n\");\n    return 0;\n}",
+    "recursos": [
+      "Pointers",
+      "Structs",
+      "Preprocessor"
+    ],
+    "condicional": "if (cond) { ... } else { ... }",
+    "repeticao": "for (int i = 0; i < n; i++) { ... }",
+    "operadores_matematicos": [
+      "+",
+      "-",
+      "*",
+      "/",
+      "%"
+    ],
+    "operadores_logicos": [
+      "&&",
+      "||",
+      "!"
+    ],
+    "ferramentas": [
+      "Code::Blocks",
+      "CLion",
+      "Eclipse CDT"
+    ],
+    "bibliotecas": [
+      "GLib",
+      "libc",
+      "SDL"
+    ]
+  },
+  "publicacao": {
+    "geral": {
+      "posicao": 143,
+      "categoria": "Linguagem",
+      "subgrupo": "Sistemas e baixo nível",
+      "rotulos": {
+        "memoria": "Manual",
+        "memoria_grupo": "Manual"
+      }
+    },
+    "dev": {
+      "posicao": 16,
+      "rotulos": {
+        "memoria": "Manual"
+      }
+    }
+  }
+}

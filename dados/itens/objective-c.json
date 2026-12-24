@@ -1,0 +1,91 @@
+{
+  "item_id": "objective-c",
+  "nome": "Objective-C",
+  "natureza": "linguagem",
+  "dominio": "desenvolvimento-geral",
+  "areas_atlas": [
+    "arquitetura-e-desenvolvimento"
+  ],
+  "classificacao": "proposta",
+  "autoria": "Brad Cox e Tom Love",
+  "organizacao": "Productivity Products International, depois Stepstone (origem); Apple",
+  "proposito": "macOS, iOS (legado)",
+  "documentacao": "f-8067bd4822",
+  "eventos": [
+    {
+      "evento_id": "origem",
+      "tipo_evento": "nao_determinado",
+      "data": "1984",
+      "precisao_temporal": "ano"
+    }
+  ],
+  "afirmacoes": [
+    {
+      "alvo": "eventos/origem/data",
+      "valor": "1984",
+      "estado": "a_confirmar",
+      "referencia_editorial": true
+    },
+    {
+      "alvo": "autoria",
+      "valor": "Brad Cox e Tom Love",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-24",
+      "evidencias": [
+        {
+          "fonte_id": "f-70204d61ec"
+        }
+      ]
+    }
+  ],
+  "atributos": {
+    "paradigmas": [
+      "Orientado a Objetos"
+    ],
+    "exemplo": "#import <Foundation/Foundation.h>\nint main() { NSLog(@\"Hello, world!\"); return 0; }",
+    "recursos": [
+      "Mensagens",
+      "Categories",
+      "Protocols"
+    ],
+    "condicional": "if (cond) { ... } else { ... }",
+    "repeticao": "for (int i = 0; i < n; i++) { ... }",
+    "operadores_matematicos": [
+      "+",
+      "-",
+      "*",
+      "/",
+      "%"
+    ],
+    "operadores_logicos": [
+      "&&",
+      "||",
+      "!"
+    ],
+    "ferramentas": [
+      "Xcode"
+    ],
+    "bibliotecas": [
+      "Cocoa",
+      "Foundation"
+    ]
+  },
+  "publicacao": {
+    "geral": {
+      "posicao": 147,
+      "categoria": "Linguagem",
+      "subgrupo": "Propósito geral",
+      "rotulos": {
+        "memoria": "Contagem de referências",
+        "memoria_grupo": "Contagem de referências"
+      }
+    },
+    "dev": {
+      "posicao": 24,
+      "rotulos": {
+        "memoria": "Contagem de referências"
+      }
+    }
+  }
+}

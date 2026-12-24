@@ -1,0 +1,107 @@
+{
+  "item_id": "scala",
+  "nome": "Scala",
+  "natureza": "linguagem",
+  "dominio": "programacao-funcional-e-logica",
+  "areas_atlas": [
+    "arquitetura-e-desenvolvimento"
+  ],
+  "classificacao": "proposta",
+  "autoria": "Martin Odersky",
+  "organizacao": "EPFL",
+  "proposito": "JVM, big data, programação funcional",
+  "documentacao": "f-aa1720c24d",
+  "eventos": [
+    {
+      "evento_id": "origem",
+      "tipo_evento": "primeira_versao",
+      "data": "2003",
+      "precisao_temporal": "ano",
+      "descricao": "primeira versão pública"
+    }
+  ],
+  "afirmacoes": [
+    {
+      "alvo": "eventos/origem/data",
+      "valor": "2003",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-24",
+      "evidencias": [
+        {
+          "fonte_id": "f-85408c069f"
+        }
+      ]
+    },
+    {
+      "alvo": "autoria",
+      "valor": "Martin Odersky",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-24",
+      "evidencias": [
+        {
+          "fonte_id": "f-85408c069f"
+        }
+      ]
+    }
+  ],
+  "atributos": {
+    "paradigmas": [
+      "Orientado a Objetos",
+      "Funcional"
+    ],
+    "exemplo": "object Hello extends App { println(\"Hello, world!\") }",
+    "recursos": [
+      "Case classes",
+      "Pattern matching",
+      "Immutability"
+    ],
+    "condicional": "if (cond) { ... } else { ... }",
+    "repeticao": "for (i <- 0 until n) { ... }",
+    "operadores_matematicos": [
+      "+",
+      "-",
+      "*",
+      "/",
+      "%"
+    ],
+    "operadores_logicos": [
+      "&&",
+      "||",
+      "!"
+    ],
+    "ferramentas": [
+      "IntelliJ IDEA",
+      "VS Code (Metals)"
+    ],
+    "bibliotecas": [
+      "Akka",
+      "Play",
+      "Spark"
+    ]
+  },
+  "publicacao": {
+    "geral": {
+      "posicao": 13,
+      "categoria": "Linguagem",
+      "subgrupo": "Funcionais e lógicas",
+      "rotulos": {
+        "memoria": "coleta de lixo automática",
+        "memoria_grupo": "GC",
+        "alvo_compilacao": "bytecode JVM",
+        "ambiente_execucao": "Java Virtual Machine",
+        "plataformas": [
+          "JVM"
+        ]
+      }
+    },
+    "dev": {
+      "posicao": 2,
+      "rotulos": {
+        "memoria": "GC",
+        "alvo_compilacao": "JVM"
+      }
+    }
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "item_id": "dynamodb",
+  "nome": "DynamoDB",
+  "natureza": "servico_nuvem",
+  "subtipo": "banco-de-dados",
+  "dominio": "bancos-de-dados",
+  "areas_atlas": [
+    "arquitetura-de-dados",
+    "nuvem"
+  ],
+  "classificacao": "proposta",
+  "autoria": "AWS Team",
+  "organizacao": "Amazon Web Services",
+  "proposito": "Banco chave-valor e de documentos gerenciado",
+  "documentacao": "f-efd5d46f59",
+  "eventos": [
+    {
+      "evento_id": "origem",
+      "tipo_evento": "primeira_versao",
+      "data": "2012",
+      "precisao_temporal": "ano",
+      "descricao": "lançamento"
+    }
+  ],
+  "afirmacoes": [
+    {
+      "alvo": "eventos/origem/data",
+      "valor": "2012",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-24",
+      "evidencias": [
+        {
+          "fonte_id": "f-f30ddd634c"
+        }
+      ]
+    },
+    {
+      "alvo": "autoria",
+      "valor": "AWS Team",
+      "estado": "a_confirmar",
+      "referencia_editorial": true
+    }
+  ],
+  "atributos": {},
+  "publicacao": {
+    "geral": {
+      "posicao": 99,
+      "categoria": "Banco de Dados",
+      "subgrupo": "NoSQL",
+      "rotulos": {}
+    }
+  }
+}

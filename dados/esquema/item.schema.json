@@ -1,0 +1,659 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Item do acervo Alexandria",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "item_id",
+    "nome",
+    "natureza",
+    "dominio",
+    "areas_atlas",
+    "classificacao",
+    "autoria",
+    "organizacao",
+    "proposito",
+    "documentacao",
+    "eventos",
+    "afirmacoes",
+    "atributos",
+    "publicacao"
+  ],
+  "properties": {
+    "item_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+    },
+    "nome": {
+      "type": "string",
+      "minLength": 1
+    },
+    "natureza": {
+      "enum": [
+        "linguagem",
+        "software",
+        "servico_nuvem",
+        "protocolo_padrao",
+        "norma_metodo"
+      ]
+    },
+    "subtipo": {
+      "enum": [
+        "ambiente-de-desenvolvimento",
+        "biblioteca",
+        "framework",
+        "ambiente-de-execucao",
+        "ferramenta-de-operacao",
+        "ferramenta-de-observabilidade",
+        "banco-de-dados",
+        "legislacao",
+        "norma-tecnica",
+        "metodologia",
+        "framework-de-governanca",
+        "guia"
+      ]
+    },
+    "dominio": {
+      "enum": [
+        "aplicacoes-web",
+        "aplicativos-moveis",
+        "aprendizado-de-maquina",
+        "automacao",
+        "bancos-de-dados",
+        "computacao-cientifica",
+        "computacao-quantica",
+        "computacao-sem-servidor",
+        "conteineres",
+        "contratos-inteligentes",
+        "criptografia",
+        "dados-e-configuracao",
+        "desenvolvimento-geral",
+        "documentos-e-conhecimento",
+        "ensino-de-programacao",
+        "execucao-de-codigo",
+        "ferramentas-de-desenvolvimento",
+        "gestao-de-conteudo",
+        "infraestrutura-como-codigo",
+        "integracao-e-entrega-continuas",
+        "interface-web",
+        "observabilidade",
+        "programacao-funcional-e-logica",
+        "projeto-de-hardware",
+        "servidores-e-apis",
+        "sistemas-e-baixo-nivel",
+        "sistemas-empresariais",
+        "verificacao-formal"
+      ]
+    },
+    "areas_atlas": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "classificacao": {
+      "enum": [
+        "proposta",
+        "aprovada"
+      ]
+    },
+    "autoria": {
+      "type": "string",
+      "minLength": 1
+    },
+    "organizacao": {
+      "type": "string",
+      "minLength": 1
+    },
+    "proposito": {
+      "type": "string",
+      "minLength": 1
+    },
+    "documentacao": {
+      "type": "string",
+      "pattern": "^f-[0-9a-f]{10}$"
+    },
+    "eventos": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/evento"
+      }
+    },
+    "afirmacoes": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/afirmacao"
+      }
+    },
+    "atributos": {
+      "type": "object"
+    },
+    "relacoes": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "tipo",
+          "destino"
+        ],
+        "properties": {
+          "tipo": {
+            "enum": [
+              "relacionado_a_linguagem"
+            ]
+          },
+          "destino": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+          }
+        }
+      }
+    },
+    "publicacao": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [],
+      "properties": {
+        "geral": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "posicao",
+            "categoria",
+            "subgrupo",
+            "rotulos"
+          ],
+          "properties": {
+            "posicao": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "categoria": {
+              "type": "string",
+              "minLength": 1
+            },
+            "subgrupo": {
+              "type": "string",
+              "minLength": 1
+            },
+            "rotulos": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [],
+              "properties": {
+                "memoria": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "memoria_grupo": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "alvo_compilacao": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "ambiente_execucao": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "plataformas": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "minItems": 1
+                }
+              }
+            }
+          }
+        },
+        "dev": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "posicao",
+            "rotulos"
+          ],
+          "properties": {
+            "posicao": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "rotulos": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [],
+              "properties": {
+                "memoria": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "memoria_grupo": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "alvo_compilacao": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "ambiente_execucao": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "plataformas": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "minItems": 1
+                }
+              }
+            }
+          }
+        }
+      },
+      "minProperties": 1
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "natureza": {
+            "const": "linguagem"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "subtipo": false,
+          "atributos": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "paradigmas"
+            ],
+            "properties": {
+              "paradigmas": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "minItems": 1
+              },
+              "exemplo": {
+                "type": "string",
+                "minLength": 1
+              },
+              "recursos": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "minItems": 1
+              },
+              "condicional": {
+                "type": "string",
+                "minLength": 1
+              },
+              "repeticao": {
+                "type": "string",
+                "minLength": 1
+              },
+              "operadores_matematicos": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "minItems": 1
+              },
+              "operadores_logicos": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "minItems": 1
+              },
+              "ferramentas": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "minItems": 1
+              },
+              "bibliotecas": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "minItems": 1
+              },
+              "licenca": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        }
+      },
+      "else": {
+        "required": [
+          "subtipo"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "natureza": {
+            "enum": [
+              "software",
+              "servico_nuvem"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "subtipo": {
+            "enum": [
+              "ambiente-de-desenvolvimento",
+              "biblioteca",
+              "framework",
+              "ambiente-de-execucao",
+              "ferramenta-de-operacao",
+              "ferramenta-de-observabilidade",
+              "banco-de-dados"
+            ]
+          },
+          "atributos": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [],
+            "properties": {
+              "paradigmas": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "minItems": 1
+              },
+              "exemplo": {
+                "type": "string",
+                "minLength": 1
+              },
+              "recursos": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "minItems": 1
+              },
+              "condicional": {
+                "type": "string",
+                "minLength": 1
+              },
+              "repeticao": {
+                "type": "string",
+                "minLength": 1
+              },
+              "operadores_matematicos": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "minItems": 1
+              },
+              "operadores_logicos": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "minItems": 1
+              },
+              "ferramentas": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "minItems": 1
+              },
+              "bibliotecas": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "minItems": 1
+              },
+              "licenca": {
+                "type": "string",
+                "minLength": 1
+              },
+              "sistemas": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "minItems": 1
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "natureza": {
+            "const": "norma_metodo"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "subtipo": {
+            "enum": [
+              "legislacao",
+              "norma-tecnica",
+              "metodologia",
+              "framework-de-governanca",
+              "guia"
+            ]
+          },
+          "atributos": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "ambito"
+            ],
+            "properties": {
+              "versao_vigente": {
+                "type": "string",
+                "minLength": 1
+              },
+              "ambito": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "natureza": {
+            "const": "protocolo_padrao"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "atributos": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [],
+            "properties": {
+              "versao_vigente": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "evento": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "evento_id",
+        "tipo_evento",
+        "data",
+        "precisao_temporal"
+      ],
+      "properties": {
+        "evento_id": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+        },
+        "tipo_evento": {
+          "enum": [
+            "inicio_projeto",
+            "primeiro_commit",
+            "primeiro_artigo",
+            "anuncio",
+            "primeira_versao",
+            "versao_1_0",
+            "disponibilidade_geral",
+            "abertura_codigo",
+            "especificacao",
+            "fundacao_organizacao",
+            "adocao_nome",
+            "outro",
+            "nao_determinado"
+          ]
+        },
+        "data": {
+          "type": "string",
+          "pattern": "^\\d{4}(-\\d{2}(-\\d{2})?)?$"
+        },
+        "precisao_temporal": {
+          "enum": [
+            "ano",
+            "mes",
+            "dia"
+          ]
+        },
+        "descricao": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "afirmacao": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "alvo",
+        "valor",
+        "estado",
+        "referencia_editorial"
+      ],
+      "properties": {
+        "alvo": {
+          "type": "string",
+          "pattern": "^(autoria|organizacao|proposito|eventos/[a-z0-9-]+/data|atributos/[a-z_]+)$"
+        },
+        "valor": {
+          "type": [
+            "string",
+            "array"
+          ]
+        },
+        "estado": {
+          "enum": [
+            "confirmada",
+            "a_confirmar",
+            "divergente",
+            "nao_se_aplica"
+          ]
+        },
+        "referencia_editorial": {
+          "type": "boolean"
+        },
+        "motivo": {
+          "type": "string",
+          "minLength": 1
+        },
+        "data_conferencia": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "evidencias": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "fonte_id"
+            ],
+            "properties": {
+              "fonte_id": {
+                "type": "string",
+                "pattern": "^f-[0-9a-f]{10}$"
+              },
+              "localizacao": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        }
+      },
+      "if": {
+        "properties": {
+          "estado": {
+            "enum": [
+              "confirmada",
+              "divergente"
+            ]
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "evidencias",
+          "data_conferencia"
+        ]
+      }
+    }
+  }
+}

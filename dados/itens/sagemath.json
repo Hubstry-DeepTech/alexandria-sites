@@ -1,0 +1,101 @@
+{
+  "item_id": "sagemath",
+  "nome": "SageMath",
+  "natureza": "linguagem",
+  "dominio": "computacao-cientifica",
+  "areas_atlas": [
+    "analise",
+    "arquitetura-e-desenvolvimento"
+  ],
+  "classificacao": "proposta",
+  "autoria": "William Stein",
+  "organizacao": "University of Washington",
+  "proposito": "Matemática simbólica, teoria dos números, álgebra, geometria, criptografia",
+  "documentacao": "f-8295f988e9",
+  "eventos": [
+    {
+      "evento_id": "origem",
+      "tipo_evento": "primeira_versao",
+      "data": "2005",
+      "precisao_temporal": "ano",
+      "descricao": "primeira versão"
+    }
+  ],
+  "afirmacoes": [
+    {
+      "alvo": "eventos/origem/data",
+      "valor": "2005",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-24",
+      "evidencias": [
+        {
+          "fonte_id": "f-00cfa87c1e"
+        }
+      ]
+    },
+    {
+      "alvo": "autoria",
+      "valor": "William Stein",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-24",
+      "evidencias": [
+        {
+          "fonte_id": "f-00cfa87c1e"
+        }
+      ]
+    }
+  ],
+  "atributos": {
+    "paradigmas": [
+      "Multiparadigma",
+      "Orientado a Objetos"
+    ],
+    "exemplo": "print(\"Hello, World!\")",
+    "recursos": [
+      "Symbolic expressions",
+      "Notebook",
+      "Cython backend"
+    ],
+    "condicional": "if condition:\n    ...",
+    "repeticao": "for i in range(n):\n    ...",
+    "operadores_matematicos": [
+      "+",
+      "-",
+      "*",
+      "/",
+      "//",
+      "%",
+      "^"
+    ],
+    "operadores_logicos": [
+      "and",
+      "or",
+      "not"
+    ],
+    "ferramentas": [
+      "Jupyter",
+      "CoCalc"
+    ],
+    "bibliotecas": [
+      "Maxima",
+      "PARI/GP",
+      "Singular",
+      "FLINT",
+      "matplotlib"
+    ]
+  },
+  "publicacao": {
+    "geral": {
+      "posicao": 128,
+      "categoria": "Linguagem",
+      "subgrupo": "Científicas e matemáticas",
+      "rotulos": {
+        "memoria": "Gerenciada pelo Python",
+        "alvo_compilacao": "Python / C / Cython",
+        "ambiente_execucao": "Linux, macOS ou CoCalc"
+      }
+    }
+  }
+}

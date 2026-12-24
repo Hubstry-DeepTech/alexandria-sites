@@ -1,0 +1,65 @@
+{
+  "item_id": "sqlalchemy",
+  "nome": "SQLAlchemy",
+  "natureza": "software",
+  "subtipo": "biblioteca",
+  "dominio": "bancos-de-dados",
+  "areas_atlas": [
+    "arquitetura-de-dados"
+  ],
+  "classificacao": "proposta",
+  "autoria": "Mike Bayer",
+  "organizacao": "Comunidade",
+  "proposito": "Acesso a bancos relacionais",
+  "documentacao": "f-17a3b4c4fe",
+  "eventos": [
+    {
+      "evento_id": "origem",
+      "tipo_evento": "primeira_versao",
+      "data": "2006",
+      "precisao_temporal": "ano",
+      "descricao": "série 0.1"
+    }
+  ],
+  "afirmacoes": [
+    {
+      "alvo": "eventos/origem/data",
+      "valor": "2006",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-24",
+      "evidencias": [
+        {
+          "fonte_id": "f-60c2433a27"
+        }
+      ]
+    },
+    {
+      "alvo": "autoria",
+      "valor": "Mike Bayer",
+      "estado": "a_confirmar",
+      "referencia_editorial": true
+    }
+  ],
+  "atributos": {
+    "licenca": "MIT"
+  },
+  "relacoes": [
+    {
+      "tipo": "relacionado_a_linguagem",
+      "destino": "python"
+    },
+    {
+      "tipo": "relacionado_a_linguagem",
+      "destino": "sql"
+    }
+  ],
+  "publicacao": {
+    "geral": {
+      "posicao": 183,
+      "categoria": "Biblioteca",
+      "subgrupo": "Sistemas, rede e banco",
+      "rotulos": {}
+    }
+  }
+}

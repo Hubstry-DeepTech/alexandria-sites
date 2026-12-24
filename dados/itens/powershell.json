@@ -1,0 +1,109 @@
+{
+  "item_id": "powershell",
+  "nome": "PowerShell",
+  "natureza": "linguagem",
+  "dominio": "automacao",
+  "areas_atlas": [
+    "arquitetura-e-desenvolvimento"
+  ],
+  "classificacao": "proposta",
+  "autoria": "Jeffrey Snover",
+  "organizacao": "Microsoft",
+  "proposito": "Administração de sistemas, automação",
+  "documentacao": "f-0f6c2713d1",
+  "eventos": [
+    {
+      "evento_id": "origem",
+      "tipo_evento": "versao_1_0",
+      "data": "2006",
+      "precisao_temporal": "ano",
+      "descricao": "versão 1.0"
+    }
+  ],
+  "afirmacoes": [
+    {
+      "alvo": "eventos/origem/data",
+      "valor": "2006",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-24",
+      "evidencias": [
+        {
+          "fonte_id": "f-41906025f0"
+        }
+      ]
+    },
+    {
+      "alvo": "autoria",
+      "valor": "Jeffrey Snover",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-24",
+      "evidencias": [
+        {
+          "fonte_id": "f-b9c969ed3e"
+        }
+      ]
+    }
+  ],
+  "atributos": {
+    "paradigmas": [
+      "Imperativa",
+      "Orientado a Objetos",
+      "Scripts"
+    ],
+    "exemplo": "Write-Output \"Hello, world!\"",
+    "recursos": [
+      "Cmdlets",
+      "Pipeline de objetos",
+      "Módulos"
+    ],
+    "condicional": "if ($cond) { ... } else { ... }",
+    "repeticao": "for ($i = 0; $i -lt $n; $i++) { ... }",
+    "operadores_matematicos": [
+      "+",
+      "-",
+      "*",
+      "/",
+      "%"
+    ],
+    "operadores_logicos": [
+      "-and",
+      "-or",
+      "-not"
+    ],
+    "ferramentas": [
+      "VS Code",
+      "Windows PowerShell ISE"
+    ],
+    "bibliotecas": [
+      "Pester",
+      "PSReadLine",
+      "Az"
+    ]
+  },
+  "publicacao": {
+    "geral": {
+      "posicao": 23,
+      "categoria": "Linguagem",
+      "subgrupo": "Scripts e automação",
+      "rotulos": {
+        "memoria": "coletor de lixo automático",
+        "memoria_grupo": "GC",
+        "alvo_compilacao": "bytecode .NET intermediário",
+        "ambiente_execucao": "CLR do .NET",
+        "plataformas": [
+          ".NET"
+        ]
+      }
+    },
+    "dev": {
+      "posicao": 57,
+      "rotulos": {
+        "memoria": "GC",
+        "alvo_compilacao": "CLR",
+        "ambiente_execucao": ".NET"
+      }
+    }
+  }
+}

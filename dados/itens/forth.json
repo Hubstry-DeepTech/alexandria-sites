@@ -1,0 +1,98 @@
+{
+  "item_id": "forth",
+  "nome": "Forth",
+  "natureza": "linguagem",
+  "dominio": "sistemas-e-baixo-nivel",
+  "areas_atlas": [
+    "arquitetura-e-desenvolvimento"
+  ],
+  "classificacao": "proposta",
+  "autoria": "Charles H. Moore",
+  "organizacao": "Independente (Charles H. Moore)",
+  "proposito": "Sistemas embarcados, firmware, controle de instrumentos",
+  "documentacao": "f-6b46f3714b",
+  "eventos": [
+    {
+      "evento_id": "origem",
+      "tipo_evento": "primeiro_artigo",
+      "data": "1970",
+      "precisao_temporal": "ano",
+      "descricao": "primeiro artigo"
+    }
+  ],
+  "afirmacoes": [
+    {
+      "alvo": "eventos/origem/data",
+      "valor": "1970",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-24",
+      "evidencias": [
+        {
+          "fonte_id": "f-e75a839d8c"
+        }
+      ]
+    },
+    {
+      "alvo": "autoria",
+      "valor": "Charles H. Moore",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-24",
+      "evidencias": [
+        {
+          "fonte_id": "f-e75a839d8c"
+        }
+      ]
+    }
+  ],
+  "atributos": {
+    "paradigmas": [
+      "Imperativa",
+      "Orientado a pilha"
+    ],
+    "exemplo": ": HELLO .\" Hello, world!\" CR ;\nHELLO",
+    "recursos": [
+      "Notação pós-fixa",
+      "Pilha de dados",
+      "Definição de palavras"
+    ],
+    "condicional": "cond IF ... ELSE ... THEN",
+    "repeticao": "n 0 DO ... LOOP",
+    "operadores_matematicos": [
+      "+",
+      "-",
+      "*",
+      "/",
+      "MOD"
+    ],
+    "operadores_logicos": [
+      "AND",
+      "OR",
+      "INVERT"
+    ],
+    "ferramentas": [
+      "Gforth",
+      "SwiftForth"
+    ]
+  },
+  "publicacao": {
+    "geral": {
+      "posicao": 154,
+      "categoria": "Linguagem",
+      "subgrupo": "Sistemas e baixo nível",
+      "rotulos": {
+        "memoria": "Manual",
+        "memoria_grupo": "Manual",
+        "ambiente_execucao": "Interpretado e compilado incrementalmente"
+      }
+    },
+    "dev": {
+      "posicao": 63,
+      "rotulos": {
+        "memoria": "Manual",
+        "ambiente_execucao": "Interpretado e compilado incrementalmente"
+      }
+    }
+  }
+}

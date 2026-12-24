@@ -1,0 +1,103 @@
+{
+  "item_id": "ruby",
+  "nome": "Ruby",
+  "natureza": "linguagem",
+  "dominio": "desenvolvimento-geral",
+  "areas_atlas": [
+    "arquitetura-e-desenvolvimento"
+  ],
+  "classificacao": "proposta",
+  "autoria": "Yukihiro Matsumoto",
+  "organizacao": "Yukihiro Matsumoto (origem); comunidade Ruby",
+  "proposito": "Web, scripts, automação, prototipagem",
+  "documentacao": "f-f788eef3ae",
+  "eventos": [
+    {
+      "evento_id": "origem",
+      "tipo_evento": "primeira_versao",
+      "data": "1995",
+      "precisao_temporal": "ano",
+      "descricao": "lançamento público"
+    }
+  ],
+  "afirmacoes": [
+    {
+      "alvo": "eventos/origem/data",
+      "valor": "1995",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-24",
+      "evidencias": [
+        {
+          "fonte_id": "f-bd64c2e003"
+        }
+      ]
+    },
+    {
+      "alvo": "autoria",
+      "valor": "Yukihiro Matsumoto",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-24",
+      "evidencias": [
+        {
+          "fonte_id": "f-bd64c2e003"
+        }
+      ]
+    }
+  ],
+  "atributos": {
+    "paradigmas": [
+      "Orientado a Objetos"
+    ],
+    "exemplo": "puts 'Hello, world!'",
+    "recursos": [
+      "Blocks",
+      "Mixins",
+      "Symbols"
+    ],
+    "condicional": "if cond\n  ...\nelse\n  ...\nend",
+    "repeticao": "for i in 0...n\n  ...\nend",
+    "operadores_matematicos": [
+      "+",
+      "-",
+      "*",
+      "/",
+      "%",
+      "**"
+    ],
+    "operadores_logicos": [
+      "&&",
+      "||",
+      "!"
+    ],
+    "ferramentas": [
+      "RubyMine",
+      "VS Code"
+    ],
+    "bibliotecas": [
+      "Rails",
+      "Sinatra",
+      "RSpec"
+    ]
+  },
+  "publicacao": {
+    "geral": {
+      "posicao": 12,
+      "categoria": "Linguagem",
+      "subgrupo": "Propósito geral",
+      "rotulos": {
+        "memoria": "coleta de lixo automática",
+        "memoria_grupo": "GC",
+        "alvo_compilacao": "bytecode interpretado internamente",
+        "ambiente_execucao": "máquina virtual YARV"
+      }
+    },
+    "dev": {
+      "posicao": 20,
+      "rotulos": {
+        "memoria": "GC"
+      }
+    }
+  }
+}

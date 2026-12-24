@@ -1,0 +1,107 @@
+{
+  "item_id": "javascript",
+  "nome": "JavaScript",
+  "natureza": "linguagem",
+  "dominio": "desenvolvimento-geral",
+  "areas_atlas": [
+    "arquitetura-e-desenvolvimento"
+  ],
+  "classificacao": "proposta",
+  "autoria": "Brendan Eich",
+  "organizacao": "Netscape",
+  "proposito": "Interfaces web, servidores com Node.js e aplicativos móveis",
+  "documentacao": "f-1f297cad46",
+  "eventos": [
+    {
+      "evento_id": "origem",
+      "tipo_evento": "anuncio",
+      "data": "1995",
+      "precisao_temporal": "ano",
+      "descricao": "anúncio público"
+    }
+  ],
+  "afirmacoes": [
+    {
+      "alvo": "eventos/origem/data",
+      "valor": "1995",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-24",
+      "evidencias": [
+        {
+          "fonte_id": "f-4e0994b0a0"
+        }
+      ]
+    },
+    {
+      "alvo": "autoria",
+      "valor": "Brendan Eich",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-24",
+      "evidencias": [
+        {
+          "fonte_id": "f-81d6eacb7a"
+        }
+      ]
+    }
+  ],
+  "atributos": {
+    "paradigmas": [
+      "Orientado a Objetos",
+      "Funcional",
+      "Imperativa"
+    ],
+    "exemplo": "console.log('Hello, world!');",
+    "recursos": [
+      "Closures",
+      "Prototypes",
+      "Async/await"
+    ],
+    "condicional": "if (cond) { ... } else { ... }",
+    "repeticao": "for (let i = 0; i < n; i++) { ... }",
+    "operadores_matematicos": [
+      "+",
+      "-",
+      "*",
+      "/",
+      "%",
+      "**"
+    ],
+    "operadores_logicos": [
+      "&&",
+      "||",
+      "!"
+    ],
+    "ferramentas": [
+      "VS Code",
+      "WebStorm",
+      "Sublime Text"
+    ],
+    "bibliotecas": [
+      "React",
+      "Vue.js",
+      "jQuery"
+    ]
+  },
+  "publicacao": {
+    "geral": {
+      "posicao": 3,
+      "categoria": "Linguagem",
+      "subgrupo": "Propósito geral",
+      "rotulos": {
+        "memoria": "coleta de lixo automática",
+        "memoria_grupo": "GC",
+        "alvo_compilacao": "código de máquina JIT",
+        "ambiente_execucao": "navegador ou Node.js"
+      }
+    },
+    "dev": {
+      "posicao": 9,
+      "rotulos": {
+        "memoria": "GC",
+        "ambiente_execucao": "V8 / SpiderMonkey"
+      }
+    }
+  }
+}

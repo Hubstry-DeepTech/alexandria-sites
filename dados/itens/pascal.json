@@ -1,0 +1,105 @@
+{
+  "item_id": "pascal",
+  "nome": "Pascal",
+  "natureza": "linguagem",
+  "dominio": "desenvolvimento-geral",
+  "areas_atlas": [
+    "arquitetura-e-desenvolvimento"
+  ],
+  "classificacao": "proposta",
+  "autoria": "Niklaus Wirth",
+  "organizacao": "ETH Zurich",
+  "proposito": "Ensino de programação, aplicações desktop, sistemas embarcados",
+  "documentacao": "f-0a35b5c4f0",
+  "eventos": [
+    {
+      "evento_id": "origem",
+      "tipo_evento": "especificacao",
+      "data": "1970",
+      "precisao_temporal": "ano",
+      "descricao": "relatório da linguagem"
+    }
+  ],
+  "afirmacoes": [
+    {
+      "alvo": "eventos/origem/data",
+      "valor": "1970",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-24",
+      "evidencias": [
+        {
+          "fonte_id": "f-54436d8035"
+        }
+      ]
+    },
+    {
+      "alvo": "autoria",
+      "valor": "Niklaus Wirth",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-24",
+      "evidencias": [
+        {
+          "fonte_id": "f-54436d8035"
+        }
+      ]
+    }
+  ],
+  "atributos": {
+    "paradigmas": [
+      "Procedural",
+      "Estruturada"
+    ],
+    "exemplo": "program Hello;\nbegin\n    WriteLn('Hello, World!');\nend.",
+    "recursos": [
+      "Units",
+      "Records",
+      "Type safety"
+    ],
+    "condicional": "if condition then\n  ...\nelse\n  ...",
+    "repeticao": "for i := 1 to n do\n  ...",
+    "operadores_matematicos": [
+      "+",
+      "-",
+      "*",
+      "/",
+      "div",
+      "mod"
+    ],
+    "operadores_logicos": [
+      "and",
+      "or",
+      "not"
+    ],
+    "ferramentas": [
+      "Lazarus",
+      "Free Pascal",
+      "Delphi"
+    ],
+    "bibliotecas": [
+      "RTL",
+      "LCL",
+      "FCL"
+    ]
+  },
+  "publicacao": {
+    "geral": {
+      "posicao": 111,
+      "categoria": "Linguagem",
+      "subgrupo": "Propósito geral",
+      "rotulos": {
+        "memoria": "Manual (pointers, new/dispose)",
+        "memoria_grupo": "Manual",
+        "alvo_compilacao": "Código nativo",
+        "ambiente_execucao": "Windows / Linux / macOS"
+      }
+    },
+    "dev": {
+      "posicao": 29,
+      "rotulos": {
+        "memoria": "Manual"
+      }
+    }
+  }
+}

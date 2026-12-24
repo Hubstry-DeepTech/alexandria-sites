@@ -1,0 +1,97 @@
+{
+  "item_id": "cirq",
+  "nome": "Cirq",
+  "natureza": "software",
+  "subtipo": "biblioteca",
+  "dominio": "computacao-quantica",
+  "areas_atlas": [
+    "computacao-quantica"
+  ],
+  "classificacao": "proposta",
+  "autoria": "Google Quantum AI Team",
+  "organizacao": "Google",
+  "proposito": "Computação quântica, circuitos quânticos, algoritmos NISQ",
+  "documentacao": "f-98b8dc4827",
+  "eventos": [
+    {
+      "evento_id": "origem",
+      "tipo_evento": "anuncio",
+      "data": "2018",
+      "precisao_temporal": "ano",
+      "descricao": "anúncio público"
+    }
+  ],
+  "afirmacoes": [
+    {
+      "alvo": "eventos/origem/data",
+      "valor": "2018",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-24",
+      "evidencias": [
+        {
+          "fonte_id": "f-ddf8dcf84a"
+        }
+      ]
+    },
+    {
+      "alvo": "autoria",
+      "valor": "Google Quantum AI Team",
+      "estado": "a_confirmar",
+      "referencia_editorial": true
+    }
+  ],
+  "atributos": {
+    "paradigmas": [
+      "Orientado a Objetos",
+      "Funcional"
+    ],
+    "exemplo": "import cirq\n\nq0 = cirq.GridQubit(0, 0)\ncircuit = cirq.Circuit(cirq.H(q0), cirq.measure(q0))\nprint(circuit)",
+    "recursos": [
+      "Circuitos",
+      "Gates",
+      "Qubits"
+    ],
+    "condicional": "if condition: ...",
+    "repeticao": "for item in items: ...",
+    "operadores_matematicos": [
+      "+",
+      "-",
+      "*",
+      "/"
+    ],
+    "operadores_logicos": [
+      "and",
+      "or",
+      "not"
+    ],
+    "ferramentas": [
+      "Jupyter Notebooks",
+      "Google Colab",
+      "VS Code"
+    ],
+    "bibliotecas": [
+      "Cirq Core",
+      "Cirq Google",
+      "OpenFermion-Cirq"
+    ]
+  },
+  "relacoes": [
+    {
+      "tipo": "relacionado_a_linguagem",
+      "destino": "python"
+    }
+  ],
+  "publicacao": {
+    "geral": {
+      "posicao": 105,
+      "categoria": "Biblioteca",
+      "subgrupo": "Kits quânticos",
+      "rotulos": {
+        "memoria": "Gerenciado (Python)",
+        "alvo_compilacao": "Google Sycamore / Simulador",
+        "ambiente_execucao": "Google Quantum Engine / Simulador Local"
+      }
+    }
+  }
+}

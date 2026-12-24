@@ -1,0 +1,53 @@
+{
+  "item_id": "kubernetes",
+  "nome": "Kubernetes",
+  "natureza": "software",
+  "subtipo": "ferramenta-de-operacao",
+  "dominio": "conteineres",
+  "areas_atlas": [
+    "conteineres-e-orquestracao"
+  ],
+  "classificacao": "proposta",
+  "autoria": "Joe Beda, Brendan Burns, Craig McLuckie",
+  "organizacao": "Google (origem); CNCF",
+  "proposito": "Orquestração de contêineres",
+  "documentacao": "f-c6f2be7619",
+  "eventos": [
+    {
+      "evento_id": "origem",
+      "tipo_evento": "abertura_codigo",
+      "data": "2014",
+      "precisao_temporal": "ano",
+      "descricao": "abertura do código"
+    }
+  ],
+  "afirmacoes": [
+    {
+      "alvo": "eventos/origem/data",
+      "valor": "2014",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-24",
+      "evidencias": [
+        {
+          "fonte_id": "f-8f681b225e"
+        }
+      ]
+    },
+    {
+      "alvo": "autoria",
+      "valor": "Joe Beda, Brendan Burns, Craig McLuckie",
+      "estado": "a_confirmar",
+      "referencia_editorial": true
+    }
+  ],
+  "atributos": {},
+  "publicacao": {
+    "geral": {
+      "posicao": 65,
+      "categoria": "DevOps",
+      "subgrupo": "Contêineres",
+      "rotulos": {}
+    }
+  }
+}

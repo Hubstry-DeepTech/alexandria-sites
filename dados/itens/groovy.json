@@ -1,0 +1,110 @@
+{
+  "item_id": "groovy",
+  "nome": "Groovy",
+  "natureza": "linguagem",
+  "dominio": "desenvolvimento-geral",
+  "areas_atlas": [
+    "arquitetura-e-desenvolvimento"
+  ],
+  "classificacao": "proposta",
+  "autoria": "James Strachan",
+  "organizacao": "Projeto independente (origem); Apache Software Foundation (mantenedora)",
+  "proposito": "Scripts na JVM, automação e compilação com Gradle",
+  "documentacao": "f-92ce03a2d2",
+  "eventos": [
+    {
+      "evento_id": "origem",
+      "tipo_evento": "primeiro_commit",
+      "data": "2003",
+      "precisao_temporal": "ano",
+      "descricao": "primeiro commit no repositório oficial"
+    }
+  ],
+  "afirmacoes": [
+    {
+      "alvo": "eventos/origem/data",
+      "valor": "2003",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-24",
+      "evidencias": [
+        {
+          "fonte_id": "f-bde079f636"
+        }
+      ]
+    },
+    {
+      "alvo": "autoria",
+      "valor": "James Strachan",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-24",
+      "evidencias": [
+        {
+          "fonte_id": "f-05b11bf01e"
+        }
+      ]
+    }
+  ],
+  "atributos": {
+    "paradigmas": [
+      "Multiparadigma",
+      "Orientado a Objetos",
+      "Funcional"
+    ],
+    "exemplo": "println \"Hello, World!\"",
+    "recursos": [
+      "Closures",
+      "GPath",
+      "Builders"
+    ],
+    "condicional": "if (condition) { ... } else { ... }",
+    "repeticao": "for (i in 0..<n) { ... }",
+    "operadores_matematicos": [
+      "+",
+      "-",
+      "*",
+      "/",
+      "**",
+      "%"
+    ],
+    "operadores_logicos": [
+      "&&",
+      "||",
+      "!"
+    ],
+    "ferramentas": [
+      "IntelliJ IDEA",
+      "VS Code",
+      "Groovy Console"
+    ],
+    "bibliotecas": [
+      "Grape",
+      "GPars",
+      "Spock Framework"
+    ]
+  },
+  "publicacao": {
+    "geral": {
+      "posicao": 113,
+      "categoria": "Linguagem",
+      "subgrupo": "Propósito geral",
+      "rotulos": {
+        "memoria": "GC",
+        "memoria_grupo": "GC",
+        "alvo_compilacao": "JVM",
+        "ambiente_execucao": "JVM",
+        "plataformas": [
+          "JVM"
+        ]
+      }
+    },
+    "dev": {
+      "posicao": 4,
+      "rotulos": {
+        "memoria": "GC",
+        "alvo_compilacao": "JVM"
+      }
+    }
+  }
+}

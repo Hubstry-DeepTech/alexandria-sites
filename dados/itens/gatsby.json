@@ -1,0 +1,53 @@
+{
+  "item_id": "gatsby",
+  "nome": "Gatsby",
+  "natureza": "software",
+  "subtipo": "framework",
+  "dominio": "aplicacoes-web",
+  "areas_atlas": [
+    "arquitetura-e-desenvolvimento"
+  ],
+  "classificacao": "proposta",
+  "autoria": "Kyle Mathews",
+  "organizacao": "Gatsby Inc., adquirida pela Netlify",
+  "proposito": "Sites estáticos com React",
+  "documentacao": "f-e8da675455",
+  "eventos": [
+    {
+      "evento_id": "origem",
+      "tipo_evento": "inicio_projeto",
+      "data": "2015",
+      "precisao_temporal": "ano",
+      "descricao": "início do projeto"
+    }
+  ],
+  "afirmacoes": [
+    {
+      "alvo": "eventos/origem/data",
+      "valor": "2015",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-24",
+      "evidencias": [
+        {
+          "fonte_id": "f-f8aa791b97"
+        }
+      ]
+    },
+    {
+      "alvo": "autoria",
+      "valor": "Kyle Mathews",
+      "estado": "a_confirmar",
+      "referencia_editorial": true
+    }
+  ],
+  "atributos": {},
+  "publicacao": {
+    "geral": {
+      "posicao": 48,
+      "categoria": "Framework",
+      "subgrupo": "Full stack e sites",
+      "rotulos": {}
+    }
+  }
+}

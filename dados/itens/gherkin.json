@@ -1,0 +1,89 @@
+{
+  "item_id": "gherkin",
+  "nome": "Gherkin",
+  "natureza": "linguagem",
+  "dominio": "dados-e-configuracao",
+  "areas_atlas": [
+    "arquitetura-e-desenvolvimento"
+  ],
+  "classificacao": "proposta",
+  "autoria": "Mike Sassak, Gregory Hnatiuk e Aslak Hellesøy",
+  "organizacao": "Projeto Cucumber",
+  "proposito": "Descrição de comportamentos esperados em linguagem natural, para testes",
+  "documentacao": "f-b4b1049e8c",
+  "eventos": [
+    {
+      "evento_id": "origem",
+      "tipo_evento": "primeira_versao",
+      "data": "2009",
+      "precisao_temporal": "ano",
+      "descricao": "primeira versão no RubyGems"
+    }
+  ],
+  "afirmacoes": [
+    {
+      "alvo": "eventos/origem/data",
+      "valor": "2009",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-24",
+      "evidencias": [
+        {
+          "fonte_id": "f-63423a5481"
+        }
+      ]
+    },
+    {
+      "alvo": "autoria",
+      "valor": "Mike Sassak, Gregory Hnatiuk e Aslak Hellesøy",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-24",
+      "evidencias": [
+        {
+          "fonte_id": "f-bddf0c1c81"
+        }
+      ]
+    }
+  ],
+  "atributos": {
+    "paradigmas": [
+      "Declarativa"
+    ],
+    "exemplo": "Feature: Hello World\n  Scenario: Greeting\n    Given the user is on the page\n    When the user clicks greet\n    Then the message should be \"Hello, World!\"",
+    "recursos": [
+      "Feature",
+      "Scenario",
+      "Given/When/Then"
+    ],
+    "condicional": "N/A (declarativo, Given/When/Then)",
+    "repeticao": "N/A (Scenario Outline with Examples)",
+    "operadores_matematicos": [
+      "N/A"
+    ],
+    "operadores_logicos": [
+      "N/A (expresso em linguagem natural)"
+    ],
+    "ferramentas": [
+      "VS Code (Cucumber extension)",
+      "IntelliJ IDEA"
+    ],
+    "bibliotecas": [
+      "Cucumber",
+      "Behave",
+      "Reqnroll"
+    ]
+  },
+  "publicacao": {
+    "geral": {
+      "posicao": 142,
+      "categoria": "Linguagem",
+      "subgrupo": "Dados, consulta e configuração",
+      "rotulos": {
+        "memoria": "N/A (DSL de especificação)",
+        "alvo_compilacao": "Step definitions (linguagem host)",
+        "ambiente_execucao": "Cucumber test runner / CI/CD"
+      }
+    }
+  }
+}

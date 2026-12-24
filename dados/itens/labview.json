@@ -1,0 +1,88 @@
+{
+  "item_id": "labview",
+  "nome": "LabVIEW",
+  "natureza": "linguagem",
+  "dominio": "computacao-cientifica",
+  "areas_atlas": [
+    "analise",
+    "arquitetura-e-desenvolvimento"
+  ],
+  "classificacao": "proposta",
+  "autoria": "Jeff Kodosky e equipe",
+  "organizacao": "National Instruments",
+  "proposito": "Instrumentação, automação industrial",
+  "documentacao": "f-f808037c8d",
+  "eventos": [
+    {
+      "evento_id": "origem",
+      "tipo_evento": "inicio_projeto",
+      "data": "1986",
+      "precisao_temporal": "ano",
+      "descricao": "criação"
+    }
+  ],
+  "afirmacoes": [
+    {
+      "alvo": "eventos/origem/data",
+      "valor": "1986",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-24",
+      "evidencias": [
+        {
+          "fonte_id": "f-2d2d4e214c"
+        }
+      ]
+    },
+    {
+      "alvo": "autoria",
+      "valor": "Jeff Kodosky e equipe",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-24",
+      "evidencias": [
+        {
+          "fonte_id": "f-2d2d4e214c"
+        }
+      ]
+    }
+  ],
+  "atributos": {
+    "paradigmas": [
+      "Visual",
+      "Fluxo de dados"
+    ],
+    "recursos": [
+      "Blocos",
+      "Visões",
+      "Loops"
+    ],
+    "condicional": "Estrutura case (caixa de seleção)",
+    "repeticao": "Loop For",
+    "operadores_matematicos": [
+      "+",
+      "-",
+      "*",
+      "/"
+    ],
+    "operadores_logicos": [
+      "AND",
+      "OR",
+      "NOT"
+    ],
+    "ferramentas": [
+      "LabVIEW"
+    ],
+    "bibliotecas": [
+      "NI-DAQmx"
+    ]
+  },
+  "publicacao": {
+    "dev": {
+      "posicao": 47,
+      "rotulos": {
+        "memoria": "Automática"
+      }
+    }
+  }
+}

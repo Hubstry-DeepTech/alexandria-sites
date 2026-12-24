@@ -1,0 +1,77 @@
+{
+  "item_id": "pl-sql",
+  "nome": "PL/SQL",
+  "natureza": "linguagem",
+  "dominio": "bancos-de-dados",
+  "areas_atlas": [
+    "arquitetura-de-dados"
+  ],
+  "classificacao": "proposta",
+  "autoria": "Equipe da Oracle",
+  "organizacao": "Oracle",
+  "proposito": "Procedures, triggers, Oracle DB",
+  "documentacao": "f-56d0f5681c",
+  "eventos": [
+    {
+      "evento_id": "origem",
+      "tipo_evento": "nao_determinado",
+      "data": "1988",
+      "precisao_temporal": "ano"
+    }
+  ],
+  "afirmacoes": [
+    {
+      "alvo": "eventos/origem/data",
+      "valor": "1988",
+      "estado": "a_confirmar",
+      "referencia_editorial": true
+    },
+    {
+      "alvo": "autoria",
+      "valor": "Equipe da Oracle",
+      "estado": "a_confirmar",
+      "referencia_editorial": true
+    }
+  ],
+  "atributos": {
+    "paradigmas": [
+      "Procedural"
+    ],
+    "exemplo": "BEGIN\n  DBMS_OUTPUT.PUT_LINE('Hello, world!');\nEND;",
+    "recursos": [
+      "Procedures",
+      "Packages",
+      "Exceptions"
+    ],
+    "condicional": "IF cond THEN ... ELSE ... END IF;",
+    "repeticao": "FOR i IN 1..n LOOP ... END LOOP;",
+    "operadores_matematicos": [
+      "+",
+      "-",
+      "*",
+      "/",
+      "**"
+    ],
+    "operadores_logicos": [
+      "AND",
+      "OR",
+      "NOT"
+    ],
+    "ferramentas": [
+      "SQL Developer",
+      "TOAD"
+    ],
+    "bibliotecas": [
+      "DBMS_OUTPUT",
+      "UTL_FILE"
+    ]
+  },
+  "publicacao": {
+    "dev": {
+      "posicao": 50,
+      "rotulos": {
+        "memoria": "N/A (Banco de Dados)"
+      }
+    }
+  }
+}

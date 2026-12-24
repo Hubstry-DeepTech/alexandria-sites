@@ -1,0 +1,53 @@
+{
+  "item_id": "teamcity",
+  "nome": "TeamCity",
+  "natureza": "software",
+  "subtipo": "ferramenta-de-operacao",
+  "dominio": "integracao-e-entrega-continuas",
+  "areas_atlas": [
+    "operacao"
+  ],
+  "classificacao": "proposta",
+  "autoria": "JetBrains Team",
+  "organizacao": "JetBrains",
+  "proposito": "Servidor de integração contínua",
+  "documentacao": "f-9089b87fc9",
+  "eventos": [
+    {
+      "evento_id": "origem",
+      "tipo_evento": "disponibilidade_geral",
+      "data": "2006",
+      "precisao_temporal": "ano",
+      "descricao": "disponibilidade geral"
+    }
+  ],
+  "afirmacoes": [
+    {
+      "alvo": "eventos/origem/data",
+      "valor": "2006",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-24",
+      "evidencias": [
+        {
+          "fonte_id": "f-f675d5781d"
+        }
+      ]
+    },
+    {
+      "alvo": "autoria",
+      "valor": "JetBrains Team",
+      "estado": "a_confirmar",
+      "referencia_editorial": true
+    }
+  ],
+  "atributos": {},
+  "publicacao": {
+    "geral": {
+      "posicao": 76,
+      "categoria": "DevOps",
+      "subgrupo": "Integração e entrega contínuas",
+      "rotulos": {}
+    }
+  }
+}

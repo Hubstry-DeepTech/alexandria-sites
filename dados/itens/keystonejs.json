@@ -1,0 +1,53 @@
+{
+  "item_id": "keystonejs",
+  "nome": "KeystoneJS",
+  "natureza": "software",
+  "subtipo": "framework",
+  "dominio": "gestao-de-conteudo",
+  "areas_atlas": [
+    "presenca-digital"
+  ],
+  "classificacao": "proposta",
+  "autoria": "Jed Watson",
+  "organizacao": "Thinkmill",
+  "proposito": "Gestão de conteúdo e API GraphQL em Node.js",
+  "documentacao": "f-347b1ebf98",
+  "eventos": [
+    {
+      "evento_id": "origem",
+      "tipo_evento": "primeira_versao",
+      "data": "2013",
+      "precisao_temporal": "ano",
+      "descricao": "primeira versão no npm"
+    }
+  ],
+  "afirmacoes": [
+    {
+      "alvo": "eventos/origem/data",
+      "valor": "2013",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-24",
+      "evidencias": [
+        {
+          "fonte_id": "f-670f093973"
+        }
+      ]
+    },
+    {
+      "alvo": "autoria",
+      "valor": "Jed Watson",
+      "estado": "a_confirmar",
+      "referencia_editorial": true
+    }
+  ],
+  "atributos": {},
+  "publicacao": {
+    "geral": {
+      "posicao": 43,
+      "categoria": "Framework",
+      "subgrupo": "Gestão de conteúdo",
+      "rotulos": {}
+    }
+  }
+}

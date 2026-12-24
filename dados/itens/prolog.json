@@ -1,0 +1,104 @@
+{
+  "item_id": "prolog",
+  "nome": "Prolog",
+  "natureza": "linguagem",
+  "dominio": "programacao-funcional-e-logica",
+  "areas_atlas": [
+    "arquitetura-e-desenvolvimento"
+  ],
+  "classificacao": "proposta",
+  "autoria": "Alain Colmerauer, Philippe Roussel, com Robert Kowalski",
+  "organizacao": "Universidade de Aix-Marseille",
+  "proposito": "Inteligência artificial, processamento de linguagem natural, sistemas especialistas",
+  "documentacao": "f-424438b4a7",
+  "eventos": [
+    {
+      "evento_id": "origem",
+      "tipo_evento": "inicio_projeto",
+      "data": "1972",
+      "precisao_temporal": "ano",
+      "descricao": "criação"
+    }
+  ],
+  "afirmacoes": [
+    {
+      "alvo": "eventos/origem/data",
+      "valor": "1972",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-24",
+      "evidencias": [
+        {
+          "fonte_id": "f-6cc39bf255"
+        }
+      ]
+    },
+    {
+      "alvo": "autoria",
+      "valor": "Alain Colmerauer, Philippe Roussel, com Robert Kowalski",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-24",
+      "evidencias": [
+        {
+          "fonte_id": "f-6cc39bf255"
+        }
+      ]
+    }
+  ],
+  "atributos": {
+    "paradigmas": [
+      "Lógica",
+      "Declarativa"
+    ],
+    "exemplo": "hello :- write('Hello, World!'), nl.",
+    "recursos": [
+      "Fatos",
+      "Regras",
+      "Consultas"
+    ],
+    "condicional": "(Cond1 -> Action1 ; Cond2 -> Action2)",
+    "repeticao": "repeat, ..., fail.",
+    "operadores_matematicos": [
+      "is",
+      "+",
+      "-",
+      "*",
+      "/",
+      "mod"
+    ],
+    "operadores_logicos": [
+      ", (AND)",
+      "; (OR)",
+      "\\+ (NOT)"
+    ],
+    "ferramentas": [
+      "SWI-Prolog",
+      "GNU Prolog",
+      "VS Code"
+    ],
+    "bibliotecas": [
+      "CLP(FD)"
+    ]
+  },
+  "publicacao": {
+    "geral": {
+      "posicao": 117,
+      "categoria": "Linguagem",
+      "subgrupo": "Funcionais e lógicas",
+      "rotulos": {
+        "memoria": "Coletor de lixo e retrocesso (backtracking)",
+        "memoria_grupo": "GC",
+        "alvo_compilacao": "Bytecode ou interpretação",
+        "ambiente_execucao": "Multiplataforma"
+      }
+    },
+    "dev": {
+      "posicao": 54,
+      "rotulos": {
+        "memoria": "GC",
+        "ambiente_execucao": "Bytecode ou interpretação"
+      }
+    }
+  }
+}

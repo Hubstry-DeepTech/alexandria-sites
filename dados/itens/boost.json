@@ -1,0 +1,61 @@
+{
+  "item_id": "boost",
+  "nome": "Boost",
+  "natureza": "software",
+  "subtipo": "biblioteca",
+  "dominio": "sistemas-e-baixo-nivel",
+  "areas_atlas": [
+    "arquitetura-e-desenvolvimento"
+  ],
+  "classificacao": "proposta",
+  "autoria": "Beman Dawes e outros",
+  "organizacao": "Comunidade",
+  "proposito": "Conjunto de bibliotecas revisadas para C++",
+  "documentacao": "f-12e7458fcf",
+  "eventos": [
+    {
+      "evento_id": "origem",
+      "tipo_evento": "primeira_versao",
+      "data": "1999",
+      "precisao_temporal": "ano",
+      "descricao": "primeira versão oficial"
+    }
+  ],
+  "afirmacoes": [
+    {
+      "alvo": "eventos/origem/data",
+      "valor": "1999",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-24",
+      "evidencias": [
+        {
+          "fonte_id": "f-8495db31f2"
+        }
+      ]
+    },
+    {
+      "alvo": "autoria",
+      "valor": "Beman Dawes e outros",
+      "estado": "a_confirmar",
+      "referencia_editorial": true
+    }
+  ],
+  "atributos": {
+    "licenca": "Boost Software License"
+  },
+  "relacoes": [
+    {
+      "tipo": "relacionado_a_linguagem",
+      "destino": "cpp"
+    }
+  ],
+  "publicacao": {
+    "geral": {
+      "posicao": 180,
+      "categoria": "Biblioteca",
+      "subgrupo": "Sistemas, rede e banco",
+      "rotulos": {}
+    }
+  }
+}

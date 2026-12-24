@@ -1,0 +1,98 @@
+{
+  "item_id": "smalltalk",
+  "nome": "Smalltalk",
+  "natureza": "linguagem",
+  "dominio": "desenvolvimento-geral",
+  "areas_atlas": [
+    "arquitetura-e-desenvolvimento"
+  ],
+  "classificacao": "proposta",
+  "autoria": "Alan Kay, Dan Ingalls, Adele Goldberg e outros",
+  "organizacao": "Xerox PARC",
+  "proposito": "Pesquisa, educação, interfaces gráficas",
+  "documentacao": "f-b1f1f5643d",
+  "eventos": [
+    {
+      "evento_id": "origem",
+      "tipo_evento": "primeira_versao",
+      "data": "1972",
+      "precisao_temporal": "ano",
+      "descricao": "primeira versão"
+    }
+  ],
+  "afirmacoes": [
+    {
+      "alvo": "eventos/origem/data",
+      "valor": "1972",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-24",
+      "evidencias": [
+        {
+          "fonte_id": "f-ebde5a1f5e"
+        }
+      ]
+    },
+    {
+      "alvo": "autoria",
+      "valor": "Alan Kay, Dan Ingalls, Adele Goldberg e outros",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-24",
+      "evidencias": [
+        {
+          "fonte_id": "f-ebde5a1f5e"
+        }
+      ]
+    }
+  ],
+  "atributos": {
+    "paradigmas": [
+      "Orientado a Objetos"
+    ],
+    "exemplo": "Transcript show: 'Hello, world!'; cr.",
+    "recursos": [
+      "Mensagens",
+      "Blocos",
+      "Objetos"
+    ],
+    "condicional": "cond ifTrue: [ ... ] ifFalse: [ ... ]",
+    "repeticao": "1 to: n do: [ :i | ... ]",
+    "operadores_matematicos": [
+      "+",
+      "-",
+      "*",
+      "/"
+    ],
+    "operadores_logicos": [
+      "and:",
+      "or:",
+      "not"
+    ],
+    "ferramentas": [
+      "Pharo",
+      "Squeak"
+    ],
+    "bibliotecas": [
+      "Morphic",
+      "Collections"
+    ]
+  },
+  "publicacao": {
+    "geral": {
+      "posicao": 148,
+      "categoria": "Linguagem",
+      "subgrupo": "Históricas",
+      "rotulos": {
+        "memoria": "GC",
+        "memoria_grupo": "GC"
+      }
+    },
+    "dev": {
+      "posicao": 31,
+      "rotulos": {
+        "memoria": "GC"
+      }
+    }
+  }
+}

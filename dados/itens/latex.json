@@ -1,0 +1,88 @@
+{
+  "item_id": "latex",
+  "nome": "LaTeX",
+  "natureza": "linguagem",
+  "dominio": "documentos-e-conhecimento",
+  "areas_atlas": [
+    "arquitetura-e-desenvolvimento"
+  ],
+  "classificacao": "proposta",
+  "autoria": "Leslie Lamport (base: Donald Knuth TeX)",
+  "organizacao": "SRI International (origem); LaTeX Project (mantenedor)",
+  "proposito": "Tipografia científica, artigos acadêmicos, livros, relatórios técnicos, fórmulas matemáticas",
+  "documentacao": "f-6607cf9240",
+  "eventos": [
+    {
+      "evento_id": "origem",
+      "tipo_evento": "inicio_projeto",
+      "data": "1985",
+      "precisao_temporal": "ano",
+      "descricao": "primeiro desenvolvimento, segundo o LaTeX Project"
+    }
+  ],
+  "afirmacoes": [
+    {
+      "alvo": "eventos/origem/data",
+      "valor": "1985",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-24",
+      "evidencias": [
+        {
+          "fonte_id": "f-aafb85ea0d"
+        }
+      ]
+    },
+    {
+      "alvo": "autoria",
+      "valor": "Leslie Lamport (base: Donald Knuth TeX)",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-24",
+      "evidencias": [
+        {
+          "fonte_id": "f-aafb85ea0d"
+        }
+      ]
+    }
+  ],
+  "atributos": {
+    "paradigmas": [
+      "Declarativa",
+      "Macros"
+    ],
+    "exemplo": "\\documentclass{article}\n\\begin{document}\nHello, World!\n\\end{document}",
+    "recursos": [
+      "Macros",
+      "Packages",
+      "Commands"
+    ],
+    "condicional": "\\ifnum\\value{counter}>0\n  ...\n\\fi",
+    "repeticao": "\\foreach \\x in {1,...,n} { ... }  % pacote pgffor",
+    "ferramentas": [
+      "Overleaf",
+      "TeXShop",
+      "TeXstudio",
+      "VS Code (LaTeX Workshop)"
+    ],
+    "bibliotecas": [
+      "amsmath",
+      "graphicx",
+      "hyperref",
+      "biblatex",
+      "beamer"
+    ]
+  },
+  "publicacao": {
+    "geral": {
+      "posicao": 125,
+      "categoria": "Linguagem",
+      "subgrupo": "Documentos e conhecimento",
+      "rotulos": {
+        "memoria": "Não se aplica",
+        "alvo_compilacao": "PDF",
+        "ambiente_execucao": "Máquina local ou Overleaf"
+      }
+    }
+  }
+}

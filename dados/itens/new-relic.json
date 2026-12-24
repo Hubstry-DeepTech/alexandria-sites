@@ -1,0 +1,46 @@
+{
+  "item_id": "new-relic",
+  "nome": "New Relic",
+  "natureza": "servico_nuvem",
+  "subtipo": "ferramenta-de-observabilidade",
+  "dominio": "observabilidade",
+  "areas_atlas": [
+    "operacao"
+  ],
+  "classificacao": "proposta",
+  "autoria": "Lew Cirne",
+  "organizacao": "New Relic",
+  "proposito": "Monitoramento de desempenho de aplicações",
+  "documentacao": "f-497d1152d0",
+  "eventos": [
+    {
+      "evento_id": "origem",
+      "tipo_evento": "nao_determinado",
+      "data": "2008",
+      "precisao_temporal": "ano"
+    }
+  ],
+  "afirmacoes": [
+    {
+      "alvo": "eventos/origem/data",
+      "valor": "2008",
+      "estado": "a_confirmar",
+      "referencia_editorial": true
+    },
+    {
+      "alvo": "autoria",
+      "valor": "Lew Cirne",
+      "estado": "a_confirmar",
+      "referencia_editorial": true
+    }
+  ],
+  "atributos": {},
+  "publicacao": {
+    "geral": {
+      "posicao": 92,
+      "categoria": "Observabilidade",
+      "subgrupo": "Plataformas completas",
+      "rotulos": {}
+    }
+  }
+}

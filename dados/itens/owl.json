@@ -1,0 +1,89 @@
+{
+  "item_id": "owl",
+  "nome": "OWL",
+  "natureza": "linguagem",
+  "dominio": "documentos-e-conhecimento",
+  "areas_atlas": [
+    "arquitetura-de-dados"
+  ],
+  "classificacao": "proposta",
+  "autoria": "W3C OWL Working Group",
+  "organizacao": "W3C",
+  "proposito": "Ontologias web, representação de conhecimento, Linked Data, web semântica",
+  "documentacao": "f-41eda32348",
+  "eventos": [
+    {
+      "evento_id": "origem",
+      "tipo_evento": "especificacao",
+      "data": "2004",
+      "precisao_temporal": "ano",
+      "descricao": "recomendação do W3C"
+    }
+  ],
+  "afirmacoes": [
+    {
+      "alvo": "eventos/origem/data",
+      "valor": "2004",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-24",
+      "evidencias": [
+        {
+          "fonte_id": "f-6a5288df7c"
+        }
+      ]
+    },
+    {
+      "alvo": "autoria",
+      "valor": "W3C OWL Working Group",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-24",
+      "evidencias": [
+        {
+          "fonte_id": "f-6a5288df7c"
+        }
+      ]
+    }
+  ],
+  "atributos": {
+    "paradigmas": [
+      "Declarativa"
+    ],
+    "exemplo": "@prefix ex: <http://example.org/> .\n@prefix owl: <http://www.w3.org/2002/07/owl#> .\nex:Hello a owl:Thing .",
+    "recursos": [
+      "Classes",
+      "Properties",
+      "Axioms"
+    ],
+    "condicional": "N/A (declarativo por natureza)",
+    "repeticao": "N/A (não aplicável)",
+    "operadores_matematicos": [
+      "N/A"
+    ],
+    "operadores_logicos": [
+      "owl:intersectionOf",
+      "owl:unionOf",
+      "owl:complementOf"
+    ],
+    "ferramentas": [
+      "Protégé"
+    ],
+    "bibliotecas": [
+      "OWL API",
+      "Apache Jena"
+    ]
+  },
+  "publicacao": {
+    "geral": {
+      "posicao": 130,
+      "categoria": "Linguagem",
+      "subgrupo": "Documentos e conhecimento",
+      "rotulos": {
+        "memoria": "N/A",
+        "alvo_compilacao": "RDF/XML / Turtle / JSON-LD",
+        "ambiente_execucao": "Triple Stores / Semantic reasoners"
+      }
+    }
+  }
+}

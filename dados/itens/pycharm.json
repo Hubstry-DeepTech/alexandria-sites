@@ -1,0 +1,66 @@
+{
+  "item_id": "pycharm",
+  "nome": "PyCharm",
+  "natureza": "software",
+  "subtipo": "ambiente-de-desenvolvimento",
+  "dominio": "ferramentas-de-desenvolvimento",
+  "areas_atlas": [
+    "arquitetura-e-desenvolvimento"
+  ],
+  "classificacao": "proposta",
+  "autoria": "Equipe da JetBrains",
+  "organizacao": "JetBrains",
+  "proposito": "Ambiente completo para Python",
+  "documentacao": "f-55948fae3d",
+  "eventos": [
+    {
+      "evento_id": "origem",
+      "tipo_evento": "versao_1_0",
+      "data": "2010",
+      "precisao_temporal": "ano",
+      "descricao": "versão 1.0"
+    }
+  ],
+  "afirmacoes": [
+    {
+      "alvo": "eventos/origem/data",
+      "valor": "2010",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-24",
+      "evidencias": [
+        {
+          "fonte_id": "f-1614294020"
+        }
+      ]
+    },
+    {
+      "alvo": "autoria",
+      "valor": "Equipe da JetBrains",
+      "estado": "a_confirmar",
+      "referencia_editorial": true
+    }
+  ],
+  "atributos": {
+    "licenca": "Comercial, com recursos gratuitos",
+    "sistemas": [
+      "Windows",
+      "macOS",
+      "Linux"
+    ]
+  },
+  "relacoes": [
+    {
+      "tipo": "relacionado_a_linguagem",
+      "destino": "python"
+    }
+  ],
+  "publicacao": {
+    "geral": {
+      "posicao": 158,
+      "categoria": "IDE",
+      "subgrupo": "Ambientes completos",
+      "rotulos": {}
+    }
+  }
+}

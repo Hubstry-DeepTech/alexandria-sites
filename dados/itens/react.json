@@ -1,0 +1,65 @@
+{
+  "item_id": "react",
+  "nome": "React",
+  "natureza": "software",
+  "subtipo": "biblioteca",
+  "dominio": "interface-web",
+  "areas_atlas": [
+    "arquitetura-e-desenvolvimento"
+  ],
+  "classificacao": "proposta",
+  "autoria": "Jordan Walke",
+  "organizacao": "Meta (origem); React Foundation",
+  "proposito": "Interfaces web por componentes",
+  "documentacao": "f-ddc6a11b6e",
+  "eventos": [
+    {
+      "evento_id": "origem",
+      "tipo_evento": "abertura_codigo",
+      "data": "2013",
+      "precisao_temporal": "ano",
+      "descricao": "abertura do código"
+    }
+  ],
+  "afirmacoes": [
+    {
+      "alvo": "eventos/origem/data",
+      "valor": "2013",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-24",
+      "evidencias": [
+        {
+          "fonte_id": "f-f5f700a56d"
+        }
+      ]
+    },
+    {
+      "alvo": "autoria",
+      "valor": "Jordan Walke",
+      "estado": "a_confirmar",
+      "referencia_editorial": true
+    }
+  ],
+  "atributos": {
+    "licenca": "MIT"
+  },
+  "relacoes": [
+    {
+      "tipo": "relacionado_a_linguagem",
+      "destino": "javascript"
+    },
+    {
+      "tipo": "relacionado_a_linguagem",
+      "destino": "typescript"
+    }
+  ],
+  "publicacao": {
+    "geral": {
+      "posicao": 170,
+      "categoria": "Biblioteca",
+      "subgrupo": "Interface e web",
+      "rotulos": {}
+    }
+  }
+}

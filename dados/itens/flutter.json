@@ -1,0 +1,53 @@
+{
+  "item_id": "flutter",
+  "nome": "Flutter",
+  "natureza": "software",
+  "subtipo": "framework",
+  "dominio": "aplicativos-moveis",
+  "areas_atlas": [
+    "arquitetura-e-desenvolvimento"
+  ],
+  "classificacao": "proposta",
+  "autoria": "Equipe do Google",
+  "organizacao": "Google",
+  "proposito": "Interfaces multiplataforma com Dart",
+  "documentacao": "f-aec16d8969",
+  "eventos": [
+    {
+      "evento_id": "origem",
+      "tipo_evento": "primeira_versao",
+      "data": "2017",
+      "precisao_temporal": "ano",
+      "descricao": "primeiras versões alfa"
+    }
+  ],
+  "afirmacoes": [
+    {
+      "alvo": "eventos/origem/data",
+      "valor": "2017",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-24",
+      "evidencias": [
+        {
+          "fonte_id": "f-3dbff8fdb7"
+        }
+      ]
+    },
+    {
+      "alvo": "autoria",
+      "valor": "Equipe do Google",
+      "estado": "a_confirmar",
+      "referencia_editorial": true
+    }
+  ],
+  "atributos": {},
+  "publicacao": {
+    "geral": {
+      "posicao": 28,
+      "categoria": "Framework",
+      "subgrupo": "Mobile",
+      "rotulos": {}
+    }
+  }
+}

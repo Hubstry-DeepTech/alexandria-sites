@@ -1,0 +1,105 @@
+{
+  "item_id": "rust",
+  "nome": "Rust",
+  "natureza": "linguagem",
+  "dominio": "sistemas-e-baixo-nivel",
+  "areas_atlas": [
+    "arquitetura-e-desenvolvimento"
+  ],
+  "classificacao": "proposta",
+  "autoria": "Graydon Hoare",
+  "organizacao": "Mozilla (origem); Rust Foundation (mantenedora)",
+  "proposito": "Sistemas, WebAssembly, ferramentas de linha de comando, serviços de alto desempenho",
+  "documentacao": "f-1c96d51abd",
+  "eventos": [
+    {
+      "evento_id": "origem",
+      "tipo_evento": "versao_1_0",
+      "data": "2015",
+      "precisao_temporal": "ano",
+      "descricao": "versão 1.0"
+    }
+  ],
+  "afirmacoes": [
+    {
+      "alvo": "eventos/origem/data",
+      "valor": "2015",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-24",
+      "evidencias": [
+        {
+          "fonte_id": "f-ddb1dfba24"
+        }
+      ]
+    },
+    {
+      "alvo": "autoria",
+      "valor": "Graydon Hoare",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-24",
+      "evidencias": [
+        {
+          "fonte_id": "f-01670f300b"
+        }
+      ]
+    }
+  ],
+  "atributos": {
+    "paradigmas": [
+      "Imperativa",
+      "Funcional",
+      "Concorrente"
+    ],
+    "exemplo": "fn main() {\n    println!(\"Hello, world!\");\n}",
+    "recursos": [
+      "Ownership",
+      "Traits",
+      "Pattern matching"
+    ],
+    "condicional": "if cond { ... } else { ... }",
+    "repeticao": "for i in 0..n { ... }",
+    "operadores_matematicos": [
+      "+",
+      "-",
+      "*",
+      "/",
+      "%"
+    ],
+    "operadores_logicos": [
+      "&&",
+      "||",
+      "!"
+    ],
+    "ferramentas": [
+      "VS Code (rust-analyzer)",
+      "RustRover"
+    ],
+    "bibliotecas": [
+      "serde",
+      "tokio",
+      "axum"
+    ]
+  },
+  "publicacao": {
+    "geral": {
+      "posicao": 7,
+      "categoria": "Linguagem",
+      "subgrupo": "Sistemas e baixo nível",
+      "rotulos": {
+        "memoria": "ownership e borrow checker",
+        "memoria_grupo": "Posse ou tipos lineares",
+        "alvo_compilacao": "código de máquina nativo",
+        "ambiente_execucao": "diretamente no sistema operacional"
+      }
+    },
+    "dev": {
+      "posicao": 55,
+      "rotulos": {
+        "memoria": "Ownership e borrowing",
+        "ambiente_execucao": "Código nativo (LLVM)"
+      }
+    }
+  }
+}

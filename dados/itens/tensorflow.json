@@ -1,0 +1,69 @@
+{
+  "item_id": "tensorflow",
+  "nome": "TensorFlow",
+  "natureza": "software",
+  "subtipo": "biblioteca",
+  "dominio": "aprendizado-de-maquina",
+  "areas_atlas": [
+    "ia-aplicada"
+  ],
+  "classificacao": "proposta",
+  "autoria": "Equipe Google Brain",
+  "organizacao": "Google",
+  "proposito": "Redes neurais e aprendizado profundo",
+  "documentacao": "f-b0ef4b5261",
+  "eventos": [
+    {
+      "evento_id": "origem",
+      "tipo_evento": "abertura_codigo",
+      "data": "2015",
+      "precisao_temporal": "ano",
+      "descricao": "abertura do código"
+    }
+  ],
+  "afirmacoes": [
+    {
+      "alvo": "eventos/origem/data",
+      "valor": "2015",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-24",
+      "evidencias": [
+        {
+          "fonte_id": "f-fb7b5744fc"
+        }
+      ]
+    },
+    {
+      "alvo": "autoria",
+      "valor": "Equipe Google Brain",
+      "estado": "a_confirmar",
+      "referencia_editorial": true
+    }
+  ],
+  "atributos": {
+    "licenca": "Apache 2.0"
+  },
+  "relacoes": [
+    {
+      "tipo": "relacionado_a_linguagem",
+      "destino": "python"
+    },
+    {
+      "tipo": "relacionado_a_linguagem",
+      "destino": "cpp"
+    },
+    {
+      "tipo": "relacionado_a_linguagem",
+      "destino": "javascript"
+    }
+  ],
+  "publicacao": {
+    "geral": {
+      "posicao": 179,
+      "categoria": "Biblioteca",
+      "subgrupo": "Aprendizado de máquina",
+      "rotulos": {}
+    }
+  }
+}

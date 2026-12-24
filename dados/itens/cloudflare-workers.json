@@ -1,0 +1,54 @@
+{
+  "item_id": "cloudflare-workers",
+  "nome": "Cloudflare Workers",
+  "natureza": "servico_nuvem",
+  "subtipo": "ambiente-de-execucao",
+  "dominio": "computacao-sem-servidor",
+  "areas_atlas": [
+    "computacao-de-borda",
+    "nuvem"
+  ],
+  "classificacao": "proposta",
+  "autoria": "Kenton Varda e equipe da Cloudflare",
+  "organizacao": "Cloudflare",
+  "proposito": "Execução de código na borda da rede",
+  "documentacao": "f-1168eca39d",
+  "eventos": [
+    {
+      "evento_id": "origem",
+      "tipo_evento": "anuncio",
+      "data": "2017",
+      "precisao_temporal": "ano",
+      "descricao": "anúncio público"
+    }
+  ],
+  "afirmacoes": [
+    {
+      "alvo": "eventos/origem/data",
+      "valor": "2017",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-24",
+      "evidencias": [
+        {
+          "fonte_id": "f-85954aa1a1"
+        }
+      ]
+    },
+    {
+      "alvo": "autoria",
+      "valor": "Kenton Varda e equipe da Cloudflare",
+      "estado": "a_confirmar",
+      "referencia_editorial": true
+    }
+  ],
+  "atributos": {},
+  "publicacao": {
+    "geral": {
+      "posicao": 58,
+      "categoria": "Execução",
+      "subgrupo": "Borda e serverless",
+      "rotulos": {}
+    }
+  }
+}

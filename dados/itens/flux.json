@@ -1,0 +1,53 @@
+{
+  "item_id": "flux",
+  "nome": "Flux",
+  "natureza": "software",
+  "subtipo": "ferramenta-de-operacao",
+  "dominio": "integracao-e-entrega-continuas",
+  "areas_atlas": [
+    "operacao"
+  ],
+  "classificacao": "proposta",
+  "autoria": "Peter Bourgon e equipe da Weaveworks",
+  "organizacao": "Weaveworks (origem); CNCF",
+  "proposito": "Sincronização por GitOps em Kubernetes",
+  "documentacao": "f-c6251ff846",
+  "eventos": [
+    {
+      "evento_id": "origem",
+      "tipo_evento": "primeiro_commit",
+      "data": "2016",
+      "precisao_temporal": "ano",
+      "descricao": "primeiro commit no repositório original"
+    }
+  ],
+  "afirmacoes": [
+    {
+      "alvo": "eventos/origem/data",
+      "valor": "2016",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-24",
+      "evidencias": [
+        {
+          "fonte_id": "f-0b22ef2fc5"
+        }
+      ]
+    },
+    {
+      "alvo": "autoria",
+      "valor": "Peter Bourgon e equipe da Weaveworks",
+      "estado": "a_confirmar",
+      "referencia_editorial": true
+    }
+  ],
+  "atributos": {},
+  "publicacao": {
+    "geral": {
+      "posicao": 83,
+      "categoria": "DevOps",
+      "subgrupo": "Integração e entrega contínuas",
+      "rotulos": {}
+    }
+  }
+}

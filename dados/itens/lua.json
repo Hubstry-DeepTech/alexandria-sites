@@ -1,0 +1,105 @@
+{
+  "item_id": "lua",
+  "nome": "Lua",
+  "natureza": "linguagem",
+  "dominio": "automacao",
+  "areas_atlas": [
+    "arquitetura-e-desenvolvimento"
+  ],
+  "classificacao": "proposta",
+  "autoria": "Roberto Ierusalimschy, Waldemar Celes, Luiz Henrique de Figueiredo",
+  "organizacao": "PUC-Rio",
+  "proposito": "Jogos, sistemas embarcados e scripts em outros programas",
+  "documentacao": "f-c77cb2daf0",
+  "eventos": [
+    {
+      "evento_id": "origem",
+      "tipo_evento": "inicio_projeto",
+      "data": "1993",
+      "precisao_temporal": "ano",
+      "descricao": "criação"
+    }
+  ],
+  "afirmacoes": [
+    {
+      "alvo": "eventos/origem/data",
+      "valor": "1993",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-24",
+      "evidencias": [
+        {
+          "fonte_id": "f-034ca33f60"
+        }
+      ]
+    },
+    {
+      "alvo": "autoria",
+      "valor": "Roberto Ierusalimschy, Waldemar Celes, Luiz Henrique de Figueiredo",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-24",
+      "evidencias": [
+        {
+          "fonte_id": "f-65420a829c"
+        }
+      ]
+    }
+  ],
+  "atributos": {
+    "paradigmas": [
+      "Imperativa",
+      "Funcional"
+    ],
+    "exemplo": "print('Hello, world!')",
+    "recursos": [
+      "Tables",
+      "Metatables",
+      "Coroutines"
+    ],
+    "condicional": "if cond then ... else ... end",
+    "repeticao": "for i = 1, n do ... end",
+    "operadores_matematicos": [
+      "+",
+      "-",
+      "*",
+      "/",
+      "//",
+      "%",
+      "^"
+    ],
+    "operadores_logicos": [
+      "and",
+      "or",
+      "not"
+    ],
+    "ferramentas": [
+      "ZeroBrane Studio",
+      "VS Code"
+    ],
+    "bibliotecas": [
+      "LÖVE",
+      "LuaSocket",
+      "Torch"
+    ]
+  },
+  "publicacao": {
+    "geral": {
+      "posicao": 20,
+      "categoria": "Linguagem",
+      "subgrupo": "Scripts e automação",
+      "rotulos": {
+        "memoria": "coleta de lixo incremental",
+        "memoria_grupo": "GC",
+        "alvo_compilacao": "bytecode para máquina virtual",
+        "ambiente_execucao": "máquina virtual Lua (PUC-Rio)"
+      }
+    },
+    "dev": {
+      "posicao": 26,
+      "rotulos": {
+        "memoria": "GC"
+      }
+    }
+  }
+}

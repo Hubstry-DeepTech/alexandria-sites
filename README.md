@@ -16,6 +16,21 @@ Os dados de cada site ficam em `linguagens.json`.
 - `fonte_autor` traz o link que sustenta a autoria das linguagens: a página diz quem criou ou é o texto em que o criador apresenta a linguagem. Sem ela, o site mostra "autoria a confirmar". Nas demais categorias, a autoria ainda não foi conferida.
 - A mesma linguagem precisa ter os mesmos dados nos dois sites. O teste confere isso.
 
+## Modelo canônico (pasta `dados/`)
+
+Cada item tem um arquivo em `dados/itens/`, com identificador fixo (`item_id`). A forma é definida em `dados/esquema/` e não depende de banco de dados.
+
+- **Natureza, domínio e área.** `natureza` diz o que o item é; `dominio`, a que campo técnico pertence; `areas_atlas`, onde atua na gestão de TI (Tecnologia da Informação). As categorias dos sites ficam em `publicacao`, só para navegação.
+- **Classificação proposta.** `classificacao: proposta` indica que o autor do Atlas ainda não aprovou a área escolhida.
+- **Eventos.** Cada data traz `tipo_evento` e `precisao_temporal`.
+- **Afirmações.** Dizem a que campo se referem, o valor, o estado e as evidências. O valor publicado precisa ser igual ao da afirmação com `referencia_editorial`. Fontes que discordam ficam registradas como `divergente`, com o motivo da escolha.
+- **Fontes.** `tipo_fonte` separa primária (criador, organização responsável, documento original, norma), secundária (relato de outra instituição ou retrospectivo) e terciária. `classificacao: inferida` avisa que o tipo veio de regra automática, sem revisão. Links só de documentação ficam como `nao_classificada`.
+- **Links.** `verificacao_automatica` registra `acessivel`, `nao_verificada` (o site bloqueou o robô), `quebrada` ou `recusada` (endereço barrado por segurança).
+- **Três perguntas separadas.** Que tipo de fonte é (`tipo_fonte`), se a página abre (`verificacao_automatica`) e se ela sustenta a informação (`estado` da afirmação). Uma não responde à outra.
+- **Taxonomia.** `dados/taxonomia/` guarda uma versão do Atlas de Gestão de TI, com commit e SHA-256. Não edite: corrija no Atlas e rode `ferramentas/importar_atlas.py`.
+
+Conferência: `python3 ferramentas/validar.py`. Até a etapa 3, os arquivos em `sites/` ainda são editados à mão. Toda mudança precisa ser feita também em `dados/`, e o teste recusa diferenças.
+
 ## Como publicar
 
 1. Abra um pull request. O GitHub Actions confere os dados, usa as duas páginas num navegador simulado e testa a publicação com uma AWS (Amazon Web Services) de mentira.

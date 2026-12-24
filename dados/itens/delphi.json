@@ -1,0 +1,105 @@
+{
+  "item_id": "delphi",
+  "nome": "Delphi",
+  "natureza": "linguagem",
+  "dominio": "desenvolvimento-geral",
+  "areas_atlas": [
+    "arquitetura-e-desenvolvimento"
+  ],
+  "classificacao": "proposta",
+  "autoria": "Anders Hejlsberg e equipe da Borland",
+  "organizacao": "Borland (origem); Embarcadero (mantenedora)",
+  "proposito": "Aplicações desktop, sistemas comerciais, acesso a bancos de dados",
+  "documentacao": "f-b91652322f",
+  "eventos": [
+    {
+      "evento_id": "origem",
+      "tipo_evento": "primeira_versao",
+      "data": "1995",
+      "precisao_temporal": "ano",
+      "descricao": "lançamento"
+    }
+  ],
+  "afirmacoes": [
+    {
+      "alvo": "eventos/origem/data",
+      "valor": "1995",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-24",
+      "evidencias": [
+        {
+          "fonte_id": "f-405e01da72"
+        }
+      ]
+    },
+    {
+      "alvo": "autoria",
+      "valor": "Anders Hejlsberg e equipe da Borland",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-24",
+      "evidencias": [
+        {
+          "fonte_id": "f-405e01da72"
+        }
+      ]
+    }
+  ],
+  "atributos": {
+    "paradigmas": [
+      "Orientado a Objetos",
+      "Procedural",
+      "Orientado a eventos"
+    ],
+    "exemplo": "program Hello;\n{$APPTYPE CONSOLE}\nbegin\n  Writeln('Hello, world!');\nend.",
+    "recursos": [
+      "Units",
+      "Properties",
+      "Componentes visuais"
+    ],
+    "condicional": "if cond then ... else ...;",
+    "repeticao": "for i := 1 to n do ...;",
+    "operadores_matematicos": [
+      "+",
+      "-",
+      "*",
+      "/",
+      "div",
+      "mod"
+    ],
+    "operadores_logicos": [
+      "and",
+      "or",
+      "not"
+    ],
+    "ferramentas": [
+      "RAD Studio",
+      "Lazarus (Free Pascal)"
+    ],
+    "bibliotecas": [
+      "VCL",
+      "FireMonkey",
+      "FireDAC"
+    ]
+  },
+  "publicacao": {
+    "geral": {
+      "posicao": 150,
+      "categoria": "Linguagem",
+      "subgrupo": "Propósito geral",
+      "rotulos": {
+        "memoria": "Manual",
+        "memoria_grupo": "Manual",
+        "ambiente_execucao": "Código nativo"
+      }
+    },
+    "dev": {
+      "posicao": 59,
+      "rotulos": {
+        "memoria": "Manual",
+        "ambiente_execucao": "Código nativo"
+      }
+    }
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "item_id": "visual-studio",
+  "nome": "Visual Studio",
+  "natureza": "software",
+  "subtipo": "ambiente-de-desenvolvimento",
+  "dominio": "ferramentas-de-desenvolvimento",
+  "areas_atlas": [
+    "arquitetura-e-desenvolvimento"
+  ],
+  "classificacao": "proposta",
+  "autoria": "Equipe da Microsoft",
+  "organizacao": "Microsoft",
+  "proposito": "Ambiente completo para .NET e C++",
+  "documentacao": "f-ef41e0935c",
+  "eventos": [
+    {
+      "evento_id": "origem",
+      "tipo_evento": "anuncio",
+      "data": "1997",
+      "precisao_temporal": "ano",
+      "descricao": "anúncio público"
+    }
+  ],
+  "afirmacoes": [
+    {
+      "alvo": "eventos/origem/data",
+      "valor": "1997",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-24",
+      "evidencias": [
+        {
+          "fonte_id": "f-ce43bd9fcd"
+        }
+      ]
+    },
+    {
+      "alvo": "autoria",
+      "valor": "Equipe da Microsoft",
+      "estado": "a_confirmar",
+      "referencia_editorial": true
+    }
+  ],
+  "atributos": {
+    "licenca": "Proprietária, com edição gratuita",
+    "sistemas": [
+      "Windows"
+    ]
+  },
+  "relacoes": [
+    {
+      "tipo": "relacionado_a_linguagem",
+      "destino": "csharp"
+    },
+    {
+      "tipo": "relacionado_a_linguagem",
+      "destino": "fsharp"
+    },
+    {
+      "tipo": "relacionado_a_linguagem",
+      "destino": "visual-basic"
+    },
+    {
+      "tipo": "relacionado_a_linguagem",
+      "destino": "cpp"
+    },
+    {
+      "tipo": "relacionado_a_linguagem",
+      "destino": "c"
+    }
+  ],
+  "publicacao": {
+    "geral": {
+      "posicao": 156,
+      "categoria": "IDE",
+      "subgrupo": "Ambientes completos",
+      "rotulos": {}
+    }
+  }
+}

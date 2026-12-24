@@ -1,0 +1,53 @@
+{
+  "item_id": "opentelemetry",
+  "nome": "OpenTelemetry",
+  "natureza": "software",
+  "subtipo": "ferramenta-de-observabilidade",
+  "dominio": "observabilidade",
+  "areas_atlas": [
+    "operacao"
+  ],
+  "classificacao": "proposta",
+  "autoria": "Comunidades OpenCensus e OpenTracing",
+  "organizacao": "CNCF",
+  "proposito": "Padrão aberto de métricas, logs e rastros",
+  "documentacao": "f-8de8f872c8",
+  "eventos": [
+    {
+      "evento_id": "origem",
+      "tipo_evento": "outro",
+      "data": "2019",
+      "precisao_temporal": "ano",
+      "descricao": "fusão de OpenCensus e OpenTracing"
+    }
+  ],
+  "afirmacoes": [
+    {
+      "alvo": "eventos/origem/data",
+      "valor": "2019",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-24",
+      "evidencias": [
+        {
+          "fonte_id": "f-6becdf52bd"
+        }
+      ]
+    },
+    {
+      "alvo": "autoria",
+      "valor": "Comunidades OpenCensus e OpenTracing",
+      "estado": "a_confirmar",
+      "referencia_editorial": true
+    }
+  ],
+  "atributos": {},
+  "publicacao": {
+    "geral": {
+      "posicao": 88,
+      "categoria": "Observabilidade",
+      "subgrupo": "Rastreamento",
+      "rotulos": {}
+    }
+  }
+}

@@ -1,0 +1,102 @@
+{
+  "item_id": "gnu-octave",
+  "nome": "GNU Octave",
+  "natureza": "linguagem",
+  "dominio": "computacao-cientifica",
+  "areas_atlas": [
+    "analise",
+    "arquitetura-e-desenvolvimento"
+  ],
+  "classificacao": "proposta",
+  "autoria": "John W. Eaton",
+  "organizacao": "GNU Project",
+  "proposito": "Computação numérica, álgebra linear, processamento de sinais, alternativa gratuita ao MATLAB",
+  "documentacao": "f-16d7d63411",
+  "eventos": [
+    {
+      "evento_id": "origem",
+      "tipo_evento": "inicio_projeto",
+      "data": "1988",
+      "precisao_temporal": "ano",
+      "descricao": "concepção (versão 1.0 em 1994)"
+    }
+  ],
+  "afirmacoes": [
+    {
+      "alvo": "eventos/origem/data",
+      "valor": "1988",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-24",
+      "evidencias": [
+        {
+          "fonte_id": "f-37e36d0f10"
+        }
+      ]
+    },
+    {
+      "alvo": "autoria",
+      "valor": "John W. Eaton",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-24",
+      "evidencias": [
+        {
+          "fonte_id": "f-37e36d0f10"
+        }
+      ]
+    }
+  ],
+  "atributos": {
+    "paradigmas": [
+      "Procedural",
+      "Vetorial"
+    ],
+    "exemplo": "disp(\"Hello, World!\");",
+    "recursos": [
+      "Matrix operations",
+      "Vectorized code",
+      "Scripts"
+    ],
+    "condicional": "if (condition)\n  ...\nelseif (other)\n  ...\nend",
+    "repeticao": "for i = 1:n\n  ...\nend",
+    "operadores_matematicos": [
+      "+",
+      "-",
+      "*",
+      "/",
+      "^",
+      "'",
+      ".*",
+      "./"
+    ],
+    "operadores_logicos": [
+      "&&",
+      "||",
+      "!"
+    ],
+    "ferramentas": [
+      "Octave GUI",
+      "VS Code",
+      "Emacs"
+    ],
+    "bibliotecas": [
+      "Signal",
+      "Image",
+      "Statistics",
+      "Control"
+    ]
+  },
+  "publicacao": {
+    "geral": {
+      "posicao": 127,
+      "categoria": "Linguagem",
+      "subgrupo": "Científicas e matemáticas",
+      "rotulos": {
+        "memoria": "Automático",
+        "alvo_compilacao": "Interpretado",
+        "ambiente_execucao": "Linux / Windows / macOS"
+      }
+    }
+  }
+}

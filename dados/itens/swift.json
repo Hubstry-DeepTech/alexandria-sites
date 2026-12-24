@@ -1,0 +1,105 @@
+{
+  "item_id": "swift",
+  "nome": "Swift",
+  "natureza": "linguagem",
+  "dominio": "desenvolvimento-geral",
+  "areas_atlas": [
+    "arquitetura-e-desenvolvimento"
+  ],
+  "classificacao": "proposta",
+  "autoria": "Chris Lattner",
+  "organizacao": "Apple",
+  "proposito": "Aplicativos para iOS e macOS, servidores",
+  "documentacao": "f-05af941890",
+  "eventos": [
+    {
+      "evento_id": "origem",
+      "tipo_evento": "anuncio",
+      "data": "2014",
+      "precisao_temporal": "ano",
+      "descricao": "anúncio público"
+    }
+  ],
+  "afirmacoes": [
+    {
+      "alvo": "eventos/origem/data",
+      "valor": "2014",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-24",
+      "evidencias": [
+        {
+          "fonte_id": "f-bf84a5bd9f"
+        }
+      ]
+    },
+    {
+      "alvo": "autoria",
+      "valor": "Chris Lattner",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-24",
+      "evidencias": [
+        {
+          "fonte_id": "f-6e38aa9ca4"
+        }
+      ]
+    }
+  ],
+  "atributos": {
+    "paradigmas": [
+      "Orientado a Objetos",
+      "Funcional",
+      "Orientado a protocolos"
+    ],
+    "exemplo": "print(\"Hello, world!\")",
+    "recursos": [
+      "Optionals",
+      "Protocols",
+      "Closures"
+    ],
+    "condicional": "if cond { ... } else { ... }",
+    "repeticao": "for i in 0..<n { ... }",
+    "operadores_matematicos": [
+      "+",
+      "-",
+      "*",
+      "/",
+      "%"
+    ],
+    "operadores_logicos": [
+      "&&",
+      "||",
+      "!"
+    ],
+    "ferramentas": [
+      "Xcode",
+      "VS Code"
+    ],
+    "bibliotecas": [
+      "SwiftUI",
+      "Foundation",
+      "Vapor"
+    ]
+  },
+  "publicacao": {
+    "geral": {
+      "posicao": 8,
+      "categoria": "Linguagem",
+      "subgrupo": "Propósito geral",
+      "rotulos": {
+        "memoria": "contagem automática de referências",
+        "memoria_grupo": "Contagem de referências",
+        "alvo_compilacao": "código nativo de máquina",
+        "ambiente_execucao": "sistema operacional nativo"
+      }
+    },
+    "dev": {
+      "posicao": 56,
+      "rotulos": {
+        "memoria": "Contagem de referências",
+        "ambiente_execucao": "Código nativo (LLVM)"
+      }
+    }
+  }
+}

@@ -1,0 +1,106 @@
+{
+  "item_id": "elixir",
+  "nome": "Elixir",
+  "natureza": "linguagem",
+  "dominio": "programacao-funcional-e-logica",
+  "areas_atlas": [
+    "arquitetura-e-desenvolvimento"
+  ],
+  "classificacao": "proposta",
+  "autoria": "José Valim",
+  "organizacao": "Plataformatec (origem); comunidade",
+  "proposito": "Web, sistemas distribuídos (BEAM/OTP)",
+  "documentacao": "f-0eeb9d18fe",
+  "eventos": [
+    {
+      "evento_id": "origem",
+      "tipo_evento": "primeiro_commit",
+      "data": "2011",
+      "precisao_temporal": "ano",
+      "descricao": "primeiro commit no repositório oficial"
+    }
+  ],
+  "afirmacoes": [
+    {
+      "alvo": "eventos/origem/data",
+      "valor": "2011",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-24",
+      "evidencias": [
+        {
+          "fonte_id": "f-a9022b3ecd"
+        }
+      ]
+    },
+    {
+      "alvo": "autoria",
+      "valor": "José Valim",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-24",
+      "evidencias": [
+        {
+          "fonte_id": "f-2714dda6a1"
+        }
+      ]
+    }
+  ],
+  "atributos": {
+    "paradigmas": [
+      "Funcional",
+      "Concorrente"
+    ],
+    "exemplo": "IO.puts \"Hello, world!\"",
+    "recursos": [
+      "Pattern matching",
+      "Pipelines",
+      "Macros"
+    ],
+    "condicional": "if cond do ... else ... end",
+    "repeticao": "Enum.each(1..n, fn i -> ... end)",
+    "operadores_matematicos": [
+      "+",
+      "-",
+      "*",
+      "/",
+      "rem"
+    ],
+    "operadores_logicos": [
+      "and",
+      "or",
+      "not"
+    ],
+    "ferramentas": [
+      "VS Code"
+    ],
+    "bibliotecas": [
+      "Phoenix",
+      "Ecto",
+      "Nerves"
+    ]
+  },
+  "publicacao": {
+    "geral": {
+      "posicao": 14,
+      "categoria": "Linguagem",
+      "subgrupo": "Funcionais e lógicas",
+      "rotulos": {
+        "memoria": "coleta de lixo por processo",
+        "memoria_grupo": "GC",
+        "alvo_compilacao": "bytecode BEAM",
+        "ambiente_execucao": "máquina virtual BEAM",
+        "plataformas": [
+          "BEAM"
+        ]
+      }
+    },
+    "dev": {
+      "posicao": 12,
+      "rotulos": {
+        "memoria": "GC",
+        "alvo_compilacao": "BEAM"
+      }
+    }
+  }
+}

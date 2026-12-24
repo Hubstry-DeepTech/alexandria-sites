@@ -1,0 +1,53 @@
+{
+  "item_id": "elk-stack",
+  "nome": "ELK Stack",
+  "natureza": "software",
+  "subtipo": "ferramenta-de-observabilidade",
+  "dominio": "observabilidade",
+  "areas_atlas": [
+    "operacao"
+  ],
+  "classificacao": "proposta",
+  "autoria": "Shay Banon (Elasticsearch), Jordan Sissel (Logstash) e Rashid Khan (Kibana)",
+  "organizacao": "Elastic",
+  "proposito": "Busca e análise de logs",
+  "documentacao": "f-035bfe45b9",
+  "eventos": [
+    {
+      "evento_id": "origem",
+      "tipo_evento": "fundacao_organizacao",
+      "data": "2012",
+      "precisao_temporal": "ano",
+      "descricao": "fundação da empresa Elastic"
+    }
+  ],
+  "afirmacoes": [
+    {
+      "alvo": "eventos/origem/data",
+      "valor": "2012",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-24",
+      "evidencias": [
+        {
+          "fonte_id": "f-25e091ff32"
+        }
+      ]
+    },
+    {
+      "alvo": "autoria",
+      "valor": "Shay Banon (Elasticsearch), Jordan Sissel (Logstash) e Rashid Khan (Kibana)",
+      "estado": "a_confirmar",
+      "referencia_editorial": true
+    }
+  ],
+  "atributos": {},
+  "publicacao": {
+    "geral": {
+      "posicao": 89,
+      "categoria": "Observabilidade",
+      "subgrupo": "Logs",
+      "rotulos": {}
+    }
+  }
+}

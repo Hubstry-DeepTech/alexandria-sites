@@ -1,0 +1,95 @@
+{
+  "item_id": "sparql",
+  "nome": "SPARQL",
+  "natureza": "linguagem",
+  "dominio": "dados-e-configuracao",
+  "areas_atlas": [
+    "arquitetura-de-dados"
+  ],
+  "classificacao": "proposta",
+  "autoria": "W3C RDF Data Access Working Group",
+  "organizacao": "W3C",
+  "proposito": "Consultas em bancos de dados RDF, web semântica e grafos de conhecimento",
+  "documentacao": "f-ff8e514eef",
+  "eventos": [
+    {
+      "evento_id": "origem",
+      "tipo_evento": "especificacao",
+      "data": "2008",
+      "precisao_temporal": "ano",
+      "descricao": "recomendação do W3C"
+    }
+  ],
+  "afirmacoes": [
+    {
+      "alvo": "eventos/origem/data",
+      "valor": "2008",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-24",
+      "evidencias": [
+        {
+          "fonte_id": "f-34a86b9b27"
+        }
+      ]
+    },
+    {
+      "alvo": "autoria",
+      "valor": "W3C RDF Data Access Working Group",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-24",
+      "evidencias": [
+        {
+          "fonte_id": "f-34a86b9b27"
+        }
+      ]
+    }
+  ],
+  "atributos": {
+    "paradigmas": [
+      "Declarativa"
+    ],
+    "exemplo": "SELECT ?s ?p ?o WHERE {\n  ?s ?p ?o .\n  FILTER(CONTAINS(STR(?s), \"hello\"))\n} LIMIT 10",
+    "recursos": [
+      "Triple patterns",
+      "Filters",
+      "Graph patterns"
+    ],
+    "condicional": "FILTER (condition)",
+    "repeticao": "N/A (pattern-based queries)",
+    "operadores_matematicos": [
+      "+",
+      "-",
+      "*",
+      "/"
+    ],
+    "operadores_logicos": [
+      "&&",
+      "||",
+      "!"
+    ],
+    "ferramentas": [
+      "Apache Jena (ARQ)",
+      "Virtuoso",
+      "Yasgui"
+    ],
+    "bibliotecas": [
+      "Apache Jena ARQ",
+      "RDF4J",
+      "rdflib"
+    ]
+  },
+  "publicacao": {
+    "geral": {
+      "posicao": 131,
+      "categoria": "Linguagem",
+      "subgrupo": "Dados, consulta e configuração",
+      "rotulos": {
+        "memoria": "Não se aplica",
+        "alvo_compilacao": "SPARQL endpoints / RDF stores",
+        "ambiente_execucao": "Triple Stores (Virtuoso, GraphDB, Blazegraph)"
+      }
+    }
+  }
+}

@@ -1,0 +1,109 @@
+{
+  "item_id": "clojure",
+  "nome": "Clojure",
+  "natureza": "linguagem",
+  "dominio": "programacao-funcional-e-logica",
+  "areas_atlas": [
+    "arquitetura-e-desenvolvimento"
+  ],
+  "classificacao": "proposta",
+  "autoria": "Rich Hickey",
+  "organizacao": "Rich Hickey (origem); Cognitect (mantenedora)",
+  "proposito": "JVM, web e ciência de dados",
+  "documentacao": "f-9e0f80bb5d",
+  "eventos": [
+    {
+      "evento_id": "origem",
+      "tipo_evento": "primeira_versao",
+      "data": "2007",
+      "precisao_temporal": "ano",
+      "descricao": "primeiras versões publicadas"
+    }
+  ],
+  "afirmacoes": [
+    {
+      "alvo": "eventos/origem/data",
+      "valor": "2007",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-24",
+      "evidencias": [
+        {
+          "fonte_id": "f-1c604613ee"
+        }
+      ]
+    },
+    {
+      "alvo": "autoria",
+      "valor": "Rich Hickey",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-24",
+      "evidencias": [
+        {
+          "fonte_id": "f-2aee64f2f7"
+        }
+      ]
+    }
+  ],
+  "atributos": {
+    "paradigmas": [
+      "Funcional"
+    ],
+    "exemplo": "(println \"Hello, world!\")",
+    "recursos": [
+      "Macros",
+      "Immutability",
+      "S-expressions"
+    ],
+    "condicional": "(if cond ... ...)",
+    "repeticao": "(doseq [i (range n)] ...)",
+    "operadores_matematicos": [
+      "+",
+      "-",
+      "*",
+      "/",
+      "quot",
+      "rem",
+      "mod"
+    ],
+    "operadores_logicos": [
+      "and",
+      "or",
+      "not"
+    ],
+    "ferramentas": [
+      "Cursive",
+      "Emacs",
+      "VS Code"
+    ],
+    "bibliotecas": [
+      "Ring",
+      "Compojure",
+      "core.async"
+    ]
+  },
+  "publicacao": {
+    "geral": {
+      "posicao": 15,
+      "categoria": "Linguagem",
+      "subgrupo": "Funcionais e lógicas",
+      "rotulos": {
+        "memoria": "garbage collector da JVM",
+        "memoria_grupo": "GC",
+        "alvo_compilacao": "bytecode JVM",
+        "ambiente_execucao": "Java Virtual Machine",
+        "plataformas": [
+          "JVM"
+        ]
+      }
+    },
+    "dev": {
+      "posicao": 5,
+      "rotulos": {
+        "memoria": "GC",
+        "alvo_compilacao": "JVM"
+      }
+    }
+  }
+}

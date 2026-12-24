@@ -1,0 +1,102 @@
+{
+  "item_id": "scheme",
+  "nome": "Scheme",
+  "natureza": "linguagem",
+  "dominio": "programacao-funcional-e-logica",
+  "areas_atlas": [
+    "arquitetura-e-desenvolvimento"
+  ],
+  "classificacao": "proposta",
+  "autoria": "Gerald Jay Sussman e Guy L. Steele Jr.",
+  "organizacao": "MIT",
+  "proposito": "Ensino de ciência da computação, pesquisa em linguagens, scripts",
+  "documentacao": "f-ff051d5bc3",
+  "eventos": [
+    {
+      "evento_id": "origem",
+      "tipo_evento": "primeiro_artigo",
+      "data": "1975",
+      "precisao_temporal": "ano",
+      "descricao": "artigo de apresentação"
+    }
+  ],
+  "afirmacoes": [
+    {
+      "alvo": "eventos/origem/data",
+      "valor": "1975",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-24",
+      "evidencias": [
+        {
+          "fonte_id": "f-ff051d5bc3"
+        }
+      ]
+    },
+    {
+      "alvo": "autoria",
+      "valor": "Gerald Jay Sussman e Guy L. Steele Jr.",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-24",
+      "evidencias": [
+        {
+          "fonte_id": "f-ca2cabbdb5"
+        }
+      ]
+    }
+  ],
+  "atributos": {
+    "paradigmas": [
+      "Funcional"
+    ],
+    "exemplo": "(display \"Hello, World!\")",
+    "recursos": [
+      "S-expressions",
+      "Continuations",
+      "Hygienic macros"
+    ],
+    "condicional": "(if condition\n  (do-this)\n  (do-that))",
+    "repeticao": "(do ((i 1 (+ i 1)))\n    ((> i n))\n  (display i))",
+    "operadores_matematicos": [
+      "+",
+      "-",
+      "*",
+      "/",
+      "modulo",
+      "remainder"
+    ],
+    "operadores_logicos": [
+      "and",
+      "or",
+      "not"
+    ],
+    "ferramentas": [
+      "DrRacket",
+      "Emacs",
+      "VS Code"
+    ],
+    "bibliotecas": [
+      "Bibliotecas SRFI"
+    ]
+  },
+  "publicacao": {
+    "geral": {
+      "posicao": 121,
+      "categoria": "Linguagem",
+      "subgrupo": "Funcionais e lógicas",
+      "rotulos": {
+        "memoria": "GC",
+        "memoria_grupo": "GC",
+        "alvo_compilacao": "Interpretado / Compilado",
+        "ambiente_execucao": "Multiplataforma"
+      }
+    },
+    "dev": {
+      "posicao": 33,
+      "rotulos": {
+        "memoria": "GC"
+      }
+    }
+  }
+}

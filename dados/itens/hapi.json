@@ -1,0 +1,53 @@
+{
+  "item_id": "hapi",
+  "nome": "Hapi",
+  "natureza": "software",
+  "subtipo": "framework",
+  "dominio": "servidores-e-apis",
+  "areas_atlas": [
+    "arquitetura-e-desenvolvimento"
+  ],
+  "classificacao": "proposta",
+  "autoria": "Eran Hammer",
+  "organizacao": "Hapi.js Core Team",
+  "proposito": "Servidores e APIs em Node.js guiados por configuração",
+  "documentacao": "f-b1ec72b1a2",
+  "eventos": [
+    {
+      "evento_id": "origem",
+      "tipo_evento": "primeira_versao",
+      "data": "2011",
+      "precisao_temporal": "ano",
+      "descricao": "primeira versão no npm"
+    }
+  ],
+  "afirmacoes": [
+    {
+      "alvo": "eventos/origem/data",
+      "valor": "2011",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-24",
+      "evidencias": [
+        {
+          "fonte_id": "f-96949ece13"
+        }
+      ]
+    },
+    {
+      "alvo": "autoria",
+      "valor": "Eran Hammer",
+      "estado": "a_confirmar",
+      "referencia_editorial": true
+    }
+  ],
+  "atributos": {},
+  "publicacao": {
+    "geral": {
+      "posicao": 38,
+      "categoria": "Framework",
+      "subgrupo": "Back-end",
+      "rotulos": {}
+    }
+  }
+}

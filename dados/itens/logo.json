@@ -1,0 +1,86 @@
+{
+  "item_id": "logo",
+  "nome": "Logo",
+  "natureza": "linguagem",
+  "dominio": "ensino-de-programacao",
+  "areas_atlas": [
+    "arquitetura-e-desenvolvimento"
+  ],
+  "classificacao": "proposta",
+  "autoria": "Wally Feurzeig, Seymour Papert, Cynthia Solomon e outros",
+  "organizacao": "Bolt, Beranek and Newman",
+  "proposito": "Ensino, gráficos vetoriais",
+  "documentacao": "f-413e2295f8",
+  "eventos": [
+    {
+      "evento_id": "origem",
+      "tipo_evento": "primeira_versao",
+      "data": "1967",
+      "precisao_temporal": "ano",
+      "descricao": "primeira versão"
+    }
+  ],
+  "afirmacoes": [
+    {
+      "alvo": "eventos/origem/data",
+      "valor": "1967",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-24",
+      "evidencias": [
+        {
+          "fonte_id": "f-84de99750b"
+        }
+      ]
+    },
+    {
+      "alvo": "autoria",
+      "valor": "Wally Feurzeig, Seymour Papert, Cynthia Solomon e outros",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-24",
+      "evidencias": [
+        {
+          "fonte_id": "f-84de99750b"
+        }
+      ]
+    }
+  ],
+  "atributos": {
+    "paradigmas": [
+      "Procedural",
+      "Funcional"
+    ],
+    "exemplo": "print [Hello, world!]",
+    "recursos": [
+      "Procedures",
+      "Recursion",
+      "Movimentos"
+    ],
+    "condicional": "if cond [ ... ]",
+    "repeticao": "repeat n [ ... ]",
+    "operadores_matematicos": [
+      "+",
+      "-",
+      "*",
+      "/"
+    ],
+    "operadores_logicos": [
+      "and",
+      "or",
+      "not"
+    ],
+    "ferramentas": [
+      "MSWLogo",
+      "UCBLogo"
+    ]
+  },
+  "publicacao": {
+    "dev": {
+      "posicao": 45,
+      "rotulos": {
+        "memoria": "GC"
+      }
+    }
+  }
+}

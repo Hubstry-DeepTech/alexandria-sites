@@ -1,0 +1,103 @@
+{
+  "item_id": "sql",
+  "nome": "SQL",
+  "natureza": "linguagem",
+  "dominio": "dados-e-configuracao",
+  "areas_atlas": [
+    "arquitetura-de-dados"
+  ],
+  "classificacao": "proposta",
+  "autoria": "Donald D. Chamberlin, Raymond F. Boyce",
+  "organizacao": "IBM",
+  "proposito": "Consulta e manipulação de dados em bancos de dados relacionais",
+  "documentacao": "f-997fd94cd4",
+  "eventos": [
+    {
+      "evento_id": "origem",
+      "tipo_evento": "primeiro_artigo",
+      "data": "1974",
+      "precisao_temporal": "ano",
+      "descricao": "artigo de apresentação (SEQUEL)"
+    }
+  ],
+  "afirmacoes": [
+    {
+      "alvo": "eventos/origem/data",
+      "valor": "1974",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-24",
+      "evidencias": [
+        {
+          "fonte_id": "f-7f87333fc9"
+        }
+      ]
+    },
+    {
+      "alvo": "autoria",
+      "valor": "Donald D. Chamberlin, Raymond F. Boyce",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-24",
+      "evidencias": [
+        {
+          "fonte_id": "f-4ab94289c7"
+        }
+      ]
+    }
+  ],
+  "atributos": {
+    "paradigmas": [
+      "Declarativa"
+    ],
+    "exemplo": "SELECT 'Hello, World!' AS message;",
+    "recursos": [
+      "SELECT",
+      "JOIN",
+      "Subqueries",
+      "CTEs"
+    ],
+    "condicional": "SELECT CASE WHEN condition THEN value1 ELSE value2 END",
+    "repeticao": "N/A (conjunto-based, não iterativo)",
+    "operadores_matematicos": [
+      "+",
+      "-",
+      "*",
+      "/",
+      "%"
+    ],
+    "operadores_logicos": [
+      "AND",
+      "OR",
+      "NOT",
+      "IN",
+      "EXISTS",
+      "BETWEEN"
+    ],
+    "ferramentas": [
+      "DBeaver",
+      "pgAdmin",
+      "DataGrip",
+      "MySQL Workbench"
+    ]
+  },
+  "publicacao": {
+    "geral": {
+      "posicao": 136,
+      "categoria": "Linguagem",
+      "subgrupo": "Dados, consulta e configuração",
+      "rotulos": {
+        "memoria": "N/A (declarativo, gerido pelo engine)",
+        "alvo_compilacao": "Query plan (banco de dados)",
+        "ambiente_execucao": "RDBMS (PostgreSQL, MySQL, Oracle, SQL Server)"
+      }
+    },
+    "dev": {
+      "posicao": 53,
+      "rotulos": {
+        "memoria": "N/A (Banco de Dados)",
+        "ambiente_execucao": "Query plan (banco de dados)"
+      }
+    }
+  }
+}

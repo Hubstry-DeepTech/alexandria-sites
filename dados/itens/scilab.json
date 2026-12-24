@@ -1,0 +1,101 @@
+{
+  "item_id": "scilab",
+  "nome": "Scilab",
+  "natureza": "linguagem",
+  "dominio": "computacao-cientifica",
+  "areas_atlas": [
+    "analise",
+    "arquitetura-e-desenvolvimento"
+  ],
+  "classificacao": "proposta",
+  "autoria": "Grupo Scilab, com pesquisadores do INRIA e da ENPC",
+  "organizacao": "INRIA (origem)",
+  "proposito": "Computação numérica, simulação de sistemas, controle, processamento de sinais",
+  "documentacao": "f-4d40e86534",
+  "eventos": [
+    {
+      "evento_id": "origem",
+      "tipo_evento": "primeira_versao",
+      "data": "1994",
+      "precisao_temporal": "ano",
+      "descricao": "primeira versão pública"
+    }
+  ],
+  "afirmacoes": [
+    {
+      "alvo": "eventos/origem/data",
+      "valor": "1994",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-24",
+      "evidencias": [
+        {
+          "fonte_id": "f-2bebe8d9de"
+        }
+      ]
+    },
+    {
+      "alvo": "autoria",
+      "valor": "Grupo Scilab, com pesquisadores do INRIA e da ENPC",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-24",
+      "evidencias": [
+        {
+          "fonte_id": "f-2bebe8d9de"
+        }
+      ]
+    }
+  ],
+  "atributos": {
+    "paradigmas": [
+      "Procedural",
+      "Vetorial"
+    ],
+    "exemplo": "disp(\"Hello, World!\");",
+    "recursos": [
+      "Matrix operations",
+      "Xcos (Simulink alternative)",
+      "Scripts"
+    ],
+    "condicional": "if condition then\n  ...\nelse\n  ...\nend",
+    "repeticao": "for i = 1:n\n  ...\nend",
+    "operadores_matematicos": [
+      "+",
+      "-",
+      "*",
+      "/",
+      "^",
+      ".*",
+      "./"
+    ],
+    "operadores_logicos": [
+      "&",
+      "|",
+      "~"
+    ],
+    "ferramentas": [
+      "Scilab IDE",
+      "Xcos",
+      "Jupyter (Scilab kernel)"
+    ],
+    "bibliotecas": [
+      "Signal Processing",
+      "Image Processing",
+      "Control",
+      "FFT"
+    ]
+  },
+  "publicacao": {
+    "geral": {
+      "posicao": 129,
+      "categoria": "Linguagem",
+      "subgrupo": "Científicas e matemáticas",
+      "rotulos": {
+        "memoria": "Automático",
+        "alvo_compilacao": "Interpretado / Compilado",
+        "ambiente_execucao": "Linux / Windows / macOS"
+      }
+    }
+  }
+}

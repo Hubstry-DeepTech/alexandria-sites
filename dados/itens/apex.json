@@ -1,0 +1,86 @@
+{
+  "item_id": "apex",
+  "nome": "Apex",
+  "natureza": "linguagem",
+  "dominio": "sistemas-empresariais",
+  "areas_atlas": [
+    "sistemas-corporativos",
+    "arquitetura-e-desenvolvimento"
+  ],
+  "classificacao": "proposta",
+  "autoria": "Equipe da Salesforce",
+  "organizacao": "Salesforce",
+  "proposito": "Salesforce, automação de CRM",
+  "documentacao": "f-c7bd610414",
+  "eventos": [
+    {
+      "evento_id": "origem",
+      "tipo_evento": "anuncio",
+      "data": "2006",
+      "precisao_temporal": "ano",
+      "descricao": "anúncio público"
+    }
+  ],
+  "afirmacoes": [
+    {
+      "alvo": "eventos/origem/data",
+      "valor": "2006",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-24",
+      "evidencias": [
+        {
+          "fonte_id": "f-155be79051"
+        }
+      ]
+    },
+    {
+      "alvo": "autoria",
+      "valor": "Equipe da Salesforce",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-24",
+      "evidencias": [
+        {
+          "fonte_id": "f-155be79051"
+        }
+      ]
+    }
+  ],
+  "atributos": {
+    "paradigmas": [
+      "Orientado a Objetos"
+    ],
+    "exemplo": "System.debug('Hello, world!');",
+    "recursos": [
+      "Triggers",
+      "Classes",
+      "SOQL"
+    ],
+    "condicional": "if (cond) { ... } else { ... }",
+    "repeticao": "for (Integer i = 0; i < n; i++) { ... }",
+    "operadores_matematicos": [
+      "+",
+      "-",
+      "*",
+      "/"
+    ],
+    "operadores_logicos": [
+      "&&",
+      "||",
+      "!"
+    ],
+    "ferramentas": [
+      "Salesforce DX",
+      "VS Code"
+    ]
+  },
+  "publicacao": {
+    "dev": {
+      "posicao": 49,
+      "rotulos": {
+        "memoria": "GC"
+      }
+    }
+  }
+}

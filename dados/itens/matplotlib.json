@@ -1,0 +1,61 @@
+{
+  "item_id": "matplotlib",
+  "nome": "Matplotlib",
+  "natureza": "software",
+  "subtipo": "biblioteca",
+  "dominio": "computacao-cientifica",
+  "areas_atlas": [
+    "analise"
+  ],
+  "classificacao": "proposta",
+  "autoria": "John D. Hunter",
+  "organizacao": "Comunidade (NumFOCUS)",
+  "proposito": "Gráficos científicos",
+  "documentacao": "f-281c64b2f0",
+  "eventos": [
+    {
+      "evento_id": "origem",
+      "tipo_evento": "inicio_projeto",
+      "data": "2003",
+      "precisao_temporal": "ano",
+      "descricao": "início do projeto"
+    }
+  ],
+  "afirmacoes": [
+    {
+      "alvo": "eventos/origem/data",
+      "valor": "2003",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-24",
+      "evidencias": [
+        {
+          "fonte_id": "f-6fc87c5571"
+        }
+      ]
+    },
+    {
+      "alvo": "autoria",
+      "valor": "John D. Hunter",
+      "estado": "a_confirmar",
+      "referencia_editorial": true
+    }
+  ],
+  "atributos": {
+    "licenca": "Aberta (baseada na PSF)"
+  },
+  "relacoes": [
+    {
+      "tipo": "relacionado_a_linguagem",
+      "destino": "python"
+    }
+  ],
+  "publicacao": {
+    "geral": {
+      "posicao": 176,
+      "categoria": "Biblioteca",
+      "subgrupo": "Dados e cálculo",
+      "rotulos": {}
+    }
+  }
+}

@@ -1,0 +1,99 @@
+{
+  "item_id": "bash",
+  "nome": "Bash",
+  "natureza": "linguagem",
+  "dominio": "automacao",
+  "areas_atlas": [
+    "arquitetura-e-desenvolvimento"
+  ],
+  "classificacao": "proposta",
+  "autoria": "Brian Fox",
+  "organizacao": "GNU Project (FSF)",
+  "proposito": "Automação, shell, scripts Linux",
+  "documentacao": "f-1fbf04fb25",
+  "eventos": [
+    {
+      "evento_id": "origem",
+      "tipo_evento": "primeira_versao",
+      "data": "1989",
+      "precisao_temporal": "ano",
+      "descricao": "versão beta"
+    }
+  ],
+  "afirmacoes": [
+    {
+      "alvo": "eventos/origem/data",
+      "valor": "1989",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-24",
+      "evidencias": [
+        {
+          "fonte_id": "f-7864f852b1"
+        }
+      ]
+    },
+    {
+      "alvo": "autoria",
+      "valor": "Brian Fox",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-24",
+      "evidencias": [
+        {
+          "fonte_id": "f-c87ade3b21"
+        }
+      ]
+    }
+  ],
+  "atributos": {
+    "paradigmas": [
+      "Imperativa",
+      "Scripts"
+    ],
+    "exemplo": "echo 'Hello, world!'",
+    "recursos": [
+      "Pipes",
+      "Redirecionamento",
+      "Funções"
+    ],
+    "condicional": "if [ $cond ]; then ... else ... fi",
+    "repeticao": "for i in $(seq 1 $n); do ... done",
+    "operadores_matematicos": [
+      "+",
+      "-",
+      "*",
+      "/",
+      "%",
+      "**"
+    ],
+    "operadores_logicos": [
+      "&&",
+      "||",
+      "!"
+    ],
+    "ferramentas": [
+      "Vim",
+      "VS Code",
+      "ShellCheck"
+    ]
+  },
+  "publicacao": {
+    "geral": {
+      "posicao": 22,
+      "categoria": "Linguagem",
+      "subgrupo": "Scripts e automação",
+      "rotulos": {
+        "memoria": "Não se aplica (gerenciada pelo interpretador)",
+        "alvo_compilacao": "interpretado diretamente pelo shell",
+        "ambiente_execucao": "terminal Unix/Linux"
+      }
+    },
+    "dev": {
+      "posicao": 43,
+      "rotulos": {
+        "memoria": "N/A (Shell)"
+      }
+    }
+  }
+}
