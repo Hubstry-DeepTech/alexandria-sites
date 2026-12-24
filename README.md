@@ -51,4 +51,6 @@ A senha do banco é sorteada a cada execução, e nenhuma porta dele é publicad
 
 Para desfazer uma mudança já publicada, reverta o commit na `main`.
 
-O acesso do GitHub à AWS não usa senha guardada. Ele foi criado por `infra/aws/criar-acesso-github.sh` e só alcança os arquivos destes dois sites.
+O acesso do GitHub à AWS não usa senha guardada. Ele foi criado por `infra/aws/criar-acesso-github.sh` e só alcança os arquivos destes dois sites. A política em `infra/aws/confianca-github.json` libera só o fluxo `publicar.yml`, na `main`; quem a aplica é `infra/aws/restringir-acesso-github.sh`. Mudar o nome desse arquivo exige atualizar a política antes.
+
+Com a restrição ativa, `teste-rollback.yml` deixa de entrar na AWS. O teste real de volta à versão anterior foi aprovado em 24/12/2026 ([execução](https://github.com/Hubstry-DeepTech/alexandria-sites/actions/runs/51588309440)). Para repeti-lo, é preciso liberar o fluxo na política por um período curto.

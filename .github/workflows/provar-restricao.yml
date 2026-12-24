@@ -1,0 +1,26 @@
+name: Provar que outro fluxo não entra na AWS
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  provar:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - run: bash infra/aws/mostrar-identidade.sh
+      - name: Tentar entrar (precisa ser recusado)
+        run: |
+          umask 077; T="$(mktemp)"
+          curl -fsS -H "Authorization: bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" "$ACTIONS_ID_TOKEN_REQUEST_URL&audience=sts.amazonaws.com" | python3 -c 'import json,sys; print(json.load(sys.stdin)["value"], end="")' > "$T"
+          if SAIDA="$(aws sts assume-role-with-web-identity --role-arn arn:aws:iam::000185047928:role/github-alexandria-sites --role-session-name prova --region us-east-1 --web-identity-token "file://$T" --query AssumedRoleUser.Arn --output text 2>&1)"; then
+            rm -f "$T"; echo "FALHA: este fluxo entrou na AWS como $SAIDA"; exit 1
+          fi
+          rm -f "$T"; echo "$SAIDA"
+          grep -q '(AccessDenied)' <<< "$SAIDA" || { echo "INCONCLUSIVO: a recusa não foi por falta de autorização"; exit 1; }
+          echo "OK: a AWS recusou este fluxo. Só publicar.yml pode entrar."
