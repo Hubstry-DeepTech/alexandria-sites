@@ -16,7 +16,7 @@ jobs:
       - run: bash testes/instalar.sh grype
       - name: Mostrar se há versão mais nova de cada imagem de base
         run: |
-          grep -hoE '[a-z0-9./-]+:[a-z0-9.-]+@sha256:[0-9a-f]{64}' banco/*.Dockerfile docker-compose.yml | sort -u | while IFS=@ read -r nome fixada; do
+          grep -hoE '[a-z0-9./-]+:[a-z0-9.-]+@sha256:[0-9a-f]{64}' banco/*.Dockerfile | sort -u | while IFS=@ read -r nome fixada; do
             atual="$(docker buildx imagetools inspect "$nome" --format '{{json .Manifest.Digest}}' | tr -d '"')"
             if [ "$atual" = "$fixada" ]; then echo "em dia: $nome"; else echo "há mais nova: $nome@$atual"; fi
           done
@@ -24,12 +24,16 @@ jobs:
         run: |
           docker build -q -t alexandria-ferramentas -f banco/ferramentas.Dockerfile .
           docker build -q -t alexandria-site -f banco/site.Dockerfile --build-arg SITE=geral .
+          docker build -q -t alexandria-postgres -f banco/postgres.Dockerfile banco
           grype db update -q
+          # O Grype só reconhece bibliotecas em arquivos chamados requirements.txt. A isca prova que ele está lendo.
+          mkdir -p /tmp/isca /tmp/bibliotecas
+          echo 'urllib3==1.24.1' > /tmp/isca/requirements.txt; cp ferramentas/requisitos-teste.txt /tmp/bibliotecas/requirements.txt
+          [ "$(grype dir:/tmp/isca -q -o json | python3 -c 'import json,sys; print(len(json.load(sys.stdin)["matches"]))')" -gt 0 ] || { echo "A busca não achou nem a isca"; exit 1; }
           FALHOU=0
-          for i in alexandria-ferramentas alexandria-site "$(grep -oE 'postgres:[^ ]+' docker-compose.yml)" "file:ferramentas/requisitos-nuvem.txt"; do
-            case "$i" in file:*) A="$i" ;; postgres:*) docker pull -q "$i" > /dev/null; A="docker:$i" ;; *) A="docker:$i" ;; esac
+          for i in docker:alexandria-ferramentas docker:alexandria-site docker:alexandria-postgres dir:/tmp/bibliotecas; do
             echo "== $i"
-            grype "$A" -q -o json > /tmp/r.json
+            grype "$i" -q -o json > /tmp/r.json
             python3 - <<'P' || FALHOU=1
           import collections, json, sys
           m = json.load(open('/tmp/r.json'))['matches']

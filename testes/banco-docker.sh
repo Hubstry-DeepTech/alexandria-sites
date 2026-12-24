@@ -6,7 +6,7 @@ export ALEXANDRIA_SENHA ALEXANDRIA_COMMIT ALEXANDRIA_UID
 ALEXANDRIA_SENHA=$(openssl rand -hex 24); ALEXANDRIA_COMMIT=$(git rev-parse HEAD); ALEXANDRIA_UID=$(id -u)
 trap 'docker compose down -v --remove-orphans >/dev/null 2>&1' EXIT
 rm -rf saida; mkdir saida
-docker compose build -q ferramentas
+docker compose build -q banco ferramentas
 rodar() { docker compose run --rm -T ferramentas "$@"; }
 for n in 1 2; do
   docker compose down -v >/dev/null 2>&1
