@@ -1,0 +1,2565 @@
+[
+  {
+    "nome": "Java",
+    "ano_de_lançamento": 1995,
+    "empresa": "Sun Microsystems",
+    "autor": "James Gosling",
+    "paradigma": [
+      "Orientado a Objetos"
+    ],
+    "gerenciamento_memoria": "GC",
+    "alvo_compilacao": "JVM",
+    "propósito": "Web, enterprise, Android (legacy)",
+    "hello_world": "public class Hello { public static void main(String[] a){ System.out.println(\"Hello, world!\"); } }",
+    "formas_sintáticas_principais": [
+      "Interfaces",
+      "Annotations",
+      "Generics"
+    ],
+    "ides_principais": [
+      "IntelliJ IDEA",
+      "Eclipse",
+      "NetBeans"
+    ],
+    "bibliotecas_principais": [
+      "Spring",
+      "Jakarta EE",
+      "Hibernate"
+    ],
+    "estrutura_condicional": "if (cond) { ... } else { ... }",
+    "estrutura_loop": "for (int i = 0; i < n; i++) { ... }",
+    "operadores_matemáticos": [
+      "+",
+      "-",
+      "*",
+      "/",
+      "%"
+    ],
+    "operadores_lógicos": [
+      "&&",
+      "||",
+      "!"
+    ]
+  },
+  {
+    "nome": "Scala",
+    "ano_de_lançamento": 2004,
+    "empresa": "EPFL",
+    "autor": "Martin Odersky",
+    "paradigma": [
+      "Orientado a Objetos",
+      "Funcional"
+    ],
+    "gerenciamento_memoria": "GC",
+    "alvo_compilacao": "JVM",
+    "propósito": "JVM, big data, programação funcional",
+    "hello_world": "object Hello extends App { println(\"Hello, world!\") }",
+    "formas_sintáticas_principais": [
+      "Case classes",
+      "Pattern matching",
+      "Immutability"
+    ],
+    "ides_principais": [
+      "IntelliJ IDEA",
+      "Scala IDE"
+    ],
+    "bibliotecas_principais": [
+      "Akka",
+      "Play",
+      "Spark"
+    ],
+    "estrutura_condicional": "if (cond) { ... } else { ... }",
+    "estrutura_loop": "for (i <- 0 until n) { ... }",
+    "operadores_matemáticos": [
+      "+",
+      "-",
+      "*",
+      "/",
+      "%"
+    ],
+    "operadores_lógicos": [
+      "&&",
+      "||",
+      "!"
+    ]
+  },
+  {
+    "nome": "Kotlin",
+    "ano_de_lançamento": 2011,
+    "empresa": "JetBrains",
+    "autor": "JetBrains",
+    "paradigma": [
+      "Orientado a Objetos",
+      "Funcional"
+    ],
+    "gerenciamento_memoria": "GC",
+    "alvo_compilacao": "JVM",
+    "propósito": "Android, JVM, multiplataforma",
+    "hello_world": "fun main() { println(\"Hello, world!\") }",
+    "formas_sintáticas_principais": [
+      "Null safety",
+      "Data classes",
+      "Coroutines"
+    ],
+    "ides_principais": [
+      "IntelliJ IDEA",
+      "Android Studio"
+    ],
+    "bibliotecas_principais": [
+      "Ktor",
+      "Exposed",
+      "Kotlinx.coroutines"
+    ],
+    "estrutura_condicional": "if (cond) { ... } else { ... }",
+    "estrutura_loop": "for (i in 0 until n) { ... }",
+    "operadores_matemáticos": [
+      "+",
+      "-",
+      "*",
+      "/",
+      "%"
+    ],
+    "operadores_lógicos": [
+      "&&",
+      "||",
+      "!"
+    ]
+  },
+  {
+    "nome": "Groovy",
+    "ano_de_lançamento": 2003,
+    "empresa": "Projeto independente (origem); Apache Software Foundation (mantenedora)",
+    "autor": "James Strachan",
+    "paradigma": [
+      "Orientado a Objetos",
+      "Dinâmica"
+    ],
+    "gerenciamento_memoria": "GC",
+    "alvo_compilacao": "JVM",
+    "propósito": "JVM, scripts, automação (Gradle)",
+    "hello_world": "println 'Hello, world!'",
+    "formas_sintáticas_principais": [
+      "Closures",
+      "Builders",
+      "Optional typing"
+    ],
+    "ides_principais": [
+      "IntelliJ IDEA",
+      "Eclipse"
+    ],
+    "bibliotecas_principais": [
+      "Spock",
+      "Gradle"
+    ],
+    "estrutura_condicional": "if (cond) { ... } else { ... }",
+    "estrutura_loop": "for (i in 0..<n) { ... }",
+    "operadores_matemáticos": [
+      "+",
+      "-",
+      "*",
+      "/"
+    ],
+    "operadores_lógicos": [
+      "&&",
+      "||",
+      "!"
+    ]
+  },
+  {
+    "nome": "Clojure",
+    "ano_de_lançamento": 2007,
+    "empresa": "Rich Hickey (origem); Cognitect (mantenedora)",
+    "autor": "Rich Hickey",
+    "paradigma": [
+      "Funcional"
+    ],
+    "gerenciamento_memoria": "GC",
+    "alvo_compilacao": "JVM",
+    "propósito": "JVM, web, data science",
+    "hello_world": "(println \"Hello, world!\")",
+    "formas_sintáticas_principais": [
+      "Macros",
+      "Immutability",
+      "S-expressions"
+    ],
+    "ides_principais": [
+      "Cursive",
+      "Emacs",
+      "VSCode"
+    ],
+    "bibliotecas_principais": [
+      "Ring",
+      "Compojure",
+      "core.async"
+    ],
+    "estrutura_condicional": "(if cond ... ...)",
+    "estrutura_loop": "(doseq [i (range n)] ...)",
+    "operadores_matemáticos": [
+      "+",
+      "-",
+      "*",
+      "/"
+    ],
+    "operadores_lógicos": [
+      "and",
+      "or",
+      "not"
+    ]
+  },
+  {
+    "nome": "TypeScript",
+    "ano_de_lançamento": 2012,
+    "empresa": "Microsoft",
+    "autor": "Anders Hejlsberg",
+    "paradigma": [
+      "Orientado a Objetos",
+      "Funcional"
+    ],
+    "gerenciamento_memoria": "GC",
+    "alvo_compilacao": "JavaScript",
+    "propósito": "Desenvolvimento web, aplicações JavaScript tipadas",
+    "hello_world": "console.log('Hello, world!');",
+    "formas_sintáticas_principais": [
+      "Interfaces",
+      "Generics",
+      "Enums"
+    ],
+    "ides_principais": [
+      "VSCode",
+      "WebStorm"
+    ],
+    "bibliotecas_principais": [
+      "Angular",
+      "NestJS",
+      "RxJS"
+    ],
+    "estrutura_condicional": "if (cond) { ... } else { ... }",
+    "estrutura_loop": "for (let i = 0; i < n; i++) { ... }",
+    "operadores_matemáticos": [
+      "+",
+      "-",
+      "*",
+      "/",
+      "%"
+    ],
+    "operadores_lógicos": [
+      "&&",
+      "||",
+      "!"
+    ]
+  },
+  {
+    "nome": "Elm",
+    "ano_de_lançamento": 2012,
+    "empresa": "Evan Czaplicki (independente)",
+    "autor": "Evan Czaplicki",
+    "paradigma": [
+      "Funcional"
+    ],
+    "gerenciamento_memoria": "GC",
+    "alvo_compilacao": "JavaScript",
+    "propósito": "Front-end web, UI funcional",
+    "hello_world": "import Html exposing (text)\n\nmain =\n    text \"Hello, world!\"",
+    "formas_sintáticas_principais": [
+      "Imutabilidade",
+      "Pattern matching",
+      "Arquitetura Elm"
+    ],
+    "ides_principais": [
+      "Atom",
+      "VSCode"
+    ],
+    "bibliotecas_principais": [
+      "Html",
+      "Browser"
+    ],
+    "estrutura_condicional": "if cond then ... else ...",
+    "estrutura_loop": "List.map ...",
+    "operadores_matemáticos": [
+      "+",
+      "-",
+      "*",
+      "/"
+    ],
+    "operadores_lógicos": [
+      "&&",
+      "||",
+      "not"
+    ]
+  },
+  {
+    "nome": "Dart",
+    "ano_de_lançamento": 2011,
+    "empresa": "Google",
+    "autor": "Lars Bak, Kasper Lund",
+    "paradigma": [
+      "Orientado a Objetos"
+    ],
+    "gerenciamento_memoria": "GC",
+    "alvo_compilacao": "JavaScript",
+    "propósito": "Flutter, aplicações web/mobile",
+    "hello_world": "void main() { print('Hello, world!'); }",
+    "formas_sintáticas_principais": [
+      "Classes",
+      "Mixins",
+      "Async/await"
+    ],
+    "ides_principais": [
+      "Android Studio",
+      "VSCode"
+    ],
+    "bibliotecas_principais": [
+      "Flutter",
+      "Dart:core",
+      "Dart:io"
+    ],
+    "estrutura_condicional": "if (cond) { ... } else { ... }",
+    "estrutura_loop": "for (var i = 0; i < n; i++) { ... }",
+    "operadores_matemáticos": [
+      "+",
+      "-",
+      "*",
+      "/",
+      "%"
+    ],
+    "operadores_lógicos": [
+      "&&",
+      "||",
+      "!"
+    ]
+  },
+  {
+    "nome": "JavaScript",
+    "ano_de_lançamento": 1995,
+    "empresa": "Netscape",
+    "autor": "Brendan Eich",
+    "paradigma": [
+      "Multiparadigma",
+      "Funcional"
+    ],
+    "gerenciamento_memoria": "GC",
+    "ambiente_execucao": "V8 / SpiderMonkey",
+    "propósito": "Web, scripts, front-end, back-end (Node.js)",
+    "hello_world": "console.log('Hello, world!');",
+    "formas_sintáticas_principais": [
+      "Closures",
+      "Prototypes",
+      "Promises"
+    ],
+    "ides_principais": [
+      "VSCode",
+      "WebStorm",
+      "Sublime Text"
+    ],
+    "bibliotecas_principais": [
+      "React",
+      "Vue",
+      "jQuery"
+    ],
+    "estrutura_condicional": "if (cond) { ... } else { ... }",
+    "estrutura_loop": "for (let i = 0; i < n; i++) { ... }",
+    "operadores_matemáticos": [
+      "+",
+      "-",
+      "*",
+      "/",
+      "%"
+    ],
+    "operadores_lógicos": [
+      "&&",
+      "||",
+      "!"
+    ]
+  },
+  {
+    "nome": "Solidity",
+    "ano_de_lançamento": 2015,
+    "empresa": "Ethereum",
+    "autor": "Gavin Wood",
+    "paradigma": [
+      "Imperativa",
+      "Orientado a Objetos",
+      "Orientado a contratos"
+    ],
+    "gerenciamento_memoria": "Manual",
+    "alvo_compilacao": "EVM",
+    "propósito": "Smart contracts (EVM)",
+    "hello_world": "pragma solidity ^0.8.0;\ncontract Hello { function greet() public pure returns (string memory) { return \"Hello, world!\"; } }",
+    "formas_sintáticas_principais": [
+      "Contracts",
+      "Events",
+      "Mappings"
+    ],
+    "ides_principais": [
+      "Remix",
+      "VSCode"
+    ],
+    "bibliotecas_principais": [
+      "OpenZeppelin",
+      "Web3.js"
+    ],
+    "estrutura_condicional": "if (cond) { ... } else { ... }",
+    "estrutura_loop": "for (uint i = 0; i < n; i++) { ... }",
+    "operadores_matemáticos": [
+      "+",
+      "-",
+      "*",
+      "/",
+      "%"
+    ],
+    "operadores_lógicos": [
+      "&&",
+      "||",
+      "!"
+    ]
+  },
+  {
+    "nome": "Vyper",
+    "ano_de_lançamento": 2017,
+    "empresa": "Ethereum Foundation",
+    "autor": "Ethereum Foundation",
+    "paradigma": [
+      "Imperativa",
+      "Orientado a contratos"
+    ],
+    "gerenciamento_memoria": "Manual",
+    "alvo_compilacao": "EVM",
+    "propósito": "Smart contracts (EVM)",
+    "hello_world": "# pragma version ^0.4.0\n\n@external\n@pure\ndef greet() -> String[13]:\n    return \"Hello, world!\"",
+    "formas_sintáticas_principais": [
+      "Contracts",
+      "Decorators",
+      "Events"
+    ],
+    "ides_principais": [
+      "Remix",
+      "VSCode"
+    ],
+    "bibliotecas_principais": [
+      "OpenZeppelin",
+      "vyperlang"
+    ],
+    "estrutura_condicional": "if cond:\n    ...\nelse:\n    ...",
+    "estrutura_loop": "for i: uint256 in range(10):\n    ...",
+    "operadores_matemáticos": [
+      "+",
+      "-",
+      "*",
+      "/",
+      "%"
+    ],
+    "operadores_lógicos": [
+      "and",
+      "or",
+      "not"
+    ]
+  },
+  {
+    "nome": "Elixir",
+    "ano_de_lançamento": 2011,
+    "empresa": "Comunidade",
+    "autor": "José Valim",
+    "paradigma": [
+      "Funcional",
+      "Concorrente"
+    ],
+    "gerenciamento_memoria": "GC",
+    "alvo_compilacao": "BEAM",
+    "propósito": "Web, sistemas distribuídos (BEAM/OTP)",
+    "hello_world": "IO.puts \"Hello, world!\"",
+    "formas_sintáticas_principais": [
+      "Pattern matching",
+      "Pipelines",
+      "Macros"
+    ],
+    "ides_principais": [
+      "VSCode"
+    ],
+    "bibliotecas_principais": [
+      "Phoenix",
+      "Ecto",
+      "Nerves"
+    ],
+    "estrutura_condicional": "if cond do ... else ... end",
+    "estrutura_loop": "Enum.each(1..n, fn i -> ... end)",
+    "operadores_matemáticos": [
+      "+",
+      "-",
+      "*",
+      "/",
+      "rem"
+    ],
+    "operadores_lógicos": [
+      "and",
+      "or",
+      "not"
+    ]
+  },
+  {
+    "nome": "Erlang",
+    "ano_de_lançamento": 1986,
+    "empresa": "Ericsson",
+    "autor": "Joe Armstrong, Robert Virding, Mike Williams",
+    "paradigma": [
+      "Funcional",
+      "Concorrente"
+    ],
+    "gerenciamento_memoria": "GC",
+    "alvo_compilacao": "BEAM",
+    "propósito": "Telecom, sistemas tolerantes a falhas, BEAM",
+    "hello_world": "io:format(\"Hello, world!~n\").",
+    "formas_sintáticas_principais": [
+      "Pattern matching",
+      "Processes",
+      "Supervision trees"
+    ],
+    "ides_principais": [
+      "Erlang IDE",
+      "VSCode"
+    ],
+    "bibliotecas_principais": [
+      "OTP",
+      "Cowboy",
+      "RabbitMQ"
+    ],
+    "estrutura_condicional": "if Cond -> ...; true -> ... end.",
+    "estrutura_loop": "lists:foreach(fun(I) -> ... end, lists:seq(1, N)).",
+    "operadores_matemáticos": [
+      "+",
+      "-",
+      "*",
+      "/",
+      "rem"
+    ],
+    "operadores_lógicos": [
+      "and",
+      "or",
+      "not"
+    ]
+  },
+  {
+    "nome": "PHP",
+    "ano_de_lançamento": 1995,
+    "empresa": "The PHP Group",
+    "autor": "Rasmus Lerdorf",
+    "paradigma": [
+      "Multiparadigma",
+      "Funcional"
+    ],
+    "gerenciamento_memoria": "Contagem de referências e GC",
+    "propósito": "Web development, scripts no servidor",
+    "hello_world": "<?php\necho 'Hello, world!';\n?>",
+    "formas_sintáticas_principais": [
+      "Arrays associativos",
+      "Closures",
+      "Namespacing"
+    ],
+    "ides_principais": [
+      "PhpStorm",
+      "VSCode",
+      "NetBeans"
+    ],
+    "bibliotecas_principais": [
+      "Laravel",
+      "Symfony",
+      "Guzzle"
+    ],
+    "estrutura_condicional": "if ($cond) { ... } else { ... }",
+    "estrutura_loop": "for ($i = 0; $i < $n; $i++) { ... }",
+    "operadores_matemáticos": [
+      "+",
+      "-",
+      "*",
+      "/",
+      "%"
+    ],
+    "operadores_lógicos": [
+      "&&",
+      "||",
+      "!"
+    ]
+  },
+  {
+    "nome": "Python",
+    "ano_de_lançamento": 1991,
+    "empresa": "CWI (origem); Python Software Foundation (mantenedora)",
+    "autor": "Guido van Rossum",
+    "paradigma": [
+      "Multiparadigma",
+      "Funcional"
+    ],
+    "gerenciamento_memoria": "Contagem de referências e GC",
+    "propósito": "Generalista, Data Science, Web, IA",
+    "hello_world": "print('Hello, world!')",
+    "formas_sintáticas_principais": [
+      "Indentação",
+      "List comprehensions",
+      "Decorators"
+    ],
+    "ides_principais": [
+      "PyCharm",
+      "VSCode",
+      "Spyder"
+    ],
+    "bibliotecas_principais": [
+      "NumPy",
+      "Django",
+      "Pandas"
+    ],
+    "estrutura_condicional": "if cond:\n    ...\nelse:\n    ...",
+    "estrutura_loop": "for i in range(n):\n    ...",
+    "operadores_matemáticos": [
+      "+",
+      "-",
+      "*",
+      "/",
+      "%"
+    ],
+    "operadores_lógicos": [
+      "and",
+      "or",
+      "not"
+    ]
+  },
+  {
+    "nome": "C",
+    "ano_de_lançamento": 1972,
+    "empresa": "Bell Labs",
+    "autor": "Dennis Ritchie",
+    "paradigma": [
+      "Imperativa",
+      "Procedural"
+    ],
+    "gerenciamento_memoria": "Manual",
+    "propósito": "Sistemas operacionais, embarcados",
+    "hello_world": "#include <stdio.h>\nint main() { printf(\"Hello, world!\\n\"); return 0; }",
+    "formas_sintáticas_principais": [
+      "Pointers",
+      "Structs",
+      "Preprocessor"
+    ],
+    "ides_principais": [
+      "Code::Blocks",
+      "CLion",
+      "Eclipse CDT"
+    ],
+    "bibliotecas_principais": [
+      "GLib",
+      "libc",
+      "SDL"
+    ],
+    "estrutura_condicional": "if (cond) { ... } else { ... }",
+    "estrutura_loop": "for (int i = 0; i < n; i++) { ... }",
+    "operadores_matemáticos": [
+      "+",
+      "-",
+      "*",
+      "/",
+      "%"
+    ],
+    "operadores_lógicos": [
+      "&&",
+      "||",
+      "!"
+    ]
+  },
+  {
+    "nome": "C++",
+    "ano_de_lançamento": 1985,
+    "empresa": "Bell Labs",
+    "autor": "Bjarne Stroustrup",
+    "paradigma": [
+      "Orientado a Objetos",
+      "Procedural",
+      "Genérica"
+    ],
+    "gerenciamento_memoria": "Manual",
+    "propósito": "Software de alta performance, jogos, sistemas",
+    "hello_world": "#include <iostream>\nint main() { std::cout << \"Hello, world!\"; return 0; }",
+    "formas_sintáticas_principais": [
+      "Templates",
+      "Classes",
+      "RAII"
+    ],
+    "ides_principais": [
+      "CLion",
+      "Visual Studio",
+      "Qt Creator"
+    ],
+    "bibliotecas_principais": [
+      "Boost",
+      "Qt",
+      "STL"
+    ],
+    "estrutura_condicional": "if (cond) { ... } else { ... }",
+    "estrutura_loop": "for (int i = 0; i < n; i++) { ... }",
+    "operadores_matemáticos": [
+      "+",
+      "-",
+      "*",
+      "/",
+      "%"
+    ],
+    "operadores_lógicos": [
+      "&&",
+      "||",
+      "!"
+    ]
+  },
+  {
+    "nome": "C#",
+    "ano_de_lançamento": 2000,
+    "empresa": "Microsoft",
+    "autor": "Anders Hejlsberg",
+    "paradigma": [
+      "Orientado a Objetos"
+    ],
+    "gerenciamento_memoria": "GC",
+    "alvo_compilacao": "CLR",
+    "propósito": ".NET, aplicações desktop/web, jogos (Unity)",
+    "hello_world": "using System;\nclass Hello { static void Main() { Console.WriteLine(\"Hello, world!\"); } }",
+    "formas_sintáticas_principais": [
+      "LINQ",
+      "Async/Await",
+      "Properties"
+    ],
+    "ides_principais": [
+      "Visual Studio",
+      "Rider",
+      "VSCode"
+    ],
+    "bibliotecas_principais": [
+      "Entity Framework",
+      "ASP.NET",
+      "Xamarin"
+    ],
+    "estrutura_condicional": "if (cond) { ... } else { ... }",
+    "estrutura_loop": "for (int i = 0; i < n; i++) { ... }",
+    "operadores_matemáticos": [
+      "+",
+      "-",
+      "*",
+      "/",
+      "%"
+    ],
+    "operadores_lógicos": [
+      "&&",
+      "||",
+      "!"
+    ]
+  },
+  {
+    "nome": "Go",
+    "ano_de_lançamento": 2009,
+    "empresa": "Google",
+    "autor": "Robert Griesemer, Rob Pike, Ken Thompson",
+    "paradigma": [
+      "Concorrente",
+      "Imperativa"
+    ],
+    "gerenciamento_memoria": "GC",
+    "ambiente_execucao": "Go Runtime",
+    "propósito": "Serviços web, cloud, sistemas distribuídos",
+    "hello_world": "package main\nimport \"fmt\"\nfunc main() { fmt.Println(\"Hello, world!\") }",
+    "formas_sintáticas_principais": [
+      "Goroutines",
+      "Interfaces",
+      "Channels"
+    ],
+    "ides_principais": [
+      "GoLand",
+      "VSCode"
+    ],
+    "bibliotecas_principais": [
+      "Gin",
+      "Beego",
+      "Echo"
+    ],
+    "estrutura_condicional": "if cond { ... } else { ... }",
+    "estrutura_loop": "for i := 0; i < n; i++ { ... }",
+    "operadores_matemáticos": [
+      "+",
+      "-",
+      "*",
+      "/",
+      "%"
+    ],
+    "operadores_lógicos": [
+      "&&",
+      "||",
+      "!"
+    ]
+  },
+  {
+    "nome": "Ruby",
+    "ano_de_lançamento": 1995,
+    "empresa": "Comunidade",
+    "autor": "Yukihiro Matsumoto",
+    "paradigma": [
+      "Orientado a Objetos"
+    ],
+    "gerenciamento_memoria": "GC",
+    "propósito": "Web, scripts, automação, prototipagem",
+    "hello_world": "puts 'Hello, world!'",
+    "formas_sintáticas_principais": [
+      "Blocks",
+      "Mixins",
+      "Symbols"
+    ],
+    "ides_principais": [
+      "RubyMine",
+      "VSCode"
+    ],
+    "bibliotecas_principais": [
+      "Rails",
+      "Sinatra",
+      "RSpec"
+    ],
+    "estrutura_condicional": "if cond\n  ...\nelse\n  ...\nend",
+    "estrutura_loop": "for i in 0...n\n  ...\nend",
+    "operadores_matemáticos": [
+      "+",
+      "-",
+      "*",
+      "/",
+      "%"
+    ],
+    "operadores_lógicos": [
+      "&&",
+      "||",
+      "!"
+    ]
+  },
+  {
+    "nome": "Perl",
+    "ano_de_lançamento": 1987,
+    "empresa": "Comunidade",
+    "autor": "Larry Wall",
+    "paradigma": [
+      "Multiparadigma"
+    ],
+    "gerenciamento_memoria": "Contagem de referências",
+    "propósito": "Scripts, processamento de texto, automação",
+    "hello_world": "print \"Hello, world!\\n\";",
+    "formas_sintáticas_principais": [
+      "Regex",
+      "References",
+      "Hashes"
+    ],
+    "ides_principais": [
+      "Padre",
+      "VSCode"
+    ],
+    "bibliotecas_principais": [
+      "Moose",
+      "DBI",
+      "Dancer"
+    ],
+    "estrutura_condicional": "if ($cond) { ... } else { ... }",
+    "estrutura_loop": "for (my $i = 0; $i < $n; $i++) { ... }",
+    "operadores_matemáticos": [
+      "+",
+      "-",
+      "*",
+      "/",
+      "%"
+    ],
+    "operadores_lógicos": [
+      "&&",
+      "||",
+      "!"
+    ]
+  },
+  {
+    "nome": "R",
+    "ano_de_lançamento": 1993,
+    "empresa": "Universidade de Auckland (origem); R Foundation (mantenedora)",
+    "autor": "Ross Ihaka, Robert Gentleman",
+    "paradigma": [
+      "Funcional",
+      "Vetorial"
+    ],
+    "gerenciamento_memoria": "GC",
+    "propósito": "Estatística, Data Science, gráficos",
+    "hello_world": "print('Hello, world!')",
+    "formas_sintáticas_principais": [
+      "Vetorização",
+      "Data frames",
+      "Formula notation"
+    ],
+    "ides_principais": [
+      "RStudio",
+      "VSCode"
+    ],
+    "bibliotecas_principais": [
+      "ggplot2",
+      "dplyr",
+      "shiny"
+    ],
+    "estrutura_condicional": "if (cond) { ... } else { ... }",
+    "estrutura_loop": "for (i in 1:n) { ... }",
+    "operadores_matemáticos": [
+      "+",
+      "-",
+      "*",
+      "/",
+      "^"
+    ],
+    "operadores_lógicos": [
+      "&",
+      "|",
+      "!"
+    ]
+  },
+  {
+    "nome": "MATLAB",
+    "ano_de_lançamento": 1984,
+    "empresa": "MathWorks",
+    "autor": "Cleve Moler",
+    "paradigma": [
+      "Vetorial",
+      "Procedural"
+    ],
+    "gerenciamento_memoria": "GC",
+    "propósito": "Engenharia, matemática, simulação",
+    "hello_world": "disp('Hello, world!')",
+    "formas_sintáticas_principais": [
+      "Vetorização",
+      "Scripts",
+      "Funções anônimas"
+    ],
+    "ides_principais": [
+      "MATLAB IDE"
+    ],
+    "bibliotecas_principais": [
+      "Simulink",
+      "Image Processing Toolbox",
+      "Statistics Toolbox"
+    ],
+    "estrutura_condicional": "if cond\n    ...\nelse\n    ...\nend",
+    "estrutura_loop": "for i = 1:n\n    ...\nend",
+    "operadores_matemáticos": [
+      "+",
+      "-",
+      "*",
+      "/",
+      "^"
+    ],
+    "operadores_lógicos": [
+      "&",
+      "|",
+      "~"
+    ]
+  },
+  {
+    "nome": "Objective-C",
+    "ano_de_lançamento": 1984,
+    "empresa": "Productivity Products International, depois Stepstone (origem)",
+    "autor": "Brad Cox, Tom Love",
+    "paradigma": [
+      "Orientado a Objetos"
+    ],
+    "gerenciamento_memoria": "Contagem de referências",
+    "propósito": "macOS, iOS (legado)",
+    "hello_world": "#import <Foundation/Foundation.h>\nint main() { NSLog(@\"Hello, world!\"); return 0; }",
+    "formas_sintáticas_principais": [
+      "Mensagens",
+      "Categories",
+      "Protocols"
+    ],
+    "ides_principais": [
+      "Xcode"
+    ],
+    "bibliotecas_principais": [
+      "Cocoa",
+      "Foundation"
+    ],
+    "estrutura_condicional": "if (cond) { ... } else { ... }",
+    "estrutura_loop": "for (int i = 0; i < n; i++) { ... }",
+    "operadores_matemáticos": [
+      "+",
+      "-",
+      "*",
+      "/",
+      "%"
+    ],
+    "operadores_lógicos": [
+      "&&",
+      "||",
+      "!"
+    ]
+  },
+  {
+    "nome": "Haskell",
+    "ano_de_lançamento": 1990,
+    "empresa": "Comunidade",
+    "autor": "Simon Peyton Jones et al.",
+    "paradigma": [
+      "Funcional",
+      "Lazy evaluation"
+    ],
+    "gerenciamento_memoria": "GC",
+    "propósito": "Pesquisa, ensino, linguagens de domínio",
+    "hello_world": "main = putStrLn \"Hello, world!\"",
+    "formas_sintáticas_principais": [
+      "Pattern matching",
+      "Type classes",
+      "Monads"
+    ],
+    "ides_principais": [
+      "GHCI",
+      "VSCode"
+    ],
+    "bibliotecas_principais": [
+      "QuickCheck",
+      "Text",
+      "Warp"
+    ],
+    "estrutura_condicional": "if cond then ... else ...",
+    "estrutura_loop": "mapM_ print [1..n]",
+    "operadores_matemáticos": [
+      "+",
+      "-",
+      "*",
+      "/",
+      "^"
+    ],
+    "operadores_lógicos": [
+      "&&",
+      "||",
+      "not"
+    ]
+  },
+  {
+    "nome": "Lua",
+    "ano_de_lançamento": 1993,
+    "empresa": "PUC-Rio",
+    "autor": "Roberto Ierusalimschy, Luiz Henrique de Figueiredo, Waldemar Celes",
+    "paradigma": [
+      "Imperativa",
+      "Funcional"
+    ],
+    "gerenciamento_memoria": "GC",
+    "propósito": "Games, embarcados, scripts em software",
+    "hello_world": "print('Hello, world!')",
+    "formas_sintáticas_principais": [
+      "Tables",
+      "Metatables",
+      "Coroutines"
+    ],
+    "ides_principais": [
+      "ZeroBrane Studio",
+      "VSCode"
+    ],
+    "bibliotecas_principais": [
+      "LÖVE",
+      "LuaSocket",
+      "Torch"
+    ],
+    "estrutura_condicional": "if cond then ... else ... end",
+    "estrutura_loop": "for i = 1, n do ... end",
+    "operadores_matemáticos": [
+      "+",
+      "-",
+      "*",
+      "/",
+      "^"
+    ],
+    "operadores_lógicos": [
+      "and",
+      "or",
+      "not"
+    ]
+  },
+  {
+    "nome": "Fortran",
+    "ano_de_lançamento": 1957,
+    "empresa": "IBM",
+    "autor": "John Backus",
+    "paradigma": [
+      "Procedural",
+      "Numérico"
+    ],
+    "gerenciamento_memoria": "Manual",
+    "propósito": "Ciência, engenharia, computação numérica",
+    "hello_world": "program hello\nprint *, 'Hello, world!'\nend program hello",
+    "formas_sintáticas_principais": [
+      "Arrays",
+      "Modules",
+      "Subroutines"
+    ],
+    "ides_principais": [
+      "Intel Fortran",
+      "VSCode"
+    ],
+    "bibliotecas_principais": [
+      "LAPACK",
+      "BLAS",
+      "NetCDF"
+    ],
+    "estrutura_condicional": "if (cond) then ... else ... end if",
+    "estrutura_loop": "do i = 1, n\n  ...\nend do",
+    "operadores_matemáticos": [
+      "+",
+      "-",
+      "*",
+      "/",
+      "**"
+    ],
+    "operadores_lógicos": [
+      ".and.",
+      ".or.",
+      ".not."
+    ]
+  },
+  {
+    "nome": "Julia",
+    "ano_de_lançamento": 2012,
+    "empresa": "MIT (origem); JuliaHub e comunidade",
+    "autor": "Jeff Bezanson, Stefan Karpinski, Viral Shah, Alan Edelman",
+    "paradigma": [
+      "Multiparadigma",
+      "Funcional"
+    ],
+    "gerenciamento_memoria": "GC",
+    "propósito": "Ciência de dados, alta performance",
+    "hello_world": "println(\"Hello, world!\")",
+    "formas_sintáticas_principais": [
+      "Multiple dispatch",
+      "Macros",
+      "Comprehensions"
+    ],
+    "ides_principais": [
+      "Juno",
+      "VSCode"
+    ],
+    "bibliotecas_principais": [
+      "Flux",
+      "Plots",
+      "DataFrames"
+    ],
+    "estrutura_condicional": "if cond\n    ...\nelse\n    ...\nend",
+    "estrutura_loop": "for i = 1:n\n    ...\nend",
+    "operadores_matemáticos": [
+      "+",
+      "-",
+      "*",
+      "/",
+      "^"
+    ],
+    "operadores_lógicos": [
+      "&&",
+      "||",
+      "!"
+    ]
+  },
+  {
+    "nome": "Pascal",
+    "ano_de_lançamento": 1970,
+    "empresa": "ETH Zurich",
+    "autor": "Niklaus Wirth",
+    "paradigma": [
+      "Procedural",
+      "Estruturada"
+    ],
+    "gerenciamento_memoria": "Manual",
+    "propósito": "Ensino, aplicações desktop",
+    "hello_world": "program Hello;\nbegin\n  writeln('Hello, world!');\nend.",
+    "formas_sintáticas_principais": [
+      "Procedures",
+      "Records",
+      "Sets"
+    ],
+    "ides_principais": [
+      "Delphi",
+      "Free Pascal"
+    ],
+    "bibliotecas_principais": [
+      "RTL",
+      "LCL",
+      "Synapse"
+    ],
+    "estrutura_condicional": "if cond then ... else ...;",
+    "estrutura_loop": "for i := 1 to n do ...;",
+    "operadores_matemáticos": [
+      "+",
+      "-",
+      "*",
+      "/",
+      "div"
+    ],
+    "operadores_lógicos": [
+      "and",
+      "or",
+      "not"
+    ]
+  },
+  {
+    "nome": "Ada",
+    "ano_de_lançamento": 1980,
+    "empresa": "Departamento de Defesa dos EUA",
+    "autor": "Jean Ichbiah",
+    "paradigma": [
+      "Orientado a Objetos",
+      "Concorrente"
+    ],
+    "gerenciamento_memoria": "Manual",
+    "propósito": "Aeronáutica, sistemas embarcados",
+    "hello_world": "with Ada.Text_IO; use Ada.Text_IO;\nprocedure Hello is\nbegin\n  Put_Line (\"Hello, world!\");\nend Hello;",
+    "formas_sintáticas_principais": [
+      "Packages",
+      "Tasks",
+      "Generics"
+    ],
+    "ides_principais": [
+      "GNAT",
+      "GPS"
+    ],
+    "bibliotecas_principais": [
+      "AdaCore",
+      "GNATCOLL"
+    ],
+    "estrutura_condicional": "if cond then ... else ... end if;",
+    "estrutura_loop": "for I in 1..N loop ... end loop;",
+    "operadores_matemáticos": [
+      "+",
+      "-",
+      "*",
+      "/",
+      "**"
+    ],
+    "operadores_lógicos": [
+      "and",
+      "or",
+      "not"
+    ]
+  },
+  {
+    "nome": "Smalltalk",
+    "ano_de_lançamento": 1972,
+    "empresa": "Xerox PARC",
+    "autor": "Alan Kay",
+    "paradigma": [
+      "Orientado a Objetos"
+    ],
+    "gerenciamento_memoria": "GC",
+    "propósito": "Pesquisa, educação, interfaces gráficas",
+    "hello_world": "Transcript show: 'Hello, world!'; cr.",
+    "formas_sintáticas_principais": [
+      "Mensagens",
+      "Blocos",
+      "Objetos"
+    ],
+    "ides_principais": [
+      "Pharo",
+      "Squeak"
+    ],
+    "bibliotecas_principais": [
+      "Morphic",
+      "Collections"
+    ],
+    "estrutura_condicional": "cond ifTrue: [ ... ] ifFalse: [ ... ]",
+    "estrutura_loop": "1 to: n do: [ :i | ... ]",
+    "operadores_matemáticos": [
+      "+",
+      "-",
+      "*",
+      "/"
+    ],
+    "operadores_lógicos": [
+      "and:",
+      "or:",
+      "not"
+    ]
+  },
+  {
+    "nome": "Lisp",
+    "ano_de_lançamento": 1958,
+    "empresa": "MIT",
+    "autor": "John McCarthy",
+    "paradigma": [
+      "Funcional",
+      "Metaprogramação"
+    ],
+    "gerenciamento_memoria": "GC",
+    "propósito": "IA, pesquisa, DSLs",
+    "hello_world": "(print \"Hello, world!\")",
+    "formas_sintáticas_principais": [
+      "S-expressions",
+      "Macros",
+      "Recursion"
+    ],
+    "ides_principais": [
+      "SLIME",
+      "Emacs"
+    ],
+    "bibliotecas_principais": [
+      "CL-JSON",
+      "Quicklisp"
+    ],
+    "estrutura_condicional": "(if cond ... ...)",
+    "estrutura_loop": "(loop for i from 1 to n do ...)",
+    "operadores_matemáticos": [
+      "+",
+      "-",
+      "*",
+      "/"
+    ],
+    "operadores_lógicos": [
+      "and",
+      "or",
+      "not"
+    ]
+  },
+  {
+    "nome": "Scheme",
+    "ano_de_lançamento": 1975,
+    "empresa": "MIT",
+    "autor": "Gerald Jay Sussman, Guy L. Steele Jr.",
+    "paradigma": [
+      "Funcional",
+      "Metaprogramação"
+    ],
+    "gerenciamento_memoria": "GC",
+    "propósito": "Pesquisa, ensino, IA",
+    "hello_world": "(display \"Hello, world!\")",
+    "formas_sintáticas_principais": [
+      "S-expressions",
+      "Macros",
+      "Tail call"
+    ],
+    "ides_principais": [
+      "DrRacket",
+      "Emacs"
+    ],
+    "bibliotecas_principais": [
+      "SRFI",
+      "Racket"
+    ],
+    "estrutura_condicional": "(if cond ... ...)",
+    "estrutura_loop": "(do ((i 1 (+ i 1))) ((> i n)) ...)",
+    "operadores_matemáticos": [
+      "+",
+      "-",
+      "*",
+      "/"
+    ],
+    "operadores_lógicos": [
+      "and",
+      "or",
+      "not"
+    ]
+  },
+  {
+    "nome": "F#",
+    "ano_de_lançamento": 2005,
+    "empresa": "Microsoft",
+    "autor": "Don Syme",
+    "paradigma": [
+      "Funcional",
+      "Orientado a Objetos"
+    ],
+    "gerenciamento_memoria": "GC",
+    "alvo_compilacao": "CLR",
+    "propósito": ".NET, data science, web",
+    "hello_world": "printfn \"Hello, world!\"",
+    "formas_sintáticas_principais": [
+      "Pattern matching",
+      "Type inference",
+      "Pipelines"
+    ],
+    "ides_principais": [
+      "Visual Studio",
+      "VSCode"
+    ],
+    "bibliotecas_principais": [
+      "FSharp.Data",
+      "Suave",
+      "FsLab"
+    ],
+    "estrutura_condicional": "if cond then ... else ...",
+    "estrutura_loop": "for i in 1..n do ...",
+    "operadores_matemáticos": [
+      "+",
+      "-",
+      "*",
+      "/"
+    ],
+    "operadores_lógicos": [
+      "&&",
+      "||",
+      "not"
+    ]
+  },
+  {
+    "nome": "OCaml",
+    "ano_de_lançamento": 1996,
+    "empresa": "INRIA",
+    "autor": "Xavier Leroy",
+    "paradigma": [
+      "Funcional",
+      "Imperativa"
+    ],
+    "gerenciamento_memoria": "GC",
+    "propósito": "Compiladores, pesquisa, bancos",
+    "hello_world": "print_endline \"Hello, world!\";;",
+    "formas_sintáticas_principais": [
+      "Pattern matching",
+      "Modules",
+      "Functors"
+    ],
+    "ides_principais": [
+      "OCamlTop",
+      "VSCode"
+    ],
+    "bibliotecas_principais": [
+      "Core",
+      "Lwt",
+      "Batteries"
+    ],
+    "estrutura_condicional": "if cond then ... else ...",
+    "estrutura_loop": "for i = 1 to n do ... done",
+    "operadores_matemáticos": [
+      "+",
+      "-",
+      "*",
+      "/"
+    ],
+    "operadores_lógicos": [
+      "&&",
+      "||",
+      "not"
+    ]
+  },
+  {
+    "nome": "Crystal",
+    "ano_de_lançamento": 2014,
+    "empresa": "Manas Technology",
+    "autor": "Ary Borenszweig et al.",
+    "paradigma": [
+      "Orientado a Objetos"
+    ],
+    "gerenciamento_memoria": "GC",
+    "propósito": "Desempenho tipo C, sintaxe tipo Ruby",
+    "hello_world": "puts \"Hello, world!\"",
+    "formas_sintáticas_principais": [
+      "Macros",
+      "Type inference",
+      "Channels"
+    ],
+    "ides_principais": [
+      "VSCode"
+    ],
+    "bibliotecas_principais": [
+      "Kemal",
+      "Granite"
+    ],
+    "estrutura_condicional": "if cond\n  ...\nelse\n  ...\nend",
+    "estrutura_loop": "for i in 0...n\n  ...\nend",
+    "operadores_matemáticos": [
+      "+",
+      "-",
+      "*",
+      "/"
+    ],
+    "operadores_lógicos": [
+      "&&",
+      "||",
+      "!"
+    ]
+  },
+  {
+    "nome": "Nim",
+    "ano_de_lançamento": 2008,
+    "empresa": "Comunidade",
+    "autor": "Andreas Rumpf",
+    "paradigma": [
+      "Multiparadigma"
+    ],
+    "gerenciamento_memoria": "Contagem de referências",
+    "propósito": "Compilação para C/C++/JS",
+    "hello_world": "echo \"Hello, world!\"",
+    "formas_sintáticas_principais": [
+      "Templates",
+      "Macros",
+      "Iterators"
+    ],
+    "ides_principais": [
+      "VSCode"
+    ],
+    "bibliotecas_principais": [
+      "Jester",
+      "Nimble"
+    ],
+    "estrutura_condicional": "if cond:\n  ...\nelse:\n  ...",
+    "estrutura_loop": "for i in 0..<n:\n  ...",
+    "operadores_matemáticos": [
+      "+",
+      "-",
+      "*",
+      "/"
+    ],
+    "operadores_lógicos": [
+      "and",
+      "or",
+      "not"
+    ]
+  },
+  {
+    "nome": "D",
+    "ano_de_lançamento": 2001,
+    "empresa": "Digital Mars",
+    "autor": "Walter Bright",
+    "paradigma": [
+      "Multiparadigma"
+    ],
+    "gerenciamento_memoria": "GC",
+    "propósito": "Sistemas, aplicações de alta performance",
+    "hello_world": "import std.stdio;\nvoid main() { writeln(\"Hello, world!\"); }",
+    "formas_sintáticas_principais": [
+      "Templates",
+      "Mixins",
+      "Contracts"
+    ],
+    "ides_principais": [
+      "Mono-D",
+      "Visual D"
+    ],
+    "bibliotecas_principais": [
+      "Phobos",
+      "Tango"
+    ],
+    "estrutura_condicional": "if (cond) { ... } else { ... }",
+    "estrutura_loop": "for (int i = 0; i < n; i++) { ... }",
+    "operadores_matemáticos": [
+      "+",
+      "-",
+      "*",
+      "/"
+    ],
+    "operadores_lógicos": [
+      "&&",
+      "||",
+      "!"
+    ]
+  },
+  {
+    "nome": "V",
+    "ano_de_lançamento": 2019,
+    "empresa": "Comunidade",
+    "autor": "Alexander Medvednikov",
+    "paradigma": [
+      "Imperativa"
+    ],
+    "gerenciamento_memoria": "GC",
+    "propósito": "Compilação rápida, C-like",
+    "hello_world": "fn main() { println('Hello, world!') }",
+    "formas_sintáticas_principais": [
+      "Structs",
+      "Interfaces",
+      "Modules"
+    ],
+    "ides_principais": [
+      "VSCode"
+    ],
+    "bibliotecas_principais": [
+      "vweb",
+      "gg"
+    ],
+    "estrutura_condicional": "if cond { ... } else { ... }",
+    "estrutura_loop": "for i := 0; i < n; i++ { ... }",
+    "operadores_matemáticos": [
+      "+",
+      "-",
+      "*",
+      "/"
+    ],
+    "operadores_lógicos": [
+      "&&",
+      "||",
+      "!"
+    ]
+  },
+  {
+    "nome": "Zig",
+    "ano_de_lançamento": 2016,
+    "empresa": "Comunidade",
+    "autor": "Andrew Kelley",
+    "paradigma": [
+      "Imperativa"
+    ],
+    "gerenciamento_memoria": "Manual",
+    "propósito": "Sistemas, substituto moderno para C",
+    "hello_world": "const std = @import(\"std\");\npub fn main() void { std.debug.print(\"Hello, world!\\n\", .{}); }",
+    "formas_sintáticas_principais": [
+      "Comptime",
+      "Error sets",
+      "Structs"
+    ],
+    "ides_principais": [
+      "VSCode"
+    ],
+    "bibliotecas_principais": [
+      "std",
+      "zigimg"
+    ],
+    "estrutura_condicional": "if (cond) |val| { ... } else { ... }",
+    "estrutura_loop": "for (arr) |item| { ... }",
+    "operadores_matemáticos": [
+      "+",
+      "-",
+      "*",
+      "/"
+    ],
+    "operadores_lógicos": [
+      "and",
+      "or",
+      "not"
+    ]
+  },
+  {
+    "nome": "Hack",
+    "ano_de_lançamento": 2014,
+    "empresa": "Meta/Facebook",
+    "autor": "Meta",
+    "paradigma": [
+      "Multiparadigma"
+    ],
+    "gerenciamento_memoria": "GC",
+    "alvo_compilacao": "HHVM",
+    "propósito": "Back-end Facebook, web apps",
+    "hello_world": "<?hh\n<<__EntryPoint>>\nfunction main(): void {\n  echo \"Hello, world!\";\n}",
+    "formas_sintáticas_principais": [
+      "Shapes",
+      "Collections",
+      "Async"
+    ],
+    "ides_principais": [
+      "VSCode"
+    ],
+    "bibliotecas_principais": [
+      "HHVM",
+      "Hack Collections"
+    ],
+    "estrutura_condicional": "if (cond) { ... } else { ... }",
+    "estrutura_loop": "for ($i = 0; $i < $n; $i++) { ... }",
+    "operadores_matemáticos": [
+      "+",
+      "-",
+      "*",
+      "/"
+    ],
+    "operadores_lógicos": [
+      "&&",
+      "||",
+      "!"
+    ]
+  },
+  {
+    "nome": "Assembly",
+    "ano_de_lançamento": 1949,
+    "empresa": "Diversos",
+    "autor": "Vários",
+    "paradigma": [
+      "Imperativa"
+    ],
+    "gerenciamento_memoria": "Manual",
+    "propósito": "Sistemas, firmware, drivers",
+    "hello_world": "; x86 NASM (Linux)\nsection .data\nmsg db 'Hello, world!',0xA\nsection .text\nglobal _start\n_start:\nmov edx,14\nmov ecx,msg\nmov ebx,1\nmov eax,4\nint 0x80\nmov eax,1\nxor ebx,ebx\nint 0x80",
+    "formas_sintáticas_principais": [
+      "Instruções",
+      "Labels",
+      "Diretivas"
+    ],
+    "ides_principais": [
+      "NASM",
+      "MASM",
+      "Keil"
+    ],
+    "bibliotecas_principais": [
+      "libc",
+      "Bios"
+    ],
+    "estrutura_condicional": "CMP A, B\nJNE label",
+    "estrutura_loop": "LOOP label",
+    "operadores_matemáticos": [
+      "ADD",
+      "SUB",
+      "MUL",
+      "DIV"
+    ],
+    "operadores_lógicos": [
+      "AND",
+      "OR",
+      "NOT"
+    ]
+  },
+  {
+    "nome": "Bash",
+    "ano_de_lançamento": 1989,
+    "empresa": "GNU Project",
+    "autor": "Brian Fox",
+    "paradigma": [
+      "Imperativa",
+      "Scripts"
+    ],
+    "gerenciamento_memoria": "N/A (Shell)",
+    "propósito": "Automação, shell, scripts Linux",
+    "hello_world": "echo 'Hello, world!'",
+    "formas_sintáticas_principais": [
+      "Pipes",
+      "Redirecionamento",
+      "Funções"
+    ],
+    "ides_principais": [
+      "Shell",
+      "Vim",
+      "VSCode"
+    ],
+    "bibliotecas_principais": [
+      "coreutils",
+      "awk",
+      "sed"
+    ],
+    "estrutura_condicional": "if [ $cond ]; then ... else ... fi",
+    "estrutura_loop": "for i in $(seq 1 $n); do ... done",
+    "operadores_matemáticos": [
+      "+",
+      "-",
+      "*",
+      "/"
+    ],
+    "operadores_lógicos": [
+      "&&",
+      "||",
+      "!"
+    ]
+  },
+  {
+    "nome": "Visual Basic",
+    "ano_de_lançamento": 1991,
+    "empresa": "Microsoft",
+    "autor": "Alan Cooper",
+    "paradigma": [
+      "Orientado a Objetos",
+      "Event-driven"
+    ],
+    "gerenciamento_memoria": "Contagem de referências",
+    "propósito": "Desktop, automação, macros do Office (versão clássica; a versão .NET usa coletor de lixo)",
+    "hello_world": "Sub Main()\n  MsgBox \"Hello, world!\"\nEnd Sub",
+    "formas_sintáticas_principais": [
+      "Eventos",
+      "Formulários",
+      "Procedures"
+    ],
+    "ides_principais": [
+      "Visual Studio"
+    ],
+    "bibliotecas_principais": [
+      "VBA",
+      "ADO",
+      "WinForms"
+    ],
+    "estrutura_condicional": "If cond Then ... Else ... End If",
+    "estrutura_loop": "For i = 1 To n\n  ...\nNext",
+    "operadores_matemáticos": [
+      "+",
+      "-",
+      "*",
+      "/"
+    ],
+    "operadores_lógicos": [
+      "And",
+      "Or",
+      "Not"
+    ]
+  },
+  {
+    "nome": "Logo",
+    "ano_de_lançamento": 1967,
+    "empresa": "Bolt, Beranek and Newman",
+    "autor": "Seymour Papert, Wally Feurzeig, Cynthia Solomon",
+    "paradigma": [
+      "Funcional"
+    ],
+    "gerenciamento_memoria": "GC",
+    "propósito": "Ensino, gráficos vetoriais",
+    "hello_world": "print [Hello, world!]",
+    "formas_sintáticas_principais": [
+      "Procedures",
+      "Recursion",
+      "Movimentos"
+    ],
+    "ides_principais": [
+      "MSWLogo",
+      "UCBLogo"
+    ],
+    "bibliotecas_principais": [
+      "Turtle Graphics"
+    ],
+    "estrutura_condicional": "if cond [ ... ]",
+    "estrutura_loop": "repeat n [ ... ]",
+    "operadores_matemáticos": [
+      "+",
+      "-",
+      "*",
+      "/"
+    ],
+    "operadores_lógicos": [
+      "and",
+      "or",
+      "not"
+    ]
+  },
+  {
+    "nome": "Scratch",
+    "ano_de_lançamento": 2003,
+    "empresa": "MIT Media Lab",
+    "autor": "Mitchel Resnick",
+    "paradigma": [
+      "Visual"
+    ],
+    "gerenciamento_memoria": "N/A (Visual)",
+    "propósito": "Ensino, programação visual para crianças",
+    "hello_world": "Bloco: diga 'Hello, world!' por 2 segundos",
+    "formas_sintáticas_principais": [
+      "Blocos",
+      "Sprites",
+      "Eventos"
+    ],
+    "ides_principais": [
+      "Scratch IDE"
+    ],
+    "bibliotecas_principais": [
+      "Extensões Scratch"
+    ],
+    "estrutura_condicional": "se <cond> então ... senão ...",
+    "estrutura_loop": "repita n vezes ...",
+    "operadores_matemáticos": [
+      "+",
+      "-",
+      "*",
+      "/"
+    ],
+    "operadores_lógicos": [
+      "e",
+      "ou",
+      "não"
+    ]
+  },
+  {
+    "nome": "LabVIEW",
+    "ano_de_lançamento": 1986,
+    "empresa": "National Instruments",
+    "autor": "Jeff Kodosky",
+    "paradigma": [
+      "Visual"
+    ],
+    "gerenciamento_memoria": "N/A (Visual)",
+    "propósito": "Instrumentação, automação industrial",
+    "hello_world": "Apenas conectar blocos para exibir 'Hello, world!' no painel frontal.",
+    "formas_sintáticas_principais": [
+      "Blocos",
+      "Visões",
+      "Loops"
+    ],
+    "ides_principais": [
+      "LabVIEW IDE"
+    ],
+    "bibliotecas_principais": [
+      "NI-DAQmx",
+      "MathScript"
+    ],
+    "estrutura_condicional": "Estrutura case (caixa de seleção)",
+    "estrutura_loop": "Loop For",
+    "operadores_matemáticos": [
+      "+",
+      "-",
+      "*",
+      "/"
+    ],
+    "operadores_lógicos": [
+      "AND",
+      "OR",
+      "NOT"
+    ]
+  },
+  {
+    "nome": "ABAP",
+    "ano_de_lançamento": 1983,
+    "empresa": "SAP",
+    "autor": "SAP",
+    "paradigma": [
+      "Procedural",
+      "Orientado a Objetos"
+    ],
+    "gerenciamento_memoria": "GC",
+    "propósito": "ERP, SAP",
+    "hello_world": "WRITE 'Hello, world!'.",
+    "formas_sintáticas_principais": [
+      "Reports",
+      "Classes",
+      "Modules"
+    ],
+    "ides_principais": [
+      "SAP NetWeaver",
+      "Eclipse"
+    ],
+    "bibliotecas_principais": [
+      "SAPUI5",
+      "ALV"
+    ],
+    "estrutura_condicional": "IF cond.\n  ...\nELSE.\n  ...\nENDIF.",
+    "estrutura_loop": "DO n TIMES.\n  ...\nENDDO.",
+    "operadores_matemáticos": [
+      "+",
+      "-",
+      "*",
+      "/"
+    ],
+    "operadores_lógicos": [
+      "AND",
+      "OR",
+      "NOT"
+    ]
+  },
+  {
+    "nome": "Apex",
+    "ano_de_lançamento": 2006,
+    "empresa": "Salesforce",
+    "autor": "Salesforce",
+    "paradigma": [
+      "Orientado a Objetos"
+    ],
+    "gerenciamento_memoria": "GC",
+    "propósito": "Salesforce, automação de CRM",
+    "hello_world": "System.debug('Hello, world!');",
+    "formas_sintáticas_principais": [
+      "Triggers",
+      "Classes",
+      "SOQL"
+    ],
+    "ides_principais": [
+      "Salesforce DX",
+      "VSCode"
+    ],
+    "bibliotecas_principais": [
+      "Apex Collections",
+      "Test Classes"
+    ],
+    "estrutura_condicional": "if (cond) { ... } else { ... }",
+    "estrutura_loop": "for (Integer i = 0; i < n; i++) { ... }",
+    "operadores_matemáticos": [
+      "+",
+      "-",
+      "*",
+      "/"
+    ],
+    "operadores_lógicos": [
+      "&&",
+      "||",
+      "!"
+    ]
+  },
+  {
+    "nome": "PL/SQL",
+    "ano_de_lançamento": 1990,
+    "empresa": "Oracle",
+    "autor": "Oracle",
+    "paradigma": [
+      "Procedural"
+    ],
+    "gerenciamento_memoria": "N/A (Banco de Dados)",
+    "propósito": "Procedures, triggers, Oracle DB",
+    "hello_world": "BEGIN\n  DBMS_OUTPUT.PUT_LINE('Hello, world!');\nEND;",
+    "formas_sintáticas_principais": [
+      "Procedures",
+      "Packages",
+      "Exceptions"
+    ],
+    "ides_principais": [
+      "SQL Developer",
+      "TOAD"
+    ],
+    "bibliotecas_principais": [
+      "DBMS_OUTPUT",
+      "UTL_FILE"
+    ],
+    "estrutura_condicional": "IF cond THEN ... ELSE ... END IF;",
+    "estrutura_loop": "FOR i IN 1..n LOOP ... END LOOP;",
+    "operadores_matemáticos": [
+      "+",
+      "-",
+      "*",
+      "/"
+    ],
+    "operadores_lógicos": [
+      "AND",
+      "OR",
+      "NOT"
+    ]
+  },
+  {
+    "nome": "Q#",
+    "ano_de_lançamento": 2017,
+    "empresa": "Microsoft",
+    "autor": "Microsoft",
+    "paradigma": [
+      "Funcional"
+    ],
+    "gerenciamento_memoria": "N/A (Quântico)",
+    "propósito": "Computação quântica",
+    "hello_world": "operation HelloWorld() : Unit {\n  Message(\"Hello, world!\");\n}",
+    "formas_sintáticas_principais": [
+      "Qubits",
+      "Operations",
+      "Measurements"
+    ],
+    "ides_principais": [
+      "VSCode",
+      "Quantum Development Kit"
+    ],
+    "bibliotecas_principais": [
+      "Microsoft.Quantum.Intrinsic"
+    ],
+    "estrutura_condicional": "if cond { ... } else { ... }",
+    "estrutura_loop": "for (i in 1..n) { ... }",
+    "operadores_matemáticos": [
+      "+",
+      "-",
+      "*",
+      "/"
+    ],
+    "operadores_lógicos": [
+      "and",
+      "or",
+      "not"
+    ]
+  },
+  {
+    "nome": "COBOL",
+    "ano_de_lançamento": 1959,
+    "empresa": "IBM / CODASYL",
+    "autor": "Grace Hopper (inspiração), committee CODASYL",
+    "paradigma": [
+      "Procedural",
+      "Imperativo"
+    ],
+    "propósito": "Sistemas bancários, seguros, governo, legacy enterprise",
+    "hello_world": "IDENTIFICATION DIVISION.\nPROGRAM-ID. HELLO.\nPROCEDURE DIVISION.\n    DISPLAY 'Hello, World!'.\n    STOP RUN.",
+    "formas_sintáticas_principais": [
+      "Divisions",
+      "Sections",
+      "Paragraphs"
+    ],
+    "ides_principais": [
+      "IBM COBOL Compiler",
+      "GnuCOBOL",
+      "Micro Focus COBOL"
+    ],
+    "bibliotecas_principais": [
+      "CICS",
+      "DB2",
+      "IMS",
+      "JCL"
+    ],
+    "estrutura_condicional": "IF condition THEN\n    ...\nEND-IF",
+    "estrutura_loop": "PERFORM VARYING i FROM 1 BY 1 UNTIL i > n\n    ...\nEND-PERFORM",
+    "operadores_matemáticos": [
+      "+",
+      "-",
+      "*",
+      "/",
+      "**"
+    ],
+    "operadores_lógicos": [
+      "AND",
+      "OR",
+      "NOT",
+      ">",
+      "<",
+      "="
+    ],
+    "documentacao_oficial": "https://www.ibm.com/docs/en/cobol-zos",
+    "gerenciamento_memoria": "Manual",
+    "alvo_compilacao": "",
+    "ambiente_execucao": "Mainframe (z/OS) / Native"
+  },
+  {
+    "nome": "SQL",
+    "ano_de_lançamento": 1974,
+    "empresa": "IBM",
+    "autor": "Donald D. Chamberlin, Raymond F. Boyce",
+    "paradigma": [
+      "Declarativo"
+    ],
+    "propósito": "Consulta e manipulação de dados em bancos de dados relacionais",
+    "hello_world": "SELECT 'Hello, World!' AS message;",
+    "formas_sintáticas_principais": [
+      "SELECT",
+      "JOIN",
+      "Subqueries",
+      "CTEs"
+    ],
+    "ides_principais": [
+      "DBeaver",
+      "pgAdmin",
+      "DataGrip",
+      "MySQL Workbench"
+    ],
+    "bibliotecas_principais": [
+      "PostgreSQL extensions",
+      "MySQL functions",
+      "Oracle PL/SQL"
+    ],
+    "estrutura_condicional": "SELECT CASE WHEN condition THEN value1 ELSE value2 END",
+    "estrutura_loop": "N/A (conjunto-based, não iterativo)",
+    "operadores_matemáticos": [
+      "+",
+      "-",
+      "*",
+      "/",
+      "%"
+    ],
+    "operadores_lógicos": [
+      "AND",
+      "OR",
+      "NOT",
+      "IN",
+      "EXISTS",
+      "BETWEEN"
+    ],
+    "documentacao_oficial": "https://www.iso.org/standard/76583.html",
+    "gerenciamento_memoria": "N/A (Banco de Dados)",
+    "alvo_compilacao": "",
+    "ambiente_execucao": "Query plan (banco de dados)"
+  },
+  {
+    "nome": "Prolog",
+    "ano_de_lançamento": 1972,
+    "empresa": "University of Marseille",
+    "autor": "Alain Colmerauer, Philippe Roussel, com Robert Kowalski",
+    "paradigma": [
+      "Lógico",
+      "Declarativo"
+    ],
+    "propósito": "Inteligência artificial, processamento de linguagem natural, sistemas especialistas",
+    "hello_world": "hello :- write('Hello, World!'), nl.",
+    "formas_sintáticas_principais": [
+      "Fatos",
+      "Regras",
+      "Consultas"
+    ],
+    "ides_principais": [
+      "SWI-Prolog",
+      "VSCode",
+      "GNU Prolog"
+    ],
+    "bibliotecas_principais": [
+      "SWI-Prolog libs",
+      "CLP(FD)",
+      "Semweb"
+    ],
+    "estrutura_condicional": "(Cond1 -> Action1 ; Cond2 -> Action2)",
+    "estrutura_loop": "repeat, ..., fail.",
+    "operadores_matemáticos": [
+      "is",
+      "+",
+      "-",
+      "*",
+      "/",
+      "mod"
+    ],
+    "operadores_lógicos": [
+      ", (AND)",
+      "; (OR)",
+      "\\+ (NOT)"
+    ],
+    "documentacao_oficial": "https://www.swi-prolog.org/",
+    "gerenciamento_memoria": "GC",
+    "alvo_compilacao": "",
+    "ambiente_execucao": "Compiled bytecode / Interpretado"
+  },
+  {
+    "nome": "Rust",
+    "ano_de_lançamento": 2015,
+    "empresa": "Mozilla (origem); Rust Foundation (mantenedora)",
+    "autor": "Graydon Hoare",
+    "paradigma": [
+      "Imperativa",
+      "Funcional",
+      "Concorrente"
+    ],
+    "propósito": "Sistemas, WebAssembly, ferramentas de linha de comando, serviços de alto desempenho",
+    "hello_world": "fn main() {\n    println!(\"Hello, world!\");\n}",
+    "formas_sintáticas_principais": [
+      "Ownership",
+      "Traits",
+      "Pattern matching"
+    ],
+    "ides_principais": [
+      "VS Code (rust-analyzer)",
+      "RustRover"
+    ],
+    "bibliotecas_principais": [
+      "serde",
+      "tokio",
+      "axum"
+    ],
+    "estrutura_condicional": "if cond { ... } else { ... }",
+    "estrutura_loop": "for i in 0..n { ... }",
+    "operadores_matemáticos": [
+      "+",
+      "-",
+      "*",
+      "/",
+      "%"
+    ],
+    "operadores_lógicos": [
+      "&&",
+      "||",
+      "!"
+    ],
+    "gerenciamento_memoria": "Ownership e borrowing",
+    "alvo_compilacao": "",
+    "ambiente_execucao": "Código nativo (LLVM)",
+    "documentacao_oficial": "https://doc.rust-lang.org/"
+  },
+  {
+    "nome": "Swift",
+    "ano_de_lançamento": 2014,
+    "empresa": "Apple",
+    "autor": "Chris Lattner",
+    "paradigma": [
+      "Orientado a Objetos",
+      "Funcional",
+      "Orientado a protocolos"
+    ],
+    "propósito": "Aplicativos para iOS e macOS, servidores",
+    "hello_world": "print(\"Hello, world!\")",
+    "formas_sintáticas_principais": [
+      "Optionals",
+      "Protocols",
+      "Closures"
+    ],
+    "ides_principais": [
+      "Xcode",
+      "VS Code"
+    ],
+    "bibliotecas_principais": [
+      "SwiftUI",
+      "Foundation",
+      "Vapor"
+    ],
+    "estrutura_condicional": "if cond { ... } else { ... }",
+    "estrutura_loop": "for i in 0..<n { ... }",
+    "operadores_matemáticos": [
+      "+",
+      "-",
+      "*",
+      "/",
+      "%"
+    ],
+    "operadores_lógicos": [
+      "&&",
+      "||",
+      "!"
+    ],
+    "gerenciamento_memoria": "Contagem de referências",
+    "alvo_compilacao": "",
+    "ambiente_execucao": "Código nativo (LLVM)",
+    "documentacao_oficial": "https://docs.swift.org/"
+  },
+  {
+    "nome": "PowerShell",
+    "ano_de_lançamento": 2006,
+    "empresa": "Microsoft",
+    "autor": "Jeffrey Snover",
+    "paradigma": [
+      "Imperativa",
+      "Orientado a Objetos",
+      "Scripts"
+    ],
+    "propósito": "Administração de sistemas, automação",
+    "hello_world": "Write-Output \"Hello, world!\"",
+    "formas_sintáticas_principais": [
+      "Cmdlets",
+      "Pipeline de objetos",
+      "Módulos"
+    ],
+    "ides_principais": [
+      "VS Code",
+      "Windows PowerShell ISE"
+    ],
+    "bibliotecas_principais": [
+      "Pester",
+      "PSReadLine",
+      "Az"
+    ],
+    "estrutura_condicional": "if ($cond) { ... } else { ... }",
+    "estrutura_loop": "for ($i = 0; $i -lt $n; $i++) { ... }",
+    "operadores_matemáticos": [
+      "+",
+      "-",
+      "*",
+      "/",
+      "%"
+    ],
+    "operadores_lógicos": [
+      "-and",
+      "-or",
+      "-not"
+    ],
+    "gerenciamento_memoria": "GC",
+    "alvo_compilacao": "CLR",
+    "ambiente_execucao": ".NET",
+    "documentacao_oficial": "https://learn.microsoft.com/en-us/powershell/"
+  },
+  {
+    "nome": "BASIC",
+    "ano_de_lançamento": 1964,
+    "empresa": "Dartmouth College",
+    "autor": "John Kemeny, Thomas Kurtz",
+    "paradigma": [
+      "Imperativa",
+      "Procedural"
+    ],
+    "propósito": "Ensino de programação, primeiros microcomputadores",
+    "hello_world": "10 PRINT \"HELLO, WORLD!\"\n20 END",
+    "formas_sintáticas_principais": [
+      "Linhas numeradas",
+      "GOTO",
+      "GOSUB"
+    ],
+    "ides_principais": [
+      "QB64",
+      "FreeBASIC"
+    ],
+    "bibliotecas_principais": [],
+    "estrutura_condicional": "IF cond THEN ...",
+    "estrutura_loop": "FOR I = 1 TO N\n...\nNEXT I",
+    "operadores_matemáticos": [
+      "+",
+      "-",
+      "*",
+      "/",
+      "^"
+    ],
+    "operadores_lógicos": [
+      "AND",
+      "OR",
+      "NOT"
+    ],
+    "gerenciamento_memoria": "Automático (varia por dialeto)",
+    "alvo_compilacao": "",
+    "ambiente_execucao": "Interpretado ou compilado, conforme o dialeto",
+    "documentacao_oficial": "https://www.dartmouth.edu/basicfifty/"
+  },
+  {
+    "nome": "Delphi",
+    "ano_de_lançamento": 1995,
+    "empresa": "Borland (origem); Embarcadero (mantenedora)",
+    "autor": "Anders Hejlsberg e equipe da Borland",
+    "paradigma": [
+      "Orientado a Objetos",
+      "Procedural",
+      "Event-driven"
+    ],
+    "propósito": "Aplicações desktop, sistemas comerciais, acesso a bancos de dados",
+    "hello_world": "program Hello;\n{$APPTYPE CONSOLE}\nbegin\n  Writeln('Hello, world!');\nend.",
+    "formas_sintáticas_principais": [
+      "Units",
+      "Properties",
+      "Componentes visuais"
+    ],
+    "ides_principais": [
+      "RAD Studio",
+      "Lazarus (Free Pascal)"
+    ],
+    "bibliotecas_principais": [
+      "VCL",
+      "FireMonkey",
+      "FireDAC"
+    ],
+    "estrutura_condicional": "if cond then ... else ...;",
+    "estrutura_loop": "for i := 1 to n do ...;",
+    "operadores_matemáticos": [
+      "+",
+      "-",
+      "*",
+      "/",
+      "div",
+      "mod"
+    ],
+    "operadores_lógicos": [
+      "and",
+      "or",
+      "not"
+    ],
+    "gerenciamento_memoria": "Manual",
+    "alvo_compilacao": "",
+    "ambiente_execucao": "Código nativo",
+    "documentacao_oficial": "https://docwiki.embarcadero.com/"
+  },
+  {
+    "nome": "Ket",
+    "ano_de_lançamento": 2021,
+    "empresa": "Universidade Federal de Santa Catarina (UFSC)",
+    "autor": "Evandro Chagas Ribeiro da Rosa, Rafael de Santiago",
+    "paradigma": [
+      "Quântico",
+      "Imperativa"
+    ],
+    "propósito": "Programação quântica embutida em Python; projeto brasileiro",
+    "hello_world": "from ket import *\n\np = Process()\na, b = p.alloc(2)\nCNOT(H(a), b)\nprint(dump(a + b).show())",
+    "formas_sintáticas_principais": [
+      "Process",
+      "Portas quânticas",
+      "Medição"
+    ],
+    "ides_principais": [
+      "VS Code",
+      "Jupyter"
+    ],
+    "bibliotecas_principais": [
+      "ket-lang"
+    ],
+    "estrutura_condicional": "if cond:\n    ...",
+    "estrutura_loop": "for q in qubits:\n    ...",
+    "operadores_matemáticos": [
+      "+",
+      "-",
+      "*",
+      "/",
+      "%"
+    ],
+    "operadores_lógicos": [
+      "and",
+      "or",
+      "not"
+    ],
+    "gerenciamento_memoria": "N/A (Quântico)",
+    "alvo_compilacao": "",
+    "ambiente_execucao": "Python; simulador ou computador quântico",
+    "documentacao_oficial": "https://quantumket.org/"
+  },
+  {
+    "nome": "ALGOL 60",
+    "ano_de_lançamento": 1960,
+    "empresa": "Comitê internacional (ACM e GAMM)",
+    "autor": "Peter Naur (editor do relatório), John Backus e outros",
+    "paradigma": [
+      "Imperativa",
+      "Procedural",
+      "Estruturada"
+    ],
+    "propósito": "Descrição de algoritmos; referência histórica da estrutura de blocos",
+    "hello_world": "begin\n  outstring(1, \"Hello, world!\")\nend",
+    "formas_sintáticas_principais": [
+      "Blocos begin/end",
+      "Recursão",
+      "Passagem por nome"
+    ],
+    "ides_principais": [],
+    "bibliotecas_principais": [],
+    "estrutura_condicional": "if cond then ... else ...",
+    "estrutura_loop": "for i := 1 step 1 until n do ...",
+    "operadores_matemáticos": [
+      "+",
+      "-",
+      "*",
+      "/",
+      "÷",
+      "↑"
+    ],
+    "operadores_lógicos": [
+      "∧",
+      "∨",
+      "¬"
+    ],
+    "gerenciamento_memoria": "Automático (pilha)",
+    "alvo_compilacao": "",
+    "ambiente_execucao": "Compilado",
+    "documentacao_oficial": "https://www.masswerk.at/algol60/report.htm"
+  },
+  {
+    "nome": "Simula",
+    "ano_de_lançamento": 1967,
+    "empresa": "Norwegian Computing Center",
+    "autor": "Ole-Johan Dahl, Kristen Nygaard",
+    "paradigma": [
+      "Orientado a Objetos",
+      "Procedural"
+    ],
+    "propósito": "Simulação de sistemas; origem de classes e objetos",
+    "hello_world": "Begin\n  OutText(\"Hello, world!\");\n  OutImage;\nEnd;",
+    "formas_sintáticas_principais": [
+      "Classes",
+      "Herança",
+      "Corrotinas"
+    ],
+    "ides_principais": [],
+    "bibliotecas_principais": [
+      "Simset",
+      "Simulation"
+    ],
+    "estrutura_condicional": "If cond Then ... Else ...;",
+    "estrutura_loop": "For i := 1 Step 1 Until n Do ...;",
+    "operadores_matemáticos": [
+      "+",
+      "-",
+      "*",
+      "/",
+      "//"
+    ],
+    "operadores_lógicos": [
+      "And",
+      "Or",
+      "Not"
+    ],
+    "gerenciamento_memoria": "GC",
+    "alvo_compilacao": "",
+    "ambiente_execucao": "Compilado",
+    "documentacao_oficial": "https://portablesimula.github.io/github.io/"
+  },
+  {
+    "nome": "Forth",
+    "ano_de_lançamento": 1970,
+    "empresa": "Independente (Charles H. Moore)",
+    "autor": "Charles H. Moore",
+    "paradigma": [
+      "Imperativa",
+      "Orientado a pilha"
+    ],
+    "propósito": "Sistemas embarcados, firmware, controle de instrumentos",
+    "hello_world": ": HELLO .\" Hello, world!\" CR ;\nHELLO",
+    "formas_sintáticas_principais": [
+      "Notação pós-fixa",
+      "Pilha de dados",
+      "Definição de palavras"
+    ],
+    "ides_principais": [
+      "Gforth",
+      "SwiftForth"
+    ],
+    "bibliotecas_principais": [],
+    "estrutura_condicional": "cond IF ... ELSE ... THEN",
+    "estrutura_loop": "n 0 DO ... LOOP",
+    "operadores_matemáticos": [
+      "+",
+      "-",
+      "*",
+      "/",
+      "MOD"
+    ],
+    "operadores_lógicos": [
+      "AND",
+      "OR",
+      "INVERT"
+    ],
+    "gerenciamento_memoria": "Manual",
+    "alvo_compilacao": "",
+    "ambiente_execucao": "Interpretado e compilado incrementalmente",
+    "documentacao_oficial": "https://forth-standard.org/"
+  }
+]

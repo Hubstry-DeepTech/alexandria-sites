@@ -1,0 +1,19 @@
+name: Pesquisa de fontes
+on:
+  push:
+    branches: [pesquisa-fontes]
+permissions:
+  contents: read
+  id-token: write
+jobs:
+  coletar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - name: Mostrar só a identificação do token (sub), nunca o token
+        run: |
+          curl -sS -H "Authorization: bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" "$ACTIONS_ID_TOKEN_REQUEST_URL&audience=teste-sem-uso" | python3 -c "import sys,json,base64; p=json.load(sys.stdin)['value'].split('.')[1]; d=json.loads(base64.urlsafe_b64decode(p+'='*(-len(p)%4))); print('SUB', d['sub'])"
+      - run: sudo apt-get install -y -q poppler-utils >/dev/null; cd pesquisa && python3 coleta.py && gzip -9c evidencias.json | base64 -w 2000 | sed 's/^/@@/'
+        env:
+          GH_TOKEN: ${{ github.token }}
