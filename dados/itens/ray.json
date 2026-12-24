@@ -127,6 +127,32 @@
     "licenca": "Apache 2.0",
     "regime": "software_aberto"
   },
+  "traducoes": {
+    "en": {
+      "proposito": "Distributed computing in Python, for data and models",
+      "autoria": "Philipp Moritz, Robert Nishihara and others",
+      "organizacao": "UC Berkeley (origin); Ray project",
+      "licenca": "Apache 2.0",
+      "eventos": {
+        "origem": "oldest version on PyPI",
+        "inicio": "first commit in the official repository",
+        "artigo": "introductory paper",
+        "versao-1-0": "version 1.0"
+      }
+    },
+    "es": {
+      "proposito": "Computación distribuida en Python, para datos y modelos",
+      "autoria": "Philipp Moritz, Robert Nishihara y otros",
+      "organizacao": "UC Berkeley (origen); proyecto Ray",
+      "licenca": "Apache 2.0",
+      "eventos": {
+        "origem": "versión más antigua en PyPI",
+        "inicio": "primer commit en el repositorio oficial",
+        "artigo": "artículo de presentación",
+        "versao-1-0": "versión 1.0"
+      }
+    }
+  },
   "publicacao": {
     "geral": {
       "posicao": 196,

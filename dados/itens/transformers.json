@@ -126,6 +126,32 @@
     "licenca": "Apache 2.0, para a biblioteca; cada modelo tem a própria licença",
     "regime": "software_aberto"
   },
+  "traducoes": {
+    "en": {
+      "proposito": "Library for using and training pretrained models",
+      "autoria": "Thomas Wolf, Lysandre Debut, Victor Sanh and others",
+      "organizacao": "Hugging Face",
+      "licenca": "Apache 2.0, for the library; each model has its own license",
+      "eventos": {
+        "origem": "first release on PyPI, named pytorch-pretrained-bert",
+        "inicio": "first commit in the official repository",
+        "nome-atual": "first release under the current name",
+        "artigo": "introductory paper"
+      }
+    },
+    "es": {
+      "proposito": "Biblioteca para usar y entrenar modelos preentrenados",
+      "autoria": "Thomas Wolf, Lysandre Debut, Victor Sanh y otros",
+      "organizacao": "Hugging Face",
+      "licenca": "Apache 2.0, para la biblioteca; cada modelo tiene su propia licencia",
+      "eventos": {
+        "origem": "primera versión en PyPI, con el nombre pytorch-pretrained-bert",
+        "inicio": "primer commit en el repositorio oficial",
+        "nome-atual": "primera versión con el nombre actual",
+        "artigo": "artículo de presentación"
+      }
+    }
+  },
   "publicacao": {
     "geral": {
       "posicao": 193,

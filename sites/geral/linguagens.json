@@ -9,6 +9,7 @@
     "marco_ano": "lançamento original",
     "fonte_ano": "https://dev.java/",
     "fonte_autor": "https://docs.oracle.com/javase/specs/jls/se6/html/j.preface.html",
+    "tipo_evento": "primeira_versao",
     "paradigma": [
       "Orientado a Objetos"
     ],
@@ -62,6 +63,7 @@
     "marco_ano": "primeira publicação",
     "fonte_ano": "https://docs.python.org/3/faq/general.html",
     "fonte_autor": "https://docs.python.org/3/license.html",
+    "tipo_evento": "primeira_versao",
     "paradigma": [
       "Multiparadigma",
       "Orientado a Objetos",
@@ -116,6 +118,7 @@
     "marco_ano": "anúncio público",
     "fonte_ano": "https://web.archive.org/web/20070916144913/https://wp.netscape.com/newsref/pr/newsrelease67.html",
     "fonte_autor": "https://tc39.es/ecma262/multipage/",
+    "tipo_evento": "anuncio",
     "paradigma": [
       "Orientado a Objetos",
       "Funcional",
@@ -169,6 +172,7 @@
     "marco_ano": "primeira versão comercial",
     "fonte_ano": "https://www.stroustrup.com/bs_faq.html",
     "fonte_autor": "https://www.stroustrup.com/",
+    "tipo_evento": "primeira_versao",
     "paradigma": [
       "Multiparadigma",
       "Orientado a Objetos",
@@ -224,6 +228,7 @@
     "marco_ano": "primeira implementação distribuída",
     "fonte_ano": "https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/language-specification/introduction",
     "fonte_autor": "https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/language-specification/introduction",
+    "tipo_evento": "primeira_versao",
     "paradigma": [
       "Orientado a Objetos",
       "Funcional",
@@ -281,6 +286,7 @@
     "marco_ano": "abertura do código",
     "fonte_ano": "https://go.dev/doc/faq",
     "fonte_autor": "https://go.dev/doc/faq",
+    "tipo_evento": "abertura_codigo",
     "paradigma": [
       "Concorrente",
       "Imperativa"
@@ -331,6 +337,7 @@
     "marco_ano": "versão 1.0",
     "fonte_ano": "https://blog.rust-lang.org/2015/05/15/Rust-1.0/",
     "fonte_autor": "https://github.com/graydon/rust-prehistory",
+    "tipo_evento": "versao_1_0",
     "paradigma": [
       "Imperativa",
       "Funcional",
@@ -382,6 +389,7 @@
     "marco_ano": "anúncio público",
     "fonte_ano": "https://www.apple.com/newsroom/2014/06/02Apple-Releases-iOS-8-SDK-With-Over-4-000-New-APIs/",
     "fonte_autor": "https://www.nondot.org/sabre/",
+    "tipo_evento": "anuncio",
     "paradigma": [
       "Orientado a Objetos",
       "Funcional",
@@ -432,6 +440,7 @@
     "documentacao_oficial": "https://kotlinlang.org/docs/",
     "marco_ano": "anúncio público",
     "fonte_ano": "https://blog.jetbrains.com/kotlin/2011/07/hello-world-2/",
+    "tipo_evento": "anuncio",
     "paradigma": [
       "Orientado a Objetos",
       "Funcional"
@@ -485,6 +494,7 @@
     "marco_ano": "anúncio público",
     "fonte_ano": "https://devblogs.microsoft.com/typescript/ten-years-of-typescript/",
     "fonte_autor": "https://github.blog/developer-skills/programming-languages-and-frameworks/typescripts-rise-in-the-ai-era-insights-from-lead-architect-anders-hejlsberg/",
+    "tipo_evento": "anuncio",
     "paradigma": [
       "Orientado a Objetos",
       "Funcional"
@@ -539,6 +549,7 @@
     "marco_ano": "publicação do código",
     "fonte_ano": "https://www.php.net/manual/en/history.php.php",
     "fonte_autor": "https://www.php.net/manual/en/history.php.php",
+    "tipo_evento": "abertura_codigo",
     "paradigma": [
       "Imperativa",
       "Orientado a Objetos",
@@ -592,6 +603,7 @@
     "marco_ano": "lançamento público",
     "fonte_ano": "https://www.ruby-lang.org/en/about/",
     "fonte_autor": "https://www.ruby-lang.org/en/about/",
+    "tipo_evento": "primeira_versao",
     "paradigma": [
       "Orientado a Objetos"
     ],
@@ -642,6 +654,7 @@
     "marco_ano": "primeira versão pública",
     "fonte_ano": "https://www.scala-lang.org/old/node/239",
     "fonte_autor": "https://www.scala-lang.org/old/node/239",
+    "tipo_evento": "primeira_versao",
     "paradigma": [
       "Orientado a Objetos",
       "Funcional"
@@ -695,6 +708,7 @@
     "marco_ano": "primeiro commit no repositório oficial",
     "fonte_ano": "https://github.com/elixir-lang/elixir",
     "fonte_autor": "https://elixir-lang.org/blog/2013/08/08/elixir-design-goals/",
+    "tipo_evento": "primeiro_commit",
     "paradigma": [
       "Funcional",
       "Concorrente"
@@ -747,6 +761,7 @@
     "marco_ano": "primeiras versões publicadas",
     "fonte_ano": "https://sourceforge.net/projects/clojure/files/clojure/",
     "fonte_autor": "https://clojure.org/dev/dev",
+    "tipo_evento": "primeira_versao",
     "paradigma": [
       "Funcional"
     ],
@@ -802,6 +817,7 @@
     "marco_ano": "relatório da versão 1.0",
     "fonte_ano": "https://mail.haskell.org/pipermail/haskell/2005-November/016904.html",
     "fonte_autor": "https://www.haskell.org/onlinereport/haskell2010/haskellli2.html",
+    "tipo_evento": "especificacao",
     "paradigma": [
       "Funcional",
       "Avaliação preguiçosa"
@@ -854,6 +870,7 @@
     "marco_ano": "início do projeto",
     "fonte_ano": "https://fsharp.org/history/hopl-final/hopl-fsharp.pdf",
     "fonte_autor": "https://fsharp.org/history/",
+    "tipo_evento": "inicio_projeto",
     "paradigma": [
       "Funcional",
       "Orientado a Objetos"
@@ -908,6 +925,7 @@
     "marco_ano": "surgimento da linguagem atual",
     "fonte_ano": "https://ocaml.org/about",
     "fonte_autor": "https://ocaml.org/about",
+    "tipo_evento": "inicio_projeto",
     "paradigma": [
       "Funcional",
       "Imperativa"
@@ -958,6 +976,7 @@
     "marco_ano": "primeiros experimentos",
     "fonte_ano": "https://www.erlang.org/course/history.html",
     "fonte_autor": "https://www.erlang.org/faq/academic.html",
+    "tipo_evento": "inicio_projeto",
     "paradigma": [
       "Funcional",
       "Concorrente"
@@ -1013,6 +1032,7 @@
     "marco_ano": "criação",
     "fonte_ano": "https://www.lua.org/about.html",
     "fonte_autor": "https://www.lua.org/authors.html",
+    "tipo_evento": "inicio_projeto",
     "paradigma": [
       "Imperativa",
       "Funcional"
@@ -1065,6 +1085,7 @@
     "marco_ano": "versão 1.0",
     "fonte_ano": "https://perldoc.perl.org/perlhist",
     "fonte_autor": "https://perldoc.perl.org/perlfaq1",
+    "tipo_evento": "versao_1_0",
     "paradigma": [
       "Procedural",
       "Orientado a Objetos",
@@ -1117,6 +1138,7 @@
     "marco_ano": "versão beta",
     "fonte_ano": "https://www.gnu.org/bulletins/bull7.html",
     "fonte_autor": "https://tiswww.case.edu/php/chet/bash/FAQ",
+    "tipo_evento": "primeira_versao",
     "paradigma": [
       "Imperativa",
       "Scripts"
@@ -1163,6 +1185,7 @@
     "marco_ano": "versão 1.0",
     "fonte_ano": "https://devblogs.microsoft.com/powershell/its-a-wrap-windows-powershell-1-0-released/",
     "fonte_autor": "https://learn.microsoft.com/en-us/powershell/scripting/overview",
+    "tipo_evento": "versao_1_0",
     "paradigma": [
       "Imperativa",
       "Orientado a Objetos",
@@ -1217,6 +1240,7 @@
     "marco_ano": "primeiro anúncio público",
     "fonte_ano": "https://cran.r-project.org/doc/html/interface98-paper/paper_2.html",
     "fonte_autor": "https://www.r-project.org/contributors.html",
+    "tipo_evento": "anuncio",
     "paradigma": [
       "Funcional",
       "Vetorial"
@@ -1271,6 +1295,7 @@
     "marco_ano": "primeira versão comercial (PC-MATLAB)",
     "fonte_ano": "https://www.mathworks.com/company/technical-articles/a-brief-history-of-matlab.html",
     "fonte_autor": "https://www.mathworks.com/company/technical-articles/a-brief-history-of-matlab.html",
+    "tipo_evento": "primeira_versao",
     "paradigma": [
       "Vetorial",
       "Procedural"
@@ -1322,6 +1347,7 @@
     "marco_ano": "anúncio público",
     "fonte_ano": "https://julialang.org/blog/2012/02/why-we-created-julia/",
     "fonte_autor": "https://julialang.org/blog/2012/02/why-we-created-julia/",
+    "tipo_evento": "anuncio",
     "paradigma": [
       "Multiparadigma",
       "Funcional"
@@ -1373,6 +1399,7 @@
     "documentacao_oficial": "https://dart.dev/guides",
     "marco_ano": "anúncio público",
     "fonte_ano": "https://googlecode.blogspot.com/2011/10/dart-language-for-structured-web.html",
+    "tipo_evento": "anuncio",
     "paradigma": [
       "Orientado a Objetos"
     ],
@@ -1425,6 +1452,7 @@
     "documentacao_oficial": "https://docs.flutter.dev/",
     "marco_ano": "primeiras versões alfa",
     "fonte_ano": "https://github.com/flutter/flutter/releases/tag/v0.0.6",
+    "tipo_evento": "primeira_versao",
     "categoria": "Framework",
     "subgrupo": "Mobile"
   },
@@ -1437,6 +1465,7 @@
     "documentacao_oficial": "https://reactnative.dev/docs/getting-started",
     "marco_ano": "abertura do código",
     "fonte_ano": "https://engineering.fb.com/2015/03/26/android/react-native-bringing-modern-web-techniques-to-mobile/",
+    "tipo_evento": "abertura_codigo",
     "categoria": "Framework",
     "subgrupo": "Mobile"
   },
@@ -1449,6 +1478,7 @@
     "documentacao_oficial": "https://vuejs.org/guide/",
     "marco_ano": "lançamento público",
     "fonte_ano": "https://vuejs.org/about/faq.html",
+    "tipo_evento": "primeira_versao",
     "categoria": "Framework",
     "subgrupo": "Front-end"
   },
@@ -1461,6 +1491,7 @@
     "documentacao_oficial": "https://angular.dev/overview",
     "marco_ano": "primeira versão do pacote @angular/core",
     "fonte_ano": "https://www.npmjs.com/package/@angular/core?activeTab=versions",
+    "tipo_evento": "primeira_versao",
     "categoria": "Framework",
     "subgrupo": "Front-end"
   },
@@ -1473,6 +1504,7 @@
     "documentacao_oficial": "https://svelte.dev/docs",
     "marco_ano": "anúncio público",
     "fonte_ano": "https://svelte.dev/blog/frameworks-without-the-framework",
+    "tipo_evento": "anuncio",
     "categoria": "Framework",
     "subgrupo": "Front-end"
   },
@@ -1485,6 +1517,7 @@
     "documentacao_oficial": "https://www.solidjs.com/guides",
     "marco_ano": "versão 1.0",
     "fonte_ano": "https://www.npmjs.com/package/solid-js?activeTab=versions",
+    "tipo_evento": "versao_1_0",
     "categoria": "Framework",
     "subgrupo": "Front-end"
   },
@@ -1497,6 +1530,7 @@
     "documentacao_oficial": "https://guides.emberjs.com/",
     "marco_ano": "primeiro commit",
     "fonte_ano": "https://blog.emberjs.com/ember-1-0-released/",
+    "tipo_evento": "primeiro_commit",
     "categoria": "Framework",
     "subgrupo": "Front-end"
   },
@@ -1509,6 +1543,7 @@
     "documentacao_oficial": "https://backbonejs.org/",
     "marco_ano": "primeiras versões",
     "fonte_ano": "https://backbonejs.org/",
+    "tipo_evento": "primeira_versao",
     "categoria": "Biblioteca",
     "subgrupo": "Interface e web",
     "linguagens_relacionadas": [
@@ -1524,6 +1559,7 @@
     "documentacao_oficial": "https://expressjs.com/",
     "marco_ano": "versão 1.0",
     "fonte_ano": "https://www.npmjs.com/package/express?activeTab=versions",
+    "tipo_evento": "versao_1_0",
     "categoria": "Framework",
     "subgrupo": "Back-end"
   },
@@ -1536,6 +1572,7 @@
     "documentacao_oficial": "https://koajs.com/",
     "marco_ano": "primeira versão no npm",
     "fonte_ano": "https://www.npmjs.com/package/koa?activeTab=versions",
+    "tipo_evento": "primeira_versao",
     "categoria": "Framework",
     "subgrupo": "Back-end"
   },
@@ -1548,6 +1585,7 @@
     "documentacao_oficial": "https://hapi.dev/",
     "marco_ano": "primeira versão no npm",
     "fonte_ano": "https://www.npmjs.com/package/hapi?activeTab=versions",
+    "tipo_evento": "primeira_versao",
     "categoria": "Framework",
     "subgrupo": "Back-end"
   },
@@ -1560,6 +1598,7 @@
     "documentacao_oficial": "https://fastify.dev/docs/",
     "marco_ano": "primeira versão",
     "fonte_ano": "https://github.com/fastify/fastify/releases/tag/v0.1.0",
+    "tipo_evento": "primeira_versao",
     "categoria": "Framework",
     "subgrupo": "Back-end"
   },
@@ -1572,6 +1611,7 @@
     "documentacao_oficial": "https://docs.nestjs.com/",
     "marco_ano": "primeira versão no npm",
     "fonte_ano": "https://www.npmjs.com/package/@nestjs/core?activeTab=versions",
+    "tipo_evento": "primeira_versao",
     "categoria": "Framework",
     "subgrupo": "Back-end"
   },
@@ -1584,6 +1624,7 @@
     "documentacao_oficial": "https://docs.adonisjs.com/",
     "marco_ano": "início do projeto",
     "fonte_ano": "https://docs.adonisjs.com/faqs",
+    "tipo_evento": "inicio_projeto",
     "categoria": "Framework",
     "subgrupo": "Back-end"
   },
@@ -1596,6 +1637,7 @@
     "documentacao_oficial": "https://docs.strapi.io/",
     "marco_ano": "versão 1.0",
     "fonte_ano": "https://github.com/strapi/strapi/releases/tag/v1.0.0",
+    "tipo_evento": "versao_1_0",
     "categoria": "Framework",
     "subgrupo": "Gestão de conteúdo"
   },
@@ -1608,6 +1650,7 @@
     "documentacao_oficial": "https://keystonejs.com/docs/",
     "marco_ano": "primeira versão no npm",
     "fonte_ano": "https://www.npmjs.com/package/keystone?activeTab=versions",
+    "tipo_evento": "primeira_versao",
     "categoria": "Framework",
     "subgrupo": "Gestão de conteúdo"
   },
@@ -1620,6 +1663,7 @@
     "documentacao_oficial": "https://docs.redwoodjs.com/",
     "marco_ano": "primeira versão prévia no GitHub",
     "fonte_ano": "https://github.com/redwoodjs/graphql/releases/tag/v0.0.0.alpha.4",
+    "tipo_evento": "primeira_versao",
     "categoria": "Framework",
     "subgrupo": "Full stack e sites"
   },
@@ -1632,6 +1676,7 @@
     "documentacao_oficial": "https://blitzjs.com/docs/getting-started",
     "marco_ano": "primeiro commit no repositório oficial",
     "fonte_ano": "https://github.com/blitz-js/blitz",
+    "tipo_evento": "primeiro_commit",
     "categoria": "Framework",
     "subgrupo": "Full stack e sites"
   },
@@ -1644,6 +1689,7 @@
     "documentacao_oficial": "https://nextjs.org/docs",
     "marco_ano": "abertura do código",
     "fonte_ano": "https://vercel.com/blog/next",
+    "tipo_evento": "abertura_codigo",
     "categoria": "Framework",
     "subgrupo": "Full stack e sites"
   },
@@ -1656,6 +1702,7 @@
     "documentacao_oficial": "https://nuxt.com/docs",
     "marco_ano": "primeiras versões",
     "fonte_ano": "https://github.com/nuxt/nuxt/releases/tag/v0.2.0",
+    "tipo_evento": "primeira_versao",
     "categoria": "Framework",
     "subgrupo": "Full stack e sites"
   },
@@ -1668,6 +1715,7 @@
     "documentacao_oficial": "https://www.gatsbyjs.com/docs/",
     "marco_ano": "início do projeto",
     "fonte_ano": "https://www.gatsbyjs.com/blog/gatsby-is-joining-netlify/",
+    "tipo_evento": "inicio_projeto",
     "categoria": "Framework",
     "subgrupo": "Full stack e sites"
   },
@@ -1680,6 +1728,7 @@
     "documentacao_oficial": "https://docs.astro.build/",
     "marco_ano": "anúncio público",
     "fonte_ano": "https://astro.build/blog/introducing-astro/",
+    "tipo_evento": "anuncio",
     "categoria": "Framework",
     "subgrupo": "Full stack e sites"
   },
@@ -1692,6 +1741,7 @@
     "documentacao_oficial": "https://v2.remix.run/docs/",
     "marco_ano": "versão 1.0",
     "fonte_ano": "https://remix.run/blog/remix-v1",
+    "tipo_evento": "versao_1_0",
     "categoria": "Framework",
     "subgrupo": "Full stack e sites"
   },
@@ -1704,6 +1754,7 @@
     "documentacao_oficial": "https://svelte.dev/docs/kit/introduction",
     "marco_ano": "versão beta pública",
     "fonte_ano": "https://svelte.dev/blog/sveltekit-beta",
+    "tipo_evento": "primeira_versao",
     "categoria": "Framework",
     "subgrupo": "Full stack e sites"
   },
@@ -1716,6 +1767,7 @@
     "documentacao_oficial": "https://start.solidjs.com/getting-started",
     "marco_ano": "anúncio público",
     "fonte_ano": "https://www.solidjs.com/blog/introducing-solidstart",
+    "tipo_evento": "anuncio",
     "categoria": "Framework",
     "subgrupo": "Full stack e sites"
   },
@@ -1728,6 +1780,7 @@
     "documentacao_oficial": "https://qwik.dev/docs/",
     "marco_ano": "primeira versão no npm",
     "fonte_ano": "https://www.npmjs.com/package/@builder.io/qwik?activeTab=versions",
+    "tipo_evento": "primeira_versao",
     "categoria": "Framework",
     "subgrupo": "Front-end"
   },
@@ -1740,6 +1793,7 @@
     "documentacao_oficial": "https://usefresh.dev/docs/introduction",
     "marco_ano": "versão 1.0",
     "fonte_ano": "https://deno.com/blog/fresh-is-stable",
+    "tipo_evento": "versao_1_0",
     "categoria": "Framework",
     "subgrupo": "Full stack e sites"
   },
@@ -1752,6 +1806,7 @@
     "documentacao_oficial": "https://docs.deno.com/runtime/",
     "marco_ano": "primeira versão",
     "fonte_ano": "https://github.com/denoland/deno/releases/tag/v0.1.0",
+    "tipo_evento": "primeira_versao",
     "categoria": "Execução",
     "subgrupo": "Runtimes"
   },
@@ -1764,6 +1819,7 @@
     "documentacao_oficial": "https://bun.sh/docs",
     "marco_ano": "versão 1.0",
     "fonte_ano": "https://www.npmjs.com/package/bun?activeTab=versions",
+    "tipo_evento": "versao_1_0",
     "categoria": "Execução",
     "subgrupo": "Runtimes"
   },
@@ -1776,6 +1832,7 @@
     "documentacao_oficial": "https://nodejs.org/docs/",
     "marco_ano": "primeiro commit no repositório oficial",
     "fonte_ano": "https://github.com/nodejs/node",
+    "tipo_evento": "primeiro_commit",
     "categoria": "Execução",
     "subgrupo": "Runtimes"
   },
@@ -1788,6 +1845,7 @@
     "documentacao_oficial": "https://developers.cloudflare.com/workers/",
     "marco_ano": "anúncio público",
     "fonte_ano": "https://blog.cloudflare.com/introducing-cloudflare-workers/",
+    "tipo_evento": "anuncio",
     "categoria": "Execução",
     "subgrupo": "Borda e serverless"
   },
@@ -1800,6 +1858,7 @@
     "documentacao_oficial": "https://vercel.com/docs/functions",
     "marco_ano": "disponibilidade geral das Edge Functions",
     "fonte_ano": "https://vercel.com/blog/edge-functions-generally-available",
+    "tipo_evento": "disponibilidade_geral",
     "categoria": "Execução",
     "subgrupo": "Borda e serverless"
   },
@@ -1812,6 +1871,7 @@
     "documentacao_oficial": "https://docs.netlify.com/functions/overview/",
     "marco_ano": "anúncio público",
     "fonte_ano": "https://www.netlify.com/blog/2018/03/20/netlifys-aws-lambda-functions-bring-the-backend-to-your-frontend-workflow/",
+    "tipo_evento": "anuncio",
     "categoria": "Execução",
     "subgrupo": "Borda e serverless"
   },
@@ -1824,6 +1884,7 @@
     "documentacao_oficial": "https://docs.aws.amazon.com/lambda/",
     "marco_ano": "anúncio público",
     "fonte_ano": "https://aws.amazon.com/blogs/aws/run-code-cloud/",
+    "tipo_evento": "anuncio",
     "categoria": "Execução",
     "subgrupo": "Borda e serverless"
   },
@@ -1836,6 +1897,7 @@
     "documentacao_oficial": "https://learn.microsoft.com/azure/azure-functions/",
     "marco_ano": "anúncio público",
     "fonte_ano": "https://azure.microsoft.com/en-us/blog/introducing-azure-functions/",
+    "tipo_evento": "anuncio",
     "categoria": "Execução",
     "subgrupo": "Borda e serverless"
   },
@@ -1858,6 +1920,7 @@
     "documentacao_oficial": "https://docs.docker.com/",
     "marco_ano": "primeira demonstração pública",
     "fonte_ano": "https://www.docker.com/blog/docker-nine-years-young/",
+    "tipo_evento": "anuncio",
     "categoria": "DevOps",
     "subgrupo": "Contêineres"
   },
@@ -1870,6 +1933,7 @@
     "documentacao_oficial": "https://kubernetes.io/docs/",
     "marco_ano": "abertura do código",
     "fonte_ano": "https://kubernetes.io/blog/2024/06/06/10-years-of-kubernetes/",
+    "tipo_evento": "abertura_codigo",
     "categoria": "DevOps",
     "subgrupo": "Contêineres"
   },
@@ -1882,6 +1946,7 @@
     "documentacao_oficial": "https://developer.hashicorp.com/terraform/docs",
     "marco_ano": "anúncio público",
     "fonte_ano": "https://www.hashicorp.com/blog/terraform-announcement",
+    "tipo_evento": "anuncio",
     "categoria": "DevOps",
     "subgrupo": "Infraestrutura e configuração"
   },
@@ -1894,6 +1959,7 @@
     "documentacao_oficial": "https://docs.ansible.com/",
     "marco_ano": "primeiro commit no repositório oficial",
     "fonte_ano": "https://github.com/ansible/ansible",
+    "tipo_evento": "primeiro_commit",
     "categoria": "DevOps",
     "subgrupo": "Infraestrutura e configuração"
   },
@@ -1906,6 +1972,7 @@
     "documentacao_oficial": "https://docs.chef.io/",
     "marco_ano": "anúncio público",
     "fonte_ano": "https://www.chef.io/blog/announcing-chef",
+    "tipo_evento": "anuncio",
     "categoria": "DevOps",
     "subgrupo": "Infraestrutura e configuração"
   },
@@ -1918,6 +1985,7 @@
     "documentacao_oficial": "https://help.puppet.com/",
     "marco_ano": "criação",
     "fonte_ano": "https://www.puppet.com/about",
+    "tipo_evento": "inicio_projeto",
     "categoria": "DevOps",
     "subgrupo": "Infraestrutura e configuração"
   },
@@ -1930,6 +1998,7 @@
     "documentacao_oficial": "https://docs.saltproject.io/",
     "marco_ano": "primeiro commit no repositório oficial",
     "fonte_ano": "https://github.com/saltstack/salt",
+    "tipo_evento": "primeiro_commit",
     "categoria": "DevOps",
     "subgrupo": "Infraestrutura e configuração"
   },
@@ -1942,6 +2011,7 @@
     "documentacao_oficial": "https://www.jenkins.io/doc/",
     "marco_ano": "adoção do nome atual (antes, Hudson)",
     "fonte_ano": "https://www.jenkins.io/blog/2011/01/11/hudsons-future/",
+    "tipo_evento": "adocao_nome",
     "categoria": "DevOps",
     "subgrupo": "Integração e entrega contínuas"
   },
@@ -1954,6 +2024,7 @@
     "documentacao_oficial": "https://docs.gitlab.com/ee/ci/",
     "marco_ano": "primeiro commit no repositório original",
     "fonte_ano": "https://github.com/gitlabhq/gitlab-ci",
+    "tipo_evento": "primeiro_commit",
     "categoria": "DevOps",
     "subgrupo": "Integração e entrega contínuas"
   },
@@ -1966,6 +2037,7 @@
     "documentacao_oficial": "https://docs.github.com/en/actions",
     "marco_ano": "disponibilidade geral",
     "fonte_ano": "https://github.blog/changelog/2019-11-11-github-actions-is-generally-available/",
+    "tipo_evento": "disponibilidade_geral",
     "categoria": "DevOps",
     "subgrupo": "Integração e entrega contínuas"
   },
@@ -1978,6 +2050,7 @@
     "documentacao_oficial": "https://circleci.com/docs/",
     "marco_ano": "fundação da empresa",
     "fonte_ano": "https://circleci.com/about/",
+    "tipo_evento": "fundacao_organizacao",
     "categoria": "DevOps",
     "subgrupo": "Integração e entrega contínuas"
   },
@@ -1990,6 +2063,7 @@
     "documentacao_oficial": "https://docs.travis-ci.com/",
     "marco_ano": "fundação",
     "fonte_ano": "https://www.travis-ci.com/about-us/",
+    "tipo_evento": "fundacao_organizacao",
     "categoria": "DevOps",
     "subgrupo": "Integração e entrega contínuas"
   },
@@ -2002,6 +2076,7 @@
     "documentacao_oficial": "https://www.jetbrains.com/help/teamcity/",
     "marco_ano": "disponibilidade geral",
     "fonte_ano": "https://blog.jetbrains.com/blog/2006/10/02/pr_021006tc/",
+    "tipo_evento": "disponibilidade_geral",
     "categoria": "DevOps",
     "subgrupo": "Integração e entrega contínuas"
   },
@@ -2024,6 +2099,7 @@
     "documentacao_oficial": "https://learn.microsoft.com/en-us/azure/devops/",
     "marco_ano": "anúncio público",
     "fonte_ano": "https://azure.microsoft.com/en-us/blog/introducing-azure-devops/",
+    "tipo_evento": "anuncio",
     "categoria": "DevOps",
     "subgrupo": "Integração e entrega contínuas"
   },
@@ -2036,6 +2112,7 @@
     "documentacao_oficial": "https://docs.aws.amazon.com/codepipeline/",
     "marco_ano": "disponibilidade geral",
     "fonte_ano": "https://aws.amazon.com/blogs/aws/now-available-aws-codepipeline/",
+    "tipo_evento": "disponibilidade_geral",
     "categoria": "DevOps",
     "subgrupo": "Integração e entrega contínuas"
   },
@@ -2048,6 +2125,7 @@
     "documentacao_oficial": "https://docs.cloud.google.com/build/docs",
     "marco_ano": "adoção do nome atual (antes, Container Builder)",
     "fonte_ano": "https://docs.cloud.google.com/build/docs/release-notes",
+    "tipo_evento": "adocao_nome",
     "categoria": "DevOps",
     "subgrupo": "Integração e entrega contínuas"
   },
@@ -2060,6 +2138,7 @@
     "documentacao_oficial": "https://spinnaker.io/docs/",
     "marco_ano": "abertura do código",
     "fonte_ano": "https://netflixtechblog.com/global-continuous-delivery-with-spinnaker-2a6896c23ba7",
+    "tipo_evento": "abertura_codigo",
     "categoria": "DevOps",
     "subgrupo": "Integração e entrega contínuas"
   },
@@ -2072,6 +2151,7 @@
     "documentacao_oficial": "https://argo-cd.readthedocs.io/",
     "marco_ano": "primeira versão",
     "fonte_ano": "https://github.com/argoproj/argo-cd/releases/tag/v0.1.0",
+    "tipo_evento": "primeira_versao",
     "categoria": "DevOps",
     "subgrupo": "Integração e entrega contínuas"
   },
@@ -2084,6 +2164,7 @@
     "documentacao_oficial": "https://fluxcd.io/docs/",
     "marco_ano": "primeiro commit no repositório original",
     "fonte_ano": "https://github.com/fluxcd/flux",
+    "tipo_evento": "primeiro_commit",
     "categoria": "DevOps",
     "subgrupo": "Integração e entrega contínuas"
   },
@@ -2096,6 +2177,7 @@
     "documentacao_oficial": "https://prometheus.io/docs/",
     "marco_ano": "início do projeto",
     "fonte_ano": "https://prometheus.io/docs/introduction/overview/",
+    "tipo_evento": "inicio_projeto",
     "categoria": "Observabilidade",
     "subgrupo": "Métricas e painéis"
   },
@@ -2108,6 +2190,7 @@
     "documentacao_oficial": "https://grafana.com/docs/",
     "marco_ano": "versão 1.0",
     "fonte_ano": "https://github.com/grafana/grafana/releases/tag/v1.0",
+    "tipo_evento": "versao_1_0",
     "categoria": "Observabilidade",
     "subgrupo": "Métricas e painéis"
   },
@@ -2120,6 +2203,7 @@
     "documentacao_oficial": "https://www.jaegertracing.io/docs/",
     "marco_ano": "criação na Uber",
     "fonte_ano": "https://www.cncf.io/reports/cncf-jaeger-project-journey-report",
+    "tipo_evento": "inicio_projeto",
     "categoria": "Observabilidade",
     "subgrupo": "Rastreamento"
   },
@@ -2132,6 +2216,7 @@
     "documentacao_oficial": "https://zipkin.io/pages/quickstart.html",
     "marco_ano": "abertura do código",
     "fonte_ano": "https://github.com/openzipkin/zipkin",
+    "tipo_evento": "abertura_codigo",
     "categoria": "Observabilidade",
     "subgrupo": "Rastreamento"
   },
@@ -2144,6 +2229,7 @@
     "documentacao_oficial": "https://opentelemetry.io/docs/",
     "marco_ano": "fusão de OpenCensus e OpenTracing",
     "fonte_ano": "https://opensource.googleblog.com/2019/05/opentelemetry-merger-of-opencensus-and.html",
+    "tipo_evento": "outro",
     "categoria": "Observabilidade",
     "subgrupo": "Rastreamento"
   },
@@ -2156,6 +2242,7 @@
     "documentacao_oficial": "https://www.elastic.co/guide/index.html",
     "marco_ano": "fundação da empresa Elastic",
     "fonte_ano": "https://www.elastic.co/blog/you-know-for-search-inc",
+    "tipo_evento": "fundacao_organizacao",
     "categoria": "Observabilidade",
     "subgrupo": "Logs"
   },
@@ -2168,6 +2255,7 @@
     "documentacao_oficial": "https://help.splunk.com/en",
     "marco_ano": "início das atividades",
     "fonte_ano": "https://www.splunk.com/en_us/about-splunk.html",
+    "tipo_evento": "fundacao_organizacao",
     "categoria": "Observabilidade",
     "subgrupo": "Logs"
   },
@@ -2180,6 +2268,7 @@
     "documentacao_oficial": "https://docs.datadoghq.com/",
     "marco_ano": "fundação da empresa",
     "fonte_ano": "https://www.sec.gov/Archives/edgar/data/1561550/000119312519227783/d745413ds1.htm",
+    "tipo_evento": "fundacao_organizacao",
     "categoria": "Observabilidade",
     "subgrupo": "Plataformas completas"
   },
@@ -2212,6 +2301,7 @@
     "documentacao_oficial": "https://www.mongodb.com/docs/",
     "marco_ano": "primeira versão",
     "fonte_ano": "https://www.mongodb.com/resources/products/mongodb-version-history",
+    "tipo_evento": "primeira_versao",
     "categoria": "Banco de Dados",
     "subgrupo": "NoSQL"
   },
@@ -2224,6 +2314,7 @@
     "documentacao_oficial": "https://www.postgresql.org/docs/",
     "marco_ano": "adoção do nome atual",
     "fonte_ano": "https://www.postgresql.org/docs/current/history.html",
+    "tipo_evento": "adocao_nome",
     "categoria": "Banco de Dados",
     "subgrupo": "Relacionais"
   },
@@ -2236,6 +2327,7 @@
     "documentacao_oficial": "https://dev.mysql.com/doc/",
     "marco_ano": "primeira versão, segundo o criador",
     "fonte_ano": "https://monty-says.blogspot.com/2018/04/congratulations-to-oracle-on-mysql-80.html",
+    "tipo_evento": "primeira_versao",
     "categoria": "Banco de Dados",
     "subgrupo": "Relacionais"
   },
@@ -2248,6 +2340,7 @@
     "documentacao_oficial": "https://redis.io/documentation",
     "marco_ano": "primeiro commit no repositório oficial",
     "fonte_ano": "https://github.com/redis/redis",
+    "tipo_evento": "primeiro_commit",
     "categoria": "Banco de Dados",
     "subgrupo": "NoSQL"
   },
@@ -2260,6 +2353,7 @@
     "documentacao_oficial": "https://cassandra.apache.org/doc/",
     "marco_ano": "anúncio público",
     "fonte_ano": "https://engineering.fb.com/2008/08/25/core-infra/cassandra-a-structured-storage-system-on-a-p2p-network/",
+    "tipo_evento": "anuncio",
     "categoria": "Banco de Dados",
     "subgrupo": "NoSQL"
   },
@@ -2272,6 +2366,7 @@
     "documentacao_oficial": "https://docs.aws.amazon.com/dynamodb/",
     "marco_ano": "lançamento",
     "fonte_ano": "https://aws.amazon.com/blogs/aws/amazon-dynamodb-internet-scale-data-storage-the-nosql-way/",
+    "tipo_evento": "primeira_versao",
     "categoria": "Banco de Dados",
     "subgrupo": "NoSQL"
   },
@@ -2284,6 +2379,7 @@
     "documentacao_oficial": "https://firebase.google.com/docs",
     "marco_ano": "início da empresa (três anos antes de outubro de 2014, segundo a fonte)",
     "fonte_ano": "https://firebase.blog/posts/2014/10/firebase-is-joining-google/",
+    "tipo_evento": "fundacao_organizacao",
     "categoria": "Banco de Dados",
     "subgrupo": "Plataformas"
   },
@@ -2296,6 +2392,7 @@
     "documentacao_oficial": "https://supabase.com/docs",
     "marco_ano": "versão alfa",
     "fonte_ano": "https://supabase.com/blog/supabase-alpha-may-2020",
+    "tipo_evento": "primeira_versao",
     "categoria": "Banco de Dados",
     "subgrupo": "Plataformas"
   },
@@ -2308,6 +2405,7 @@
     "documentacao_oficial": "https://planetscale.com/docs",
     "marco_ano": "fundação da empresa",
     "fonte_ano": "https://planetscale.com/about",
+    "tipo_evento": "fundacao_organizacao",
     "categoria": "Banco de Dados",
     "subgrupo": "Relacionais"
   },
@@ -2320,6 +2418,7 @@
     "documentacao_oficial": "https://neon.com/docs",
     "marco_ano": "primeiro commit",
     "fonte_ano": "https://neon.com/about-us",
+    "tipo_evento": "primeiro_commit",
     "categoria": "Banco de Dados",
     "subgrupo": "Relacionais"
   },
@@ -2333,6 +2432,7 @@
     "marco_ano": "anúncio público",
     "fonte_ano": "https://azure.microsoft.com/en-us/blog/quantum/2017/12/11/announcing-microsoft-quantum-development-kit/",
     "fonte_autor": "https://azure.microsoft.com/en-us/blog/quantum/2017/12/11/announcing-microsoft-quantum-development-kit/",
+    "tipo_evento": "anuncio",
     "paradigma": [
       "Quântico",
       "Imperativa",
@@ -2378,6 +2478,7 @@
     "documentacao_oficial": "https://quantumai.google/cirq",
     "marco_ano": "anúncio público",
     "fonte_ano": "https://research.google/blog/announcing-cirq-an-open-source-framework-for-nisq-algorithms/",
+    "tipo_evento": "anuncio",
     "paradigma": [
       "Orientado a Objetos",
       "Funcional"
@@ -2430,6 +2531,7 @@
     "marco_ano": "anúncio público",
     "fonte_ano": "https://ethz.ch/en/news-and-events/eth-news/news/2020/06/the-first-intuitive-programming-language-for-quantum-computers.html",
     "fonte_autor": "https://www.sri.inf.ethz.ch/publications/bichsel2020silq",
+    "tipo_evento": "anuncio",
     "paradigma": [
       "Quântico",
       "Imperativa"
@@ -2473,6 +2575,7 @@
     "documentacao_oficial": "https://pennylane.ai/",
     "marco_ano": "artigo de apresentação",
     "fonte_ano": "https://arxiv.org/abs/1811.04968",
+    "tipo_evento": "primeiro_artigo",
     "paradigma": [
       "Funcional"
     ],
@@ -2523,6 +2626,7 @@
     "documentacao_oficial": "https://quantum.cloud.ibm.com/docs/en/guides",
     "marco_ano": "primeira versão no PyPI",
     "fonte_ano": "https://pypi.org/project/qiskit/#history",
+    "tipo_evento": "primeira_versao",
     "paradigma": [
       "Orientado a Objetos",
       "Funcional"
@@ -2574,6 +2678,7 @@
     "marco_ano": "lançamento comercial",
     "fonte_ano": "https://www.ibm.com/history/fortran",
     "fonte_autor": "https://www.ibm.com/history/fortran",
+    "tipo_evento": "primeira_versao",
     "paradigma": [
       "Procedural",
       "Imperativa"
@@ -2625,6 +2730,7 @@
     "marco_ano": "formação do comitê CODASYL",
     "fonte_ano": "https://www.ibm.com/think/topics/cobol",
     "fonte_autor": "https://www.ibm.com/think/topics/cobol",
+    "tipo_evento": "outro",
     "paradigma": [
       "Procedural",
       "Imperativa"
@@ -2675,6 +2781,7 @@
     "marco_ano": "relatório da linguagem",
     "fonte_ano": "https://doi.org/10.3929/ethz-a-004150844",
     "fonte_autor": "https://doi.org/10.3929/ethz-a-004150844",
+    "tipo_evento": "especificacao",
     "paradigma": [
       "Procedural",
       "Estruturada"
@@ -2726,6 +2833,7 @@
     "documentacao_oficial": "https://www.nasm.us/",
     "marco_ano": "primeiro programa no computador EDSAC",
     "fonte_ano": "https://www.cl.cam.ac.uk/events/EDSAC99/history.html",
+    "tipo_evento": "outro",
     "paradigma": [
       "Imperativa"
     ],
@@ -2775,6 +2883,7 @@
     "marco_ano": "primeiro commit no repositório oficial",
     "fonte_ano": "https://github.com/apache/groovy",
     "fonte_autor": "https://github.com/jstrachan",
+    "tipo_evento": "primeiro_commit",
     "paradigma": [
       "Multiparadigma",
       "Orientado a Objetos",
@@ -2831,6 +2940,7 @@
     "marco_ano": "versão 0.1.0",
     "fonte_ano": "https://crystal-lang.org/2014/06/19/crystal-0.1.0-released/",
     "fonte_autor": "https://crystal-lang.org/team/",
+    "tipo_evento": "primeira_versao",
     "paradigma": [
       "Orientado a Objetos",
       "Funcional"
@@ -2882,6 +2992,7 @@
     "marco_ano": "primeiro commit no repositório oficial",
     "fonte_ano": "https://github.com/nim-lang/Nim",
     "fonte_autor": "https://nim-lang.org/docs/manual.html",
+    "tipo_evento": "primeiro_commit",
     "paradigma": [
       "Multiparadigma",
       "Orientado a Objetos",
@@ -2939,6 +3050,7 @@
     "marco_ano": "anúncio público",
     "fonte_ano": "https://andrewkelley.me/post/intro-to-zig.html",
     "fonte_autor": "https://andrewkelley.me/post/intro-to-zig.html",
+    "tipo_evento": "anuncio",
     "paradigma": [
       "Imperativa",
       "Procedural"
@@ -2987,6 +3099,7 @@
     "marco_ano": "criação",
     "fonte_ano": "https://softwarepreservation.computerhistory.org/prolog/",
     "fonte_autor": "https://softwarepreservation.computerhistory.org/prolog/",
+    "tipo_evento": "inicio_projeto",
     "paradigma": [
       "Lógica",
       "Declarativa"
@@ -3036,6 +3149,7 @@
     "documentacao_oficial": "https://docs.soliditylang.org/",
     "marco_ano": "primeira versão numerada",
     "fonte_ano": "https://www.soliditylang.org/about/",
+    "tipo_evento": "primeira_versao",
     "paradigma": [
       "Imperativa",
       "Orientado a Objetos",
@@ -3088,6 +3202,7 @@
     "documentacao_oficial": "https://docs.vyperlang.org/en/stable/",
     "marco_ano": "primeiro commit no repositório oficial",
     "fonte_ano": "https://github.com/vyperlang/vyper",
+    "tipo_evento": "primeiro_commit",
     "paradigma": [
       "Imperativa",
       "Orientado a contratos"
@@ -3139,6 +3254,7 @@
     "marco_ano": "padrão Ada 83",
     "fonte_ano": "http://archive.adaic.com/standards/83lrm/html/ada_lrm.html",
     "fonte_autor": "https://www.adaic.org/advantages/ada-overview/",
+    "tipo_evento": "especificacao",
     "paradigma": [
       "Orientado a Objetos",
       "Procedural",
@@ -3193,6 +3309,7 @@
     "marco_ano": "artigo de apresentação",
     "fonte_ano": "https://standards.scheme.org/",
     "fonte_autor": "https://dspace.mit.edu/handle/1721.1/5794",
+    "tipo_evento": "primeiro_artigo",
     "paradigma": [
       "Funcional"
     ],
@@ -3242,6 +3359,7 @@
     "marco_ano": "trabalho de apresentação",
     "fonte_ano": "https://elm-lang.org/assets/papers/concurrent-frp.pdf",
     "fonte_autor": "https://elm-lang.org/assets/papers/concurrent-frp.pdf",
+    "tipo_evento": "primeiro_artigo",
     "paradigma": [
       "Funcional"
     ],
@@ -3293,6 +3411,7 @@
     "documentacao_oficial": "https://www.purescript.org/",
     "marco_ano": "primeiro commit no repositório oficial",
     "fonte_ano": "https://github.com/purescript/purescript",
+    "tipo_evento": "primeiro_commit",
     "paradigma": [
       "Funcional"
     ],
@@ -3345,6 +3464,7 @@
     "marco_ano": "primeira versão no GitHub",
     "fonte_ano": "https://github.com/reasonml/reason/releases/tag/0.0.3",
     "fonte_autor": "https://opam.ocaml.org/packages/reason/",
+    "tipo_evento": "primeira_versao",
     "paradigma": [
       "Funcional",
       "Imperativa"
@@ -3396,6 +3516,7 @@
     "marco_ano": "primeiro desenvolvimento, segundo o LaTeX Project",
     "fonte_ano": "https://www.latex-project.org/about/team/",
     "fonte_autor": "https://www.latex-project.org/about/team/",
+    "tipo_evento": "inicio_projeto",
     "paradigma": [
       "Declarativa",
       "Macros"
@@ -3437,6 +3558,7 @@
     "marco_ano": "lançamento do Mathematica",
     "fonte_ano": "https://writings.stephenwolfram.com/2013/06/there-was-a-time-before-mathematica/",
     "fonte_autor": "https://writings.stephenwolfram.com/2013/06/there-was-a-time-before-mathematica/",
+    "tipo_evento": "primeira_versao",
     "paradigma": [
       "Multiparadigma",
       "Funcional",
@@ -3484,6 +3606,7 @@
     "marco_ano": "concepção (versão 1.0 em 1994)",
     "fonte_ano": "https://octave.org/about",
     "fonte_autor": "https://octave.org/about",
+    "tipo_evento": "inicio_projeto",
     "paradigma": [
       "Procedural",
       "Vetorial"
@@ -3538,6 +3661,7 @@
     "marco_ano": "primeira versão",
     "fonte_ano": "https://www.sagemath.org/library-press.html",
     "fonte_autor": "https://www.sagemath.org/library-press.html",
+    "tipo_evento": "primeira_versao",
     "paradigma": [
       "Multiparadigma",
       "Orientado a Objetos"
@@ -3591,6 +3715,7 @@
     "marco_ano": "primeira versão pública",
     "fonte_ano": "https://www.scilab.org/about/company/history",
     "fonte_autor": "https://www.scilab.org/about/company/history",
+    "tipo_evento": "primeira_versao",
     "paradigma": [
       "Procedural",
       "Vetorial"
@@ -3644,6 +3769,7 @@
     "marco_ano": "recomendação do W3C",
     "fonte_ano": "https://www.w3.org/TR/2004/REC-owl-features-20040210/",
     "fonte_autor": "https://www.w3.org/TR/2004/REC-owl-features-20040210/",
+    "tipo_evento": "especificacao",
     "paradigma": [
       "Declarativa"
     ],
@@ -3686,6 +3812,7 @@
     "marco_ano": "recomendação do W3C",
     "fonte_ano": "https://www.w3.org/TR/2008/REC-rdf-sparql-query-20080115/",
     "fonte_autor": "https://www.w3.org/TR/2008/REC-rdf-sparql-query-20080115/",
+    "tipo_evento": "especificacao",
     "paradigma": [
       "Declarativa"
     ],
@@ -3777,6 +3904,7 @@
     "marco_ano": "versão 4.10, a primeira distribuída",
     "fonte_ano": "https://rocq-prover.org/refman/history.html",
     "fonte_autor": "https://rocq-prover.org/refman/history.html",
+    "tipo_evento": "primeira_versao",
     "paradigma": [
       "Funcional",
       "Lógica"
@@ -3831,6 +3959,7 @@
     "marco_ano": "primeiro commit no repositório oficial",
     "fonte_ano": "https://github.com/leanprover/lean4",
     "fonte_autor": "https://lean-lang.org/theorem_proving_in_lean4/Introduction/",
+    "tipo_evento": "primeiro_commit",
     "paradigma": [
       "Funcional",
       "Lógica",
@@ -3886,6 +4015,7 @@
     "marco_ano": "tese que descreve a Agda 2",
     "fonte_ano": "https://www.cse.chalmers.se/~ulfn/papers/thesis.pdf",
     "fonte_autor": "https://www.cse.chalmers.se/~ulfn/papers/thesis.pdf",
+    "tipo_evento": "primeiro_artigo",
     "paradigma": [
       "Funcional",
       "Tipos dependentes"
@@ -3935,6 +4065,7 @@
     "marco_ano": "artigo de apresentação (SEQUEL)",
     "fonte_ano": "https://doi.org/10.1145/800296.811515",
     "fonte_autor": "https://www.ibm.com/history/relational-database",
+    "tipo_evento": "primeiro_artigo",
     "paradigma": [
       "Declarativa"
     ],
@@ -3984,6 +4115,7 @@
     "marco_ano": "publicação da especificação",
     "fonte_ano": "https://graphql.org/blog/2015-09-14-graphql/",
     "fonte_autor": "https://www.linuxfoundation.org/press/press-release/intent_to_form_graphql",
+    "tipo_evento": "especificacao",
     "paradigma": [
       "Declarativa"
     ],
@@ -4021,6 +4153,7 @@
     "marco_ano": "primeiro commit no repositório oficial",
     "fonte_ano": "https://github.com/hashicorp/hcl",
     "fonte_autor": "https://github.com/hashicorp/hcl",
+    "tipo_evento": "primeiro_commit",
     "paradigma": [
       "Declarativa"
     ],
@@ -4062,6 +4195,7 @@
     "documentacao_oficial": "https://standards.ieee.org/ieee/1076/5179/",
     "marco_ano": "padrão IEEE 1076-1987",
     "fonte_ano": "https://standards.ieee.org/ieee/1076/1609/",
+    "tipo_evento": "especificacao",
     "paradigma": [
       "Concorrente",
       "Declarativa"
@@ -4117,6 +4251,7 @@
     "marco_ano": "criação do simulador, vendido desde 1985",
     "fonte_ano": "https://computerhistory.org/profile/philip-moorby/",
     "fonte_autor": "https://computerhistory.org/profile/philip-moorby/",
+    "tipo_evento": "inicio_projeto",
     "paradigma": [
       "Concorrente",
       "Imperativa"
@@ -4166,6 +4301,7 @@
     "marco_ano": "anúncio público",
     "fonte_ano": "https://move-book.com/foreword/",
     "fonte_autor": "https://diem-developers-components.netlify.app/papers/diem-move-a-language-with-programmable-resources/2020-05-26.pdf",
+    "tipo_evento": "anuncio",
     "paradigma": [
       "Imperativa",
       "Orientado a recursos"
@@ -4216,6 +4352,7 @@
     "marco_ano": "primeira versão no RubyGems",
     "fonte_ano": "https://rubygems.org/gems/gherkin/versions",
     "fonte_autor": "https://rubygems.org/gems/gherkin/versions/1.0.0",
+    "tipo_evento": "primeira_versao",
     "paradigma": [
       "Declarativa"
     ],
@@ -4258,6 +4395,7 @@
     "marco_ano": "período principal de criação",
     "fonte_ano": "https://9p.io/who/dmr/chist.html",
     "fonte_autor": "https://9p.io/who/dmr/chist.html",
+    "tipo_evento": "inicio_projeto",
     "paradigma": [
       "Imperativa",
       "Procedural"
@@ -4307,6 +4445,7 @@
     "marco_ano": "início da implementação",
     "fonte_ano": "https://www-formal.stanford.edu/jmc/history/lisp/lisp.html",
     "fonte_autor": "https://www-formal.stanford.edu/jmc/history/lisp/lisp.html",
+    "tipo_evento": "inicio_projeto",
     "paradigma": [
       "Funcional",
       "Metaprogramação"
@@ -4353,6 +4492,7 @@
     "marco_ano": "apresentação da versão 1.0",
     "fonte_ano": "https://learn.microsoft.com/en-us/archive/blogs/amb/happy-birthday-visual-basic",
     "fonte_autor": "https://computerhistory.org/profile/alan-cooper/",
+    "tipo_evento": "versao_1_0",
     "paradigma": [
       "Orientado a Objetos",
       "Orientado a eventos"
@@ -4400,6 +4540,7 @@
     "marco_ano": "criação",
     "fonte_ano": "https://news.sap.com/2023/10/celebrating-abap-programming-language-turns-40/",
     "fonte_autor": "https://news.sap.com/2023/10/celebrating-abap-programming-language-turns-40/",
+    "tipo_evento": "inicio_projeto",
     "paradigma": [
       "Procedural",
       "Orientado a Objetos"
@@ -4488,6 +4629,7 @@
     "marco_ano": "primeira versão",
     "fonte_ano": "https://worrydream.com/EarlyHistoryOfSmalltalk/",
     "fonte_autor": "https://worrydream.com/EarlyHistoryOfSmalltalk/",
+    "tipo_evento": "primeira_versao",
     "paradigma": [
       "Orientado a Objetos"
     ],
@@ -4533,6 +4675,7 @@
     "marco_ano": "primeira execução",
     "fonte_ano": "https://www.dartmouth.edu/basicfifty/basic.html",
     "fonte_autor": "https://www.dartmouth.edu/basicfifty/basic.html",
+    "tipo_evento": "primeira_versao",
     "paradigma": [
       "Imperativa",
       "Procedural"
@@ -4576,6 +4719,7 @@
     "marco_ano": "lançamento",
     "fonte_ano": "https://delphi.embarcadero.com/",
     "fonte_autor": "https://delphi.embarcadero.com/",
+    "tipo_evento": "primeira_versao",
     "paradigma": [
       "Orientado a Objetos",
       "Procedural",
@@ -4627,6 +4771,7 @@
     "marco_ano": "criação do repositório oficial",
     "fonte_ano": "https://gitlab.com/quantum-ket/ket",
     "fonte_autor": "https://arxiv.org/abs/2006.00131",
+    "tipo_evento": "inicio_projeto",
     "paradigma": [
       "Quântico",
       "Imperativa"
@@ -4670,6 +4815,7 @@
     "marco_ano": "conferência que definiu a linguagem",
     "fonte_ano": "https://www.masswerk.at/algol60/report.htm",
     "fonte_autor": "https://www.masswerk.at/algol60/report.htm",
+    "tipo_evento": "especificacao",
     "paradigma": [
       "Imperativa",
       "Procedural",
@@ -4711,6 +4857,7 @@
     "marco_ano": "definição da Simula 67",
     "fonte_ano": "https://www.mn.uio.no/english/services/it/simula/versions/simula-1967/",
     "fonte_autor": "https://www.uio.no/om/aktuelt/rektorbloggen/2017/50-years-anniversary-of-simula-the-first-object-or.html",
+    "tipo_evento": "especificacao",
     "paradigma": [
       "Orientado a Objetos",
       "Procedural"
@@ -4755,6 +4902,7 @@
     "marco_ano": "primeiro artigo",
     "fonte_ano": "https://www.forth.com/resources/forth-programming-language/",
     "fonte_autor": "https://www.forth.com/resources/forth-programming-language/",
+    "tipo_evento": "primeiro_artigo",
     "paradigma": [
       "Imperativa",
       "Orientado a pilha"
@@ -4798,6 +4946,7 @@
     "documentacao_oficial": "https://code.visualstudio.com/docs",
     "marco_ano": "versão prévia",
     "fonte_ano": "https://code.visualstudio.com/blogs/2016/04/14/vscode-1.0",
+    "tipo_evento": "anuncio",
     "licenca": "Gratuito; código-base aberto (MIT)",
     "sistemas": [
       "Windows",
@@ -4833,6 +4982,7 @@
     "documentacao_oficial": "https://learn.microsoft.com/visualstudio/",
     "marco_ano": "anúncio público",
     "fonte_ano": "https://news.microsoft.com/source/1997/01/28/microsoft-announces-visual-studio-97-a-comprehensive-suite-of-microsoft-visual-development-tools/",
+    "tipo_evento": "anuncio",
     "licenca": "Proprietária, com edição gratuita",
     "sistemas": [
       "Windows"
@@ -4856,6 +5006,7 @@
     "documentacao_oficial": "https://www.jetbrains.com/help/idea/",
     "marco_ano": "primeira versão",
     "fonte_ano": "https://www.jetbrains.com/lp/intellijidea-20-anniversary/",
+    "tipo_evento": "primeira_versao",
     "licenca": "Comercial, com base aberta (Apache 2.0)",
     "sistemas": [
       "Windows",
@@ -4880,6 +5031,7 @@
     "documentacao_oficial": "https://www.jetbrains.com/help/pycharm/",
     "marco_ano": "versão 1.0",
     "fonte_ano": "https://blog.jetbrains.com/blog/2010/10/13/pr_131010/",
+    "tipo_evento": "versao_1_0",
     "licenca": "Comercial, com recursos gratuitos",
     "sistemas": [
       "Windows",
@@ -4901,6 +5053,7 @@
     "documentacao_oficial": "https://www.jetbrains.com/help/clion/",
     "marco_ano": "versão 1.0",
     "fonte_ano": "https://blog.jetbrains.com/clion/2015/04/clion-1-0-has-finally-arrived/",
+    "tipo_evento": "versao_1_0",
     "licenca": "Comercial",
     "sistemas": [
       "Windows",
@@ -4923,6 +5076,7 @@
     "documentacao_oficial": "https://www.jetbrains.com/help/webstorm/",
     "marco_ano": "versão 1.0",
     "fonte_ano": "https://blog.jetbrains.com/blog/2010/05/27/pr_270510/",
+    "tipo_evento": "versao_1_0",
     "licenca": "Comercial",
     "sistemas": [
       "Windows",
@@ -4945,6 +5099,7 @@
     "documentacao_oficial": "https://help.eclipse.org/",
     "marco_ano": "criação do projeto",
     "fonte_ano": "https://www.eclipse.org/org/",
+    "tipo_evento": "inicio_projeto",
     "licenca": "Aberta (EPL)",
     "sistemas": [
       "Windows",
@@ -4969,6 +5124,7 @@
     "documentacao_oficial": "https://netbeans.apache.org/",
     "marco_ano": "projeto de estudantes (Xelfi)",
     "fonte_ano": "https://netbeans.apache.org/front/main/about/history/",
+    "tipo_evento": "inicio_projeto",
     "licenca": "Aberta (Apache 2.0)",
     "sistemas": [
       "Windows",
@@ -4992,6 +5148,7 @@
     "documentacao_oficial": "https://developer.apple.com/documentation/xcode",
     "marco_ano": "anúncio público",
     "fonte_ano": "https://www.apple.com/newsroom/2003/06/23Apple-Introduces-Xcode-the-Fastest-Way-to-Create-Mac-OS-X-Applications/",
+    "tipo_evento": "anuncio",
     "licenca": "Proprietária, gratuita",
     "sistemas": [
       "macOS"
@@ -5014,6 +5171,7 @@
     "documentacao_oficial": "https://developer.android.com/studio/intro",
     "marco_ano": "anúncio público",
     "fonte_ano": "https://android-developers.googleblog.com/2013/05/android-studio-ide-built-for-android.html",
+    "tipo_evento": "anuncio",
     "licenca": "Gratuita; base aberta (Apache 2.0)",
     "sistemas": [
       "Windows",
@@ -5037,6 +5195,7 @@
     "documentacao_oficial": "https://www.vim.org/docs.php",
     "marco_ano": "primeira versão pública",
     "fonte_ano": "https://www.vim.org/news/news.php",
+    "tipo_evento": "primeira_versao",
     "licenca": "Aberta (licença Vim)",
     "sistemas": [
       "Windows",
@@ -5062,6 +5221,7 @@
     "documentacao_oficial": "https://www.gnu.org/software/emacs/documentation.html",
     "marco_ano": "primeiras versões registradas",
     "fonte_ano": "https://www.gnu.org/software/emacs/history.html",
+    "tipo_evento": "primeira_versao",
     "licenca": "Aberta (GPL)",
     "sistemas": [
       "Windows",
@@ -5087,6 +5247,7 @@
     "documentacao_oficial": "https://www.sublimetext.com/docs/",
     "marco_ano": "versão 1.0",
     "fonte_ano": "https://www.sublimetext.com/blog/articles/one-point-oh",
+    "tipo_evento": "versao_1_0",
     "licenca": "Proprietária",
     "sistemas": [
       "Windows",
@@ -5111,6 +5272,7 @@
     "documentacao_oficial": "https://docs.posit.co/ide/user/",
     "marco_ano": "anúncio público",
     "fonte_ano": "https://posit.co/blog/rstudio-new-open-source-ide-for-r/",
+    "tipo_evento": "anuncio",
     "licenca": "Aberta (AGPL) e comercial",
     "sistemas": [
       "Windows",
@@ -5133,6 +5295,7 @@
     "documentacao_oficial": "https://docs.jupyter.org/",
     "marco_ano": "separação do IPython",
     "fonte_ano": "https://jupyter.org/about",
+    "tipo_evento": "outro",
     "licenca": "Aberta (BSD)",
     "sistemas": [
       "Navegador"
@@ -5154,6 +5317,7 @@
     "documentacao_oficial": "https://react.dev/",
     "marco_ano": "abertura do código",
     "fonte_ano": "https://github.com/facebook/react/releases/tag/v0.3.0",
+    "tipo_evento": "abertura_codigo",
     "licenca": "MIT",
     "categoria": "Biblioteca",
     "subgrupo": "Interface e web",
@@ -5171,6 +5335,7 @@
     "documentacao_oficial": "https://api.jquery.com/",
     "marco_ano": "versão 1.0",
     "fonte_ano": "https://blog.jquery.com/2006/08/26/jquery-10/",
+    "tipo_evento": "versao_1_0",
     "licenca": "MIT",
     "categoria": "Biblioteca",
     "subgrupo": "Interface e web",
@@ -5187,6 +5352,7 @@
     "documentacao_oficial": "https://lodash.com/docs/",
     "marco_ano": "primeira versão no npm",
     "fonte_ano": "https://www.npmjs.com/package/lodash?activeTab=versions",
+    "tipo_evento": "primeira_versao",
     "licenca": "MIT",
     "categoria": "Biblioteca",
     "subgrupo": "Interface e web",
@@ -5203,6 +5369,7 @@
     "documentacao_oficial": "https://d3js.org/",
     "marco_ano": "criação",
     "fonte_ano": "https://d3js.org/what-is-d3",
+    "tipo_evento": "inicio_projeto",
     "licenca": "ISC",
     "categoria": "Biblioteca",
     "subgrupo": "Interface e web",
@@ -5219,6 +5386,7 @@
     "documentacao_oficial": "https://numpy.org/doc/",
     "marco_ano": "criação",
     "fonte_ano": "https://numpy.org/about/",
+    "tipo_evento": "inicio_projeto",
     "licenca": "BSD",
     "categoria": "Biblioteca",
     "subgrupo": "Dados e cálculo",
@@ -5235,6 +5403,7 @@
     "documentacao_oficial": "https://pandas.pydata.org/docs/",
     "marco_ano": "início do desenvolvimento",
     "fonte_ano": "https://pandas.pydata.org/about/",
+    "tipo_evento": "inicio_projeto",
     "licenca": "BSD",
     "categoria": "Biblioteca",
     "subgrupo": "Dados e cálculo",
@@ -5251,6 +5420,7 @@
     "documentacao_oficial": "https://matplotlib.org/stable/",
     "marco_ano": "início do projeto",
     "fonte_ano": "https://matplotlib.org/stable/project/license.html",
+    "tipo_evento": "inicio_projeto",
     "licenca": "Aberta (baseada na PSF)",
     "categoria": "Biblioteca",
     "subgrupo": "Dados e cálculo",
@@ -5267,6 +5437,7 @@
     "documentacao_oficial": "https://scikit-learn.org/stable/",
     "marco_ano": "início do projeto",
     "fonte_ano": "https://scikit-learn.org/stable/about.html",
+    "tipo_evento": "inicio_projeto",
     "licenca": "BSD",
     "categoria": "Biblioteca",
     "subgrupo": "Aprendizado de máquina",
@@ -5283,6 +5454,7 @@
     "documentacao_oficial": "https://docs.pytorch.org/docs/stable/",
     "marco_ano": "criação do repositório oficial",
     "fonte_ano": "https://github.com/pytorch/pytorch",
+    "tipo_evento": "inicio_projeto",
     "licenca": "BSD",
     "categoria": "Biblioteca",
     "subgrupo": "Aprendizado de máquina",
@@ -5300,6 +5472,7 @@
     "documentacao_oficial": "https://www.tensorflow.org/api_docs",
     "marco_ano": "abertura do código",
     "fonte_ano": "https://research.google/blog/tensorflow-googles-latest-machine-learning-system-open-sourced-for-everyone/",
+    "tipo_evento": "abertura_codigo",
     "licenca": "Apache 2.0",
     "categoria": "Biblioteca",
     "subgrupo": "Aprendizado de máquina",
@@ -5318,6 +5491,7 @@
     "documentacao_oficial": "https://www.boost.org/doc/",
     "marco_ano": "primeira versão oficial",
     "fonte_ano": "https://www.boost.io/doc/user-guide/boost-history.html",
+    "tipo_evento": "primeira_versao",
     "licenca": "Boost Software License",
     "categoria": "Biblioteca",
     "subgrupo": "Sistemas, rede e banco",
@@ -5334,6 +5508,7 @@
     "documentacao_oficial": "https://docs.openssl.org/",
     "marco_ano": "primeiro commit no repositório oficial",
     "fonte_ano": "https://github.com/openssl/openssl",
+    "tipo_evento": "primeiro_commit",
     "licenca": "Apache 2.0",
     "categoria": "Biblioteca",
     "subgrupo": "Sistemas, rede e banco",
@@ -5350,6 +5525,7 @@
     "documentacao_oficial": "https://requests.readthedocs.io/",
     "marco_ano": "primeira versão no PyPI",
     "fonte_ano": "https://pypi.org/project/requests/#history",
+    "tipo_evento": "primeira_versao",
     "licenca": "Apache 2.0",
     "categoria": "Biblioteca",
     "subgrupo": "Sistemas, rede e banco",
@@ -5366,6 +5542,7 @@
     "documentacao_oficial": "https://docs.sqlalchemy.org/",
     "marco_ano": "série 0.1",
     "fonte_ano": "https://docs.sqlalchemy.org/en/20/changelog/changelog_01.html",
+    "tipo_evento": "primeira_versao",
     "licenca": "MIT",
     "categoria": "Biblioteca",
     "subgrupo": "Sistemas, rede e banco",
@@ -5383,6 +5560,7 @@
     "documentacao_oficial": "https://tokio.rs/",
     "marco_ano": "primeiro commit no repositório oficial",
     "fonte_ano": "https://github.com/tokio-rs/tokio",
+    "tipo_evento": "primeiro_commit",
     "licenca": "MIT",
     "categoria": "Biblioteca",
     "subgrupo": "Sistemas, rede e banco",
@@ -5400,19 +5578,23 @@
     "marco_ano": "abertura do código",
     "fonte_ano": "https://spark.apache.org/history.html",
     "fonte_autor": "https://spark.apache.org/history.html",
+    "tipo_evento": "abertura_codigo",
     "marcos": [
       {
         "data": "2009",
+        "tipo": "inicio_projeto",
         "marco": "início como projeto de pesquisa",
         "fonte": "https://spark.apache.org/history.html"
       },
       {
         "data": "2010",
+        "tipo": "abertura_codigo",
         "marco": "abertura do código",
         "fonte": "https://spark.apache.org/history.html"
       },
       {
         "data": "2013",
+        "tipo": "outro",
         "marco": "entrada na Apache Software Foundation",
         "fonte": "https://spark.apache.org/history.html"
       }
@@ -5422,6 +5604,32 @@
     "regime": "software_aberto",
     "fonte_licenca": "https://github.com/apache/spark/blob/HEAD/LICENSE",
     "licenca_conferida": "2026-12-24",
+    "traducoes": {
+      "en": {
+        "propósito": "Distributed processing of large volumes of data",
+        "autor": "Researchers at the AMPLab, UC Berkeley",
+        "empresa": "UC Berkeley (origin); Apache Software Foundation (maintainer)",
+        "licenca": "Apache 2.0",
+        "marco_ano": "code opened to the public",
+        "marcos": [
+          "started as a research project",
+          "code opened to the public",
+          "joined the Apache Software Foundation"
+        ]
+      },
+      "es": {
+        "propósito": "Procesamiento distribuido de grandes volúmenes de datos",
+        "autor": "Investigadores del AMPLab, de la UC Berkeley",
+        "empresa": "UC Berkeley (origen); Apache Software Foundation (mantenedora)",
+        "licenca": "Apache 2.0",
+        "marco_ano": "apertura del código",
+        "marcos": [
+          "inicio como proyecto de investigación",
+          "apertura del código",
+          "entrada en la Apache Software Foundation"
+        ]
+      }
+    },
     "categoria": "Dados e análise",
     "subgrupo": "Processamento e análise"
   },
@@ -5435,24 +5643,29 @@
     "marco_ano": "anúncio público",
     "fonte_ano": "https://airflow.apache.org/docs/apache-airflow/stable/project.html",
     "fonte_autor": "https://airflow.apache.org/docs/apache-airflow/stable/project.html",
+    "tipo_evento": "anuncio",
     "marcos": [
       {
         "data": "2014-10",
+        "tipo": "inicio_projeto",
         "marco": "início do projeto na Airbnb",
         "fonte": "https://airflow.apache.org/docs/apache-airflow/stable/project.html"
       },
       {
         "data": "2015-06",
+        "tipo": "anuncio",
         "marco": "anúncio público",
         "fonte": "https://airflow.apache.org/docs/apache-airflow/stable/project.html"
       },
       {
         "data": "2016-03",
+        "tipo": "outro",
         "marco": "entrada na incubadora da Apache",
         "fonte": "https://airflow.apache.org/docs/apache-airflow/stable/project.html"
       },
       {
         "data": "2019-01",
+        "tipo": "outro",
         "marco": "projeto principal da Apache",
         "fonte": "https://airflow.apache.org/docs/apache-airflow/stable/project.html"
       }
@@ -5462,6 +5675,34 @@
     "regime": "software_aberto",
     "fonte_licenca": "https://github.com/apache/airflow/blob/HEAD/LICENSE",
     "licenca_conferida": "2026-12-24",
+    "traducoes": {
+      "en": {
+        "propósito": "Scheduling and monitoring of data workflows",
+        "autor": "Maxime Beauchemin",
+        "empresa": "Airbnb (origin); Apache Software Foundation (maintainer)",
+        "licenca": "Apache 2.0",
+        "marco_ano": "public announcement",
+        "marcos": [
+          "project start at Airbnb",
+          "public announcement",
+          "joined the Apache Incubator",
+          "Apache top-level project"
+        ]
+      },
+      "es": {
+        "propósito": "Programación y seguimiento de flujos de trabajo de datos",
+        "autor": "Maxime Beauchemin",
+        "empresa": "Airbnb (origen); Apache Software Foundation (mantenedora)",
+        "licenca": "Apache 2.0",
+        "marco_ano": "anuncio público",
+        "marcos": [
+          "inicio del proyecto en Airbnb",
+          "anuncio público",
+          "entrada en la incubadora de Apache",
+          "proyecto principal de Apache"
+        ]
+      }
+    },
     "categoria": "Dados e análise",
     "subgrupo": "Orquestração e transformação"
   },
@@ -5475,23 +5716,54 @@
     "marco_ano": "primeiro commit no repositório oficial",
     "fonte_ano": "https://github.com/dbt-labs/dbt-core/commit/fd7567fb4dd60530a512f3e6218050cb66f0dcea",
     "fonte_autor": "https://www.getdbt.com/blog/on-two-years-of-dbt",
+    "tipo_evento": "primeiro_commit",
     "marcos": [
       {
         "data": "2016-03-09",
+        "tipo": "primeiro_commit",
         "marco": "primeiro commit no repositório oficial",
         "fonte": "https://github.com/dbt-labs/dbt-core/commit/fd7567fb4dd60530a512f3e6218050cb66f0dcea"
       },
       {
         "data": "2021-12-03",
+        "tipo": "versao_1_0",
         "marco": "versão 1.0 do dbt Core",
         "fonte": "https://pypi.org/project/dbt-core/1.0.0/"
       }
     ],
     "tipo": "Ferramenta de transformação de dados",
-    "licenca": "Apache 2.0, para o código do repositório; o pacote \"dbt\" do PyPI declara licença proprietária",
+    "licenca": "Apache 2.0, no código-fonte e no pacote dbt-core (versão 1.12.8 do PyPI)",
     "regime": "software_aberto",
+    "nota_licenca": "O pacote dbt (versão 2.0.20 do PyPI) é outra distribuição da dbt Labs, com licença proprietária",
     "fonte_licenca": "https://github.com/dbt-labs/dbt-core/blob/HEAD/README.md",
     "licenca_conferida": "2026-12-24",
+    "fonte_nota_licenca": "https://pypi.org/project/dbt/2.0.20/",
+    "traducoes": {
+      "en": {
+        "propósito": "Data transformation with SQL inside the analytical database; does not include the commercial dbt Labs platform",
+        "autor": "Chris Merrick (first lines), Drew Banin and others",
+        "empresa": "dbt Labs, formerly Fishtown Analytics",
+        "licenca": "Apache 2.0, for the source code and the dbt-core package (version 1.12.8 on PyPI)",
+        "nota_licenca": "The dbt package (version 2.0.20 on PyPI) is a separate dbt Labs distribution, under a proprietary license",
+        "marco_ano": "first commit in the official repository",
+        "marcos": [
+          "first commit in the official repository",
+          "dbt Core version 1.0"
+        ]
+      },
+      "es": {
+        "propósito": "Transformación de datos con SQL dentro de la base analítica; no incluye la plataforma comercial de dbt Labs",
+        "autor": "Chris Merrick (primeras líneas), Drew Banin y otros",
+        "empresa": "dbt Labs, antes Fishtown Analytics",
+        "licenca": "Apache 2.0, en el código fuente y en el paquete dbt-core (versión 1.12.8 de PyPI)",
+        "nota_licenca": "El paquete dbt (versión 2.0.20 de PyPI) es otra distribución de dbt Labs, con licencia propietaria",
+        "marco_ano": "primer commit en el repositorio oficial",
+        "marcos": [
+          "primer commit en el repositorio oficial",
+          "versión 1.0 de dbt Core"
+        ]
+      }
+    },
     "categoria": "Dados e análise",
     "subgrupo": "Orquestração e transformação"
   },
@@ -5505,19 +5777,23 @@
     "marco_ano": "primeira versão no PyPI",
     "fonte_ano": "https://pypi.org/project/duckdb/0.0.2/",
     "fonte_autor": "https://duckdb.org/faq",
+    "tipo_evento": "primeira_versao",
     "marcos": [
       {
         "data": "2018-07-13",
+        "tipo": "primeiro_commit",
         "marco": "primeiro commit no repositório oficial",
         "fonte": "https://github.com/duckdb/duckdb/commit/ba75d81601913782d28a3878707d135319f38bdd"
       },
       {
         "data": "2019-05-08",
+        "tipo": "primeira_versao",
         "marco": "primeira versão no PyPI",
         "fonte": "https://pypi.org/project/duckdb/0.0.2/"
       },
       {
         "data": "2024-06-03",
+        "tipo": "versao_1_0",
         "marco": "versão 1.0",
         "fonte": "https://pypi.org/project/duckdb/1.0.0/"
       }
@@ -5527,6 +5803,32 @@
     "regime": "software_aberto",
     "fonte_licenca": "https://github.com/duckdb/duckdb/blob/HEAD/LICENSE",
     "licenca_conferida": "2026-12-24",
+    "traducoes": {
+      "en": {
+        "propósito": "Analytical SQL queries inside the host program, with no separate server",
+        "autor": "Mark Raasveldt and Hannes Mühleisen",
+        "empresa": "CWI (origin); DuckDB Foundation",
+        "licenca": "MIT",
+        "marco_ano": "first release on PyPI",
+        "marcos": [
+          "first commit in the official repository",
+          "first release on PyPI",
+          "version 1.0"
+        ]
+      },
+      "es": {
+        "propósito": "Consultas analíticas en SQL dentro del propio programa, sin servidor aparte",
+        "autor": "Mark Raasveldt y Hannes Mühleisen",
+        "empresa": "CWI (origen); DuckDB Foundation",
+        "licenca": "MIT",
+        "marco_ano": "primera versión en PyPI",
+        "marcos": [
+          "primer commit en el repositorio oficial",
+          "primera versión en PyPI",
+          "versión 1.0"
+        ]
+      }
+    },
     "categoria": "Dados e análise",
     "subgrupo": "Processamento e análise"
   },
@@ -5540,23 +5842,50 @@
     "marco_ano": "anúncio público, em prévia restrita",
     "fonte_ano": "https://developers.googleblog.com/2010/05/bigquery-and-prediction-api-get-more.html",
     "fonte_autor": "https://developers.googleblog.com/2010/05/bigquery-and-prediction-api-get-more.html",
+    "tipo_evento": "anuncio",
     "marcos": [
       {
         "data": "2010-05-19",
+        "tipo": "anuncio",
         "marco": "anúncio público, em prévia restrita",
         "fonte": "https://developers.googleblog.com/2010/05/bigquery-and-prediction-api-get-more.html"
       },
       {
         "data": "2012-05-01",
+        "tipo": "disponibilidade_geral",
         "marco": "abertura a todas as empresas",
         "fonte": "https://developers.googleblog.com/2012/05/google-bigquery-brings-big-data.html"
       }
     ],
     "tipo": "Serviço gerenciado de análise de dados",
-    "licenca": "Serviço proprietário, regido pelos termos de serviço do Google Cloud",
+    "licenca": "Regido pelos termos de serviço do Google Cloud",
     "regime": "servico_proprietario",
     "fonte_licenca": "https://cloud.google.com/terms",
     "licenca_conferida": "2026-12-24",
+    "traducoes": {
+      "en": {
+        "propósito": "Managed service for analyzing large volumes of data with SQL",
+        "autor": "Google team",
+        "empresa": "Google Cloud",
+        "licenca": "Governed by the Google Cloud terms of service",
+        "marco_ano": "public announcement, as a limited preview",
+        "marcos": [
+          "public announcement, as a limited preview",
+          "opened to all businesses"
+        ]
+      },
+      "es": {
+        "propósito": "Servicio gestionado para analizar grandes volúmenes de datos con SQL",
+        "autor": "Equipo de Google",
+        "empresa": "Google Cloud",
+        "licenca": "Regido por los términos de servicio de Google Cloud",
+        "marco_ano": "anuncio público, en vista previa restringida",
+        "marcos": [
+          "anuncio público, en vista previa restringida",
+          "apertura a todas las empresas"
+        ]
+      }
+    },
     "categoria": "Dados e análise",
     "subgrupo": "Processamento e análise"
   },
@@ -5570,19 +5899,23 @@
     "marco_ano": "primeira publicação do código",
     "fonte_ano": "https://github.com/apache/iceberg/commit/a5eb3f6ba171ecfc517a4f09ae9654e7d8ae0291",
     "fonte_autor": "https://softwareengineeringdaily.com/2024/03/07/iceberg-at-netflix-and-beyond-with-ryan-blue/",
+    "tipo_evento": "abertura_codigo",
     "marcos": [
       {
         "data": "2017-12-13",
+        "tipo": "abertura_codigo",
         "marco": "primeira publicação do código",
         "fonte": "https://github.com/apache/iceberg/commit/a5eb3f6ba171ecfc517a4f09ae9654e7d8ae0291"
       },
       {
         "data": "2018-11-16",
+        "tipo": "outro",
         "marco": "entrada na incubadora da Apache",
         "fonte": "https://incubator.apache.org/projects/iceberg.html"
       },
       {
         "data": "2020-05-20",
+        "tipo": "outro",
         "marco": "projeto principal da Apache",
         "fonte": "https://incubator.apache.org/projects/iceberg.html"
       }
@@ -5592,6 +5925,32 @@
     "regime": "especificacao_aberta",
     "fonte_licenca": "https://github.com/apache/iceberg/blob/HEAD/LICENSE",
     "licenca_conferida": "2026-12-24",
+    "traducoes": {
+      "en": {
+        "propósito": "Open table format for large analytical datasets",
+        "autor": "Ryan Blue, Daniel Weeks and others",
+        "empresa": "Netflix (origin); Apache Software Foundation (maintainer)",
+        "licenca": "Specification and code under Apache 2.0",
+        "marco_ano": "first public release of the code",
+        "marcos": [
+          "first public release of the code",
+          "joined the Apache Incubator",
+          "Apache top-level project"
+        ]
+      },
+      "es": {
+        "propósito": "Formato abierto de tabla para grandes conjuntos de datos analíticos",
+        "autor": "Ryan Blue, Daniel Weeks y otros",
+        "empresa": "Netflix (origen); Apache Software Foundation (mantenedora)",
+        "licenca": "Especificación y código bajo Apache 2.0",
+        "marco_ano": "primera publicación del código",
+        "marcos": [
+          "primera publicación del código",
+          "entrada en la incubadora de Apache",
+          "proyecto principal de Apache"
+        ]
+      }
+    },
     "categoria": "Dados e análise",
     "subgrupo": "Formatos abertos"
   },
@@ -5605,21 +5964,25 @@
     "marco_ano": "anúncio público",
     "fonte_ano": "https://blog.cloudera.com/?p=132829",
     "fonte_autor": "https://blog.cloudera.com/?p=132829",
+    "tipo_evento": "anuncio",
     "marcos": [
       {
-        "data": "2013",
-        "marco": "versão 1.0",
-        "fonte": "https://blog.twitter.com/2013/announcing-parquet-10-columnar-storage-for-hadoop"
-      },
-      {
         "data": "2013-01-10",
+        "tipo": "primeiro_commit",
         "marco": "primeiro commit no repositório da especificação",
         "fonte": "https://github.com/apache/parquet-format/commit/d3c396b55438a9b79e18dd4b33c0c7844e0928c1"
       },
       {
         "data": "2013-03",
+        "tipo": "anuncio",
         "marco": "anúncio público",
         "fonte": "https://blog.cloudera.com/?p=132829"
+      },
+      {
+        "data": "2013-07-29",
+        "tipo": "versao_1_0",
+        "marco": "versão 1.0.0 da especificação",
+        "fonte": "https://github.com/apache/parquet-format/commit/7e187b3a15334b35475a666f37c68feba59506d0"
       }
     ],
     "tipo": "Formato aberto de arquivo",
@@ -5627,6 +5990,32 @@
     "regime": "especificacao_aberta",
     "fonte_licenca": "https://github.com/apache/parquet-format/blob/HEAD/LICENSE",
     "licenca_conferida": "2026-12-24",
+    "traducoes": {
+      "en": {
+        "propósito": "Open file format that stores data by column",
+        "autor": "Teams at Twitter and Cloudera",
+        "empresa": "Twitter and Cloudera (origin); Apache Software Foundation (maintainer)",
+        "licenca": "Specification and code under Apache 2.0",
+        "marco_ano": "public announcement",
+        "marcos": [
+          "first commit in the specification repository",
+          "public announcement",
+          "version 1.0.0 of the specification"
+        ]
+      },
+      "es": {
+        "propósito": "Formato abierto de archivo que guarda los datos por columna",
+        "autor": "Equipos de Twitter y Cloudera",
+        "empresa": "Twitter y Cloudera (origen); Apache Software Foundation (mantenedora)",
+        "licenca": "Especificación y código bajo Apache 2.0",
+        "marco_ano": "anuncio público",
+        "marcos": [
+          "primer commit en el repositorio de la especificación",
+          "anuncio público",
+          "versión 1.0.0 de la especificación"
+        ]
+      }
+    },
     "categoria": "Dados e análise",
     "subgrupo": "Formatos abertos"
   },
@@ -5640,14 +6029,17 @@
     "marco_ano": "anúncio público, em versão alfa",
     "fonte_ano": "https://www.databricks.com/blog/2018/06/05/introducing-mlflow-an-open-source-machine-learning-platform.html",
     "fonte_autor": "https://www.databricks.com/blog/2018/06/05/introducing-mlflow-an-open-source-machine-learning-platform.html",
+    "tipo_evento": "anuncio",
     "marcos": [
       {
         "data": "2018-06-05",
+        "tipo": "anuncio",
         "marco": "anúncio público, em versão alfa",
         "fonte": "https://www.databricks.com/blog/2018/06/05/introducing-mlflow-an-open-source-machine-learning-platform.html"
       },
       {
         "data": "2019-06",
+        "tipo": "versao_1_0",
         "marco": "versão 1.0",
         "fonte": "https://pypi.org/project/mlflow/1.0.0/"
       }
@@ -5657,6 +6049,30 @@
     "regime": "software_aberto",
     "fonte_licenca": "https://github.com/mlflow/mlflow/blob/HEAD/LICENSE.txt",
     "licenca_conferida": "2026-12-24",
+    "traducoes": {
+      "en": {
+        "propósito": "Experiment tracking, model packaging and deployment",
+        "autor": "Matei Zaharia and the Databricks team",
+        "empresa": "Databricks (origin); MLflow project",
+        "licenca": "Apache 2.0",
+        "marco_ano": "public announcement, as an alpha release",
+        "marcos": [
+          "public announcement, as an alpha release",
+          "version 1.0"
+        ]
+      },
+      "es": {
+        "propósito": "Registro de experimentos, empaquetado y despliegue de modelos",
+        "autor": "Matei Zaharia y equipo de Databricks",
+        "empresa": "Databricks (origen); proyecto MLflow",
+        "licenca": "Apache 2.0",
+        "marco_ano": "anuncio público, en versión alfa",
+        "marcos": [
+          "anuncio público, en versión alfa",
+          "versión 1.0"
+        ]
+      }
+    },
     "categoria": "IA e modelos",
     "subgrupo": "Desenvolvimento e ciclo de vida"
   },
@@ -5670,24 +6086,29 @@
     "marco_ano": "primeira versão no PyPI, com o nome pytorch-pretrained-bert",
     "fonte_ano": "https://pypi.org/project/pytorch-pretrained-bert/0.1.1/",
     "fonte_autor": "https://arxiv.org/abs/1910.03771",
+    "tipo_evento": "primeira_versao",
     "marcos": [
       {
         "data": "2018-10-29",
+        "tipo": "primeiro_commit",
         "marco": "primeiro commit no repositório oficial",
         "fonte": "https://github.com/huggingface/transformers/commit/43badf217d1ccfaf486e2cbb1b3567226b5e95bf"
       },
       {
         "data": "2018-11-17",
+        "tipo": "primeira_versao",
         "marco": "primeira versão no PyPI, com o nome pytorch-pretrained-bert",
         "fonte": "https://pypi.org/project/pytorch-pretrained-bert/0.1.1/"
       },
       {
         "data": "2019-09-26",
+        "tipo": "adocao_nome",
         "marco": "primeira versão com o nome atual",
         "fonte": "https://pypi.org/project/transformers/2.0.0/"
       },
       {
         "data": "2019-10-09",
+        "tipo": "primeiro_artigo",
         "marco": "artigo de apresentação",
         "fonte": "https://arxiv.org/abs/1910.03771"
       }
@@ -5697,6 +6118,34 @@
     "regime": "software_aberto",
     "fonte_licenca": "https://github.com/huggingface/transformers/blob/HEAD/LICENSE",
     "licenca_conferida": "2026-12-24",
+    "traducoes": {
+      "en": {
+        "propósito": "Library for using and training pretrained models",
+        "autor": "Thomas Wolf, Lysandre Debut, Victor Sanh and others",
+        "empresa": "Hugging Face",
+        "licenca": "Apache 2.0, for the library; each model has its own license",
+        "marco_ano": "first release on PyPI, named pytorch-pretrained-bert",
+        "marcos": [
+          "first commit in the official repository",
+          "first release on PyPI, named pytorch-pretrained-bert",
+          "first release under the current name",
+          "introductory paper"
+        ]
+      },
+      "es": {
+        "propósito": "Biblioteca para usar y entrenar modelos preentrenados",
+        "autor": "Thomas Wolf, Lysandre Debut, Victor Sanh y otros",
+        "empresa": "Hugging Face",
+        "licenca": "Apache 2.0, para la biblioteca; cada modelo tiene su propia licencia",
+        "marco_ano": "primera versión en PyPI, con el nombre pytorch-pretrained-bert",
+        "marcos": [
+          "primer commit en el repositorio oficial",
+          "primera versión en PyPI, con el nombre pytorch-pretrained-bert",
+          "primera versión con el nombre actual",
+          "artículo de presentación"
+        ]
+      }
+    },
     "categoria": "IA e modelos",
     "subgrupo": "Desenvolvimento e ciclo de vida"
   },
@@ -5710,11 +6159,28 @@
     "marco_ano": "primeiro commit no repositório oficial",
     "fonte_ano": "https://github.com/ollama/ollama/commit/8fa91332fa942909fb9206876e41c64599fe33ca",
     "fonte_autor": "https://www.ycombinator.com/companies/ollama",
+    "tipo_evento": "primeiro_commit",
     "tipo": "Ambiente de execução de modelos",
     "licenca": "MIT, para o programa; cada modelo tem a própria licença",
     "regime": "software_aberto",
     "fonte_licenca": "https://github.com/ollama/ollama/blob/HEAD/LICENSE",
     "licenca_conferida": "2026-12-24",
+    "traducoes": {
+      "en": {
+        "propósito": "Running language models on your own computer",
+        "autor": "Jeffrey Morgan and Michael Chiang",
+        "empresa": "Ollama",
+        "licenca": "MIT, for the program; each model has its own license",
+        "marco_ano": "first commit in the official repository"
+      },
+      "es": {
+        "propósito": "Ejecución de modelos de lenguaje en el propio ordenador",
+        "autor": "Jeffrey Morgan y Michael Chiang",
+        "empresa": "Ollama",
+        "licenca": "MIT, para el programa; cada modelo tiene su propia licencia",
+        "marco_ano": "primer commit en el repositorio oficial"
+      }
+    },
     "categoria": "IA e modelos",
     "subgrupo": "Execução e inferência"
   },
@@ -5728,14 +6194,17 @@
     "marco_ano": "anúncio público",
     "fonte_ano": "https://vllm.ai/blog/2023-06-20-vllm",
     "fonte_autor": "https://vllm.ai/blog/2023-06-20-vllm",
+    "tipo_evento": "anuncio",
     "marcos": [
       {
         "data": "2023-02-09",
+        "tipo": "primeiro_commit",
         "marco": "primeiro commit no repositório oficial",
         "fonte": "https://github.com/vllm-project/vllm/commit/e7d9d9c08c79b386f6d0477e87b77a572390317d"
       },
       {
         "data": "2023-06-20",
+        "tipo": "anuncio",
         "marco": "anúncio público",
         "fonte": "https://vllm.ai/blog/2023-06-20-vllm"
       }
@@ -5745,6 +6214,30 @@
     "regime": "software_aberto",
     "fonte_licenca": "https://github.com/vllm-project/vllm/blob/HEAD/LICENSE",
     "licenca_conferida": "2026-12-24",
+    "traducoes": {
+      "en": {
+        "propósito": "Inference and serving of language models on servers",
+        "autor": "Woosuk Kwon, Zhuohan Li and others",
+        "empresa": "UC Berkeley (origin); vLLM project",
+        "licenca": "Apache 2.0",
+        "marco_ano": "public announcement",
+        "marcos": [
+          "first commit in the official repository",
+          "public announcement"
+        ]
+      },
+      "es": {
+        "propósito": "Inferencia y puesta a disposición de modelos de lenguaje en servidores",
+        "autor": "Woosuk Kwon, Zhuohan Li y otros",
+        "empresa": "UC Berkeley (origen); proyecto vLLM",
+        "licenca": "Apache 2.0",
+        "marco_ano": "anuncio público",
+        "marcos": [
+          "primer commit en el repositorio oficial",
+          "anuncio público"
+        ]
+      }
+    },
     "categoria": "IA e modelos",
     "subgrupo": "Execução e inferência"
   },
@@ -5758,24 +6251,29 @@
     "marco_ano": "versão mais antiga no PyPI",
     "fonte_ano": "https://pypi.org/project/ray/0.1.1/",
     "fonte_autor": "https://arxiv.org/abs/1712.05889",
+    "tipo_evento": "primeira_versao",
     "marcos": [
       {
         "data": "2016-02-07",
+        "tipo": "primeiro_commit",
         "marco": "primeiro commit no repositório oficial",
         "fonte": "https://github.com/ray-project/ray/commit/3655dfbc2363713c7d9e924d209566972d95a35f"
       },
       {
         "data": "2017-06-03",
+        "tipo": "primeira_versao",
         "marco": "versão mais antiga no PyPI",
         "fonte": "https://pypi.org/project/ray/0.1.1/"
       },
       {
         "data": "2017-12-16",
+        "tipo": "primeiro_artigo",
         "marco": "artigo de apresentação",
         "fonte": "https://arxiv.org/abs/1712.05889"
       },
       {
         "data": "2020-09-30",
+        "tipo": "versao_1_0",
         "marco": "versão 1.0",
         "fonte": "https://pypi.org/project/ray/1.0.0/"
       }
@@ -5785,6 +6283,34 @@
     "regime": "software_aberto",
     "fonte_licenca": "https://github.com/ray-project/ray/blob/HEAD/LICENSE",
     "licenca_conferida": "2026-12-24",
+    "traducoes": {
+      "en": {
+        "propósito": "Distributed computing in Python, for data and models",
+        "autor": "Philipp Moritz, Robert Nishihara and others",
+        "empresa": "UC Berkeley (origin); Ray project",
+        "licenca": "Apache 2.0",
+        "marco_ano": "oldest version on PyPI",
+        "marcos": [
+          "first commit in the official repository",
+          "oldest version on PyPI",
+          "introductory paper",
+          "version 1.0"
+        ]
+      },
+      "es": {
+        "propósito": "Computación distribuida en Python, para datos y modelos",
+        "autor": "Philipp Moritz, Robert Nishihara y otros",
+        "empresa": "UC Berkeley (origen); proyecto Ray",
+        "licenca": "Apache 2.0",
+        "marco_ano": "versión más antigua en PyPI",
+        "marcos": [
+          "primer commit en el repositorio oficial",
+          "versión más antigua en PyPI",
+          "artículo de presentación",
+          "versión 1.0"
+        ]
+      }
+    },
     "categoria": "IA e modelos",
     "subgrupo": "Computação distribuída"
   },
@@ -5796,18 +6322,21 @@
     "propósito": "Formato aberto para levar modelos de um ambiente a outro",
     "documentacao_oficial": "https://onnx.ai/onnx/",
     "marco_ano": "anúncio público",
-    "fonte_ano": "https://research.facebook.com/blog/2017/9/facebook-and-microsoft-introduce-new-open-ecosystem-for-interchangeable-ai-frameworks/",
-    "fonte_autor": "https://research.facebook.com/blog/2017/9/facebook-and-microsoft-introduce-new-open-ecosystem-for-interchangeable-ai-frameworks/",
+    "fonte_ano": "https://azure.microsoft.com/en-us/blog/microsoft-and-facebook-create-open-ecosystem-for-ai-model-interoperability/",
+    "fonte_autor": "https://azure.microsoft.com/en-us/blog/microsoft-and-facebook-create-open-ecosystem-for-ai-model-interoperability/",
+    "tipo_evento": "anuncio",
     "marcos": [
       {
         "data": "2017-09-07",
+        "tipo": "anuncio",
         "marco": "anúncio público",
-        "fonte": "https://research.facebook.com/blog/2017/9/facebook-and-microsoft-introduce-new-open-ecosystem-for-interchangeable-ai-frameworks/"
+        "fonte": "https://azure.microsoft.com/en-us/blog/microsoft-and-facebook-create-open-ecosystem-for-ai-model-interoperability/"
       },
       {
-        "data": "2017-12-06",
-        "marco": "anúncio da versão 1",
-        "fonte": "https://developers.facebook.com/blog/post/2017/12/06/ONNX-V1-announced/"
+        "data": "2017-12-04",
+        "tipo": "versao_1_0",
+        "marco": "versão 1.0.0 no PyPI",
+        "fonte": "https://pypi.org/project/onnx/1.0.0/"
       }
     ],
     "tipo": "Formato aberto de modelo",
@@ -5815,6 +6344,30 @@
     "regime": "especificacao_aberta",
     "fonte_licenca": "https://github.com/onnx/onnx/blob/HEAD/LICENSE",
     "licenca_conferida": "2026-12-24",
+    "traducoes": {
+      "en": {
+        "propósito": "Open format for moving models from one environment to another",
+        "autor": "Teams at Facebook and Microsoft",
+        "empresa": "Facebook and Microsoft (origin); ONNX project",
+        "licenca": "Specification and code under Apache 2.0",
+        "marco_ano": "public announcement",
+        "marcos": [
+          "public announcement",
+          "version 1.0.0 on PyPI"
+        ]
+      },
+      "es": {
+        "propósito": "Formato abierto para llevar modelos de un entorno a otro",
+        "autor": "Equipos de Facebook y Microsoft",
+        "empresa": "Facebook y Microsoft (origen); proyecto ONNX",
+        "licenca": "Especificación y código bajo Apache 2.0",
+        "marco_ano": "anuncio público",
+        "marcos": [
+          "anuncio público",
+          "versión 1.0.0 en PyPI"
+        ]
+      }
+    },
     "categoria": "IA e modelos",
     "subgrupo": "Formatos de modelo"
   }

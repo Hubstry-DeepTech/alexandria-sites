@@ -90,6 +90,28 @@
     "licenca": "Apache 2.0",
     "regime": "software_aberto"
   },
+  "traducoes": {
+    "en": {
+      "proposito": "Experiment tracking, model packaging and deployment",
+      "autoria": "Matei Zaharia and the Databricks team",
+      "organizacao": "Databricks (origin); MLflow project",
+      "licenca": "Apache 2.0",
+      "eventos": {
+        "origem": "public announcement, as an alpha release",
+        "versao-1-0": "version 1.0"
+      }
+    },
+    "es": {
+      "proposito": "Registro de experimentos, empaquetado y despliegue de modelos",
+      "autoria": "Matei Zaharia y equipo de Databricks",
+      "organizacao": "Databricks (origen); proyecto MLflow",
+      "licenca": "Apache 2.0",
+      "eventos": {
+        "origem": "anuncio público, en versión alfa",
+        "versao-1-0": "versión 1.0"
+      }
+    }
+  },
   "publicacao": {
     "geral": {
       "posicao": 192,

@@ -70,6 +70,26 @@
     "licenca": "MIT, para o programa; cada modelo tem a própria licença",
     "regime": "software_aberto"
   },
+  "traducoes": {
+    "en": {
+      "proposito": "Running language models on your own computer",
+      "autoria": "Jeffrey Morgan and Michael Chiang",
+      "organizacao": "Ollama",
+      "licenca": "MIT, for the program; each model has its own license",
+      "eventos": {
+        "origem": "first commit in the official repository"
+      }
+    },
+    "es": {
+      "proposito": "Ejecución de modelos de lenguaje en el propio ordenador",
+      "autoria": "Jeffrey Morgan y Michael Chiang",
+      "organizacao": "Ollama",
+      "licenca": "MIT, para el programa; cada modelo tiene su propia licencia",
+      "eventos": {
+        "origem": "primer commit en el repositorio oficial"
+      }
+    }
+  },
   "publicacao": {
     "geral": {
       "posicao": 194,

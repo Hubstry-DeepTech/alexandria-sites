@@ -106,6 +106,30 @@
     "licenca": "Especificação e código sob Apache 2.0",
     "regime": "especificacao_aberta"
   },
+  "traducoes": {
+    "en": {
+      "proposito": "Open table format for large analytical datasets",
+      "autoria": "Ryan Blue, Daniel Weeks and others",
+      "organizacao": "Netflix (origin); Apache Software Foundation (maintainer)",
+      "licenca": "Specification and code under Apache 2.0",
+      "eventos": {
+        "origem": "first public release of the code",
+        "incubadora": "joined the Apache Incubator",
+        "principal": "Apache top-level project"
+      }
+    },
+    "es": {
+      "proposito": "Formato abierto de tabla para grandes conjuntos de datos analíticos",
+      "autoria": "Ryan Blue, Daniel Weeks y otros",
+      "organizacao": "Netflix (origen); Apache Software Foundation (mantenedora)",
+      "licenca": "Especificación y código bajo Apache 2.0",
+      "eventos": {
+        "origem": "primera publicación del código",
+        "incubadora": "entrada en la incubadora de Apache",
+        "principal": "proyecto principal de Apache"
+      }
+    }
+  },
   "publicacao": {
     "geral": {
       "posicao": 190,

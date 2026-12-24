@@ -111,6 +111,30 @@
     "licenca": "MIT",
     "regime": "software_aberto"
   },
+  "traducoes": {
+    "en": {
+      "proposito": "Analytical SQL queries inside the host program, with no separate server",
+      "autoria": "Mark Raasveldt and Hannes Mühleisen",
+      "organizacao": "CWI (origin); DuckDB Foundation",
+      "licenca": "MIT",
+      "eventos": {
+        "origem": "first release on PyPI",
+        "inicio": "first commit in the official repository",
+        "versao-1-0": "version 1.0"
+      }
+    },
+    "es": {
+      "proposito": "Consultas analíticas en SQL dentro del propio programa, sin servidor aparte",
+      "autoria": "Mark Raasveldt y Hannes Mühleisen",
+      "organizacao": "CWI (origen); DuckDB Foundation",
+      "licenca": "MIT",
+      "eventos": {
+        "origem": "primera versión en PyPI",
+        "inicio": "primer commit en el repositorio oficial",
+        "versao-1-0": "versión 1.0"
+      }
+    }
+  },
   "publicacao": {
     "geral": {
       "posicao": 188,

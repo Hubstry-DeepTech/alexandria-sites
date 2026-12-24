@@ -22,8 +22,10 @@ for (const [site, lista] of Object.entries(sites)) {
     try { if (new URL(x.documentacao_oficial).protocol !== 'https:') e('link sem https'); } catch { e('link inválido'); }
     if (!!x.fonte_ano !== !!x.marco_ano) e('fonte do ano e marco precisam vir juntos');
     if (x.fonte_autor && site === 'geral' && !COM_AUTORIA.includes(x.categoria)) e('fonte do autor só foi conferida em ' + COM_AUTORIA.join(', '));
-    if (['Dados e análise', 'IA e modelos'].includes(x.categoria)) for (const k of ['tipo', 'fonte_ano', 'fonte_autor', 'licenca', 'regime', 'fonte_licenca', 'licenca_conferida']) if (!x[k]) e('sem ' + k);
-    for (const f of [x.fonte_ano, x.fonte_autor, x.fonte_licenca, ...(x.marcos || []).map(m => m.fonte)].filter(Boolean)) { try { if (!/^https?:$/.test(new URL(f).protocol)) e('fonte inválida'); if (/wikipedia\.org/.test(f)) e('Wikipédia não é fonte primária'); } catch { e('fonte inválida'); } }
+    if (['Dados e análise', 'IA e modelos'].includes(x.categoria)) for (const k of ['tipo', 'fonte_ano', 'fonte_autor', 'licenca', 'regime', 'fonte_licenca', 'licenca_conferida', 'tipo_evento', 'traducoes']) if (!x[k]) e('sem ' + k);
+    if (site === 'geral' && x.marco_ano && !x.tipo_evento) e('ano sem tipo de evento');
+    for (const l of x.traducoes ? ['en', 'es'] : []) { const v = x.traducoes[l]; if (!v?.propósito || v.propósito === x.propósito || (x.marcos && v.marcos?.length !== x.marcos.length)) e('tradução incompleta: ' + l); }
+    for (const f of [x.fonte_ano, x.fonte_autor, x.fonte_licenca, x.fonte_nota_licenca, ...(x.marcos || []).map(m => m.fonte)].filter(Boolean)) { try { if (!/^https?:$/.test(new URL(f).protocol)) e('fonte inválida'); if (/wikipedia\.org/.test(f)) e('Wikipédia não é fonte primária'); } catch { e('fonte inválida'); } }
     if (site === 'geral') {
       if (!CATEGORIAS.includes(x.categoria) || !x.subgrupo) e('categoria ou subgrupo inválido');
     }

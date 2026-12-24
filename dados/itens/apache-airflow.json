@@ -126,6 +126,32 @@
     "licenca": "Apache 2.0",
     "regime": "software_aberto"
   },
+  "traducoes": {
+    "en": {
+      "proposito": "Scheduling and monitoring of data workflows",
+      "autoria": "Maxime Beauchemin",
+      "organizacao": "Airbnb (origin); Apache Software Foundation (maintainer)",
+      "licenca": "Apache 2.0",
+      "eventos": {
+        "origem": "public announcement",
+        "inicio": "project start at Airbnb",
+        "incubadora": "joined the Apache Incubator",
+        "principal": "Apache top-level project"
+      }
+    },
+    "es": {
+      "proposito": "Programación y seguimiento de flujos de trabajo de datos",
+      "autoria": "Maxime Beauchemin",
+      "organizacao": "Airbnb (origen); Apache Software Foundation (mantenedora)",
+      "licenca": "Apache 2.0",
+      "eventos": {
+        "origem": "anuncio público",
+        "inicio": "inicio del proyecto en Airbnb",
+        "incubadora": "entrada en la incubadora de Apache",
+        "principal": "proyecto principal de Apache"
+      }
+    }
+  },
   "publicacao": {
     "geral": {
       "posicao": 186,

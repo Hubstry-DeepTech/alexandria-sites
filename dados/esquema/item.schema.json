@@ -177,6 +177,22 @@
         }
       }
     },
+    "traducoes": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "en",
+        "es"
+      ],
+      "properties": {
+        "en": {
+          "$ref": "#/$defs/traducao"
+        },
+        "es": {
+          "$ref": "#/$defs/traducao"
+        }
+      }
+    },
     "publicacao": {
       "type": "object",
       "additionalProperties": false,
@@ -376,6 +392,10 @@
                   "servico_proprietario",
                   "software_proprietario"
                 ]
+              },
+              "nota_licenca": {
+                "type": "string",
+                "minLength": 1
               }
             }
           }
@@ -500,6 +520,10 @@
                   "servico_proprietario",
                   "software_proprietario"
                 ]
+              },
+              "nota_licenca": {
+                "type": "string",
+                "minLength": 1
               }
             }
           }
@@ -586,6 +610,10 @@
                 ]
               },
               "licenca": {
+                "type": "string",
+                "minLength": 1
+              },
+              "nota_licenca": {
                 "type": "string",
                 "minLength": 1
               }
@@ -723,6 +751,49 @@
           "evidencias",
           "data_conferencia"
         ]
+      }
+    },
+    "traducao": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "proposito",
+        "autoria",
+        "organizacao",
+        "eventos"
+      ],
+      "properties": {
+        "proposito": {
+          "type": "string",
+          "minLength": 1
+        },
+        "autoria": {
+          "type": "string",
+          "minLength": 1
+        },
+        "organizacao": {
+          "type": "string",
+          "minLength": 1
+        },
+        "licenca": {
+          "type": "string",
+          "minLength": 1
+        },
+        "nota_licenca": {
+          "type": "string",
+          "minLength": 1
+        },
+        "eventos": {
+          "type": "object",
+          "minProperties": 1,
+          "propertyNames": {
+            "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+          },
+          "additionalProperties": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
       }
     }
   }

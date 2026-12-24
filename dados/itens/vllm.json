@@ -86,6 +86,28 @@
     "licenca": "Apache 2.0",
     "regime": "software_aberto"
   },
+  "traducoes": {
+    "en": {
+      "proposito": "Inference and serving of language models on servers",
+      "autoria": "Woosuk Kwon, Zhuohan Li and others",
+      "organizacao": "UC Berkeley (origin); vLLM project",
+      "licenca": "Apache 2.0",
+      "eventos": {
+        "origem": "public announcement",
+        "inicio": "first commit in the official repository"
+      }
+    },
+    "es": {
+      "proposito": "Inferencia y puesta a disposición de modelos de lenguaje en servidores",
+      "autoria": "Woosuk Kwon, Zhuohan Li y otros",
+      "organizacao": "UC Berkeley (origen); proyecto vLLM",
+      "licenca": "Apache 2.0",
+      "eventos": {
+        "origem": "anuncio público",
+        "inicio": "primer commit en el repositorio oficial"
+      }
+    }
+  },
   "publicacao": {
     "geral": {
       "posicao": 195,

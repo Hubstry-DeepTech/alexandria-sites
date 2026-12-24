@@ -25,6 +25,7 @@ Cada item tem um arquivo em `dados/itens/`, com identificador fixo (`item_id`). 
 - **Eventos.** Cada data traz `tipo_evento` e `precisao_temporal`. O primeiro da lista é o ano mostrado na ficha. Se houver mais de um, a ficha ganha uma linha do tempo.
 - **Licença.** Nas categorias de dados e IA, `regime` separa software aberto, especificação aberta e serviço proprietário. A licença tem fonte e data de conferência.
 - **Afirmações.** Dizem a que campo se referem, o valor, o estado e as evidências. O valor publicado precisa ser igual ao da afirmação com `referencia_editorial`. Fontes que discordam ficam registradas como `divergente`, com o motivo da escolha.
+- **Traduções.** `traducoes` guarda só os textos em inglês e espanhol. Datas, fontes e classificação têm um registro único.
 - **Fontes.** `tipo_fonte` separa primária (criador, organização responsável, documento original, norma), secundária (relato de outra instituição ou retrospectivo) e terciária. `classificacao: inferida` avisa que o tipo veio de regra automática, sem revisão. Links só de documentação ficam como `nao_classificada`.
 - **Links.** `verificacao_automatica` registra `acessivel`, `nao_verificada` (o site bloqueou o robô), `quebrada` ou `recusada` (endereço barrado por segurança).
 - **Três perguntas separadas.** Que tipo de fonte é (`tipo_fonte`), se a página abre (`verificacao_automatica`) e se ela sustenta a informação (`estado` da afirmação). Uma não responde à outra.

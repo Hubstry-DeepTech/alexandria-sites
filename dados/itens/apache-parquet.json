@@ -30,9 +30,9 @@
     {
       "evento_id": "versao-1-0",
       "tipo_evento": "versao_1_0",
-      "data": "2013",
-      "precisao_temporal": "ano",
-      "descricao": "versão 1.0"
+      "data": "2013-07-29",
+      "precisao_temporal": "dia",
+      "descricao": "versão 1.0.0 da especificação"
     }
   ],
   "afirmacoes": [
@@ -45,7 +45,11 @@
       "evidencias": [
         {
           "fonte_id": "f-f396e92179",
-          "localizacao": "Primeiro parágrafo"
+          "localizacao": "Primeiro parágrafo, que cita o mês"
+        },
+        {
+          "fonte_id": "f-87accca9a2",
+          "localizacao": "Data do commit da versão 1.0.0, que situa o ano"
         }
       ]
     },
@@ -64,14 +68,14 @@
     },
     {
       "alvo": "eventos/versao-1-0/data",
-      "valor": "2013",
+      "valor": "2013-07-29",
       "estado": "confirmada",
       "referencia_editorial": true,
       "data_conferencia": "2026-12-24",
       "evidencias": [
         {
-          "fonte_id": "f-7560a37390",
-          "localizacao": "Título e ano no endereço"
+          "fonte_id": "f-87accca9a2",
+          "localizacao": "Mensagem e data do commit"
         }
       ]
     },
@@ -105,6 +109,30 @@
   "atributos": {
     "licenca": "Especificação e código sob Apache 2.0",
     "regime": "especificacao_aberta"
+  },
+  "traducoes": {
+    "en": {
+      "proposito": "Open file format that stores data by column",
+      "autoria": "Teams at Twitter and Cloudera",
+      "organizacao": "Twitter and Cloudera (origin); Apache Software Foundation (maintainer)",
+      "licenca": "Specification and code under Apache 2.0",
+      "eventos": {
+        "origem": "public announcement",
+        "inicio": "first commit in the specification repository",
+        "versao-1-0": "version 1.0.0 of the specification"
+      }
+    },
+    "es": {
+      "proposito": "Formato abierto de archivo que guarda los datos por columna",
+      "autoria": "Equipos de Twitter y Cloudera",
+      "organizacao": "Twitter y Cloudera (origen); Apache Software Foundation (mantenedora)",
+      "licenca": "Especificación y código bajo Apache 2.0",
+      "eventos": {
+        "origem": "anuncio público",
+        "inicio": "primer commit en el repositorio de la especificación",
+        "versao-1-0": "versión 1.0.0 de la especificación"
+      }
+    }
   },
   "publicacao": {
     "geral": {

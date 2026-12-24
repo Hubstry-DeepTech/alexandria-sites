@@ -23,9 +23,9 @@
     {
       "evento_id": "versao-1-0",
       "tipo_evento": "versao_1_0",
-      "data": "2017-12-06",
+      "data": "2017-12-04",
       "precisao_temporal": "dia",
-      "descricao": "anúncio da versão 1"
+      "descricao": "versão 1.0.0 no PyPI"
     }
   ],
   "afirmacoes": [
@@ -37,21 +37,21 @@
       "data_conferencia": "2026-12-24",
       "evidencias": [
         {
-          "fonte_id": "f-d8f79184f1",
-          "localizacao": "Data e primeiro parágrafo"
+          "fonte_id": "f-e753398387",
+          "localizacao": "Data do texto"
         }
       ]
     },
     {
       "alvo": "eventos/versao-1-0/data",
-      "valor": "2017-12-06",
+      "valor": "2017-12-04",
       "estado": "confirmada",
       "referencia_editorial": true,
       "data_conferencia": "2026-12-24",
       "evidencias": [
         {
-          "fonte_id": "f-a90fa9c0ab",
-          "localizacao": "Data e título"
+          "fonte_id": "f-1c2a6e7e71",
+          "localizacao": "Histórico de versões"
         }
       ]
     },
@@ -63,7 +63,7 @@
       "data_conferencia": "2026-12-24",
       "evidencias": [
         {
-          "fonte_id": "f-d8f79184f1",
+          "fonte_id": "f-e753398387",
           "localizacao": "Texto do anúncio"
         }
       ]
@@ -85,6 +85,28 @@
   "atributos": {
     "licenca": "Especificação e código sob Apache 2.0",
     "regime": "especificacao_aberta"
+  },
+  "traducoes": {
+    "en": {
+      "proposito": "Open format for moving models from one environment to another",
+      "autoria": "Teams at Facebook and Microsoft",
+      "organizacao": "Facebook and Microsoft (origin); ONNX project",
+      "licenca": "Specification and code under Apache 2.0",
+      "eventos": {
+        "origem": "public announcement",
+        "versao-1-0": "version 1.0.0 on PyPI"
+      }
+    },
+    "es": {
+      "proposito": "Formato abierto para llevar modelos de un entorno a otro",
+      "autoria": "Equipos de Facebook y Microsoft",
+      "organizacao": "Facebook y Microsoft (origen); proyecto ONNX",
+      "licenca": "Especificación y código bajo Apache 2.0",
+      "eventos": {
+        "origem": "anuncio público",
+        "versao-1-0": "versión 1.0.0 en PyPI"
+      }
+    }
   },
   "publicacao": {
     "geral": {
