@@ -1,0 +1,101 @@
+{
+  "item_id": "ollama",
+  "nome": "Ollama",
+  "natureza": "software",
+  "subtipo": "execucao-de-modelos",
+  "dominio": "inferencia-de-modelos",
+  "areas_atlas": [
+    "operacao-de-modelos"
+  ],
+  "classificacao": "proposta",
+  "autoria": "Jeffrey Morgan e Michael Chiang",
+  "organizacao": "Ollama",
+  "proposito": "Execução de modelos de linguagem no próprio computador",
+  "documentacao": "f-01af72ffe9",
+  "eventos": [
+    {
+      "evento_id": "origem",
+      "tipo_evento": "primeiro_commit",
+      "data": "2023-06-22",
+      "precisao_temporal": "dia",
+      "descricao": "primeiro commit no repositório oficial"
+    }
+  ],
+  "afirmacoes": [
+    {
+      "alvo": "eventos/origem/data",
+      "valor": "2023-06-22",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-24",
+      "evidencias": [
+        {
+          "fonte_id": "f-0b5dcf76fe",
+          "localizacao": "Data do commit"
+        }
+      ]
+    },
+    {
+      "alvo": "autoria",
+      "valor": "Jeffrey Morgan e Michael Chiang",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-24",
+      "evidencias": [
+        {
+          "fonte_id": "f-c09b8858bf",
+          "localizacao": "Active Founders"
+        },
+        {
+          "fonte_id": "f-0b5dcf76fe",
+          "localizacao": "Autor do primeiro commit"
+        }
+      ]
+    },
+    {
+      "alvo": "atributos/licenca",
+      "valor": "MIT, para o programa; cada modelo tem a própria licença",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-24",
+      "evidencias": [
+        {
+          "fonte_id": "f-e3b42f45b2",
+          "localizacao": "Título do arquivo"
+        }
+      ]
+    }
+  ],
+  "atributos": {
+    "licenca": "MIT, para o programa; cada modelo tem a própria licença",
+    "regime": "software_aberto"
+  },
+  "traducoes": {
+    "en": {
+      "proposito": "Running language models on your own computer",
+      "autoria": "Jeffrey Morgan and Michael Chiang",
+      "organizacao": "Ollama",
+      "licenca": "MIT, for the program; each model has its own license",
+      "eventos": {
+        "origem": "first commit in the official repository"
+      }
+    },
+    "es": {
+      "proposito": "Ejecución de modelos de lenguaje en el propio ordenador",
+      "autoria": "Jeffrey Morgan y Michael Chiang",
+      "organizacao": "Ollama",
+      "licenca": "MIT, para el programa; cada modelo tiene su propia licencia",
+      "eventos": {
+        "origem": "primer commit en el repositorio oficial"
+      }
+    }
+  },
+  "publicacao": {
+    "geral": {
+      "posicao": 194,
+      "categoria": "IA e modelos",
+      "subgrupo": "Execução e inferência",
+      "rotulos": {}
+    }
+  }
+}

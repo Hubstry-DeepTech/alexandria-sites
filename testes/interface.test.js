@@ -66,6 +66,8 @@ test('geral: todo rótulo da navegação e da ficha tem tradução', async () =>
   const usados = new Set([...p.dados.flatMap(x => [x.categoria, x.subgrupo, x.tipo].filter(Boolean)), ...p.window.eval('Object.keys(GRUPOS).concat(Object.values(TIPO_EVENTO), Object.values(coresCategoria).map(c => c.rotulo))'),
     ...[...js.matchAll(/(?:\bt|campo|campoArr|campoPre|linha)\((["'])([^"']+)\1/g)].map(m => m[2])]);
   for (const r of usados) assert.equal(dic[r]?.filter(Boolean).length, 2, 'sem tradução: ' + r);
+  for (const e of p.window.document.querySelectorAll('[placeholder], .fechar, #modal')) for (const a of ['placeholder', 'aria-label']) if (e.hasAttribute(a)) assert.ok(dic[e.dataset[a === 'placeholder' ? 'dica' : 'rotulo'] || e.getAttribute(a)], e.outerHTML);
+  p.window.changeLanguage('en'); assert.equal(p.$('infoNome').placeholder, 'Name or topic (e.g. Python)'); p.window.changeLanguage('pt'); assert.equal(p.$('infoNome').placeholder, 'Nome ou assunto (ex.: Python)');
   p.window.changeLanguage('en'); p.window.filtrarPorCategoria('Dados e análise'); const t = p.$('contadoresCategoria').textContent;
   assert.match(t, /Data and AI.*Data and analytics.*Open formats/s); assert.doesNotMatch(t, /Dados|Formatos/);
   p.window.mostrarDetalhes('BigQuery'); assert.match(p.$('detalheConteudo').textContent, /Timeline:.*License: Proprietary service/s);
@@ -88,7 +90,7 @@ test('geral: busca em todas as categorias, linha do tempo, licença e comparaç�
   assert.match(comparar('Apache Parquet', 'DuckDB').textContent, /formatos com formatos/); assert.equal(comparar('Apache Parquet', 'Apache Iceberg').querySelectorAll('h2').length, 2);
 });
 test('geral: fichas traduzidas mostram o texto do idioma, sem repetir o português', async () => {
-  const p = await abrir('geral'), novas = p.dados.filter(x => x.traducoes); assert.ok(novas.length >= 7);
+  const p = await abrir('geral'), novas = p.dados.filter(x => x.traducoes); assert.ok(novas.length === 13);
   for (const l of ['en', 'es']) { p.window.changeLanguage(l); for (const x of novas) {
     p.window.mostrarDetalhes(x.nome); const t = p.$('detalheConteudo').textContent, v = x.traducoes[l];
     for (const k of ['propósito', 'autor', 'empresa', 'licenca', 'nota_licenca', 'marco_ano']) if (v[k]) assert.ok(t.includes(v[k]), `${l} ${x.nome} ${k}`);

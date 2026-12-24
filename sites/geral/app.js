@@ -29,6 +29,9 @@ const DIC = {
   'Formato aberto de tabela': ['Open table format', 'Formato abierto de tabla'], 'Formato aberto de arquivo': ['Open file format', 'Formato abierto de archivo'], 'Formato aberto de modelo': ['Open model format', 'Formato abierto de modelo'],
   'Plataforma de operação de modelos (MLOps)': ['Model operations platform (MLOps)', 'Plataforma de operación de modelos (MLOps)'], 'Biblioteca de modelos': ['Model library', 'Biblioteca de modelos'], 'Ambiente de execução de modelos': ['Model runtime', 'Entorno de ejecución de modelos'],
   'Motor de inferência de modelos': ['Model inference engine', 'Motor de inferencia de modelos'], 'Framework de computação distribuída': ['Distributed computing framework', 'Framework de computación distribuida'],
+  'Desenvolvimento e ciclo de vida': ['Development and life cycle', 'Desarrollo y ciclo de vida'], 'Execução e inferência': ['Running and inference', 'Ejecución e inferencia'], 'Computação distribuída': ['Distributed computing', 'Computación distribuida'], 'Formatos de modelo': ['Model formats', 'Formatos de modelo'],
+  'Nome ou assunto (ex.: Python)': ['Name or topic (e.g. Python)', 'Nombre o tema (ej.: Python)'], 'Nome ou assunto': ['Name or topic', 'Nombre o tema'], 'Primeiro item': ['First item', 'Primer elemento'], 'Segundo item': ['Second item', 'Segundo elemento'],
+  'Paradigma (ex: funcional)': ['Paradigm (e.g. funcional)', 'Paradigma (ej.: funcional)'], 'Ficha': ['Entry', 'Ficha'], 'Fechar': ['Close', 'Cerrar'],
   'Linguagem': ['Language', 'Lenguaje'], 'IDE': ['IDE', 'IDE'], 'Biblioteca': ['Library', 'Biblioteca'], 'Framework': ['Framework', 'Framework'], 'Banco de Dados': ['Database', 'Base de datos'],
   'Ano': ['Year', 'Año'], 'fonte': ['source', 'fuente'], 'a confirmar em fonte primária': ['to be confirmed in a primary source', 'por confirmar en fuente primaria'], 'autoria a confirmar': ['authorship to be confirmed', 'autoría por confirmar'],
   'Criação': ['Created by', 'Creación'], 'Organização': ['Organization', 'Organización'], 'Tipo': ['Type', 'Tipo'], 'Uso': ['Use', 'Uso'], 'Paradigmas': ['Paradigms', 'Paradigmas'], 'Memória': ['Memory', 'Memoria'], 'Compila para': ['Compiles to', 'Compila a'],
@@ -362,6 +365,11 @@ document.addEventListener('keydown', e => {
 
 // Chamado pela página quando o idioma muda
 window.aoMudarIdioma = function() {
+  document.querySelectorAll('[placeholder], [aria-label]').forEach(e => ['placeholder', 'aria-label'].forEach(a => {
+    if (!e.hasAttribute(a) || e.closest('#contadoresCategoria')) return;
+    e.dataset[a === 'placeholder' ? 'dica' : 'rotulo'] ??= e.getAttribute(a);
+    e.setAttribute(a, t(e.dataset[a === 'placeholder' ? 'dica' : 'rotulo']));
+  }));
   if (!linguagens.length) return;
   atualizarSidebarDocs();
   if (ultimaAcao) ultimaAcao();

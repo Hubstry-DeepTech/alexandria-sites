@@ -1,0 +1,163 @@
+{
+  "item_id": "transformers",
+  "nome": "Hugging Face Transformers",
+  "natureza": "software",
+  "subtipo": "biblioteca-de-modelos",
+  "dominio": "aprendizado-de-maquina",
+  "areas_atlas": [
+    "ia-aplicada"
+  ],
+  "classificacao": "proposta",
+  "autoria": "Thomas Wolf, Lysandre Debut, Victor Sanh e outros",
+  "organizacao": "Hugging Face",
+  "proposito": "Biblioteca para usar e treinar modelos pré-treinados",
+  "documentacao": "f-526b1a0d34",
+  "eventos": [
+    {
+      "evento_id": "origem",
+      "tipo_evento": "primeira_versao",
+      "data": "2018-11-17",
+      "precisao_temporal": "dia",
+      "descricao": "primeira versão no PyPI, com o nome pytorch-pretrained-bert"
+    },
+    {
+      "evento_id": "inicio",
+      "tipo_evento": "primeiro_commit",
+      "data": "2018-10-29",
+      "precisao_temporal": "dia",
+      "descricao": "primeiro commit no repositório oficial"
+    },
+    {
+      "evento_id": "nome-atual",
+      "tipo_evento": "adocao_nome",
+      "data": "2019-09-26",
+      "precisao_temporal": "dia",
+      "descricao": "primeira versão com o nome atual"
+    },
+    {
+      "evento_id": "artigo",
+      "tipo_evento": "primeiro_artigo",
+      "data": "2019-10-09",
+      "precisao_temporal": "dia",
+      "descricao": "artigo de apresentação"
+    }
+  ],
+  "afirmacoes": [
+    {
+      "alvo": "eventos/origem/data",
+      "valor": "2018-11-17",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-24",
+      "evidencias": [
+        {
+          "fonte_id": "f-ffd3113bec",
+          "localizacao": "Histórico de versões"
+        }
+      ]
+    },
+    {
+      "alvo": "eventos/inicio/data",
+      "valor": "2018-10-29",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-24",
+      "evidencias": [
+        {
+          "fonte_id": "f-3f3883d995",
+          "localizacao": "Data do commit"
+        }
+      ]
+    },
+    {
+      "alvo": "eventos/nome-atual/data",
+      "valor": "2019-09-26",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-24",
+      "evidencias": [
+        {
+          "fonte_id": "f-533ee76c01",
+          "localizacao": "Histórico de versões"
+        }
+      ]
+    },
+    {
+      "alvo": "eventos/artigo/data",
+      "valor": "2019-10-09",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-24",
+      "evidencias": [
+        {
+          "fonte_id": "f-5e0121e5b8",
+          "localizacao": "Data de envio"
+        }
+      ]
+    },
+    {
+      "alvo": "autoria",
+      "valor": "Thomas Wolf, Lysandre Debut, Victor Sanh e outros",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-24",
+      "evidencias": [
+        {
+          "fonte_id": "f-5e0121e5b8",
+          "localizacao": "Lista de autores"
+        }
+      ]
+    },
+    {
+      "alvo": "atributos/licenca",
+      "valor": "Apache 2.0, para a biblioteca; cada modelo tem a própria licença",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-24",
+      "evidencias": [
+        {
+          "fonte_id": "f-8c0fe45f64",
+          "localizacao": "Título do arquivo"
+        }
+      ]
+    }
+  ],
+  "atributos": {
+    "licenca": "Apache 2.0, para a biblioteca; cada modelo tem a própria licença",
+    "regime": "software_aberto"
+  },
+  "traducoes": {
+    "en": {
+      "proposito": "Library for using and training pretrained models",
+      "autoria": "Thomas Wolf, Lysandre Debut, Victor Sanh and others",
+      "organizacao": "Hugging Face",
+      "licenca": "Apache 2.0, for the library; each model has its own license",
+      "eventos": {
+        "origem": "first release on PyPI, named pytorch-pretrained-bert",
+        "inicio": "first commit in the official repository",
+        "nome-atual": "first release under the current name",
+        "artigo": "introductory paper"
+      }
+    },
+    "es": {
+      "proposito": "Biblioteca para usar y entrenar modelos preentrenados",
+      "autoria": "Thomas Wolf, Lysandre Debut, Victor Sanh y otros",
+      "organizacao": "Hugging Face",
+      "licenca": "Apache 2.0, para la biblioteca; cada modelo tiene su propia licencia",
+      "eventos": {
+        "origem": "primera versión en PyPI, con el nombre pytorch-pretrained-bert",
+        "inicio": "primer commit en el repositorio oficial",
+        "nome-atual": "primera versión con el nombre actual",
+        "artigo": "artículo de presentación"
+      }
+    }
+  },
+  "publicacao": {
+    "geral": {
+      "posicao": 193,
+      "categoria": "IA e modelos",
+      "subgrupo": "Desenvolvimento e ciclo de vida",
+      "rotulos": {}
+    }
+  }
+}
