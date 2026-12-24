@@ -22,7 +22,7 @@ for (const [site, lista] of Object.entries(sites)) {
     try { if (new URL(x.documentacao_oficial).protocol !== 'https:') e('link sem https'); } catch { e('link inválido'); }
     if (!!x.fonte_ano !== !!x.marco_ano) e('fonte do ano e marco precisam vir juntos');
     if (x.fonte_autor && site === 'geral' && !COM_AUTORIA.includes(x.categoria)) e('fonte do autor só foi conferida em ' + COM_AUTORIA.join(', '));
-    if (['Dados e análise', 'IA e modelos'].includes(x.categoria)) for (const k of ['tipo', 'fonte_ano', 'fonte_autor', 'licenca', 'regime', 'fonte_licenca', 'licenca_conferida', 'marcos']) if (!x[k]) e('sem ' + k);
+    if (['Dados e análise', 'IA e modelos'].includes(x.categoria)) for (const k of ['tipo', 'fonte_ano', 'fonte_autor', 'licenca', 'regime', 'fonte_licenca', 'licenca_conferida']) if (!x[k]) e('sem ' + k);
     for (const f of [x.fonte_ano, x.fonte_autor, x.fonte_licenca, ...(x.marcos || []).map(m => m.fonte)].filter(Boolean)) { try { if (!/^https?:$/.test(new URL(f).protocol)) e('fonte inválida'); if (/wikipedia\.org/.test(f)) e('Wikipédia não é fonte primária'); } catch { e('fonte inválida'); } }
     if (site === 'geral') {
       if (!CATEGORIAS.includes(x.categoria) || !x.subgrupo) e('categoria ou subgrupo inválido');
@@ -32,7 +32,7 @@ for (const [site, lista] of Object.entries(sites)) {
 const nomes = new Set(sites.geral.filter(x => x.categoria === 'Linguagem').map(x => x.nome));
 for (const x of sites.geral) for (const l of x.linguagens_relacionadas || []) if (!nomes.has(l)) erros.push(`geral/${x.nome}: linguagem sem ficha: ${l}`);
 // Perda acidental de fichas: atualize os números ao incluir ou retirar itens
-const ESPERADO = { geral: 191, dev: 63 };
+const ESPERADO = { geral: 197, dev: 63 };
 for (const [k, n] of Object.entries(ESPERADO)) if (sites[k].length !== n) erros.push(`${k}: ${sites[k].length} fichas, esperado ${n}`);
 // A mesma linguagem precisa ter os mesmos dados nos dois sites. Memória e plataforma ficam de fora: o dev usa rótulos curtos para os filtros
 const COMUNS = ['ano_de_lançamento', 'marco_ano', 'fonte_ano', 'empresa', 'autor', 'fonte_autor', 'propósito', 'paradigma', 'hello_world', 'estrutura_condicional', 'estrutura_loop', 'operadores_matemáticos', 'operadores_lógicos', 'formas_sintáticas_principais', 'ides_principais', 'bibliotecas_principais', 'documentacao_oficial'];

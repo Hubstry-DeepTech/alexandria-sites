@@ -5629,5 +5629,193 @@
     "licenca_conferida": "2026-12-24",
     "categoria": "Dados e análise",
     "subgrupo": "Formatos abertos"
+  },
+  {
+    "nome": "MLflow",
+    "ano_de_lançamento": 2018,
+    "empresa": "Databricks (origem); projeto MLflow",
+    "autor": "Matei Zaharia e equipe da Databricks",
+    "propósito": "Registro de experimentos, empacotamento e implantação de modelos",
+    "documentacao_oficial": "https://mlflow.org/docs/latest/",
+    "marco_ano": "anúncio público, em versão alfa",
+    "fonte_ano": "https://www.databricks.com/blog/2018/06/05/introducing-mlflow-an-open-source-machine-learning-platform.html",
+    "fonte_autor": "https://www.databricks.com/blog/2018/06/05/introducing-mlflow-an-open-source-machine-learning-platform.html",
+    "marcos": [
+      {
+        "data": "2018-06-05",
+        "marco": "anúncio público, em versão alfa",
+        "fonte": "https://www.databricks.com/blog/2018/06/05/introducing-mlflow-an-open-source-machine-learning-platform.html"
+      },
+      {
+        "data": "2019-06",
+        "marco": "versão 1.0",
+        "fonte": "https://pypi.org/project/mlflow/1.0.0/"
+      }
+    ],
+    "tipo": "Plataforma de operação de modelos (MLOps)",
+    "licenca": "Apache 2.0",
+    "regime": "software_aberto",
+    "fonte_licenca": "https://github.com/mlflow/mlflow/blob/HEAD/LICENSE.txt",
+    "licenca_conferida": "2026-12-24",
+    "categoria": "IA e modelos",
+    "subgrupo": "Desenvolvimento e ciclo de vida"
+  },
+  {
+    "nome": "Hugging Face Transformers",
+    "ano_de_lançamento": 2018,
+    "empresa": "Hugging Face",
+    "autor": "Thomas Wolf, Lysandre Debut, Victor Sanh e outros",
+    "propósito": "Biblioteca para usar e treinar modelos pré-treinados",
+    "documentacao_oficial": "https://huggingface.co/docs/transformers",
+    "marco_ano": "primeira versão no PyPI, com o nome pytorch-pretrained-bert",
+    "fonte_ano": "https://pypi.org/project/pytorch-pretrained-bert/0.1.1/",
+    "fonte_autor": "https://arxiv.org/abs/1910.03771",
+    "marcos": [
+      {
+        "data": "2018-10-29",
+        "marco": "primeiro commit no repositório oficial",
+        "fonte": "https://github.com/huggingface/transformers/commit/43badf217d1ccfaf486e2cbb1b3567226b5e95bf"
+      },
+      {
+        "data": "2018-11-17",
+        "marco": "primeira versão no PyPI, com o nome pytorch-pretrained-bert",
+        "fonte": "https://pypi.org/project/pytorch-pretrained-bert/0.1.1/"
+      },
+      {
+        "data": "2019-09-26",
+        "marco": "primeira versão com o nome atual",
+        "fonte": "https://pypi.org/project/transformers/2.0.0/"
+      },
+      {
+        "data": "2019-10-09",
+        "marco": "artigo de apresentação",
+        "fonte": "https://arxiv.org/abs/1910.03771"
+      }
+    ],
+    "tipo": "Biblioteca de modelos",
+    "licenca": "Apache 2.0, para a biblioteca; cada modelo tem a própria licença",
+    "regime": "software_aberto",
+    "fonte_licenca": "https://github.com/huggingface/transformers/blob/HEAD/LICENSE",
+    "licenca_conferida": "2026-12-24",
+    "categoria": "IA e modelos",
+    "subgrupo": "Desenvolvimento e ciclo de vida"
+  },
+  {
+    "nome": "Ollama",
+    "ano_de_lançamento": 2023,
+    "empresa": "Ollama",
+    "autor": "Jeffrey Morgan e Michael Chiang",
+    "propósito": "Execução de modelos de linguagem no próprio computador",
+    "documentacao_oficial": "https://docs.ollama.com/",
+    "marco_ano": "primeiro commit no repositório oficial",
+    "fonte_ano": "https://github.com/ollama/ollama/commit/8fa91332fa942909fb9206876e41c64599fe33ca",
+    "fonte_autor": "https://www.ycombinator.com/companies/ollama",
+    "tipo": "Ambiente de execução de modelos",
+    "licenca": "MIT, para o programa; cada modelo tem a própria licença",
+    "regime": "software_aberto",
+    "fonte_licenca": "https://github.com/ollama/ollama/blob/HEAD/LICENSE",
+    "licenca_conferida": "2026-12-24",
+    "categoria": "IA e modelos",
+    "subgrupo": "Execução e inferência"
+  },
+  {
+    "nome": "vLLM",
+    "ano_de_lançamento": 2023,
+    "empresa": "UC Berkeley (origem); projeto vLLM",
+    "autor": "Woosuk Kwon, Zhuohan Li e outros",
+    "propósito": "Inferência e disponibilização de modelos de linguagem em servidores",
+    "documentacao_oficial": "https://docs.vllm.ai/",
+    "marco_ano": "anúncio público",
+    "fonte_ano": "https://vllm.ai/blog/2023-06-20-vllm",
+    "fonte_autor": "https://vllm.ai/blog/2023-06-20-vllm",
+    "marcos": [
+      {
+        "data": "2023-02-09",
+        "marco": "primeiro commit no repositório oficial",
+        "fonte": "https://github.com/vllm-project/vllm/commit/e7d9d9c08c79b386f6d0477e87b77a572390317d"
+      },
+      {
+        "data": "2023-06-20",
+        "marco": "anúncio público",
+        "fonte": "https://vllm.ai/blog/2023-06-20-vllm"
+      }
+    ],
+    "tipo": "Motor de inferência de modelos",
+    "licenca": "Apache 2.0",
+    "regime": "software_aberto",
+    "fonte_licenca": "https://github.com/vllm-project/vllm/blob/HEAD/LICENSE",
+    "licenca_conferida": "2026-12-24",
+    "categoria": "IA e modelos",
+    "subgrupo": "Execução e inferência"
+  },
+  {
+    "nome": "Ray",
+    "ano_de_lançamento": 2017,
+    "empresa": "UC Berkeley (origem); projeto Ray",
+    "autor": "Philipp Moritz, Robert Nishihara e outros",
+    "propósito": "Computação distribuída em Python, para dados e modelos",
+    "documentacao_oficial": "https://docs.ray.io/",
+    "marco_ano": "versão mais antiga no PyPI",
+    "fonte_ano": "https://pypi.org/project/ray/0.1.1/",
+    "fonte_autor": "https://arxiv.org/abs/1712.05889",
+    "marcos": [
+      {
+        "data": "2016-02-07",
+        "marco": "primeiro commit no repositório oficial",
+        "fonte": "https://github.com/ray-project/ray/commit/3655dfbc2363713c7d9e924d209566972d95a35f"
+      },
+      {
+        "data": "2017-06-03",
+        "marco": "versão mais antiga no PyPI",
+        "fonte": "https://pypi.org/project/ray/0.1.1/"
+      },
+      {
+        "data": "2017-12-16",
+        "marco": "artigo de apresentação",
+        "fonte": "https://arxiv.org/abs/1712.05889"
+      },
+      {
+        "data": "2020-09-30",
+        "marco": "versão 1.0",
+        "fonte": "https://pypi.org/project/ray/1.0.0/"
+      }
+    ],
+    "tipo": "Framework de computação distribuída",
+    "licenca": "Apache 2.0",
+    "regime": "software_aberto",
+    "fonte_licenca": "https://github.com/ray-project/ray/blob/HEAD/LICENSE",
+    "licenca_conferida": "2026-12-24",
+    "categoria": "IA e modelos",
+    "subgrupo": "Computação distribuída"
+  },
+  {
+    "nome": "ONNX",
+    "ano_de_lançamento": 2017,
+    "empresa": "Facebook e Microsoft (origem); projeto ONNX",
+    "autor": "Equipes do Facebook e da Microsoft",
+    "propósito": "Formato aberto para levar modelos de um ambiente a outro",
+    "documentacao_oficial": "https://onnx.ai/onnx/",
+    "marco_ano": "anúncio público",
+    "fonte_ano": "https://research.facebook.com/blog/2017/9/facebook-and-microsoft-introduce-new-open-ecosystem-for-interchangeable-ai-frameworks/",
+    "fonte_autor": "https://research.facebook.com/blog/2017/9/facebook-and-microsoft-introduce-new-open-ecosystem-for-interchangeable-ai-frameworks/",
+    "marcos": [
+      {
+        "data": "2017-09-07",
+        "marco": "anúncio público",
+        "fonte": "https://research.facebook.com/blog/2017/9/facebook-and-microsoft-introduce-new-open-ecosystem-for-interchangeable-ai-frameworks/"
+      },
+      {
+        "data": "2017-12-06",
+        "marco": "anúncio da versão 1",
+        "fonte": "https://developers.facebook.com/blog/post/2017/12/06/ONNX-V1-announced/"
+      }
+    ],
+    "tipo": "Formato aberto de modelo",
+    "licenca": "Especificação e código sob Apache 2.0",
+    "regime": "especificacao_aberta",
+    "fonte_licenca": "https://github.com/onnx/onnx/blob/HEAD/LICENSE",
+    "licenca_conferida": "2026-12-24",
+    "categoria": "IA e modelos",
+    "subgrupo": "Formatos de modelo"
   }
 ]

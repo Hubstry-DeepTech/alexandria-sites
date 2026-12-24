@@ -1,0 +1,101 @@
+{
+  "item_id": "mlflow",
+  "nome": "MLflow",
+  "natureza": "software",
+  "subtipo": "plataforma-de-mlops",
+  "dominio": "ciclo-de-vida-de-modelos",
+  "areas_atlas": [
+    "operacao-de-modelos"
+  ],
+  "classificacao": "proposta",
+  "autoria": "Matei Zaharia e equipe da Databricks",
+  "organizacao": "Databricks (origem); projeto MLflow",
+  "proposito": "Registro de experimentos, empacotamento e implantação de modelos",
+  "documentacao": "f-71eeac039d",
+  "eventos": [
+    {
+      "evento_id": "origem",
+      "tipo_evento": "anuncio",
+      "data": "2018-06-05",
+      "precisao_temporal": "dia",
+      "descricao": "anúncio público, em versão alfa"
+    },
+    {
+      "evento_id": "versao-1-0",
+      "tipo_evento": "versao_1_0",
+      "data": "2019-06",
+      "precisao_temporal": "mes",
+      "descricao": "versão 1.0"
+    }
+  ],
+  "afirmacoes": [
+    {
+      "alvo": "eventos/origem/data",
+      "valor": "2018-06-05",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-24",
+      "evidencias": [
+        {
+          "fonte_id": "f-353066e9dc",
+          "localizacao": "Data e texto do anúncio"
+        }
+      ]
+    },
+    {
+      "alvo": "eventos/versao-1-0/data",
+      "valor": "2019-06",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-24",
+      "evidencias": [
+        {
+          "fonte_id": "f-187b5f2c1f",
+          "localizacao": "Histórico de versões"
+        }
+      ]
+    },
+    {
+      "alvo": "autoria",
+      "valor": "Matei Zaharia e equipe da Databricks",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-24",
+      "evidencias": [
+        {
+          "fonte_id": "f-353066e9dc",
+          "localizacao": "Assinatura do anúncio"
+        },
+        {
+          "fonte_id": "f-04b4468614",
+          "localizacao": "Autor do primeiro commit"
+        }
+      ]
+    },
+    {
+      "alvo": "atributos/licenca",
+      "valor": "Apache 2.0",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-24",
+      "evidencias": [
+        {
+          "fonte_id": "f-5850ec21e4",
+          "localizacao": "Título do arquivo"
+        }
+      ]
+    }
+  ],
+  "atributos": {
+    "licenca": "Apache 2.0",
+    "regime": "software_aberto"
+  },
+  "publicacao": {
+    "geral": {
+      "posicao": 192,
+      "categoria": "IA e modelos",
+      "subgrupo": "Desenvolvimento e ciclo de vida",
+      "rotulos": {}
+    }
+  }
+}

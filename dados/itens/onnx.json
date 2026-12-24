@@ -1,0 +1,97 @@
+{
+  "item_id": "onnx",
+  "nome": "ONNX",
+  "natureza": "protocolo_padrao",
+  "subtipo": "formato-de-modelo",
+  "dominio": "interoperabilidade-de-modelos",
+  "areas_atlas": [
+    "operacao-de-modelos"
+  ],
+  "classificacao": "proposta",
+  "autoria": "Equipes do Facebook e da Microsoft",
+  "organizacao": "Facebook e Microsoft (origem); projeto ONNX",
+  "proposito": "Formato aberto para levar modelos de um ambiente a outro",
+  "documentacao": "f-8dc07fb1dc",
+  "eventos": [
+    {
+      "evento_id": "origem",
+      "tipo_evento": "anuncio",
+      "data": "2017-09-07",
+      "precisao_temporal": "dia",
+      "descricao": "anúncio público"
+    },
+    {
+      "evento_id": "versao-1-0",
+      "tipo_evento": "versao_1_0",
+      "data": "2017-12-06",
+      "precisao_temporal": "dia",
+      "descricao": "anúncio da versão 1"
+    }
+  ],
+  "afirmacoes": [
+    {
+      "alvo": "eventos/origem/data",
+      "valor": "2017-09-07",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-24",
+      "evidencias": [
+        {
+          "fonte_id": "f-d8f79184f1",
+          "localizacao": "Data e primeiro parágrafo"
+        }
+      ]
+    },
+    {
+      "alvo": "eventos/versao-1-0/data",
+      "valor": "2017-12-06",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-24",
+      "evidencias": [
+        {
+          "fonte_id": "f-a90fa9c0ab",
+          "localizacao": "Data e título"
+        }
+      ]
+    },
+    {
+      "alvo": "autoria",
+      "valor": "Equipes do Facebook e da Microsoft",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-24",
+      "evidencias": [
+        {
+          "fonte_id": "f-d8f79184f1",
+          "localizacao": "Texto do anúncio"
+        }
+      ]
+    },
+    {
+      "alvo": "atributos/licenca",
+      "valor": "Especificação e código sob Apache 2.0",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-24",
+      "evidencias": [
+        {
+          "fonte_id": "f-bc0be27fbe",
+          "localizacao": "Título do arquivo"
+        }
+      ]
+    }
+  ],
+  "atributos": {
+    "licenca": "Especificação e código sob Apache 2.0",
+    "regime": "especificacao_aberta"
+  },
+  "publicacao": {
+    "geral": {
+      "posicao": 197,
+      "categoria": "IA e modelos",
+      "subgrupo": "Formatos de modelo",
+      "rotulos": {}
+    }
+  }
+}

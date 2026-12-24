@@ -1,0 +1,97 @@
+{
+  "item_id": "vllm",
+  "nome": "vLLM",
+  "natureza": "software",
+  "subtipo": "inferencia-de-modelos",
+  "dominio": "inferencia-de-modelos",
+  "areas_atlas": [
+    "operacao-de-modelos"
+  ],
+  "classificacao": "proposta",
+  "autoria": "Woosuk Kwon, Zhuohan Li e outros",
+  "organizacao": "UC Berkeley (origem); projeto vLLM",
+  "proposito": "Inferência e disponibilização de modelos de linguagem em servidores",
+  "documentacao": "f-b9174393a7",
+  "eventos": [
+    {
+      "evento_id": "origem",
+      "tipo_evento": "anuncio",
+      "data": "2023-06-20",
+      "precisao_temporal": "dia",
+      "descricao": "anúncio público"
+    },
+    {
+      "evento_id": "inicio",
+      "tipo_evento": "primeiro_commit",
+      "data": "2023-02-09",
+      "precisao_temporal": "dia",
+      "descricao": "primeiro commit no repositório oficial"
+    }
+  ],
+  "afirmacoes": [
+    {
+      "alvo": "eventos/origem/data",
+      "valor": "2023-06-20",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-24",
+      "evidencias": [
+        {
+          "fonte_id": "f-fb804ac849",
+          "localizacao": "Data do texto"
+        }
+      ]
+    },
+    {
+      "alvo": "eventos/inicio/data",
+      "valor": "2023-02-09",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-24",
+      "evidencias": [
+        {
+          "fonte_id": "f-6c47bc971f",
+          "localizacao": "Data do commit"
+        }
+      ]
+    },
+    {
+      "alvo": "autoria",
+      "valor": "Woosuk Kwon, Zhuohan Li e outros",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-24",
+      "evidencias": [
+        {
+          "fonte_id": "f-fb804ac849",
+          "localizacao": "Lista de autores"
+        }
+      ]
+    },
+    {
+      "alvo": "atributos/licenca",
+      "valor": "Apache 2.0",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-24",
+      "evidencias": [
+        {
+          "fonte_id": "f-86dffa1468",
+          "localizacao": "Título do arquivo"
+        }
+      ]
+    }
+  ],
+  "atributos": {
+    "licenca": "Apache 2.0",
+    "regime": "software_aberto"
+  },
+  "publicacao": {
+    "geral": {
+      "posicao": 195,
+      "categoria": "IA e modelos",
+      "subgrupo": "Execução e inferência",
+      "rotulos": {}
+    }
+  }
+}

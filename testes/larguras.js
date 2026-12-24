@@ -31,7 +31,7 @@ const servidor = http.createServer((q, r) => {
         const r = await js(`(() => { const w = document.documentElement.clientWidth; const fora = [...document.querySelectorAll('#contadoresCategoria button, #cards .card, #resultados .card, .painel-cmd input, .painel-cmd button, #modal .conteudo')].filter(e => { const b = e.getBoundingClientRect(); return b.width && (b.right > w + 1 || b.left < -1); }).length; return { w, s: document.documentElement.scrollWidth, fora }; })()`);
         if (r.s > largura || r.fora) problemas.push(`${largura}px ${idioma} ${tela}: ${JSON.stringify(r)}`);
       };
-      for (const cat of ['Linguagem', 'Dados e análise', 'DevOps']) { await js(`filtrarPorCategoria('${cat}')`); await medir(cat); }
+      for (const cat of ['Linguagem', 'Dados e análise', 'IA e modelos', 'DevOps']) { await js(`filtrarPorCategoria('${cat}')`); await medir(cat); }
       await js(`filtrarPorCategoria('Dados e análise')`);
       if (imagens) { fs.mkdirSync(imagens, { recursive: true }); await js(`document.getElementById('contadoresCategoria').scrollIntoView({ block: 'start' })`); fs.writeFileSync(path.join(imagens, `${largura}-${idioma}.png`), Buffer.from((await cdp('Page.captureScreenshot')).data, 'base64')); }
       await js(`mostrarDetalhes('dbt Core')`); await medir('ficha');

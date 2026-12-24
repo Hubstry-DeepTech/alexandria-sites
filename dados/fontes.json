@@ -105,10 +105,36 @@
     }
   },
   {
+    "fonte_id": "f-e6474b4cb3",
+    "endereco": "https://arxiv.org/abs/1712.05889",
+    "titulo": "Ray: A Distributed Framework for Emerging AI Applications",
+    "organizacao": "arXiv",
+    "tipo_fonte": "primaria",
+    "classificacao": "revisada",
+    "data_acesso": "2026-12-24",
+    "verificacao_automatica": {
+      "estado": "acessivel",
+      "data": "2026-12-24"
+    }
+  },
+  {
     "fonte_id": "f-49a55e7a58",
     "endereco": "https://arxiv.org/abs/1811.04968",
     "tipo_fonte": "primaria",
     "classificacao": "inferida",
+    "data_acesso": "2026-12-24",
+    "verificacao_automatica": {
+      "estado": "acessivel",
+      "data": "2026-12-24"
+    }
+  },
+  {
+    "fonte_id": "f-5e0121e5b8",
+    "endereco": "https://arxiv.org/abs/1910.03771",
+    "titulo": "HuggingFace's Transformers: State-of-the-art Natural Language Processing",
+    "organizacao": "arXiv",
+    "tipo_fonte": "primaria",
+    "classificacao": "revisada",
     "data_acesso": "2026-12-24",
     "verificacao_automatica": {
       "estado": "acessivel",
@@ -700,6 +726,19 @@
     }
   },
   {
+    "fonte_id": "f-a90fa9c0ab",
+    "endereco": "https://developers.facebook.com/blog/post/2017/12/06/ONNX-V1-announced/",
+    "titulo": "ONNX V1 announced",
+    "organizacao": "Facebook",
+    "tipo_fonte": "primaria",
+    "classificacao": "revisada",
+    "data_acesso": "2026-12-24",
+    "verificacao_automatica": {
+      "estado": "acessivel",
+      "data": "2026-12-24"
+    }
+  },
+  {
     "fonte_id": "f-b68e08fd60",
     "endereco": "https://developers.googleblog.com/2010/05/bigquery-and-prediction-api-get-more.html",
     "titulo": "BigQuery and Prediction API: Get more from your data with Google",
@@ -1008,6 +1047,17 @@
     }
   },
   {
+    "fonte_id": "f-01af72ffe9",
+    "endereco": "https://docs.ollama.com/",
+    "titulo": "Documentação de Ollama",
+    "organizacao": "Ollama",
+    "tipo_fonte": "nao_classificada",
+    "verificacao_automatica": {
+      "estado": "acessivel",
+      "data": "2026-12-24"
+    }
+  },
+  {
     "fonte_id": "f-211b1e6e4a",
     "endereco": "https://docs.openssl.org/",
     "tipo_fonte": "nao_classificada",
@@ -1088,6 +1138,17 @@
   {
     "fonte_id": "f-41ddd9c132",
     "endereco": "https://docs.pytorch.org/docs/stable/",
+    "tipo_fonte": "nao_classificada",
+    "verificacao_automatica": {
+      "estado": "acessivel",
+      "data": "2026-12-24"
+    }
+  },
+  {
+    "fonte_id": "f-8a81dffe3c",
+    "endereco": "https://docs.ray.io/",
+    "titulo": "Documentação de Ray",
+    "organizacao": "Projeto Ray",
     "tipo_fonte": "nao_classificada",
     "verificacao_automatica": {
       "estado": "acessivel",
@@ -1180,6 +1241,17 @@
   {
     "fonte_id": "f-89fcc494e4",
     "endereco": "https://docs.vlang.io/",
+    "tipo_fonte": "nao_classificada",
+    "verificacao_automatica": {
+      "estado": "acessivel",
+      "data": "2026-12-24"
+    }
+  },
+  {
+    "fonte_id": "f-b9174393a7",
+    "endereco": "https://docs.vllm.ai/",
+    "titulo": "Documentação de vLLM",
+    "organizacao": "Projeto vLLM",
     "tipo_fonte": "nao_classificada",
     "verificacao_automatica": {
       "estado": "acessivel",
@@ -1762,6 +1834,32 @@
     }
   },
   {
+    "fonte_id": "f-8c0fe45f64",
+    "endereco": "https://github.com/huggingface/transformers/blob/HEAD/LICENSE",
+    "titulo": "LICENSE",
+    "organizacao": "Hugging Face",
+    "tipo_fonte": "primaria",
+    "classificacao": "revisada",
+    "data_acesso": "2026-12-24",
+    "verificacao_automatica": {
+      "estado": "acessivel",
+      "data": "2026-12-24"
+    }
+  },
+  {
+    "fonte_id": "f-3f3883d995",
+    "endereco": "https://github.com/huggingface/transformers/commit/43badf217d1ccfaf486e2cbb1b3567226b5e95bf",
+    "titulo": "Initial commit",
+    "organizacao": "Hugging Face",
+    "tipo_fonte": "primaria",
+    "classificacao": "revisada",
+    "data_acesso": "2026-12-24",
+    "verificacao_automatica": {
+      "estado": "acessivel",
+      "data": "2026-12-24"
+    }
+  },
+  {
     "fonte_id": "f-05b11bf01e",
     "endereco": "https://github.com/jstrachan",
     "tipo_fonte": "primaria",
@@ -1795,6 +1893,32 @@
     }
   },
   {
+    "fonte_id": "f-5850ec21e4",
+    "endereco": "https://github.com/mlflow/mlflow/blob/HEAD/LICENSE.txt",
+    "titulo": "LICENSE.txt",
+    "organizacao": "Projeto MLflow",
+    "tipo_fonte": "primaria",
+    "classificacao": "revisada",
+    "data_acesso": "2026-12-24",
+    "verificacao_automatica": {
+      "estado": "acessivel",
+      "data": "2026-12-24"
+    }
+  },
+  {
+    "fonte_id": "f-04b4468614",
+    "endereco": "https://github.com/mlflow/mlflow/commit/7a69ba64ef269b2a5534e16fe888050a83224ef3",
+    "titulo": "Initial commit of mlflow",
+    "organizacao": "Projeto MLflow",
+    "tipo_fonte": "primaria",
+    "classificacao": "revisada",
+    "data_acesso": "2026-12-24",
+    "verificacao_automatica": {
+      "estado": "acessivel",
+      "data": "2026-12-24"
+    }
+  },
+  {
     "fonte_id": "f-2443dc2a41",
     "endereco": "https://github.com/nim-lang/Nim",
     "tipo_fonte": "primaria",
@@ -1821,6 +1945,45 @@
     "endereco": "https://github.com/nuxt/nuxt/releases/tag/v0.2.0",
     "tipo_fonte": "primaria",
     "classificacao": "inferida",
+    "data_acesso": "2026-12-24",
+    "verificacao_automatica": {
+      "estado": "acessivel",
+      "data": "2026-12-24"
+    }
+  },
+  {
+    "fonte_id": "f-e3b42f45b2",
+    "endereco": "https://github.com/ollama/ollama/blob/HEAD/LICENSE",
+    "titulo": "LICENSE",
+    "organizacao": "Ollama",
+    "tipo_fonte": "primaria",
+    "classificacao": "revisada",
+    "data_acesso": "2026-12-24",
+    "verificacao_automatica": {
+      "estado": "acessivel",
+      "data": "2026-12-24"
+    }
+  },
+  {
+    "fonte_id": "f-0b5dcf76fe",
+    "endereco": "https://github.com/ollama/ollama/commit/8fa91332fa942909fb9206876e41c64599fe33ca",
+    "titulo": "initial commit",
+    "organizacao": "Ollama",
+    "tipo_fonte": "primaria",
+    "classificacao": "revisada",
+    "data_acesso": "2026-12-24",
+    "verificacao_automatica": {
+      "estado": "acessivel",
+      "data": "2026-12-24"
+    }
+  },
+  {
+    "fonte_id": "f-bc0be27fbe",
+    "endereco": "https://github.com/onnx/onnx/blob/HEAD/LICENSE",
+    "titulo": "LICENSE",
+    "organizacao": "Projeto ONNX",
+    "tipo_fonte": "primaria",
+    "classificacao": "revisada",
     "data_acesso": "2026-12-24",
     "verificacao_automatica": {
       "estado": "acessivel",
@@ -1865,6 +2028,32 @@
     "endereco": "https://github.com/pytorch/pytorch",
     "tipo_fonte": "primaria",
     "classificacao": "inferida",
+    "data_acesso": "2026-12-24",
+    "verificacao_automatica": {
+      "estado": "acessivel",
+      "data": "2026-12-24"
+    }
+  },
+  {
+    "fonte_id": "f-d15253f743",
+    "endereco": "https://github.com/ray-project/ray/blob/HEAD/LICENSE",
+    "titulo": "LICENSE",
+    "organizacao": "Projeto Ray",
+    "tipo_fonte": "primaria",
+    "classificacao": "revisada",
+    "data_acesso": "2026-12-24",
+    "verificacao_automatica": {
+      "estado": "acessivel",
+      "data": "2026-12-24"
+    }
+  },
+  {
+    "fonte_id": "f-28312a474b",
+    "endereco": "https://github.com/ray-project/ray/commit/3655dfbc2363713c7d9e924d209566972d95a35f",
+    "titulo": "Initial commit",
+    "organizacao": "Projeto Ray",
+    "tipo_fonte": "primaria",
+    "classificacao": "revisada",
     "data_acesso": "2026-12-24",
     "verificacao_automatica": {
       "estado": "acessivel",
@@ -1942,6 +2131,32 @@
     "endereco": "https://github.com/vlang/v/releases/tag/v0.1.3",
     "tipo_fonte": "primaria",
     "classificacao": "inferida",
+    "data_acesso": "2026-12-24",
+    "verificacao_automatica": {
+      "estado": "acessivel",
+      "data": "2026-12-24"
+    }
+  },
+  {
+    "fonte_id": "f-86dffa1468",
+    "endereco": "https://github.com/vllm-project/vllm/blob/HEAD/LICENSE",
+    "titulo": "LICENSE",
+    "organizacao": "Projeto vLLM",
+    "tipo_fonte": "primaria",
+    "classificacao": "revisada",
+    "data_acesso": "2026-12-24",
+    "verificacao_automatica": {
+      "estado": "acessivel",
+      "data": "2026-12-24"
+    }
+  },
+  {
+    "fonte_id": "f-6c47bc971f",
+    "endereco": "https://github.com/vllm-project/vllm/commit/e7d9d9c08c79b386f6d0477e87b77a572390317d",
+    "titulo": "Initial commit",
+    "organizacao": "Projeto vLLM",
+    "tipo_fonte": "primaria",
+    "classificacao": "revisada",
     "data_acesso": "2026-12-24",
     "verificacao_automatica": {
       "estado": "acessivel",
@@ -2109,6 +2324,17 @@
     "tipo_fonte": "primaria",
     "classificacao": "inferida",
     "data_acesso": "2026-12-24",
+    "verificacao_automatica": {
+      "estado": "acessivel",
+      "data": "2026-12-24"
+    }
+  },
+  {
+    "fonte_id": "f-526b1a0d34",
+    "endereco": "https://huggingface.co/docs/transformers",
+    "titulo": "Documentação de Hugging Face Transformers",
+    "organizacao": "Hugging Face",
+    "tipo_fonte": "nao_classificada",
     "verificacao_automatica": {
       "estado": "acessivel",
       "data": "2026-12-24"
@@ -2383,6 +2609,17 @@
     }
   },
   {
+    "fonte_id": "f-71eeac039d",
+    "endereco": "https://mlflow.org/docs/latest/",
+    "titulo": "Documentação de MLflow",
+    "organizacao": "Projeto MLflow",
+    "tipo_fonte": "nao_classificada",
+    "verificacao_automatica": {
+      "estado": "acessivel",
+      "data": "2026-12-24"
+    }
+  },
+  {
     "fonte_id": "f-eb66782bd5",
     "endereco": "https://monty-says.blogspot.com/2018/04/congratulations-to-oracle-on-mysql-80.html",
     "tipo_fonte": "primaria",
@@ -2592,6 +2829,17 @@
     "tipo_fonte": "primaria",
     "classificacao": "inferida",
     "data_acesso": "2026-12-24",
+    "verificacao_automatica": {
+      "estado": "acessivel",
+      "data": "2026-12-24"
+    }
+  },
+  {
+    "fonte_id": "f-8dc07fb1dc",
+    "endereco": "https://onnx.ai/onnx/",
+    "titulo": "Documentação de ONNX",
+    "organizacao": "Projeto ONNX",
+    "tipo_fonte": "nao_classificada",
     "verificacao_automatica": {
       "estado": "acessivel",
       "data": "2026-12-24"
@@ -2822,6 +3070,32 @@
     }
   },
   {
+    "fonte_id": "f-187b5f2c1f",
+    "endereco": "https://pypi.org/project/mlflow/1.0.0/",
+    "titulo": "mlflow 1.0.0",
+    "organizacao": "PyPI",
+    "tipo_fonte": "primaria",
+    "classificacao": "revisada",
+    "data_acesso": "2026-12-24",
+    "verificacao_automatica": {
+      "estado": "acessivel",
+      "data": "2026-12-24"
+    }
+  },
+  {
+    "fonte_id": "f-ffd3113bec",
+    "endereco": "https://pypi.org/project/pytorch-pretrained-bert/0.1.1/",
+    "titulo": "pytorch-pretrained-bert 0.1.1",
+    "organizacao": "PyPI",
+    "tipo_fonte": "primaria",
+    "classificacao": "revisada",
+    "data_acesso": "2026-12-24",
+    "verificacao_automatica": {
+      "estado": "acessivel",
+      "data": "2026-12-24"
+    }
+  },
+  {
     "fonte_id": "f-4fa8b9ed0a",
     "endereco": "https://pypi.org/project/qiskit/#history",
     "tipo_fonte": "primaria",
@@ -2833,10 +3107,49 @@
     }
   },
   {
+    "fonte_id": "f-babd8e9480",
+    "endereco": "https://pypi.org/project/ray/0.1.1/",
+    "titulo": "ray 0.1.1",
+    "organizacao": "PyPI",
+    "tipo_fonte": "primaria",
+    "classificacao": "revisada",
+    "data_acesso": "2026-12-24",
+    "verificacao_automatica": {
+      "estado": "acessivel",
+      "data": "2026-12-24"
+    }
+  },
+  {
+    "fonte_id": "f-69a2fb875f",
+    "endereco": "https://pypi.org/project/ray/1.0.0/",
+    "titulo": "ray 1.0.0",
+    "organizacao": "PyPI",
+    "tipo_fonte": "primaria",
+    "classificacao": "revisada",
+    "data_acesso": "2026-12-24",
+    "verificacao_automatica": {
+      "estado": "acessivel",
+      "data": "2026-12-24"
+    }
+  },
+  {
     "fonte_id": "f-53e97de179",
     "endereco": "https://pypi.org/project/requests/#history",
     "tipo_fonte": "primaria",
     "classificacao": "inferida",
+    "data_acesso": "2026-12-24",
+    "verificacao_automatica": {
+      "estado": "acessivel",
+      "data": "2026-12-24"
+    }
+  },
+  {
+    "fonte_id": "f-533ee76c01",
+    "endereco": "https://pypi.org/project/transformers/2.0.0/",
+    "titulo": "transformers 2.0.0",
+    "organizacao": "PyPI",
+    "tipo_fonte": "primaria",
+    "classificacao": "revisada",
     "data_acesso": "2026-12-24",
     "verificacao_automatica": {
       "estado": "acessivel",
@@ -2930,6 +3243,19 @@
     "fonte_id": "f-9df27f82bc",
     "endereco": "https://requests.readthedocs.io/",
     "tipo_fonte": "nao_classificada",
+    "verificacao_automatica": {
+      "estado": "acessivel",
+      "data": "2026-12-24"
+    }
+  },
+  {
+    "fonte_id": "f-d8f79184f1",
+    "endereco": "https://research.facebook.com/blog/2017/9/facebook-and-microsoft-introduce-new-open-ecosystem-for-interchangeable-ai-frameworks/",
+    "titulo": "Facebook and Microsoft introduce new open ecosystem for interchangeable AI frameworks",
+    "organizacao": "Facebook",
+    "tipo_fonte": "primaria",
+    "classificacao": "revisada",
+    "data_acesso": "2026-12-24",
     "verificacao_automatica": {
       "estado": "acessivel",
       "data": "2026-12-24"
@@ -3306,6 +3632,19 @@
     }
   },
   {
+    "fonte_id": "f-fb804ac849",
+    "endereco": "https://vllm.ai/blog/2023-06-20-vllm",
+    "titulo": "vLLM: Easy, Fast, and Cheap LLM Serving with PagedAttention",
+    "organizacao": "Projeto vLLM",
+    "tipo_fonte": "primaria",
+    "classificacao": "revisada",
+    "data_acesso": "2026-12-24",
+    "verificacao_automatica": {
+      "estado": "acessivel",
+      "data": "2026-12-24"
+    }
+  },
+  {
     "fonte_id": "f-1e46410218",
     "endereco": "https://vuejs.org/about/faq.html",
     "tipo_fonte": "primaria",
@@ -3502,6 +3841,19 @@
     "endereco": "https://www.dartmouth.edu/basicfifty/basic.html",
     "tipo_fonte": "secundaria",
     "classificacao": "inferida",
+    "data_acesso": "2026-12-24",
+    "verificacao_automatica": {
+      "estado": "acessivel",
+      "data": "2026-12-24"
+    }
+  },
+  {
+    "fonte_id": "f-353066e9dc",
+    "endereco": "https://www.databricks.com/blog/2018/06/05/introducing-mlflow-an-open-source-machine-learning-platform.html",
+    "titulo": "Introducing MLflow: an Open Source Machine Learning Platform",
+    "organizacao": "Databricks",
+    "tipo_fonte": "primaria",
+    "classificacao": "revisada",
     "data_acesso": "2026-12-24",
     "verificacao_automatica": {
       "estado": "acessivel",
@@ -4509,6 +4861,19 @@
     "fonte_id": "f-b0434a40d1",
     "endereco": "https://www.wolfram.com/language/",
     "tipo_fonte": "nao_classificada",
+    "verificacao_automatica": {
+      "estado": "acessivel",
+      "data": "2026-12-24"
+    }
+  },
+  {
+    "fonte_id": "f-c09b8858bf",
+    "endereco": "https://www.ycombinator.com/companies/ollama",
+    "titulo": "Ollama",
+    "organizacao": "Y Combinator",
+    "tipo_fonte": "secundaria",
+    "classificacao": "revisada",
+    "data_acesso": "2026-12-24",
     "verificacao_automatica": {
       "estado": "acessivel",
       "data": "2026-12-24"
