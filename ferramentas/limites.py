@@ -50,8 +50,11 @@ class Limitador:
         for _ in range(self.tentativas):
             agora = self.agora()
             mes = f'{agora:%Y-%m}'
+            inicio = agora.replace(day=1, hour=0, minute=0, second=0, microsecond=0)
+            # Os jobs vêm primeiro: a reserva de cada um deles já tem de estar no registro lido em seguida
+            jobs = list(self.motor.jobs_desde(inicio))
             r, numero = self._ultimo(mes)
-            self._reconciliar(r, agora, numero)
+            self._reconciliar(r, agora, numero, jobs, inicio)
             mudar(r, agora)
             try:
                 self.balde.criar(f'controle/{mes}/{numero + 1:08d}.json', json.dumps(r, sort_keys=True).encode())
@@ -60,10 +63,9 @@ class Limitador:
                 continue
         raise LimiteExcedido('muitas execuções ao mesmo tempo disputam o registro de consumo; nada foi consultado')
 
-    def _reconciliar(self, r, agora, numero):
+    def _reconciliar(self, r, agora, numero, jobs, inicio):
         """O que o BigQuery cobrou prevalece sobre o que foi reservado."""
-        inicio = agora.replace(day=1, hour=0, minute=0, second=0, microsecond=0)
-        jobs, vistos = list(self.motor.jobs_desde(inicio)), set()
+        vistos = set()
         if jobs and not numero:
             # Todo job nasce de uma reserva. Só é normal não haver registro se ela foi feita na virada do mês.
             anterior, _ = self._ultimo(f'{inicio - datetime.timedelta(days=1):%Y-%m}')
