@@ -162,6 +162,8 @@ class Banco(unittest.TestCase):
         p, n = b['itens']['python'], b['itens']['numpy']
         p['atributos'] |= {c: ['a', 'b'] for c in banco.LISTAS if c != 'sistemas'} | {c: 'software_aberto' if c == 'regime' else 'x' for c in banco.TECNICOS}
         n['atributos'] |= {'sistemas': ['Linux'], 'licenca': 'BSD'}
+        p['afirmacoes'].append({'alvo': 'atributos/nota_licenca', 'valor': 'x', 'estado': 'a_confirmar', 'referencia_editorial': True})
+        p['traducoes'] = {l: {'proposito': 'p', 'autoria': 'a', 'organizacao': 'o', 'licenca': 'x', 'nota_licenca': 'x', 'eventos': {'origem': l}} for l in ('en', 'es')}
         p['publicacao']['geral']['rotulos'] = {c: 'x' for c in banco.ROTULOS} | {'plataformas': ['a', 'b']}
         p['publicacao']['dev']['rotulos'] = {c: 'y' for c in banco.ROTULOS} | {'plataformas': ['c']}
         n['relacoes'] = [{'tipo': 'relacionado_a_linguagem', 'destino': 'python'}]

@@ -20,6 +20,15 @@ const DIC = {
   'Contêineres': ['Containers', 'Contenedores'], 'Métricas e painéis': ['Metrics and dashboards', 'Métricas y paneles'], 'Logs': ['Logs', 'Registros'], 'Plataformas': ['Platforms', 'Plataformas'], 'Negócios': ['Business', 'Negocios'],
   'Documentos e conhecimento': ['Documents and knowledge', 'Documentos y conocimiento'], 'Hardware': ['Hardware', 'Hardware'], 'Ciência de dados': ['Data science', 'Ciencia de datos'],
   'Processamento e análise': ['Processing and analytics', 'Procesamiento y análisis'], 'Orquestração e transformação': ['Orchestration and transformation', 'Orquestación y transformación'], 'Formatos abertos': ['Open formats', 'Formatos abiertos'],
+  'Início do projeto': ['Project start', 'Inicio del proyecto'], 'Primeiro commit': ['First commit', 'Primer commit'], 'Primeiro artigo': ['First paper', 'Primer artículo'], 'Anúncio público': ['Public announcement', 'Anuncio público'],
+  'Primeira versão': ['First release', 'Primera versión'], 'Versão 1.0': ['Version 1.0', 'Versión 1.0'], 'Disponibilidade geral': ['General availability', 'Disponibilidad general'], 'Abertura do código': ['Code opened', 'Apertura del código'],
+  'Especificação ou norma': ['Specification or standard', 'Especificación o norma'], 'Fundação da organização': ['Organization founded', 'Fundación de la organización'], 'Adoção do nome atual': ['Current name adopted', 'Adopción del nombre actual'], 'Outro marco': ['Other milestone', 'Otro hito'],
+  'Os anos marcam fatos diferentes': ['The years mark different events', 'Los años marcan hechos diferentes'], 'Outras distribuições': ['Other distributions', 'Otras distribuciones'],
+  'Motor de processamento distribuído': ['Distributed processing engine', 'Motor de procesamiento distribuido'], 'Orquestrador de fluxos de trabalho': ['Workflow orchestrator', 'Orquestador de flujos de trabajo'], 'Ferramenta de transformação de dados': ['Data transformation tool', 'Herramienta de transformación de datos'],
+  'Banco de dados analítico embarcado': ['Embedded analytical database', 'Base de datos analítica embebida'], 'Serviço gerenciado de análise de dados': ['Managed data analytics service', 'Servicio gestionado de análisis de datos'],
+  'Formato aberto de tabela': ['Open table format', 'Formato abierto de tabla'], 'Formato aberto de arquivo': ['Open file format', 'Formato abierto de archivo'], 'Formato aberto de modelo': ['Open model format', 'Formato abierto de modelo'],
+  'Plataforma de operação de modelos (MLOps)': ['Model operations platform (MLOps)', 'Plataforma de operación de modelos (MLOps)'], 'Biblioteca de modelos': ['Model library', 'Biblioteca de modelos'], 'Ambiente de execução de modelos': ['Model runtime', 'Entorno de ejecución de modelos'],
+  'Motor de inferência de modelos': ['Model inference engine', 'Motor de inferencia de modelos'], 'Framework de computação distribuída': ['Distributed computing framework', 'Framework de computación distribuida'],
   'Linguagem': ['Language', 'Lenguaje'], 'IDE': ['IDE', 'IDE'], 'Biblioteca': ['Library', 'Biblioteca'], 'Framework': ['Framework', 'Framework'], 'Banco de Dados': ['Database', 'Base de datos'],
   'Ano': ['Year', 'Año'], 'fonte': ['source', 'fuente'], 'a confirmar em fonte primária': ['to be confirmed in a primary source', 'por confirmar en fuente primaria'], 'autoria a confirmar': ['authorship to be confirmed', 'autoría por confirmar'],
   'Criação': ['Created by', 'Creación'], 'Organização': ['Organization', 'Organización'], 'Tipo': ['Type', 'Tipo'], 'Uso': ['Use', 'Uso'], 'Paradigmas': ['Paradigms', 'Paradigmas'], 'Memória': ['Memory', 'Memoria'], 'Compila para': ['Compiles to', 'Compila a'],
@@ -124,14 +133,35 @@ function campoArr(label, arr) {
 
 // Ano com o fato a que se refere e a fonte primária; sem fonte, avisa
 function anoComFonte(lang) {
-  const ano = lang.ano_de_lançamento;
-  if (!lang.fonte_ano) return `<div><b>${t("Ano")}:</b> ${esc(ano)} <span class="sem-fonte">${t("a confirmar em fonte primária")}</span></div>`;
-  return `<div><b>${t("Ano")}:</b> ${esc(ano)} (${esc(lang.marco_ano)}) · <a href="${esc(lang.fonte_ano)}" target="_blank" rel="noopener" style="color:var(--amarelo)">${t("fonte")}</a></div>`;
+  const ano = `<b>${t("Ano")}:</b> ${esc(lang.ano_de_lançamento)}`;
+  if (!lang.fonte_ano) return `<div>${ano} <span class="sem-fonte">${t("a confirmar em fonte primária")}</span></div>`;
+  return `<div>${ano} (${esc(eventoTexto(lang.tipo_evento, lang.marco_ano, traduzido(lang, 'marco_ano')))}) · <a href="${esc(lang.fonte_ano)}" target="_blank" rel="noopener" style="color:var(--amarelo)">${t("fonte")}</a></div>`;
+}
+
+// Texto da ficha no idioma da página, quando há tradução
+const idioma = () => document.documentElement.lang.slice(0, 2);
+const traduzido = (lang, campo) => lang.traducoes?.[idioma()]?.[campo];
+const texto = (lang, campo) => traduzido(lang, campo) ?? lang[campo];
+
+// Que fato a data marca. O tipo aparece sempre; a descrição entra se disser algo a mais
+const TIPO_EVENTO = {
+  inicio_projeto: 'Início do projeto', primeiro_commit: 'Primeiro commit', primeiro_artigo: 'Primeiro artigo', anuncio: 'Anúncio público', primeira_versao: 'Primeira versão', versao_1_0: 'Versão 1.0',
+  disponibilidade_geral: 'Disponibilidade geral', abertura_codigo: 'Abertura do código', especificacao: 'Especificação ou norma', fundacao_organizacao: 'Fundação da organização', adocao_nome: 'Adoção do nome atual', outro: 'Outro marco'
+};
+function eventoTexto(tipo, original, traducao) {
+  const rotulo = t(TIPO_EVENTO[tipo] || 'Outro marco'), detalhe = traducao ?? (idioma() === 'pt' || tipo === 'outro' ? original : '');
+  if (!detalhe) return rotulo;
+  return tipo === 'outro' || normalizar(detalhe).includes(normalizar(rotulo)) ? detalhe : `${rotulo}: ${detalhe}`;
+}
+function dataTexto(d) {
+  if (idioma() !== 'en') return d.split('-').reverse().join('/');
+  const [ano, mes, dia] = d.split('-');
+  return [dia && Number(dia), mes && ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][mes - 1], ano].filter(Boolean).join(' ');
 }
 
 // Criação com o link da fonte da autoria (conferida nas categorias de COM_AUTORIA)
 function autorComFonte(lang) {
-  const base = `<b>${t('Criação')}:</b> ${esc(lang.autor)}`;
+  const base = `<b>${t('Criação')}:</b> ${esc(texto(lang, 'autor'))}`;
   if (lang.fonte_autor) return `<div>${base} · <a href="${esc(lang.fonte_autor)}" target="_blank" rel="noopener" style="color:var(--amarelo)">${t("fonte")}</a></div>`;
   return `<div>${base}${COM_AUTORIA.includes(lang.categoria) ? ` <span class="sem-fonte">${t("autoria a confirmar")}</span>` : ''}</div>`;
 }
@@ -141,16 +171,16 @@ const linkFonte = u => u ? ` · <a href="${esc(u)}" target="_blank" rel="noopene
 // Datas com sentidos diferentes, cada uma com a sua fonte
 function linhaDoTempo(lang) {
   if (!lang.marcos) return '';
-  const data = d => d.split('-').reverse().join('/');
-  return `<div><b>${t('Linha do tempo')}:</b><ul class="marcos">${lang.marcos.map(m => `<li>${esc(data(m.data))}: ${esc(m.marco)}${linkFonte(m.fonte)}</li>`).join('')}</ul></div>`;
+  return `<div><b>${t('Linha do tempo')}:</b><ul class="marcos">${lang.marcos.map((m, i) => `<li>${esc(dataTexto(m.data))}: ${esc(eventoTexto(m.tipo, m.marco, traduzido(lang, 'marcos')?.[i]))}${linkFonte(m.fonte)}</li>`).join('')}</ul></div>`;
 }
 
 // Licença com regime, data da conferência e fonte
 function licenca(lang) {
   if (!lang.regime) return campo('Licença', lang.licenca);
   const regime = { software_aberto: 'Software aberto', especificacao_aberta: 'Especificação aberta', servico_proprietario: 'Serviço proprietário', software_proprietario: 'Software proprietário' }[lang.regime];
-  const quando = lang.licenca_conferida ? ` (${t('conferida em')} ${esc(lang.licenca_conferida.split('-').reverse().join('/'))})` : '';
-  return `<div><b>${t('Licença')}:</b> ${t(regime)}. ${esc(lang.licenca)}${quando}${linkFonte(lang.fonte_licenca)}</div>`;
+  const quando = lang.licenca_conferida ? ` (${t('conferida em')} ${esc(dataTexto(lang.licenca_conferida))})` : '';
+  return `<div><b>${t('Licença')}:</b> ${t(regime)}. ${esc(texto(lang, 'licenca'))}${quando}${linkFonte(lang.fonte_licenca)}</div>`
+    + (lang.nota_licenca ? `<div><b>${t('Outras distribuições')}:</b> ${esc(texto(lang, 'nota_licenca'))}${linkFonte(lang.fonte_nota_licenca)}</div>` : '');
 }
 
 // Corpo da ficha, usado no detalhe, na busca e na comparação
@@ -159,10 +189,10 @@ function corpoFicha(lang) {
     <h2>${esc(lang.nome)}</h2>
     ${anoComFonte(lang)}
     ${autorComFonte(lang)}
-    ${campo("Organização", lang.empresa)}
-    ${campo("Tipo", lang.tipo)}
+    ${campo("Organização", texto(lang, 'empresa'))}
+    ${campo("Tipo", t(lang.tipo))}
     ${linhaDoTempo(lang)}
-    ${campo("Uso", lang.propósito)}
+    ${campo("Uso", texto(lang, 'propósito'))}
     ${campoArr("Paradigmas", lang.paradigma)}
     ${campo("Memória", lang.gerenciamento_memoria)}
     ${campo("Compila para", lang.alvo_compilacao)}
@@ -293,10 +323,10 @@ function renderCards(lista) {
     card.innerHTML = `
       <div style="margin-bottom:0.5em;">${badgeCategoria(lang.categoria)}</div>
       <h2>${esc(lang.nome)}</h2>
-      <div class="meta-info">${esc(lang.empresa)}</div>
+      <div class="meta-info">${esc(texto(lang, 'empresa'))}</div>
       ${anoComFonte(lang)}
       <div class="paradigmas">${(lang.paradigma || []).map(p => `<span class="paradigma-badge">${esc(p)}</span>`).join(' ')}</div>
-      <div style="font-size:0.98em;color:#ffe066;margin:0.6em 0;">${esc(lang.propósito)}</div>
+      <div style="font-size:0.98em;color:#ffe066;margin:0.6em 0;">${esc(texto(lang, 'propósito'))}</div>
       <button class="detalhes-btn" data-ficha="${esc(lang.nome)}">${t('Ver ficha')}</button>
       <a href="${esc(lang.documentacao_oficial)}" target="_blank" rel="noopener" class="documentacao-link">${t("Documentação de referência")}</a>
     `;
@@ -365,7 +395,7 @@ window.infoLinguagem = function() {
   const termo = normalizar(nome), lang = linguagens.find(l => normalizar(l.nome) === termo);
   if (!lang) {
     // Sem nome exato, procura o termo em todas as categorias
-    const achados = linguagens.filter(l => [l.nome, l.tipo, l.categoria, l.subgrupo, l.propósito, l.empresa, l.autor].some(c => normalizar(c).includes(termo)));
+    const achados = linguagens.filter(l => [l.nome, l.tipo, l.categoria, l.subgrupo, l.propósito, l.empresa, l.autor, t(l.tipo), t(l.categoria), t(l.subgrupo), ...Object.values(l.traducoes?.[idioma()] || {}).filter(x => typeof x === 'string')].some(c => normalizar(c).includes(termo)));
     if (achados.length) {
       resultados.innerHTML = `<h3 style="color:#fffbe6">${t('Resultados')}: "${esc(nome)}" (${achados.length})</h3>`;
       renderCards(achados);
@@ -403,14 +433,17 @@ window.compararLinguagens = function() {
   }
   const formato = l => /^Formato/.test(l.tipo || '');
   if (formato(langA) !== formato(langB)) {
-    resultados.innerHTML = `<div style="color:#ffb300;">${t('Compare formatos com formatos e ferramentas com ferramentas')}: ${esc(langA.nome)} (${esc(langA.tipo)}), ${esc(langB.nome)} (${esc(langB.tipo)}).</div>`;
+    resultados.innerHTML = `<div style="color:#ffb300;">${t('Compare formatos com formatos e ferramentas com ferramentas')}: ${esc(langA.nome)} (${esc(t(langA.tipo))}), ${esc(langB.nome)} (${esc(t(langB.tipo))}).</div>`;
     cards.innerHTML = "";
     return;
   }
 
   const bloco = lang => `<div class="card" style="min-width:230px;max-width:420px;flex:1;">${corpoFicha(lang)}</div>`;
 
-  resultados.innerHTML = `
+  // Anos de sentidos diferentes não são comparados como se fossem o mesmo fato
+  const [ea, eb] = [langA, langB].map(l => TIPO_EVENTO[l.tipo_evento]);
+  const aviso = ea && eb && ea !== eb ? `<p class="aviso-anos">${t('Os anos marcam fatos diferentes')}: ${esc(langA.nome)}, ${t(ea)}; ${esc(langB.nome)}, ${t(eb)}.</p>` : '';
+  resultados.innerHTML = aviso + `
     <div style="display:flex;gap:1.2em;flex-wrap:wrap;justify-content:center;">
       ${bloco(langA)}
       ${bloco(langB)}

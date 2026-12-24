@@ -107,6 +107,30 @@
     "licenca": "Apache 2.0",
     "regime": "software_aberto"
   },
+  "traducoes": {
+    "en": {
+      "proposito": "Distributed processing of large volumes of data",
+      "autoria": "Researchers at the AMPLab, UC Berkeley",
+      "organizacao": "UC Berkeley (origin); Apache Software Foundation (maintainer)",
+      "licenca": "Apache 2.0",
+      "eventos": {
+        "origem": "code opened to the public",
+        "inicio": "started as a research project",
+        "apache": "joined the Apache Software Foundation"
+      }
+    },
+    "es": {
+      "proposito": "Procesamiento distribuido de grandes volúmenes de datos",
+      "autoria": "Investigadores del AMPLab, de la UC Berkeley",
+      "organizacao": "UC Berkeley (origen); Apache Software Foundation (mantenedora)",
+      "licenca": "Apache 2.0",
+      "eventos": {
+        "origem": "apertura del código",
+        "inicio": "inicio como proyecto de investigación",
+        "apache": "entrada en la Apache Software Foundation"
+      }
+    }
+  },
   "publicacao": {
     "geral": {
       "posicao": 185,

@@ -336,20 +336,6 @@
     }
   },
   {
-    "fonte_id": "f-7560a37390",
-    "endereco": "https://blog.twitter.com/2013/announcing-parquet-10-columnar-storage-for-hadoop",
-    "titulo": "Announcing Parquet 1.0: Columnar Storage for Hadoop",
-    "organizacao": "Twitter",
-    "tipo_fonte": "primaria",
-    "classificacao": "revisada",
-    "data_acesso": "2026-12-24",
-    "verificacao_automatica": {
-      "estado": "nao_verificada",
-      "data": "2026-12-24",
-      "codigo": 403
-    }
-  },
-  {
     "fonte_id": "f-0e28dbc96a",
     "endereco": "https://bun.sh/docs",
     "tipo_fonte": "nao_classificada",
@@ -1543,6 +1529,19 @@
     "fonte_id": "f-8b2a7c26c1",
     "endereco": "https://github.com/apache/parquet-format/blob/HEAD/LICENSE",
     "titulo": "LICENSE",
+    "organizacao": "Apache Software Foundation",
+    "tipo_fonte": "primaria",
+    "classificacao": "revisada",
+    "data_acesso": "2026-12-24",
+    "verificacao_automatica": {
+      "estado": "acessivel",
+      "data": "2026-12-24"
+    }
+  },
+  {
+    "fonte_id": "f-87accca9a2",
+    "endereco": "https://github.com/apache/parquet-format/commit/7e187b3a15334b35475a666f37c68feba59506d0",
+    "titulo": "prepare release parquet-format-1.0.0",
     "organizacao": "Apache Software Foundation",
     "tipo_fonte": "primaria",
     "classificacao": "revisada",
@@ -2784,9 +2783,22 @@
     }
   },
   {
-    "fonte_id": "f-e314ca4e21",
-    "endereco": "https://pypi.org/project/dbt/",
-    "titulo": "dbt",
+    "fonte_id": "f-f0a7063a68",
+    "endereco": "https://pypi.org/project/dbt-core/1.12.8/",
+    "titulo": "dbt-core 1.12.8",
+    "organizacao": "PyPI",
+    "tipo_fonte": "primaria",
+    "classificacao": "revisada",
+    "data_acesso": "2026-12-24",
+    "verificacao_automatica": {
+      "estado": "acessivel",
+      "data": "2026-12-24"
+    }
+  },
+  {
+    "fonte_id": "f-210e1fb663",
+    "endereco": "https://pypi.org/project/dbt/2.0.20/",
+    "titulo": "dbt 2.0.20",
     "organizacao": "PyPI",
     "tipo_fonte": "primaria",
     "classificacao": "revisada",

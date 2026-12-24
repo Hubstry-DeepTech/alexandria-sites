@@ -63,7 +63,7 @@ test('geral: categorias, subgrupos e idiomas', async () => {
 });
 test('geral: todo rótulo da navegação e da ficha tem tradução', async () => {
   const p = await abrir('geral'), dic = p.window.eval('DIC'), js = fs.readFileSync(path.join(__dirname, '..', 'sites', 'geral', 'app.js'), 'utf8');
-  const usados = new Set([...p.dados.flatMap(x => [x.categoria, x.subgrupo]), ...p.window.eval('Object.keys(GRUPOS).concat(Object.values(coresCategoria).map(c => c.rotulo))'),
+  const usados = new Set([...p.dados.flatMap(x => [x.categoria, x.subgrupo, x.tipo].filter(Boolean)), ...p.window.eval('Object.keys(GRUPOS).concat(Object.values(TIPO_EVENTO), Object.values(coresCategoria).map(c => c.rotulo))'),
     ...[...js.matchAll(/(?:\bt|campo|campoArr|campoPre|linha)\((["'])([^"']+)\1/g)].map(m => m[2])]);
   for (const r of usados) assert.equal(dic[r]?.filter(Boolean).length, 2, 'sem tradução: ' + r);
   p.window.changeLanguage('en'); p.window.filtrarPorCategoria('Dados e análise'); const t = p.$('contadoresCategoria').textContent;
@@ -86,6 +86,29 @@ test('geral: busca em todas as categorias, linha do tempo, licença e comparaç�
   assert.match(t, /10\/2014: início.*06\/2015: anúncio.*01\/2019: projeto principal/s); assert.match(t, /Licença: Software aberto\. Apache 2\.0 \(conferida em 24\/12\/2026\)/);
   const comparar = (a, b) => { p.digitar('compA', a); p.digitar('compB', b); p.window.compararLinguagens(); return p.$('resultados'); };
   assert.match(comparar('Apache Parquet', 'DuckDB').textContent, /formatos com formatos/); assert.equal(comparar('Apache Parquet', 'Apache Iceberg').querySelectorAll('h2').length, 2);
+});
+test('geral: fichas traduzidas mostram o texto do idioma, sem repetir o português', async () => {
+  const p = await abrir('geral'), novas = p.dados.filter(x => x.traducoes); assert.ok(novas.length >= 7);
+  for (const l of ['en', 'es']) { p.window.changeLanguage(l); for (const x of novas) {
+    p.window.mostrarDetalhes(x.nome); const t = p.$('detalheConteudo').textContent, v = x.traducoes[l];
+    for (const k of ['propósito', 'autor', 'empresa', 'licenca', 'nota_licenca', 'marco_ano']) if (v[k]) assert.ok(t.includes(v[k]), `${l} ${x.nome} ${k}`);
+    for (const m of v.marcos || []) assert.ok(t.includes(m), `${l} ${x.nome} ${m}`);
+    for (const k of ['propósito', 'marco_ano', 'tipo']) if (k === 'tipo' ? l === 'en' : v[k] !== x[k]) assert.ok(!t.includes(x[k]), `${l} ${x.nome}: ${k} em português`);
+    assert.ok([...p.$('detalheConteudo').querySelectorAll('a')].length >= 4);
+  } }
+  p.window.changeLanguage('en'); p.digitar('infoNome', 'workflow orchestrator'); p.window.infoLinguagem(); assert.match(p.$('cards').textContent, /Apache Airflow/);
+});
+test('geral: o ano sempre diz que fato marca, e a comparação avisa quando os fatos diferem', async () => {
+  const p = await abrir('geral'), tipos = p.window.eval('TIPO_EVENTO');
+  for (const l of ['pt', 'en']) { p.window.changeLanguage(l); p.window.listarLinguagens(); for (const [i, c] of [...p.window.document.querySelectorAll('#cards .card')].entries()) { const x = p.dados[i]; if (x.fonte_ano) { assert.ok(tipos[x.tipo_evento], x.nome); assert.match(c.textContent, new RegExp(`${x.ano_de_lançamento} \\([^)]+`), x.nome); } } }
+  p.window.changeLanguage('pt');
+  const comparar = (a, b) => { p.digitar('compA', a); p.digitar('compB', b); p.window.compararLinguagens(); return p.$('resultados').textContent; };
+  assert.match(comparar('DuckDB', 'BigQuery'), /fatos diferentes: DuckDB, Primeira versão; BigQuery, Anúncio público/);
+  assert.doesNotMatch(comparar('BigQuery', 'Apache Airflow'), /fatos diferentes/);
+});
+test('geral: licença do dbt Core separada da outra distribuição', async () => {
+  const p = await abrir('geral'); p.window.mostrarDetalhes('dbt Core'); const t = p.$('detalheConteudo').textContent;
+  assert.match(t, /Licença: Software aberto\. Apache 2\.0, no código-fonte e no pacote dbt-core.*Outras distribuições: O pacote dbt \(versão 2\.0\.20/s);
 });
 test('dev: filtros combinados', async () => {
   const p = await abrir('dev'); const b = [...p.window.document.querySelectorAll('.filter-tag')].find(x => x.dataset.value === 'JVM');

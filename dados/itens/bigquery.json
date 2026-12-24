@@ -71,7 +71,7 @@
     },
     {
       "alvo": "atributos/licenca",
-      "valor": "Serviço proprietário, regido pelos termos de serviço do Google Cloud",
+      "valor": "Regido pelos termos de serviço do Google Cloud",
       "estado": "confirmada",
       "referencia_editorial": true,
       "data_conferencia": "2026-12-24",
@@ -84,8 +84,30 @@
     }
   ],
   "atributos": {
-    "licenca": "Serviço proprietário, regido pelos termos de serviço do Google Cloud",
+    "licenca": "Regido pelos termos de serviço do Google Cloud",
     "regime": "servico_proprietario"
+  },
+  "traducoes": {
+    "en": {
+      "proposito": "Managed service for analyzing large volumes of data with SQL",
+      "autoria": "Google team",
+      "organizacao": "Google Cloud",
+      "licenca": "Governed by the Google Cloud terms of service",
+      "eventos": {
+        "origem": "public announcement, as a limited preview",
+        "abertura": "opened to all businesses"
+      }
+    },
+    "es": {
+      "proposito": "Servicio gestionado para analizar grandes volúmenes de datos con SQL",
+      "autoria": "Equipo de Google",
+      "organizacao": "Google Cloud",
+      "licenca": "Regido por los términos de servicio de Google Cloud",
+      "eventos": {
+        "origem": "anuncio público, en vista previa restringida",
+        "abertura": "apertura a todas las empresas"
+      }
+    }
   },
   "publicacao": {
     "geral": {
