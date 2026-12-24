@@ -8,7 +8,9 @@ CREATE TYPE natureza AS ENUM ('linguagem', 'software', 'servico_nuvem', 'protoco
 CREATE TYPE estado_afirmacao AS ENUM ('confirmada', 'a_confirmar', 'divergente', 'nao_se_aplica');
 CREATE TYPE tipo_fonte AS ENUM ('primaria', 'secundaria', 'terciaria', 'nao_classificada');
 CREATE TYPE estado_link AS ENUM ('acessivel', 'nao_verificada', 'quebrada', 'recusada');
+CREATE TYPE regime_licenca AS ENUM ('software_aberto', 'especificacao_aberta', 'servico_proprietario', 'software_proprietario');
 CREATE TYPE precisao AS ENUM ('ano', 'mes', 'dia');
+CREATE TYPE idioma AS ENUM ('en', 'es');
 CREATE TYPE site AS ENUM ('geral', 'dev');
 
 CREATE TABLE colecao (
@@ -43,21 +45,22 @@ CREATE TABLE item (
   autoria texto NOT NULL, organizacao texto NOT NULL, proposito texto NOT NULL,
   documentacao text NOT NULL REFERENCES fonte,
   UNIQUE (item_id, natureza),
-  -- Linguagens e protocolos não têm subtipo; as demais naturezas exigem
-  CHECK ((natureza IN ('linguagem', 'protocolo_padrao')) = (subtipo IS NULL))
+  -- Só as linguagens não têm subtipo
+  CHECK ((natureza = 'linguagem') = (subtipo IS NULL))
 );
 CREATE TABLE item_area (item_id identificador REFERENCES item, ordem int, subarea_id identificador NOT NULL REFERENCES atlas_subarea, PRIMARY KEY (item_id, ordem), UNIQUE (item_id, subarea_id));
 
 -- Atributos próprios de cada natureza. A chave composta impede ligar, por exemplo, uma norma a operadores de linguagem
 CREATE TABLE item_tecnico (
   item_id identificador PRIMARY KEY, natureza natureza NOT NULL CHECK (natureza IN ('linguagem', 'software', 'servico_nuvem')),
-  exemplo texto, condicional texto, repeticao texto, licenca texto,
+  exemplo texto, condicional texto, repeticao texto, licenca texto, regime regime_licenca, nota_licenca texto,
   FOREIGN KEY (item_id, natureza) REFERENCES item (item_id, natureza)
 );
 CREATE TABLE item_referencia (
   item_id identificador PRIMARY KEY, natureza natureza NOT NULL CHECK (natureza IN ('norma_metodo', 'protocolo_padrao')),
-  versao_vigente texto, ambito texto,
-  FOREIGN KEY (item_id, natureza) REFERENCES item (item_id, natureza), CHECK (natureza <> 'norma_metodo' OR ambito IS NOT NULL)
+  versao_vigente texto, ambito texto, licenca texto, regime regime_licenca, nota_licenca texto,
+  FOREIGN KEY (item_id, natureza) REFERENCES item (item_id, natureza),
+  CHECK (natureza <> 'norma_metodo' OR (ambito IS NOT NULL AND licenca IS NULL AND regime IS NULL AND nota_licenca IS NULL))
 );
 CREATE TABLE item_paradigma (item_id identificador REFERENCES item_tecnico, ordem int, valor texto NOT NULL, PRIMARY KEY (item_id, ordem));
 CREATE TABLE item_recurso (item_id identificador REFERENCES item_tecnico, ordem int, valor texto NOT NULL, PRIMARY KEY (item_id, ordem));
@@ -74,6 +77,17 @@ CREATE TABLE evento (
   PRIMARY KEY (item_id, evento_id), UNIQUE (item_id, ordem),
   -- Com precisão de ano ou mês, a parte desconhecida fica no primeiro dia
   CHECK (precisao = 'dia' OR data = date_trunc(CASE precisao WHEN 'ano' THEN 'year' ELSE 'month' END, data::timestamp)::date)
+);
+
+-- Só textos: datas, fontes e classificação têm um registro único, em português
+CREATE TABLE item_traducao (
+  item_id identificador REFERENCES item, idioma idioma, proposito texto NOT NULL, autoria texto NOT NULL, organizacao texto NOT NULL, licenca texto, nota_licenca texto,
+  PRIMARY KEY (item_id, idioma)
+);
+CREATE TABLE evento_traducao (
+  item_id identificador, evento_id identificador, idioma idioma, descricao texto NOT NULL,
+  PRIMARY KEY (item_id, evento_id, idioma),
+  FOREIGN KEY (item_id, evento_id) REFERENCES evento (item_id, evento_id), FOREIGN KEY (item_id, idioma) REFERENCES item_traducao
 );
 
 CREATE TABLE afirmacao (

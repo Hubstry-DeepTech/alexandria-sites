@@ -160,14 +160,17 @@ class Banco(unittest.TestCase):
         b = copy.deepcopy(BASE); usados = ('python', 'numpy')
         b['itens'] = {i: b['itens'][i] for i in usados}
         p, n = b['itens']['python'], b['itens']['numpy']
-        p['atributos'] |= {c: ['a', 'b'] for c in banco.LISTAS if c != 'sistemas'} | {c: 'x' for c in banco.TECNICOS}
+        p['atributos'] |= {c: ['a', 'b'] for c in banco.LISTAS if c != 'sistemas'} | {c: 'software_aberto' if c == 'regime' else 'x' for c in banco.TECNICOS}
         n['atributos'] |= {'sistemas': ['Linux'], 'licenca': 'BSD'}
+        p['afirmacoes'].append({'alvo': 'atributos/nota_licenca', 'valor': 'x', 'estado': 'a_confirmar', 'referencia_editorial': True})
+        p['traducoes'] = {l: {'proposito': 'p', 'autoria': 'a', 'organizacao': 'o', 'licenca': 'x', 'nota_licenca': 'x', 'eventos': {'origem': l}} for l in ('en', 'es')}
         p['publicacao']['geral']['rotulos'] = {c: 'x' for c in banco.ROTULOS} | {'plataformas': ['a', 'b']}
         p['publicacao']['dev']['rotulos'] = {c: 'y' for c in banco.ROTULOS} | {'plataformas': ['c']}
         n['relacoes'] = [{'tipo': 'relacionado_a_linguagem', 'destino': 'python'}]
+        p['afirmacoes'].append({'alvo': 'atributos/licenca', 'valor': 'x', 'estado': 'a_confirmar', 'referencia_editorial': True})
         p['afirmacoes'][0]['motivo'] = 'm'; p['afirmacoes'][0]['evidencias'][0]['localizacao'] = 'seção 1'
         ref = lambda valor: [{'alvo': 'eventos/vigencia/data', 'valor': valor, 'estado': 'a_confirmar', 'referencia_editorial': True}, {'alvo': 'autoria', 'valor': 'A', 'estado': 'a_confirmar', 'referencia_editorial': True}]
-        for i, nat, extra, atr, pos in (('lei', 'norma_metodo', {'subtipo': 'legislacao'}, {'versao_vigente': '1', 'ambito': 'Brasil'}, 998), ('protocolo', 'protocolo_padrao', {}, {'versao_vigente': '2'}, 999)):
+        for i, nat, extra, atr, pos in (('lei', 'norma_metodo', {'subtipo': 'legislacao'}, {'versao_vigente': '1', 'ambito': 'Brasil'}, 998), ('formato', 'protocolo_padrao', {'subtipo': 'formato-de-arquivo'}, {'versao_vigente': '2', 'licenca': 'L'}, 999)):
             b['itens'][i] = {'item_id': i, 'nome': i, 'natureza': nat, **extra, 'dominio': p['dominio'], 'areas_atlas': ['nuvem', 'analise'], 'classificacao': 'proposta', 'autoria': 'A', 'organizacao': 'O', 'proposito': 'P',
                              'documentacao': p['documentacao'], 'eventos': [{'evento_id': 'vigencia', 'tipo_evento': 'outro', 'data': '2020-05', 'precisao_temporal': 'mes', 'descricao': 'd'}], 'afirmacoes': ref('2020-05'),
                              'atributos': atr, 'publicacao': {'geral': {'posicao': pos, 'categoria': 'C', 'subgrupo': 'S', 'rotulos': {}}}}

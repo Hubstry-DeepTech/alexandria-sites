@@ -1,0 +1,146 @@
+{
+  "item_id": "duckdb",
+  "nome": "DuckDB",
+  "natureza": "software",
+  "subtipo": "sgbd-analitico-embarcado",
+  "dominio": "bancos-de-dados",
+  "areas_atlas": [
+    "analise",
+    "armazenamento-analitico"
+  ],
+  "classificacao": "proposta",
+  "autoria": "Mark Raasveldt e Hannes Mühleisen",
+  "organizacao": "CWI (origem); DuckDB Foundation",
+  "proposito": "Consultas analíticas em SQL dentro do próprio programa, sem servidor separado",
+  "documentacao": "f-b2becfa9d4",
+  "eventos": [
+    {
+      "evento_id": "origem",
+      "tipo_evento": "primeira_versao",
+      "data": "2019-05-08",
+      "precisao_temporal": "dia",
+      "descricao": "primeira versão no PyPI"
+    },
+    {
+      "evento_id": "inicio",
+      "tipo_evento": "primeiro_commit",
+      "data": "2018-07-13",
+      "precisao_temporal": "dia",
+      "descricao": "primeiro commit no repositório oficial"
+    },
+    {
+      "evento_id": "versao-1-0",
+      "tipo_evento": "versao_1_0",
+      "data": "2024-06-03",
+      "precisao_temporal": "dia",
+      "descricao": "versão 1.0"
+    }
+  ],
+  "afirmacoes": [
+    {
+      "alvo": "eventos/origem/data",
+      "valor": "2019-05-08",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-24",
+      "evidencias": [
+        {
+          "fonte_id": "f-77c28ed1f6",
+          "localizacao": "Histórico de versões"
+        }
+      ]
+    },
+    {
+      "alvo": "eventos/inicio/data",
+      "valor": "2018-07-13",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-24",
+      "evidencias": [
+        {
+          "fonte_id": "f-262e65a50e",
+          "localizacao": "Data do commit"
+        }
+      ]
+    },
+    {
+      "alvo": "eventos/versao-1-0/data",
+      "valor": "2024-06-03",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-24",
+      "evidencias": [
+        {
+          "fonte_id": "f-016ce71179",
+          "localizacao": "Histórico de versões"
+        }
+      ]
+    },
+    {
+      "alvo": "autoria",
+      "valor": "Mark Raasveldt e Hannes Mühleisen",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-24",
+      "evidencias": [
+        {
+          "fonte_id": "f-8a2fcc3a27",
+          "localizacao": "Seção Overview"
+        }
+      ]
+    },
+    {
+      "alvo": "atributos/licenca",
+      "valor": "MIT",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-24",
+      "evidencias": [
+        {
+          "fonte_id": "f-d5a4b9a99b",
+          "localizacao": "Texto do arquivo"
+        },
+        {
+          "fonte_id": "f-8a2fcc3a27",
+          "localizacao": "Resposta sobre a licença"
+        }
+      ]
+    }
+  ],
+  "atributos": {
+    "licenca": "MIT",
+    "regime": "software_aberto"
+  },
+  "traducoes": {
+    "en": {
+      "proposito": "Analytical SQL queries inside the host program, with no separate server",
+      "autoria": "Mark Raasveldt and Hannes Mühleisen",
+      "organizacao": "CWI (origin); DuckDB Foundation",
+      "licenca": "MIT",
+      "eventos": {
+        "origem": "first release on PyPI",
+        "inicio": "first commit in the official repository",
+        "versao-1-0": "version 1.0"
+      }
+    },
+    "es": {
+      "proposito": "Consultas analíticas en SQL dentro del propio programa, sin servidor aparte",
+      "autoria": "Mark Raasveldt y Hannes Mühleisen",
+      "organizacao": "CWI (origen); DuckDB Foundation",
+      "licenca": "MIT",
+      "eventos": {
+        "origem": "primera versión en PyPI",
+        "inicio": "primer commit en el repositorio oficial",
+        "versao-1-0": "versión 1.0"
+      }
+    }
+  },
+  "publicacao": {
+    "geral": {
+      "posicao": 188,
+      "categoria": "Dados e análise",
+      "subgrupo": "Processamento e análise",
+      "rotulos": {}
+    }
+  }
+}

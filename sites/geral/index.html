@@ -555,6 +555,12 @@
     }
     
     /* Responsividade */
+    .linha-filtro { margin-bottom: 0.6em; }
+    .filtro { max-width: 100%; overflow-wrap: anywhere; min-height: 40px; }
+    .aviso-anos { max-width: 860px; margin: 0 auto 1em; padding: 0 1rem; text-align: center; }
+    .marcos { margin: 0.3em 0 0.3em 1.2em; padding: 0; }
+    button:focus-visible, a:focus-visible, input:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+
     @media (max-width: 1200px) {
       .sidebar-docs {
         width: 250px;
@@ -575,6 +581,7 @@
         margin: 1rem auto;
         justify-content: center;
         display: flex;
+        flex-wrap: wrap;
       }
       
       header {
@@ -693,7 +700,7 @@
         <span data-pt="Sobre o acervo e as fontes" data-en="About the collection and its sources" data-es="Sobre el acervo y las fuentes">Sobre o acervo e as fontes</span>
       </button>
       <div class="whitepaper-content">
-        <p data-pt="O Alexandria é um acervo de consulta para comparar linguagens, IDEs, bibliotecas, frameworks e ferramentas de software. Cada ficha descreve um item com os mesmos campos, para permitir a leitura lado a lado.<br><br><b>Como ler o ano.</b> A origem de uma tecnologia raramente é um único dia. Por isso, a ficha diz a que fato o ano se refere, como anúncio, primeira versão ou versão 1.0, e traz o link da fonte. Quando o ano ainda não foi confirmado em fonte primária, a ficha avisa.<br><br><b>Fontes.</b> A preferência é por documentação oficial, anúncios dos criadores, artigos originais, normas e repositórios oficiais.<br><br><b>Limites.</b> A conferência com fonte cobre o ano de cada ficha e a autoria das linguagens. Quando a autoria ainda não tem fonte, a ficha avisa. Os demais campos foram revisados, mas ainda não têm fonte individual. As ferramentas e bibliotecas citadas são exemplos, não recomendações. O acervo não mede desempenho nem popularidade." data-en="Alexandria is a reference collection for comparing languages, IDEs, libraries, frameworks and software tools. Every entry describes an item with the same fields, so items can be read side by side.<br><br><b>How to read the year.</b> A technology rarely begins on a single day. Each entry therefore says what the year refers to, such as an announcement, a first release or version 1.0, and links to the source. If the year has not been confirmed in a primary source, the entry says so.<br><br><b>Sources.</b> We prefer official documentation, announcements by the creators, original papers, standards and official repositories.<br><br><b>Limits.</b> Source checking covers the year in each entry and the authorship of the languages. If authorship has no source yet, the entry says so. The other fields have been reviewed but do not yet have individual sources. The tools and libraries listed are examples, not recommendations. The collection does not measure performance or popularity." data-es="Alexandria es un acervo de consulta para comparar lenguajes, IDE, bibliotecas, frameworks y herramientas de software. Cada ficha describe un elemento con los mismos campos, para permitir la lectura lado a lado.<br><br><b>Cómo leer el año.</b> Una tecnología rara vez nace en un solo día. Por eso, la ficha indica a qué hecho se refiere el año, como anuncio, primera versión o versión 1.0, y enlaza la fuente. Si el año aún no se ha confirmado en una fuente primaria, la ficha lo avisa.<br><br><b>Fuentes.</b> Se prefieren la documentación oficial, los anuncios de los creadores, los artículos originales, las normas y los repositorios oficiales.<br><br><b>Límites.</b> La verificación con fuente cubre el año de cada ficha y la autoría de los lenguajes. Si la autoría aún no tiene fuente, la ficha lo avisa. Los demás campos se revisaron, pero aún no tienen fuente individual. Las herramientas y bibliotecas citadas son ejemplos, no recomendaciones. El acervo no mide rendimiento ni popularidad.">O Alexandria é um acervo de consulta para comparar linguagens, IDEs, bibliotecas, frameworks e ferramentas de software. Cada ficha descreve um item com os mesmos campos, para permitir a leitura lado a lado.<br><br><b>Como ler o ano.</b> A origem de uma tecnologia raramente é um único dia. Por isso, a ficha diz a que fato o ano se refere, como anúncio, primeira versão ou versão 1.0, e traz o link da fonte. Quando o ano ainda não foi confirmado em fonte primária, a ficha avisa.<br><br><b>Fontes.</b> A preferência é por documentação oficial, anúncios dos criadores, artigos originais, normas e repositórios oficiais.<br><br><b>Limites.</b> A conferência com fonte cobre o ano de cada ficha e a autoria das linguagens. Quando a autoria ainda não tem fonte, a ficha avisa. Os demais campos foram revisados, mas ainda não têm fonte individual. As ferramentas e bibliotecas citadas são exemplos, não recomendações. O acervo não mede desempenho nem popularidade.</p>
+        <p data-pt="O Alexandria é um acervo de consulta para comparar linguagens, IDEs, bibliotecas, frameworks e ferramentas de software. Cada ficha descreve um item com os mesmos campos, para permitir a leitura lado a lado.<br><br><b>Como ler o ano.</b> A origem de uma tecnologia raramente é um único dia. Por isso, a ficha diz a que fato o ano se refere, como anúncio, primeira versão ou versão 1.0, e traz o link da fonte. Quando o ano ainda não foi confirmado em fonte primária, a ficha avisa.<br><br><b>Fontes.</b> A preferência é por documentação oficial, anúncios dos criadores, artigos originais, normas e repositórios oficiais.<br><br><b>Limites.</b> A conferência com fonte cobre o ano de cada ficha e a autoria nas linguagens e nas categorias de dados e IA. Nas fichas de dados e IA, cobre também a licença, com a data da conferência. Quando a autoria ainda não tem fonte, a ficha avisa. Os demais campos foram revisados, mas ainda não têm fonte individual. As ferramentas e bibliotecas citadas são exemplos, não recomendações. O acervo não mede desempenho nem popularidade." data-en="Alexandria is a reference collection for comparing languages, IDEs, libraries, frameworks and software tools. Every entry describes an item with the same fields, so items can be read side by side.<br><br><b>How to read the year.</b> A technology rarely begins on a single day. Each entry therefore says what the year refers to, such as an announcement, a first release or version 1.0, and links to the source. If the year has not been confirmed in a primary source, the entry says so.<br><br><b>Sources.</b> We prefer official documentation, announcements by the creators, original papers, standards and official repositories.<br><br><b>Limits.</b> Source checking covers the year in each entry, and authorship for languages and for the data and AI categories. Data and AI entries also cover the license, with the date it was checked. If authorship has no source yet, the entry says so. The other fields have been reviewed but do not yet have individual sources. The tools and libraries listed are examples, not recommendations. The collection does not measure performance or popularity. Data and AI entries are translated; the other entries are in Portuguese." data-es="Alexandria es un acervo de consulta para comparar lenguajes, IDE, bibliotecas, frameworks y herramientas de software. Cada ficha describe un elemento con los mismos campos, para permitir la lectura lado a lado.<br><br><b>Cómo leer el año.</b> Una tecnología rara vez nace en un solo día. Por eso, la ficha indica a qué hecho se refiere el año, como anuncio, primera versión o versión 1.0, y enlaza la fuente. Si el año aún no se ha confirmado en una fuente primaria, la ficha lo avisa.<br><br><b>Fuentes.</b> Se prefieren la documentación oficial, los anuncios de los creadores, los artículos originales, las normas y los repositorios oficiales.<br><br><b>Límites.</b> La verificación con fuente cubre el año de cada ficha, y la autoría en los lenguajes y en las categorías de datos e IA. En las fichas de datos e IA cubre también la licencia, con la fecha de verificación. Si la autoría aún no tiene fuente, la ficha lo avisa. Los demás campos se revisaron, pero aún no tienen fuente individual. Las herramientas y bibliotecas citadas son ejemplos, no recomendaciones. El acervo no mide rendimiento ni popularidad. Las fichas de datos e IA están traducidas; las demás están en portugués.">O Alexandria é um acervo de consulta para comparar linguagens, IDEs, bibliotecas, frameworks e ferramentas de software. Cada ficha descreve um item com os mesmos campos, para permitir a leitura lado a lado.<br><br><b>Como ler o ano.</b> A origem de uma tecnologia raramente é um único dia. Por isso, a ficha diz a que fato o ano se refere, como anúncio, primeira versão ou versão 1.0, e traz o link da fonte. Quando o ano ainda não foi confirmado em fonte primária, a ficha avisa.<br><br><b>Fontes.</b> A preferência é por documentação oficial, anúncios dos criadores, artigos originais, normas e repositórios oficiais.<br><br><b>Limites.</b> A conferência com fonte cobre o ano de cada ficha e a autoria nas linguagens e nas categorias de dados e IA. Nas fichas de dados e IA, cobre também a licença, com a data da conferência. Quando a autoria ainda não tem fonte, a ficha avisa. Os demais campos foram revisados, mas ainda não têm fonte individual. As ferramentas e bibliotecas citadas são exemplos, não recomendações. O acervo não mede desempenho nem popularidade.</p>
       </div>
     </div>
   </header>
@@ -703,10 +710,10 @@
     <div style="background:var(--azul-card);border-radius:15px;padding:1.2rem 1.5rem;box-shadow:0 2px 8px rgba(0,0,0,0.3);">
       <div style="margin-bottom:1.5em;padding:1em;border-left:3px solid var(--amarelo);opacity:0.9;font-size:0.95em;">
 <strong data-pt="Anos conferidos em fonte primária:" data-en="Years checked in a primary source:" data-es="Años verificados en fuente primaria:">Anos conferidos em fonte primária:</strong> <span id="conferencia">—</span><br>
-<strong data-pt="Autoria das linguagens conferida em fonte:" data-en="Language authorship checked in a source:" data-es="Autoría de los lenguajes verificada en fuente:">Autoria das linguagens conferida em fonte:</strong> <span id="conferencia-autor">—</span>
+<strong data-pt="Autoria conferida em fonte, em linguagens, dados e IA:" data-en="Authorship checked in a source, for languages, data and AI:" data-es="Autoría verificada en fuente, en lenguajes, datos e IA:">Autoria conferida em fonte, em linguagens, dados e IA:</strong> <span id="conferencia-autor">—</span>
 </div>
 <h3 style="color:var(--amarelo);margin-bottom:0.8em;font-size:1.1em;" data-pt="Filtrar por Categoria" data-en="Filter by Category" data-es="Filtrar por Categoría">Filtrar por Categoria</h3>
-      <div id="contadoresCategoria" style="display:flex;flex-wrap:wrap;gap:0.4em;align-items:center;">
+      <div id="contadoresCategoria">
         <span style="background:var(--amarelo);color:var(--azul-fundo);padding:0.3em 0.8em;border-radius:12px;font-size:0.85em;font-weight:bold;cursor:pointer;margin:0.2em;" onclick="filtrarPorCategoria('Tudo')" data-pt="Tudo" data-en="All" data-es="Todo">Tudo</span>
       </div>
     </div>
@@ -714,7 +721,7 @@
 
   <!-- Sidebar com links de documentação -->
   <div class="sidebar-docs" id="sidebarDocs">
-    <button class="toggle-btn" onclick="toggleSidebar()">📚</button>
+    <button class="toggle-btn" onclick="toggleSidebar()" aria-label="Documentação de referência">📚</button>
     <h3 data-pt="Documentação de referência" data-en="Reference documentation" data-es="Documentación de referencia">Documentação de referência</h3>
     <ul class="docs-list" id="docsList">
       <!-- Links serão preenchidos dinamicamente -->
@@ -730,16 +737,16 @@
     </div>
     
     <div class="cmd">
-      <input type="text" id="infoNome" placeholder="Nome (ex.: Python)">
-      <button onclick="infoLinguagem()" data-pt="Abrir ficha" data-en="Open entry" data-es="Abrir ficha">Abrir ficha</button>
-      <div class="cmd-desc" data-pt="Abre a ficha do item informado." data-en="Opens the entry for the given item." data-es="Abre la ficha del elemento indicado.">
-        Abre a ficha do item informado.
+      <input type="text" id="infoNome" placeholder="Nome ou assunto (ex.: Python)" aria-label="Nome ou assunto">
+      <button onclick="infoLinguagem()" data-pt="Buscar" data-en="Search" data-es="Buscar">Buscar</button>
+      <div class="cmd-desc" data-pt="Procura em todas as categorias. O nome exato abre a ficha." data-en="Searches every category. An exact name opens the entry." data-es="Busca en todas las categorías. El nombre exacto abre la ficha.">
+        Procura em todas as categorias. O nome exato abre a ficha.
       </div>
     </div>
     
     <div class="cmd">
-      <input type="text" id="compA" placeholder="Primeiro item">
-      <input type="text" id="compB" placeholder="Segundo item">
+      <input type="text" id="compA" placeholder="Primeiro item" aria-label="Primeiro item">
+      <input type="text" id="compB" placeholder="Segundo item" aria-label="Segundo item">
       <button onclick="compararLinguagens()" data-pt="Comparar" data-en="Compare" data-es="Comparar">Comparar</button>
       <div class="cmd-desc" data-pt="Mostra lado a lado duas fichas da mesma categoria." data-en="Shows two entries of the same category side by side." data-es="Muestra lado a lado dos fichas de la misma categoría.">
         Mostra lado a lado duas fichas da mesma categoria.
@@ -754,7 +761,7 @@
     </div>
     
     <div class="cmd">
-      <input type="text" id="recomendParadigma" placeholder="Paradigma (ex: funcional)">
+      <input type="text" id="recomendParadigma" placeholder="Paradigma (ex: funcional)" aria-label="Paradigma">
       <button onclick="recomendarPorParadigma()" data-pt="Filtrar por paradigma" data-en="Filter by paradigm" data-es="Filtrar por paradigma">Filtrar por paradigma</button>
       <div class="cmd-desc" data-pt="Lista as fichas que seguem o paradigma informado." data-en="Lists the entries that follow the given paradigm." data-es="Lista las fichas que siguen el paradigma indicado.">
         Lista as fichas que seguem o paradigma informado.
@@ -769,13 +776,13 @@
     </div>
   </div>
 
-  <div id="resultados"></div>
+  <div id="resultados" aria-live="polite"></div>
   <main id="cards"></main>
 
   <!-- Modal detalhado -->
-  <div id="modal">
+  <div id="modal" role="dialog" aria-modal="true" aria-label="Ficha">
     <div class="conteudo">
-      <button class="fechar" onclick="fecharModal()">&times;</button>
+      <button class="fechar" onclick="fecharModal()" aria-label="Fechar">&times;</button>
       <div id="detalheConteudo"></div>
     </div>
   </div>
@@ -804,7 +811,8 @@
       });
       
       // Salvar preferência
-      localStorage.setItem('preferredLanguage', lang);
+      try { localStorage.setItem('preferredLanguage', lang); } catch {}
+      window.aoMudarIdioma?.();
     }
     
     // Função para alternar sidebar
@@ -822,7 +830,8 @@
     
     // Carregar idioma preferido
     document.addEventListener('DOMContentLoaded', function() {
-      const preferredLang = localStorage.getItem('preferredLanguage') || 'pt';
+      let preferredLang = 'pt';
+      try { preferredLang = localStorage.getItem('preferredLanguage') || 'pt'; } catch {}
       changeLanguage(preferredLang);
     });
   </script>

@@ -1,0 +1,143 @@
+{
+  "item_id": "dbt-core",
+  "nome": "dbt Core",
+  "natureza": "software",
+  "subtipo": "transformacao-de-dados",
+  "dominio": "engenharia-de-dados",
+  "areas_atlas": [
+    "arquitetura-de-dados"
+  ],
+  "classificacao": "proposta",
+  "autoria": "Chris Merrick (primeiras linhas), Drew Banin e outros",
+  "organizacao": "dbt Labs, antes Fishtown Analytics",
+  "proposito": "Transformação de dados com SQL dentro do banco analítico; não inclui a plataforma comercial da dbt Labs",
+  "documentacao": "f-e9ae7bab00",
+  "eventos": [
+    {
+      "evento_id": "origem",
+      "tipo_evento": "primeiro_commit",
+      "data": "2016-03-09",
+      "precisao_temporal": "dia",
+      "descricao": "primeiro commit no repositório oficial"
+    },
+    {
+      "evento_id": "versao-1-0",
+      "tipo_evento": "versao_1_0",
+      "data": "2021-12-03",
+      "precisao_temporal": "dia",
+      "descricao": "versão 1.0 do dbt Core"
+    }
+  ],
+  "afirmacoes": [
+    {
+      "alvo": "eventos/origem/data",
+      "valor": "2016-03-09",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-24",
+      "evidencias": [
+        {
+          "fonte_id": "f-79d0852520",
+          "localizacao": "Data do commit"
+        }
+      ]
+    },
+    {
+      "alvo": "eventos/versao-1-0/data",
+      "valor": "2021-12-03",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-24",
+      "evidencias": [
+        {
+          "fonte_id": "f-ba579e0522",
+          "localizacao": "Histórico de versões"
+        }
+      ]
+    },
+    {
+      "alvo": "autoria",
+      "valor": "Chris Merrick (primeiras linhas), Drew Banin e outros",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-24",
+      "evidencias": [
+        {
+          "fonte_id": "f-a739df6930",
+          "localizacao": "Abertura, sobre as primeiras linhas de código, e assinatura do texto"
+        }
+      ]
+    },
+    {
+      "alvo": "atributos/licenca",
+      "valor": "Apache 2.0, no código-fonte e no pacote dbt-core (versão 1.12.8 do PyPI)",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-24",
+      "evidencias": [
+        {
+          "fonte_id": "f-2612599b15",
+          "localizacao": "Seção License"
+        },
+        {
+          "fonte_id": "f-f0a7063a68",
+          "localizacao": "Campo de licença do pacote"
+        }
+      ]
+    },
+    {
+      "alvo": "atributos/nota_licenca",
+      "valor": "O pacote dbt (versão 2.0.20 do PyPI) é outra distribuição da dbt Labs, com licença proprietária",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-24",
+      "evidencias": [
+        {
+          "fonte_id": "f-210e1fb663",
+          "localizacao": "Campo de licença do pacote"
+        },
+        {
+          "fonte_id": "f-2612599b15",
+          "localizacao": "Seção sobre a versão 2.0"
+        }
+      ]
+    }
+  ],
+  "atributos": {
+    "licenca": "Apache 2.0, no código-fonte e no pacote dbt-core (versão 1.12.8 do PyPI)",
+    "regime": "software_aberto",
+    "nota_licenca": "O pacote dbt (versão 2.0.20 do PyPI) é outra distribuição da dbt Labs, com licença proprietária"
+  },
+  "traducoes": {
+    "en": {
+      "proposito": "Data transformation with SQL inside the analytical database; does not include the commercial dbt Labs platform",
+      "autoria": "Chris Merrick (first lines), Drew Banin and others",
+      "organizacao": "dbt Labs, formerly Fishtown Analytics",
+      "licenca": "Apache 2.0, for the source code and the dbt-core package (version 1.12.8 on PyPI)",
+      "nota_licenca": "The dbt package (version 2.0.20 on PyPI) is a separate dbt Labs distribution, under a proprietary license",
+      "eventos": {
+        "origem": "first commit in the official repository",
+        "versao-1-0": "dbt Core version 1.0"
+      }
+    },
+    "es": {
+      "proposito": "Transformación de datos con SQL dentro de la base analítica; no incluye la plataforma comercial de dbt Labs",
+      "autoria": "Chris Merrick (primeras líneas), Drew Banin y otros",
+      "organizacao": "dbt Labs, antes Fishtown Analytics",
+      "licenca": "Apache 2.0, en el código fuente y en el paquete dbt-core (versión 1.12.8 de PyPI)",
+      "nota_licenca": "El paquete dbt (versión 2.0.20 de PyPI) es otra distribución de dbt Labs, con licencia propietaria",
+      "eventos": {
+        "origem": "primer commit en el repositorio oficial",
+        "versao-1-0": "versión 1.0 de dbt Core"
+      }
+    }
+  },
+  "publicacao": {
+    "geral": {
+      "posicao": 187,
+      "categoria": "Dados e análise",
+      "subgrupo": "Orquestração e transformação",
+      "rotulos": {}
+    }
+  }
+}

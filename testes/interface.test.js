@@ -34,7 +34,7 @@ for (const site of ['geral', 'dev']) {
       p.window.mostrarDetalhes(x.nome); const t = p.$('detalheConteudo').textContent;
       assert.ok(t.includes(x.nome)); assert.doesNotMatch(t, /undefined/, x.nome);
       assert.equal(/a confirmar em fonte primária/.test(t), !x.fonte_ano, x.nome);
-      const lingua = site === 'dev' || x.categoria === 'Linguagem';
+      const lingua = site === 'dev' || ['Linguagem', 'Dados e análise', 'IA e modelos'].includes(x.categoria);
       assert.equal(/autoria a confirmar/.test(t), lingua && !x.fonte_autor, x.nome);
       if (x.fonte_autor) assert.ok([...p.$('detalheConteudo').querySelectorAll('a')].some(a => a.getAttribute('href') === x.fonte_autor), x.nome);
     }
@@ -58,8 +58,57 @@ test('geral: categorias, subgrupos e idiomas', async () => {
   for (const c of new Set(p.dados.map(x => x.categoria))) { p.window.filtrarPorCategoria(c); assert.equal(p.cartoes(), p.dados.filter(x => x.categoria === c).length); }
   p.window.filtrarPorCategoria('IDE'); assert.ok(p.cartoes() > 0);
   p.digitar('compA', 'Python'); p.digitar('compB', 'Docker'); p.window.compararLinguagens(); assert.match(p.$('resultados').textContent, /mesma categoria/);
-  for (const [l, t] of [['en', /Open entry/], ['es', /Ver|Abrir ficha/], ['pt', /Abrir ficha/]]) { p.window.changeLanguage(l); assert.match(p.window.document.body.textContent, t); }
+  for (const [l, t] of [['en', /View entry/], ['es', /Lenguajes/], ['pt', /Linguagens/]]) { p.window.changeLanguage(l); assert.match(p.window.document.body.textContent, t); }
   const els = [...p.window.document.querySelectorAll('[data-pt]')]; assert.ok(els.every(e => e.dataset.en && e.dataset.es), 'texto sem tradução');
+});
+test('geral: todo rótulo da navegação e da ficha tem tradução', async () => {
+  const p = await abrir('geral'), dic = p.window.eval('DIC'), js = fs.readFileSync(path.join(__dirname, '..', 'sites', 'geral', 'app.js'), 'utf8');
+  const usados = new Set([...p.dados.flatMap(x => [x.categoria, x.subgrupo, x.tipo].filter(Boolean)), ...p.window.eval('Object.keys(GRUPOS).concat(Object.values(TIPO_EVENTO), Object.values(coresCategoria).map(c => c.rotulo))'),
+    ...[...js.matchAll(/(?:\bt|campo|campoArr|campoPre|linha)\((["'])([^"']+)\1/g)].map(m => m[2])]);
+  for (const r of usados) assert.equal(dic[r]?.filter(Boolean).length, 2, 'sem tradução: ' + r);
+  p.window.changeLanguage('en'); p.window.filtrarPorCategoria('Dados e análise'); const t = p.$('contadoresCategoria').textContent;
+  assert.match(t, /Data and AI.*Data and analytics.*Open formats/s); assert.doesNotMatch(t, /Dados|Formatos/);
+  p.window.mostrarDetalhes('BigQuery'); assert.match(p.$('detalheConteudo').textContent, /Timeline:.*License: Proprietary service/s);
+  p.window.changeLanguage('es'); assert.match(p.$('detalheConteudo').textContent, /Línea de tiempo:.*Licencia: Servicio propietario/s);
+});
+test('geral: grupos cobrem todas as categorias, uma vez cada', async () => {
+  const p = await abrir('geral'), cats = p.window.eval('Object.values(GRUPOS).flat()');
+  assert.deepEqual([...cats].sort(), [...p.window.eval('Object.keys(coresCategoria)').filter(c => c !== 'Tudo')].sort());
+  for (const x of p.dados) assert.ok(cats.includes(x.categoria), x.categoria);
+  const g = () => [...p.$('contadoresCategoria').children].map(d => d.children.length);
+  p.window.filtrarPorCategoria('Dados e análise'); assert.equal(g()[0], 3); assert.equal(p.$('contadoresCategoria').querySelectorAll('[aria-pressed=true]').length, 3);
+  p.window.listarLinguagens(); assert.deepEqual(g(), [3]);
+});
+test('geral: busca em todas as categorias, linha do tempo, licença e comparação por natureza', async () => {
+  const p = await abrir('geral'), nomes = () => [...p.window.document.querySelectorAll('#cards h2')].map(h => h.textContent), buscar = v => { p.digitar('infoNome', v); p.window.infoLinguagem(); };
+  buscar('parquet'); assert.deepEqual(nomes(), ['Apache Parquet']); buscar('google'); assert.ok(new Set(p.dados.filter(x => nomes().includes(x.nome)).map(x => x.categoria)).size >= 3); buscar('ANÁLISE'); assert.ok(nomes().includes('BigQuery'));
+  p.window.mostrarDetalhes('Apache Airflow'); const t = p.$('detalheConteudo').textContent;
+  assert.match(t, /10\/2014: início.*06\/2015: anúncio.*01\/2019: projeto principal/s); assert.match(t, /Licença: Software aberto\. Apache 2\.0 \(conferida em 24\/12\/2026\)/);
+  const comparar = (a, b) => { p.digitar('compA', a); p.digitar('compB', b); p.window.compararLinguagens(); return p.$('resultados'); };
+  assert.match(comparar('Apache Parquet', 'DuckDB').textContent, /formatos com formatos/); assert.equal(comparar('Apache Parquet', 'Apache Iceberg').querySelectorAll('h2').length, 2);
+});
+test('geral: fichas traduzidas mostram o texto do idioma, sem repetir o português', async () => {
+  const p = await abrir('geral'), novas = p.dados.filter(x => x.traducoes); assert.ok(novas.length >= 7);
+  for (const l of ['en', 'es']) { p.window.changeLanguage(l); for (const x of novas) {
+    p.window.mostrarDetalhes(x.nome); const t = p.$('detalheConteudo').textContent, v = x.traducoes[l];
+    for (const k of ['propósito', 'autor', 'empresa', 'licenca', 'nota_licenca', 'marco_ano']) if (v[k]) assert.ok(t.includes(v[k]), `${l} ${x.nome} ${k}`);
+    for (const m of v.marcos || []) assert.ok(t.includes(m), `${l} ${x.nome} ${m}`);
+    for (const k of ['propósito', 'marco_ano', 'tipo']) if (k === 'tipo' ? l === 'en' : v[k] !== x[k]) assert.ok(!t.includes(x[k]), `${l} ${x.nome}: ${k} em português`);
+    assert.ok([...p.$('detalheConteudo').querySelectorAll('a')].length >= 4);
+  } }
+  p.window.changeLanguage('en'); p.digitar('infoNome', 'workflow orchestrator'); p.window.infoLinguagem(); assert.match(p.$('cards').textContent, /Apache Airflow/);
+});
+test('geral: o ano sempre diz que fato marca, e a comparação avisa quando os fatos diferem', async () => {
+  const p = await abrir('geral'), tipos = p.window.eval('TIPO_EVENTO');
+  for (const l of ['pt', 'en']) { p.window.changeLanguage(l); p.window.listarLinguagens(); for (const [i, c] of [...p.window.document.querySelectorAll('#cards .card')].entries()) { const x = p.dados[i]; if (x.fonte_ano) { assert.ok(tipos[x.tipo_evento], x.nome); assert.match(c.textContent, new RegExp(`${x.ano_de_lançamento} \\([^)]+`), x.nome); } } }
+  p.window.changeLanguage('pt');
+  const comparar = (a, b) => { p.digitar('compA', a); p.digitar('compB', b); p.window.compararLinguagens(); return p.$('resultados').textContent; };
+  assert.match(comparar('DuckDB', 'BigQuery'), /fatos diferentes: DuckDB, Primeira versão; BigQuery, Anúncio público/);
+  assert.doesNotMatch(comparar('BigQuery', 'Apache Airflow'), /fatos diferentes/);
+});
+test('geral: licença do dbt Core separada da outra distribuição', async () => {
+  const p = await abrir('geral'); p.window.mostrarDetalhes('dbt Core'); const t = p.$('detalheConteudo').textContent;
+  assert.match(t, /Licença: Software aberto\. Apache 2\.0, no código-fonte e no pacote dbt-core.*Outras distribuições: O pacote dbt \(versão 2\.0\.20/s);
 });
 test('dev: filtros combinados', async () => {
   const p = await abrir('dev'); const b = [...p.window.document.querySelectorAll('.filter-tag')].find(x => x.dataset.value === 'JVM');

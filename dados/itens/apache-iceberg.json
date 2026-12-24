@@ -1,0 +1,141 @@
+{
+  "item_id": "apache-iceberg",
+  "nome": "Apache Iceberg",
+  "natureza": "protocolo_padrao",
+  "subtipo": "formato-de-tabela",
+  "dominio": "armazenamento-de-dados",
+  "areas_atlas": [
+    "armazenamento-analitico"
+  ],
+  "classificacao": "proposta",
+  "autoria": "Ryan Blue, Daniel Weeks e outros",
+  "organizacao": "Netflix (origem); Apache Software Foundation (mantenedora)",
+  "proposito": "Formato aberto de tabela para grandes conjuntos de dados analíticos",
+  "documentacao": "f-5b3d8cf2de",
+  "eventos": [
+    {
+      "evento_id": "origem",
+      "tipo_evento": "abertura_codigo",
+      "data": "2017-12-13",
+      "precisao_temporal": "dia",
+      "descricao": "primeira publicação do código"
+    },
+    {
+      "evento_id": "incubadora",
+      "tipo_evento": "outro",
+      "data": "2018-11-16",
+      "precisao_temporal": "dia",
+      "descricao": "entrada na incubadora da Apache"
+    },
+    {
+      "evento_id": "principal",
+      "tipo_evento": "outro",
+      "data": "2020-05-20",
+      "precisao_temporal": "dia",
+      "descricao": "projeto principal da Apache"
+    }
+  ],
+  "afirmacoes": [
+    {
+      "alvo": "eventos/origem/data",
+      "valor": "2017-12-13",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-24",
+      "evidencias": [
+        {
+          "fonte_id": "f-9792bda476",
+          "localizacao": "Mensagem e data do commit"
+        }
+      ]
+    },
+    {
+      "alvo": "eventos/incubadora/data",
+      "valor": "2018-11-16",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-24",
+      "evidencias": [
+        {
+          "fonte_id": "f-57f27608a0",
+          "localizacao": "Seção News"
+        }
+      ]
+    },
+    {
+      "alvo": "eventos/principal/data",
+      "valor": "2020-05-20",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-24",
+      "evidencias": [
+        {
+          "fonte_id": "f-57f27608a0",
+          "localizacao": "Abertura da página"
+        }
+      ]
+    },
+    {
+      "alvo": "autoria",
+      "valor": "Ryan Blue, Daniel Weeks e outros",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-24",
+      "evidencias": [
+        {
+          "fonte_id": "f-1cedc300d3",
+          "localizacao": "Apresentação do episódio"
+        }
+      ]
+    },
+    {
+      "alvo": "atributos/licenca",
+      "valor": "Especificação e código sob Apache 2.0",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-24",
+      "evidencias": [
+        {
+          "fonte_id": "f-d55252aef9",
+          "localizacao": "Título do arquivo"
+        }
+      ]
+    }
+  ],
+  "atributos": {
+    "licenca": "Especificação e código sob Apache 2.0",
+    "regime": "especificacao_aberta"
+  },
+  "traducoes": {
+    "en": {
+      "proposito": "Open table format for large analytical datasets",
+      "autoria": "Ryan Blue, Daniel Weeks and others",
+      "organizacao": "Netflix (origin); Apache Software Foundation (maintainer)",
+      "licenca": "Specification and code under Apache 2.0",
+      "eventos": {
+        "origem": "first public release of the code",
+        "incubadora": "joined the Apache Incubator",
+        "principal": "Apache top-level project"
+      }
+    },
+    "es": {
+      "proposito": "Formato abierto de tabla para grandes conjuntos de datos analíticos",
+      "autoria": "Ryan Blue, Daniel Weeks y otros",
+      "organizacao": "Netflix (origen); Apache Software Foundation (mantenedora)",
+      "licenca": "Especificación y código bajo Apache 2.0",
+      "eventos": {
+        "origem": "primera publicación del código",
+        "incubadora": "entrada en la incubadora de Apache",
+        "principal": "proyecto principal de Apache"
+      }
+    }
+  },
+  "publicacao": {
+    "geral": {
+      "posicao": 190,
+      "categoria": "Dados e análise",
+      "subgrupo": "Formatos abertos",
+      "rotulos": {}
+    }
+  }
+}

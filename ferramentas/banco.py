@@ -13,10 +13,11 @@ import validar as v
 
 LISTAS = {'paradigmas': 'item_paradigma', 'recursos': 'item_recurso', 'operadores_matematicos': 'item_operador_matematico',
           'operadores_logicos': 'item_operador_logico', 'ferramentas': 'item_ferramenta', 'bibliotecas': 'item_biblioteca', 'sistemas': 'item_sistema'}
-TECNICOS, REFERENCIA = ('exemplo', 'condicional', 'repeticao', 'licenca'), ('versao_vigente', 'ambito')
+TECNICOS, REFERENCIA = ('exemplo', 'condicional', 'repeticao', 'licenca', 'regime', 'nota_licenca'), ('versao_vigente', 'ambito', 'licenca', 'regime', 'nota_licenca')
+TRADUZIDOS = ('proposito', 'autoria', 'organizacao', 'licenca', 'nota_licenca')
 ROTULOS = ('memoria', 'memoria_grupo', 'alvo_compilacao', 'ambiente_execucao')
 TABELAS = ('colecao', 'atlas_posicao', 'atlas_subarea', 'fonte', 'item', 'item_area', 'item_tecnico', 'item_referencia', *LISTAS.values(),
-           'evento', 'afirmacao', 'evidencia', 'relacao', 'publicacao', 'publicacao_plataforma')
+           'evento', 'item_traducao', 'evento_traducao', 'afirmacao', 'evidencia', 'relacao', 'publicacao', 'publicacao_plataforma')
 CORTE = {'ano': 4, 'mes': 7, 'dia': 10}
 
 
@@ -46,6 +47,9 @@ def linhas(b, versao_esquema):
         for n, e in enumerate(x['eventos'], 1):
             t['evento'].append({'item_id': i, 'evento_id': e['evento_id'], 'ordem': n, 'tipo_evento': e['tipo_evento'], 'data': (e['data'] + '-01-01')[:10] if len(e['data']) == 4 else (e['data'] + '-01')[:10],
                                 'precisao': e['precisao_temporal'], 'descricao': e.get('descricao')})
+        for idioma, tr in x.get('traducoes', {}).items():
+            t['item_traducao'].append({'item_id': i, 'idioma': idioma} | {c: tr.get(c) for c in TRADUZIDOS})
+            t['evento_traducao'] += [{'item_id': i, 'evento_id': e, 'idioma': idioma, 'descricao': d} for e, d in tr['eventos'].items()]
         for n, f in enumerate(x['afirmacoes'], 1):
             t['afirmacao'].append({'item_id': i, 'ordem': n, 'alvo': f['alvo'], 'valor': Jsonb(f['valor']), 'estado': f['estado'], 'referencia_editorial': f['referencia_editorial'],
                                    'motivo': f.get('motivo'), 'data_conferencia': f.get('data_conferencia')})
@@ -79,7 +83,7 @@ def reconstruir(con):
     def ler(tabela, ordem):
         sql = psycopg.sql
         with con.cursor(row_factory=psycopg.rows.dict_row) as cur:
-            return cur.execute(sql.SQL('SELECT * FROM {} ORDER BY {}').format(sql.Identifier(tabela), sql.SQL(', ').join(sql.SQL('{} COLLATE "C"').format(sql.Identifier(o)) if o not in ('ordem', 'site', 'afirmacao') else sql.Identifier(o) for o in ordem))).fetchall()
+            return cur.execute(sql.SQL('SELECT * FROM {} ORDER BY {}').format(sql.Identifier(tabela), sql.SQL(', ').join(sql.SQL('{} COLLATE "C"').format(sql.Identifier(o)) if o not in ('ordem', 'site', 'afirmacao', 'idioma') else sql.Identifier(o) for o in ordem))).fetchall()
     limpo = lambda d: {k: z for k, z in d.items() if z is not None}
     filhos = {}
     for tab in ('item_area', *LISTAS.values(), 'evento', 'afirmacao', 'relacao'):
@@ -94,6 +98,10 @@ def reconstruir(con):
         if ('plataforma', r['item_id'], r['site']) in filhos:
             rot['plataformas'] = filhos['plataforma', r['item_id'], r['site']]
         filhos.setdefault(('publicacao', r['item_id']), {})[r['site']] = limpo({c: r[c] for c in ('posicao', 'categoria', 'subgrupo')}) | {'rotulos': rot}
+    for r in ler('evento_traducao', ('item_id', 'idioma', 'evento_id')):
+        filhos.setdefault(('evento_traducao', r['item_id'], r['idioma']), {})[r['evento_id']] = r['descricao']
+    for r in ler('item_traducao', ('item_id', 'idioma')):
+        filhos.setdefault(('traducoes', r['item_id']), {})[r['idioma']] = limpo({c: r[c] for c in TRADUZIDOS}) | {'eventos': filhos.get(('evento_traducao', r['item_id'], r['idioma']), {})}
     proprios = {r['item_id']: r for t in ('item_tecnico', 'item_referencia') for r in ler(t, ('item_id',))}
     itens = {}
     for r in ler('item', ('item_id',)):
@@ -115,6 +123,8 @@ def reconstruir(con):
         x['atributos'] = {c: juntos[c] for c in (*v.ATRIBUTOS, *REFERENCIA) if c in juntos}
         if f('relacao'):
             x['relacoes'] = [{'tipo': z['tipo'], 'destino': z['destino']} for z in f('relacao')]
+        if ('traducoes', i) in filhos:
+            x['traducoes'] = {l: d | {'eventos': {e['evento_id']: d['eventos'][e['evento_id']] for e in f('evento') if e['evento_id'] in d['eventos']}} for l, d in filhos['traducoes', i].items()}
         x['publicacao'] = filhos.get(('publicacao', i), {})
         itens[i] = x
     fontes = []

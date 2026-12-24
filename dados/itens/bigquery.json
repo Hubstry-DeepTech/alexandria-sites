@@ -1,0 +1,120 @@
+{
+  "item_id": "bigquery",
+  "nome": "BigQuery",
+  "natureza": "servico_nuvem",
+  "subtipo": "servico-de-analise-de-dados",
+  "dominio": "analise-de-dados",
+  "areas_atlas": [
+    "armazenamento-analitico",
+    "nuvem"
+  ],
+  "classificacao": "proposta",
+  "autoria": "Equipe do Google",
+  "organizacao": "Google Cloud",
+  "proposito": "Serviço gerenciado de análise de grandes volumes de dados com SQL",
+  "documentacao": "f-d89997648d",
+  "eventos": [
+    {
+      "evento_id": "origem",
+      "tipo_evento": "anuncio",
+      "data": "2010-05-19",
+      "precisao_temporal": "dia",
+      "descricao": "anúncio público, em prévia restrita"
+    },
+    {
+      "evento_id": "abertura",
+      "tipo_evento": "disponibilidade_geral",
+      "data": "2012-05-01",
+      "precisao_temporal": "dia",
+      "descricao": "abertura a todas as empresas"
+    }
+  ],
+  "afirmacoes": [
+    {
+      "alvo": "eventos/origem/data",
+      "valor": "2010-05-19",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-24",
+      "evidencias": [
+        {
+          "fonte_id": "f-b68e08fd60",
+          "localizacao": "Data e quarto parágrafo"
+        }
+      ]
+    },
+    {
+      "alvo": "eventos/abertura/data",
+      "valor": "2012-05-01",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-24",
+      "evidencias": [
+        {
+          "fonte_id": "f-a07f48e6a0",
+          "localizacao": "Título e data"
+        }
+      ]
+    },
+    {
+      "alvo": "autoria",
+      "valor": "Equipe do Google",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-24",
+      "evidencias": [
+        {
+          "fonte_id": "f-b68e08fd60",
+          "localizacao": "Primeiro parágrafo e assinatura"
+        }
+      ]
+    },
+    {
+      "alvo": "atributos/licenca",
+      "valor": "Regido pelos termos de serviço do Google Cloud",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-24",
+      "evidencias": [
+        {
+          "fonte_id": "f-3b23ad3249",
+          "localizacao": "Seções 3.3 e 5.1"
+        }
+      ]
+    }
+  ],
+  "atributos": {
+    "licenca": "Regido pelos termos de serviço do Google Cloud",
+    "regime": "servico_proprietario"
+  },
+  "traducoes": {
+    "en": {
+      "proposito": "Managed service for analyzing large volumes of data with SQL",
+      "autoria": "Google team",
+      "organizacao": "Google Cloud",
+      "licenca": "Governed by the Google Cloud terms of service",
+      "eventos": {
+        "origem": "public announcement, as a limited preview",
+        "abertura": "opened to all businesses"
+      }
+    },
+    "es": {
+      "proposito": "Servicio gestionado para analizar grandes volúmenes de datos con SQL",
+      "autoria": "Equipo de Google",
+      "organizacao": "Google Cloud",
+      "licenca": "Regido por los términos de servicio de Google Cloud",
+      "eventos": {
+        "origem": "anuncio público, en vista previa restringida",
+        "abertura": "apertura a todas las empresas"
+      }
+    }
+  },
+  "publicacao": {
+    "geral": {
+      "posicao": 189,
+      "categoria": "Dados e análise",
+      "subgrupo": "Processamento e análise",
+      "rotulos": {}
+    }
+  }
+}

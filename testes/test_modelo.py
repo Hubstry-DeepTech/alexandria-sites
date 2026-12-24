@@ -110,6 +110,24 @@ class Modelo(unittest.TestCase):
     def test_atributo_estranho_a_natureza(self):
         self.x['atributos']['versao_vigente'] = '3'; self.recusa('versao_vigente')
 
+    def test_regime_exige_afirmacao_sobre_a_licenca(self):
+        self.x['atributos'] |= {'licenca': 'PSF', 'regime': 'software_aberto'}; self.recusa('sem afirmação sobre a licença')
+
+    def test_formato_nao_aceita_atributo_de_linguagem(self):
+        self.b['itens']['apache-parquet']['atributos']['paradigmas'] = ['x']; self.recusa('paradigmas')
+
+    def test_traducao_incompleta(self):
+        tr = self.b['itens']['dbt-core']['traducoes']
+        del tr['en']['eventos']['versao-1-0']; self.recusa('não são os mesmos do item')
+        del tr['es']['nota_licenca']; self.recusa('nota_licenca só pode existir')
+        del tr['es']; self.recusa("'es' is a required")
+
+    def test_nota_de_licenca_exige_afirmacao(self):
+        a = self.b['itens']['dbt-core']['afirmacoes']; a[:] = [z for z in a if z['alvo'] != 'atributos/nota_licenca']; self.recusa('nota de licença sem afirmação')
+
+    def test_varios_eventos_exigem_descricao(self):
+        del self.b['itens']['duckdb']['eventos'][1]['descricao']; self.recusa('precisa descrever cada um')
+
     def test_norma_exige_subtipo_e_ambito(self):
         self.x['natureza'] = 'norma_metodo'; self.recusa('subtipo'); self.recusa('ambito')
 

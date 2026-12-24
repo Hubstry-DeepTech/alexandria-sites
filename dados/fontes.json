@@ -31,6 +31,30 @@
     }
   },
   {
+    "fonte_id": "f-8b9d533a05",
+    "endereco": "https://airflow.apache.org/docs/",
+    "titulo": "Documentação de Apache Airflow",
+    "organizacao": "Apache Software Foundation",
+    "tipo_fonte": "nao_classificada",
+    "verificacao_automatica": {
+      "estado": "acessivel",
+      "data": "2026-12-24"
+    }
+  },
+  {
+    "fonte_id": "f-d4cbf58722",
+    "endereco": "https://airflow.apache.org/docs/apache-airflow/stable/project.html",
+    "titulo": "Project",
+    "organizacao": "Apache Software Foundation",
+    "tipo_fonte": "primaria",
+    "classificacao": "revisada",
+    "data_acesso": "2026-12-24",
+    "verificacao_automatica": {
+      "estado": "acessivel",
+      "data": "2026-12-24"
+    }
+  },
+  {
     "fonte_id": "f-b85e91dd3f",
     "endereco": "https://andrewkelley.me/post/intro-to-zig.html",
     "tipo_fonte": "primaria",
@@ -200,6 +224,19 @@
     }
   },
   {
+    "fonte_id": "f-f396e92179",
+    "endereco": "https://blog.cloudera.com/?p=132829",
+    "titulo": "Announcing Parquet 1.0: Columnar Storage for Hadoop",
+    "organizacao": "Cloudera e Twitter",
+    "tipo_fonte": "primaria",
+    "classificacao": "revisada",
+    "data_acesso": "2026-12-24",
+    "verificacao_automatica": {
+      "estado": "acessivel",
+      "data": "2026-12-24"
+    }
+  },
+  {
     "fonte_id": "f-85954aa1a1",
     "endereco": "https://blog.cloudflare.com/introducing-cloudflare-workers/",
     "tipo_fonte": "primaria",
@@ -351,6 +388,30 @@
     "fonte_id": "f-9e0f80bb5d",
     "endereco": "https://clojure.org/guides/getting_started",
     "tipo_fonte": "nao_classificada",
+    "verificacao_automatica": {
+      "estado": "acessivel",
+      "data": "2026-12-24"
+    }
+  },
+  {
+    "fonte_id": "f-d89997648d",
+    "endereco": "https://cloud.google.com/bigquery/docs",
+    "titulo": "Documentação de BigQuery",
+    "organizacao": "Google Cloud",
+    "tipo_fonte": "nao_classificada",
+    "verificacao_automatica": {
+      "estado": "acessivel",
+      "data": "2026-12-24"
+    }
+  },
+  {
+    "fonte_id": "f-3b23ad3249",
+    "endereco": "https://cloud.google.com/terms",
+    "titulo": "Google Cloud Terms of Service",
+    "organizacao": "Google",
+    "tipo_fonte": "primaria",
+    "classificacao": "revisada",
+    "data_acesso": "2026-12-24",
     "verificacao_automatica": {
       "estado": "acessivel",
       "data": "2026-12-24"
@@ -626,6 +687,32 @@
     }
   },
   {
+    "fonte_id": "f-b68e08fd60",
+    "endereco": "https://developers.googleblog.com/2010/05/bigquery-and-prediction-api-get-more.html",
+    "titulo": "BigQuery and Prediction API: Get more from your data with Google",
+    "organizacao": "Google",
+    "tipo_fonte": "primaria",
+    "classificacao": "revisada",
+    "data_acesso": "2026-12-24",
+    "verificacao_automatica": {
+      "estado": "acessivel",
+      "data": "2026-12-24"
+    }
+  },
+  {
+    "fonte_id": "f-a07f48e6a0",
+    "endereco": "https://developers.googleblog.com/2012/05/google-bigquery-brings-big-data.html",
+    "titulo": "Google BigQuery brings Big Data analytics to all businesses",
+    "organizacao": "Google",
+    "tipo_fonte": "primaria",
+    "classificacao": "revisada",
+    "data_acesso": "2026-12-24",
+    "verificacao_automatica": {
+      "estado": "acessivel",
+      "data": "2026-12-24"
+    }
+  },
+  {
     "fonte_id": "f-bc388990d1",
     "endereco": "https://diem-developers-components.netlify.app/papers/diem-move-a-language-with-programmable-resources/2020-05-26.pdf",
     "tipo_fonte": "primaria",
@@ -809,6 +896,17 @@
   {
     "fonte_id": "f-aec16d8969",
     "endereco": "https://docs.flutter.dev/",
+    "tipo_fonte": "nao_classificada",
+    "verificacao_automatica": {
+      "estado": "acessivel",
+      "data": "2026-12-24"
+    }
+  },
+  {
+    "fonte_id": "f-e9ae7bab00",
+    "endereco": "https://docs.getdbt.com/",
+    "titulo": "Documentação de dbt Core",
+    "organizacao": "dbt Labs",
     "tipo_fonte": "nao_classificada",
     "verificacao_automatica": {
       "estado": "acessivel",
@@ -1129,6 +1227,30 @@
     }
   },
   {
+    "fonte_id": "f-b2becfa9d4",
+    "endereco": "https://duckdb.org/docs/",
+    "titulo": "Documentação de DuckDB",
+    "organizacao": "DuckDB Foundation",
+    "tipo_fonte": "nao_classificada",
+    "verificacao_automatica": {
+      "estado": "acessivel",
+      "data": "2026-12-24"
+    }
+  },
+  {
+    "fonte_id": "f-8a2fcc3a27",
+    "endereco": "https://duckdb.org/faq",
+    "titulo": "Frequently Asked Questions",
+    "organizacao": "DuckDB Foundation",
+    "tipo_fonte": "primaria",
+    "classificacao": "revisada",
+    "data_acesso": "2026-12-24",
+    "verificacao_automatica": {
+      "estado": "acessivel",
+      "data": "2026-12-24"
+    }
+  },
+  {
     "fonte_id": "f-413e2295f8",
     "endereco": "https://el.media.mit.edu/logo-foundation/",
     "tipo_fonte": "nao_classificada",
@@ -1354,10 +1476,101 @@
     }
   },
   {
+    "fonte_id": "f-fb587ea4c8",
+    "endereco": "https://github.com/apache/airflow/blob/HEAD/LICENSE",
+    "titulo": "LICENSE",
+    "organizacao": "Apache Software Foundation",
+    "tipo_fonte": "primaria",
+    "classificacao": "revisada",
+    "data_acesso": "2026-12-24",
+    "verificacao_automatica": {
+      "estado": "acessivel",
+      "data": "2026-12-24"
+    }
+  },
+  {
     "fonte_id": "f-bde079f636",
     "endereco": "https://github.com/apache/groovy",
     "tipo_fonte": "primaria",
     "classificacao": "inferida",
+    "data_acesso": "2026-12-24",
+    "verificacao_automatica": {
+      "estado": "acessivel",
+      "data": "2026-12-24"
+    }
+  },
+  {
+    "fonte_id": "f-d55252aef9",
+    "endereco": "https://github.com/apache/iceberg/blob/HEAD/LICENSE",
+    "titulo": "LICENSE",
+    "organizacao": "Apache Software Foundation",
+    "tipo_fonte": "primaria",
+    "classificacao": "revisada",
+    "data_acesso": "2026-12-24",
+    "verificacao_automatica": {
+      "estado": "acessivel",
+      "data": "2026-12-24"
+    }
+  },
+  {
+    "fonte_id": "f-9792bda476",
+    "endereco": "https://github.com/apache/iceberg/commit/a5eb3f6ba171ecfc517a4f09ae9654e7d8ae0291",
+    "titulo": "Initial public release.",
+    "organizacao": "Apache Software Foundation",
+    "tipo_fonte": "primaria",
+    "classificacao": "revisada",
+    "data_acesso": "2026-12-24",
+    "verificacao_automatica": {
+      "estado": "acessivel",
+      "data": "2026-12-24"
+    }
+  },
+  {
+    "fonte_id": "f-8b2a7c26c1",
+    "endereco": "https://github.com/apache/parquet-format/blob/HEAD/LICENSE",
+    "titulo": "LICENSE",
+    "organizacao": "Apache Software Foundation",
+    "tipo_fonte": "primaria",
+    "classificacao": "revisada",
+    "data_acesso": "2026-12-24",
+    "verificacao_automatica": {
+      "estado": "acessivel",
+      "data": "2026-12-24"
+    }
+  },
+  {
+    "fonte_id": "f-87accca9a2",
+    "endereco": "https://github.com/apache/parquet-format/commit/7e187b3a15334b35475a666f37c68feba59506d0",
+    "titulo": "prepare release parquet-format-1.0.0",
+    "organizacao": "Apache Software Foundation",
+    "tipo_fonte": "primaria",
+    "classificacao": "revisada",
+    "data_acesso": "2026-12-24",
+    "verificacao_automatica": {
+      "estado": "acessivel",
+      "data": "2026-12-24"
+    }
+  },
+  {
+    "fonte_id": "f-399ed0f518",
+    "endereco": "https://github.com/apache/parquet-format/commit/d3c396b55438a9b79e18dd4b33c0c7844e0928c1",
+    "titulo": "Setting up repo",
+    "organizacao": "Apache Software Foundation",
+    "tipo_fonte": "primaria",
+    "classificacao": "revisada",
+    "data_acesso": "2026-12-24",
+    "verificacao_automatica": {
+      "estado": "acessivel",
+      "data": "2026-12-24"
+    }
+  },
+  {
+    "fonte_id": "f-9b430635fd",
+    "endereco": "https://github.com/apache/spark/blob/HEAD/LICENSE",
+    "titulo": "LICENSE",
+    "organizacao": "Apache Software Foundation",
+    "tipo_fonte": "primaria",
+    "classificacao": "revisada",
     "data_acesso": "2026-12-24",
     "verificacao_automatica": {
       "estado": "acessivel",
@@ -1387,10 +1600,62 @@
     }
   },
   {
+    "fonte_id": "f-2612599b15",
+    "endereco": "https://github.com/dbt-labs/dbt-core/blob/HEAD/README.md",
+    "titulo": "README do repositório",
+    "organizacao": "dbt Labs",
+    "tipo_fonte": "primaria",
+    "classificacao": "revisada",
+    "data_acesso": "2026-12-24",
+    "verificacao_automatica": {
+      "estado": "acessivel",
+      "data": "2026-12-24"
+    }
+  },
+  {
+    "fonte_id": "f-79d0852520",
+    "endereco": "https://github.com/dbt-labs/dbt-core/commit/fd7567fb4dd60530a512f3e6218050cb66f0dcea",
+    "titulo": "Initial commit",
+    "organizacao": "dbt Labs",
+    "tipo_fonte": "primaria",
+    "classificacao": "revisada",
+    "data_acesso": "2026-12-24",
+    "verificacao_automatica": {
+      "estado": "acessivel",
+      "data": "2026-12-24"
+    }
+  },
+  {
     "fonte_id": "f-7007b21db4",
     "endereco": "https://github.com/denoland/deno/releases/tag/v0.1.0",
     "tipo_fonte": "primaria",
     "classificacao": "inferida",
+    "data_acesso": "2026-12-24",
+    "verificacao_automatica": {
+      "estado": "acessivel",
+      "data": "2026-12-24"
+    }
+  },
+  {
+    "fonte_id": "f-d5a4b9a99b",
+    "endereco": "https://github.com/duckdb/duckdb/blob/HEAD/LICENSE",
+    "titulo": "LICENSE",
+    "organizacao": "DuckDB Foundation",
+    "tipo_fonte": "primaria",
+    "classificacao": "revisada",
+    "data_acesso": "2026-12-24",
+    "verificacao_automatica": {
+      "estado": "acessivel",
+      "data": "2026-12-24"
+    }
+  },
+  {
+    "fonte_id": "f-262e65a50e",
+    "endereco": "https://github.com/duckdb/duckdb/commit/ba75d81601913782d28a3878707d135319f38bdd",
+    "titulo": "Primeiro commit",
+    "organizacao": "DuckDB Foundation",
+    "tipo_fonte": "primaria",
+    "classificacao": "revisada",
     "data_acesso": "2026-12-24",
     "verificacao_automatica": {
       "estado": "acessivel",
@@ -1843,6 +2108,30 @@
     "endereco": "https://hopl4.sigplan.org/details/hopl-4-papers/18/The-Origins-of-Objective-C-at-PPI-Stepstone-and-its-Evolution-at-NeXT",
     "tipo_fonte": "primaria",
     "classificacao": "inferida",
+    "data_acesso": "2026-12-24",
+    "verificacao_automatica": {
+      "estado": "acessivel",
+      "data": "2026-12-24"
+    }
+  },
+  {
+    "fonte_id": "f-5b3d8cf2de",
+    "endereco": "https://iceberg.apache.org/spec/",
+    "titulo": "Documentação de Apache Iceberg",
+    "organizacao": "Apache Software Foundation",
+    "tipo_fonte": "nao_classificada",
+    "verificacao_automatica": {
+      "estado": "acessivel",
+      "data": "2026-12-24"
+    }
+  },
+  {
+    "fonte_id": "f-57f27608a0",
+    "endereco": "https://incubator.apache.org/projects/iceberg.html",
+    "titulo": "Iceberg Project Incubation Status",
+    "organizacao": "Apache Software Foundation",
+    "tipo_fonte": "primaria",
+    "classificacao": "revisada",
     "data_acesso": "2026-12-24",
     "verificacao_automatica": {
       "estado": "acessivel",
@@ -2361,6 +2650,17 @@
     }
   },
   {
+    "fonte_id": "f-3f27ba342b",
+    "endereco": "https://parquet.apache.org/docs/",
+    "titulo": "Documentação de Apache Parquet",
+    "organizacao": "Apache Software Foundation",
+    "tipo_fonte": "nao_classificada",
+    "verificacao_automatica": {
+      "estado": "acessivel",
+      "data": "2026-12-24"
+    }
+  },
+  {
     "fonte_id": "f-cacac8c18a",
     "endereco": "https://pennylane.ai/",
     "tipo_fonte": "nao_classificada",
@@ -2463,6 +2763,71 @@
     "endereco": "https://prometheus.io/docs/introduction/overview/",
     "tipo_fonte": "primaria",
     "classificacao": "inferida",
+    "data_acesso": "2026-12-24",
+    "verificacao_automatica": {
+      "estado": "acessivel",
+      "data": "2026-12-24"
+    }
+  },
+  {
+    "fonte_id": "f-ba579e0522",
+    "endereco": "https://pypi.org/project/dbt-core/1.0.0/",
+    "titulo": "dbt-core 1.0.0",
+    "organizacao": "PyPI",
+    "tipo_fonte": "primaria",
+    "classificacao": "revisada",
+    "data_acesso": "2026-12-24",
+    "verificacao_automatica": {
+      "estado": "acessivel",
+      "data": "2026-12-24"
+    }
+  },
+  {
+    "fonte_id": "f-f0a7063a68",
+    "endereco": "https://pypi.org/project/dbt-core/1.12.8/",
+    "titulo": "dbt-core 1.12.8",
+    "organizacao": "PyPI",
+    "tipo_fonte": "primaria",
+    "classificacao": "revisada",
+    "data_acesso": "2026-12-24",
+    "verificacao_automatica": {
+      "estado": "acessivel",
+      "data": "2026-12-24"
+    }
+  },
+  {
+    "fonte_id": "f-210e1fb663",
+    "endereco": "https://pypi.org/project/dbt/2.0.20/",
+    "titulo": "dbt 2.0.20",
+    "organizacao": "PyPI",
+    "tipo_fonte": "primaria",
+    "classificacao": "revisada",
+    "data_acesso": "2026-12-24",
+    "verificacao_automatica": {
+      "estado": "acessivel",
+      "data": "2026-12-24"
+    }
+  },
+  {
+    "fonte_id": "f-77c28ed1f6",
+    "endereco": "https://pypi.org/project/duckdb/0.0.2/",
+    "titulo": "duckdb 0.0.2",
+    "organizacao": "PyPI",
+    "tipo_fonte": "primaria",
+    "classificacao": "revisada",
+    "data_acesso": "2026-12-24",
+    "verificacao_automatica": {
+      "estado": "acessivel",
+      "data": "2026-12-24"
+    }
+  },
+  {
+    "fonte_id": "f-016ce71179",
+    "endereco": "https://pypi.org/project/duckdb/1.0.0/",
+    "titulo": "duckdb 1.0.0",
+    "organizacao": "PyPI",
+    "tipo_fonte": "primaria",
+    "classificacao": "revisada",
     "data_acesso": "2026-12-24",
     "verificacao_automatica": {
       "estado": "acessivel",
@@ -2686,6 +3051,19 @@
     }
   },
   {
+    "fonte_id": "f-1cedc300d3",
+    "endereco": "https://softwareengineeringdaily.com/2024/03/07/iceberg-at-netflix-and-beyond-with-ryan-blue/",
+    "titulo": "Iceberg at Netflix and Beyond with Ryan Blue",
+    "organizacao": "Software Engineering Daily",
+    "tipo_fonte": "secundaria",
+    "classificacao": "revisada",
+    "data_acesso": "2026-12-24",
+    "verificacao_automatica": {
+      "estado": "acessivel",
+      "data": "2026-12-24"
+    }
+  },
+  {
     "fonte_id": "f-6cc39bf255",
     "endereco": "https://softwarepreservation.computerhistory.org/prolog/",
     "tipo_fonte": "secundaria",
@@ -2715,6 +3093,30 @@
       "estado": "nao_verificada",
       "data": "2026-12-24",
       "codigo": 403
+    }
+  },
+  {
+    "fonte_id": "f-479dfe0120",
+    "endereco": "https://spark.apache.org/docs/latest/",
+    "titulo": "Documentação de Apache Spark",
+    "organizacao": "Apache Software Foundation",
+    "tipo_fonte": "nao_classificada",
+    "verificacao_automatica": {
+      "estado": "acessivel",
+      "data": "2026-12-24"
+    }
+  },
+  {
+    "fonte_id": "f-45943a8dca",
+    "endereco": "https://spark.apache.org/history.html",
+    "titulo": "Apache Spark History",
+    "organizacao": "Apache Software Foundation",
+    "tipo_fonte": "primaria",
+    "classificacao": "revisada",
+    "data_acesso": "2026-12-24",
+    "verificacao_automatica": {
+      "estado": "acessivel",
+      "data": "2026-12-24"
     }
   },
   {
@@ -3227,6 +3629,19 @@
     "fonte_id": "f-e8da675455",
     "endereco": "https://www.gatsbyjs.com/docs/",
     "tipo_fonte": "nao_classificada",
+    "verificacao_automatica": {
+      "estado": "acessivel",
+      "data": "2026-12-24"
+    }
+  },
+  {
+    "fonte_id": "f-a739df6930",
+    "endereco": "https://www.getdbt.com/blog/on-two-years-of-dbt",
+    "titulo": "On two years of dbt",
+    "organizacao": "dbt Labs",
+    "tipo_fonte": "primaria",
+    "classificacao": "revisada",
+    "data_acesso": "2026-12-24",
     "verificacao_automatica": {
       "estado": "acessivel",
       "data": "2026-12-24"
