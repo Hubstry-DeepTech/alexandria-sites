@@ -40,10 +40,10 @@ def one(l):
             if f!=u:p['f']=f
             ex=[]
             for m in re.finditer(str(o['ano']),t):
-                if len(ex)<3 and(not ex or m.start()-ex[-1][0]>150):ex.append((m.start(),t[max(0,m.start()-110):m.end()+90]))
+                if len(ex)<6 and(not ex or m.start()-ex[-1][0]>150):ex.append((m.start(),t[max(0,m.start()-110):m.end()+90]))
             p['ano']=[e[1]for e in ex];p['aut']=[s for s in dict.fromkeys(sobren)if s in t];p['n']=len(t)
             if not ex:
-                m=re.search(r'\b(founded|created|started|released|introduced|launched|history|originally)\b[^.]{0,80}\b(19|20)\d\d',t)
+                m=re.search(r'\b(founded|announced|designed|developed|first|began|created|started|released|introduced|launched|history|originally)\b[^.]{0,80}\b(19|20)\d\d',t)
                 p['alt']=t[max(0,m.start()-60):m.end()+60] if m else t[:120]
         except Exception as e:p['err']=repr(e)[:80]
         o['pag'].append(p)

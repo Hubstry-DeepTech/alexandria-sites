@@ -1,192 +1,67 @@
-Java||||https://www.oracle.com/java/moved-by-java/timeline/ https://docs.oracle.com/javase/specs/jls/se8/html/jls-0-front.html https://openjdk.org/projects/jdk/
-Python||||https://docs.python.org/3/faq/general.html https://docs.python.org/3/license.html
-JavaScript||||https://tc39.es/ecma262/multipage/ https://web.archive.org/web/20070916144913/https://wp.netscape.com/newsref/pr/newsrelease67.html
-C++||||https://www.stroustrup.com/bs_faq.html https://isocpp.org/wiki/faq/big-picture
-C#||||https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/language-specification/introduction https://learn.microsoft.com/en-us/dotnet/csharp/whats-new/csharp-version-history
-Go||||https://go.dev/doc/faq
-Rust|rust-lang/rust|||https://blog.rust-lang.org/2015/05/15/Rust-1.0/ https://blog.rust-lang.org/2020/05/15/five-years-of-rust/ https://rustfoundation.org/about/
-Swift|swiftlang/swift|||https://www.swift.org/about/ https://www.nondot.org/sabre/ https://www.apple.com/newsroom/2014/06/02Apple-Releases-iOS-8-SDK-With-Over-4-000-New-APIs/
-Kotlin|JetBrains/kotlin|||https://kotlinlang.org/docs/faq.html https://blog.jetbrains.com/kotlin/2011/07/hello-world-2/ https://blog.jetbrains.com/kotlin/2016/02/kotlin-1-0-released-pragmatic-language-for-jvm-and-android/
-TypeScript|microsoft/TypeScript|typescript||https://devblogs.microsoft.com/typescript/ten-years-of-typescript/
-PHP||||https://www.php.net/manual/en/history.php.php
-Ruby||||https://www.ruby-lang.org/en/about/
-Scala|scala/scala|||https://www.scala-lang.org/old/node/239 https://www.scala-lang.org/blog/2018/06/04/scalac-profiling.html https://docs.scala-lang.org/tour/tour-of-scala.html https://www.artima.com/articles/the-origins-of-scala
-Elixir|elixir-lang/elixir|||https://elixir-lang.org/blog/2012/04/21/hello-world/ https://elixir-lang.org/ https://elixir-lang.org/development.html
-Clojure|clojure/clojure|||https://clojure.org/about/history https://clojure.org/about/rationale
-Haskell||||https://www.haskell.org/onlinereport/haskell2010/haskellli2.html https://www.haskell.org/onlinereport/haskell2010/haskellpa1.html https://www.haskell.org/onlinereport/preface-jfp.html
-F#||||https://fsharp.org/history/ https://learn.microsoft.com/en-us/archive/blogs/dsyme/
-OCaml|ocaml/ocaml|||https://ocaml.org/about https://v2.ocaml.org/learn/history.html
-Erlang|erlang/otp|||https://www.erlang.org/faq/academic.html https://www.erlang.org/faq/introduction.html https://www.erlang.org/about https://www.erlang.org/course/history.html
-Lua||||https://www.lua.org/about.html https://www.lua.org/history.html https://www.lua.org/authors.html
-Perl||||https://perldoc.perl.org/perlhist https://perldoc.perl.org/perlfaq1
-Bash||||https://tiswww.case.edu/php/chet/bash/FAQ https://www.gnu.org/software/bash/ https://aosabook.org/en/v1/bash.html
-PowerShell||||https://devblogs.microsoft.com/powershell/windows-powershell-1-0-released/ https://learn.microsoft.com/en-us/powershell/scripting/overview https://devblogs.microsoft.com/powershell/its-a-wrap-windows-powershell-1-0-released/ https://learn.microsoft.com/en-us/powershell/scripting/install/powershell-support-lifecycle
-R||||https://cran.r-project.org/doc/FAQ/R-FAQ.html https://www.r-project.org/about.html https://www.r-project.org/contributors.html
-MATLAB||||https://www.mathworks.com/company/technical-articles/a-brief-history-of-matlab.html https://www.mathworks.com/company/aboutus/founders.html https://blogs.mathworks.com/cleve/
-Julia|JuliaLang/julia|||https://julialang.org/blog/2012/02/why-we-created-julia/ https://julialang.org/project/
-Dart|dart-lang/sdk|||https://googlecode.blogspot.com/2011/10/dart-language-for-structured-web.html https://dart.dev/community
-Flutter|flutter/flutter|||https://docs.flutter.dev/resources/faq https://docs.flutter.dev/release/archive https://developers.googleblog.com/en/flutter-10-googles-portable-ui-toolkit/
-React Native|facebook/react-native|react-native||https://engineering.fb.com/2015/03/26/android/react-native-bringing-modern-web-techniques-to-mobile/
-Vue.js|vuejs/core|vue||https://vuejs.org/about/faq.html https://blog.vuejs.org/posts/vue-3-one-piece
-Angular|angular/angular|@angular/core||https://blog.angular.dev/angular-2-0-0-final-release https://angular.dev/reference/releases
-Svelte|sveltejs/svelte|svelte||https://svelte.dev/blog/frameworks-without-the-framework https://svelte.dev/blog/the-new-svelte
-Solid|solidjs/solid|solid-js||https://github.com/solidjs/solid/releases/tag/v1.0.0
-Ember|emberjs/ember.js|ember-source||https://emberjs.com/about/ https://blog.emberjs.com/ember-1-0-released/ https://yehudakatz.com/2011/12/08/announcing-amber-js/
-Backbone|jashkenas/backbone|backbone||https://backbonejs.org/
-Express.js|expressjs/express|express||https://expressjs.com/en/changelog/4x.html
-Koa|koajs/koa|koa||
-Hapi|hapijs/hapi|hapi||https://hapi.dev/policies/ https://hapi.dev/
-Fastify|fastify/fastify|fastify||https://fastify.dev/organisation/
-NestJS|nestjs/nest|@nestjs/core||https://docs.nestjs.com/
-AdonisJS|adonisjs/core|@adonisjs/core||https://docs.adonisjs.com/guides/preface/faqs
-Strapi|strapi/strapi|strapi||https://strapi.io/about-us
-KeystoneJS|keystonejs/keystone|keystone||https://keystonejs.com/why-keystone
-RedwoodJS|redwoodjs/graphql|@redwoodjs/core||https://tom.preston-werner.com/2020/03/10/redwood-announcement https://docs.redwoodjs.com/
-Blitz|blitz-js/blitz|blitz||https://blitzjs.com/
-Next.js|vercel/next.js|next||https://vercel.com/blog/next https://nextjs.org/blog/next
-Nuxt.js|nuxt/nuxt|nuxt||https://nuxt.com/docs/getting-started/introduction https://nuxt.com/team
-Gatsby|gatsbyjs/gatsby|gatsby||https://www.gatsbyjs.com/blog/gatsby-is-joining-netlify/
-Astro|withastro/astro|astro||https://astro.build/blog/introducing-astro/ https://astro.build/blog/joining-cloudflare/
-Remix|remix-run/remix|remix||https://remix.run/blog/remix-v1 https://remix.run/blog/remixing-shopify
-SvelteKit|sveltejs/kit|@sveltejs/kit||https://svelte.dev/blog/sveltekit-beta https://svelte.dev/blog/announcing-sveltekit-1.0
-SolidStart|solidjs/solid-start|solid-start||https://www.solidjs.com/blog/introducing-solidstart
-Qwik|QwikDev/qwik|@builder.io/qwik||https://www.builder.io/blog/qwik-v1
-Fresh|denoland/fresh|||https://deno.com/blog/fresh-is-stable
-Deno|denoland/deno|||https://deno.com/blog/v1 https://deno.com/blog/history
-Bun|oven-sh/bun|bun||https://bun.sh/blog/bun-v1.0 https://bun.sh/blog/bun-v0.1.0 https://bun.sh/blog
-Node.js|nodejs/node|||https://nodejs.org/en/about/previous-releases https://openjsf.org/projects https://nodejs.org/en/about https://nodejs.org/en/learn/getting-started/introduction-to-nodejs
-Cloudflare Workers||||https://blog.cloudflare.com/introducing-cloudflare-workers/ https://blog.cloudflare.com/cloudflare-workers-unleashed/
-Vercel Edge||||https://vercel.com/blog/edge-functions-generally-available https://vercel.com/blog/introducing-the-edge-runtime https://vercel.com/changelog/edge-functions-are-now-in-public-beta
-Netlify Functions||||https://www.netlify.com/blog/2018/03/20/netlifys-aws-lambda-functions-bring-the-backend-to-your-frontend-workflow/ https://www.netlify.com/press/netlify-now-with-functions-identity-and-forms/ https://docs.netlify.com/functions/overview/
-AWS Lambda||||https://aws.amazon.com/blogs/aws/run-code-cloud/ https://aws.amazon.com/about-aws/whats-new/2014/11/13/introducing-aws-lambda/ https://docs.aws.amazon.com/lambda/latest/dg/lambda-releases.html
-Azure Functions||||https://azure.microsoft.com/en-us/blog/introducing-azure-functions/ https://azure.microsoft.com/en-us/blog/announcing-general-availability-of-azure-functions/
-Google Cloud Functions||||https://docs.cloud.google.com/functions/docs/release-notes https://cloud.google.com/functions/docs/release-notes
-Docker|moby/moby|||https://www.docker.com/company/ https://www.docker.com/blog/docker-nine-years-young/ https://docs.docker.com/engine/release-notes/prior-releases/
-Kubernetes|kubernetes/kubernetes|||https://kubernetes.io/blog/2018/07/20/the-history-of-kubernetes-the-community-behind-it/ https://kubernetes.io/docs/concepts/overview/ https://kubernetes.io/blog/2024/06/06/10-years-of-kubernetes/
-Terraform|hashicorp/terraform|||https://www.hashicorp.com/blog/terraform-announcement https://www.hashicorp.com/en/blog/terraform-announcement https://www.hashicorp.com/en/about/origin-story
-Ansible|ansible/ansible|||https://www.ansible.com/blog/2013/12/08/the-origins-of-ansible https://www.redhat.com/en/blog/why-red-hat-acquired-ansible
-Chef|chef/chef|||https://www.chef.io/blog/announcing-chef https://docs.chef.io/platform_overview/
-Puppet|puppetlabs/puppet|||https://www.puppet.com/company https://www.puppet.com/about
-Salt|saltstack/salt|||https://docs.saltproject.io/en/latest/topics/index.html https://docs.saltproject.io/en/latest/topics/about_salt_project.html
-Jenkins|jenkinsci/jenkins|||https://www.jenkins.io/blog/2011/01/11/hudsons-future/ https://www.jenkins.io/blog/2011/01/29/bye-bye-hudson-hello-jenkins/ https://www.jenkins.io/project/
-GitLab CI|gitlabhq/gitlab-ci|||https://about.gitlab.com/blog/2012/11/13/continuous-integration-server-from-gitlab/ https://about.gitlab.com/company/history/ https://handbook.gitlab.com/handbook/company/history/ https://about.gitlab.com/blog/2015/08/18/gitlab-loves-continuous-integration/
-GitHub Actions||||https://github.blog/news-insights/product-news/github-actions-now-supports-ci-cd/ https://github.blog/changelog/2019-11-11-github-actions-is-generally-available/ https://github.blog/news-insights/product-news/introducing-github-actions/
-CircleCI||||https://circleci.com/about/ https://circleci.com/about/team/
-Travis CI|travis-ci/travis-ci|||https://blog.travis-ci.com/2019-01-23-travis-ci-joins-idera-inc https://www.travis-ci.com/about-us/ https://docs.travis-ci.com/
-TeamCity||||https://www.jetbrains.com/company/ https://blog.jetbrains.com/teamcity/2016/10/teamcity-turns-10/ https://www.jetbrains.com/company/annualreport/ https://www.jetbrains.com/teamcity/whatsnew/
-Bamboo||||https://confluence.atlassian.com/bamboo/bamboo-release-notes-289276983.html https://confluence.atlassian.com/bamboo/bamboo-1-0-release-notes-289277005.html https://confluence.atlassian.com/bamboo/release-notes-1189783497.html
-Azure DevOps||||https://azure.microsoft.com/en-us/blog/introducing-azure-devops/
-AWS CodePipeline||||https://aws.amazon.com/blogs/aws/now-available-aws-codepipeline/ https://docs.aws.amazon.com/codepipeline/latest/userguide/history.html https://aws.amazon.com/about-aws/whats-new/2015/07/introducing-aws-codepipeline/
-Google Cloud Build||||https://cloud.google.com/blog/products/gcp/google-cloud-platform-cloud-build-continuous-build-test-and-deploy https://docs.cloud.google.com/build/docs/release-notes https://cloud.google.com/blog/products/gcp/cloud-build-continuous-integration-and-delivery
-Spinnaker|spinnaker/spinnaker|||https://netflixtechblog.com/global-continuous-delivery-with-spinnaker-2a6896c23ba7 https://spinnaker.io/ https://spinnaker.io/docs/concepts/
-ArgoCD|argoproj/argo-cd|||https://argoproj.github.io/blog/ https://www.cncf.io/projects/argo/ https://www.cncf.io/blog/2020/04/07/toc-welcomes-argo-into-the-cncf-incubator/
-Flux|fluxcd/flux|||https://www.cncf.io/projects/flux/ https://fluxcd.io/blog/2019/08/flux-joins-cncf/ https://fluxcd.io/blog/
-Prometheus|prometheus/prometheus|||https://prometheus.io/docs/introduction/overview/ https://www.cncf.io/projects/prometheus/
-Grafana|grafana/grafana|||https://grafana.com/blog/2019/09/03/the-mostly-complete-history-of-grafana-ux/ https://grafana.com/about/team/ https://grafana.com/about/
-Jaeger|jaegertracing/jaeger|||https://www.uber.com/blog/distributed-tracing/ https://www.cncf.io/projects/jaeger/ https://www.jaegertracing.io/
-Zipkin|openzipkin/zipkin|||https://blog.x.com/engineering/en_us/a/2012/distributed-systems-tracing-with-zipkin https://zipkin.io/
-OpenTelemetry|open-telemetry/opentelemetry-specification|||https://opentelemetry.io/docs/what-is-opentelemetry/ https://www.cncf.io/projects/opentelemetry/ https://opensource.googleblog.com/2019/05/opentelemetry-merger-of-opencensus-and.html
-ELK Stack|elastic/elasticsearch|||https://www.elastic.co/about/history-of-elasticsearch https://www.elastic.co/elastic-stack https://www.elastic.co/blog/you-know-for-search-inc
-Splunk||||https://www.splunk.com/en_us/about-splunk.html https://www.sec.gov/Archives/edgar/data/1353283/000119312512172988/d239700d424b4.htm https://newsroom.cisco.com/c/r/newsroom/en/us/a/y2024/m03/cisco-completes-acquisition-of-splunk.html
-Datadog||||https://www.datadoghq.com/about/leadership/ https://www.datadoghq.com/about/ https://investors.datadoghq.com/
-New Relic||||https://newrelic.com/about https://newrelic.com/about/leadership
-AppDynamics||||https://newsroom.cisco.com/c/r/newsroom/en/us/a/y2017/m01/cisco-announces-intent-to-acquire-appdynamics.html https://www.appdynamics.com/company
-MongoDB|mongodb/mongo|||https://www.mongodb.com/company https://www.mongodb.com/resources/products/fundamentals/history https://www.mongodb.com/evolved
-PostgreSQL||||https://www.postgresql.org/docs/current/history.html https://www.postgresql.org/about/
-MySQL||||https://dev.mysql.com/doc/refman/8.0/en/history.html https://www.mysql.com/about/ https://dev.mysql.com/doc/refman/8.4/en/history.html
-Redis|redis/redis|||https://redis.io/about/ https://redis.io/about/about-company/ http://oldblog.antirez.com/post/redis-manifesto.html https://antirez.com/news/128
-Cassandra|apache/cassandra|||https://engineering.fb.com/2008/08/25/core-infra/cassandra-a-structured-storage-system-on-a-p2p-network/ https://cassandra.apache.org/_/cassandra-basics.html https://www.cs.cornell.edu/projects/ladis2009/papers/lakshman-ladis2009.pdf
-DynamoDB||||https://aws.amazon.com/blogs/aws/amazon-dynamodb-internet-scale-data-storage-the-nosql-way/ https://www.allthingsdistributed.com/2012/01/amazon-dynamodb.html
-Firebase||||https://firebase.blog/posts/2014/10/firebase-is-joining-google/ https://firebase.google.com/docs https://firebase.blog/posts/2012/04/firebase-launch
-Supabase|supabase/supabase|||https://supabase.com/company https://supabase.com/blog/supabase-alpha-may-2020
-PlanetScale|planetscale/cli|||https://planetscale.com/about https://planetscale.com/blog/announcing-planetscale-the-database-for-developers
-Neon|neondatabase/neon|||https://neon.com/about-us https://neon.com/blog/hello-world https://www.databricks.com/company/newsroom/press-releases/databricks-agrees-acquire-neon-help-developers-deliver-ai-systems
-Q#|microsoft/qdk|||https://azure.microsoft.com/en-us/blog/quantum/2017/12/11/announcing-microsoft-quantum-development-kit/ https://learn.microsoft.com/en-us/azure/quantum/qsharp-overview https://arxiv.org/abs/1803.00652
-Cirq|quantumlib/Cirq||cirq|https://research.google/blog/announcing-cirq-an-open-source-framework-for-nisq-algorithms/
-Silq|eth-sri/silq|||https://silq.ethz.ch/ https://ethz.ch/en/news-and-events/eth-news/news/2020/06/the-first-intuitive-programming-language-for-quantum-computers.html
-PennyLane|PennyLaneAI/pennylane||PennyLane|https://arxiv.org/abs/1811.04968
-Qiskit|Qiskit/qiskit||qiskit|https://www.ibm.com/quantum/qiskit https://arxiv.org/abs/2405.08810
-Fortran||||https://fortran-lang.org/ https://www.ibm.com/history/fortran https://www.softwarepreservation.org/projects/FORTRAN/
-COBOL||||https://www.ibm.com/think/topics/cobol https://www.ibm.com/history/cobol https://americanhistory.si.edu/collections/object-groups/cobol/introduction
-Pascal||||https://www.softwarepreservation.org/projects/Pascal/ https://people.inf.ethz.ch/wirth/ https://e-collection.library.ethz.ch/eserv/eth:3059/eth-3059-01.pdf
-Assembly||||https://www.cl.cam.ac.uk/events/EDSAC99/reminiscences/ https://www.computer.org/profiles/david-wheeler https://www.cl.cam.ac.uk/relics/archive_photos.html
-Groovy|apache/groovy|||https://groovy-lang.org/faq.html https://groovy-lang.org/history.html https://groovy.apache.org/ https://macstrac.blogspot.com/2003/08/groovy-birth-of-new-dynamic-language.html https://docs.groovy-lang.org/latest/html/documentation/
-Crystal|crystal-lang/crystal|||https://crystal-lang.org/2014/06/19/crystal-0.1.0-released/ https://crystal-lang.org/about/ https://crystal-lang.org/team/
-Nim|nim-lang/Nim|||https://nim-lang.org/faq.html https://nim-lang.org/blog.html https://nim-lang.org/docs/manual.html
-Zig|ziglang/zig|||https://andrewkelley.me/post/intro-to-zig.html https://ziglang.org/zsf/
-Prolog||||https://www.softwarepreservation.org/projects/prolog/ https://alain.colmerauer.free.fr/alcol/ArchivesPublications/PrologHistory/19november92.pdf http://prolog-heritage.org/
-Solidity|argotorg/solidity|||https://docs.soliditylang.org/en/latest/ https://soliditylang.org/about/ https://github.com/ethereum/wiki/wiki/The-Solidity-Programming-Language
-Vyper|vyperlang/vyper||vyper|https://docs.vyperlang.org/en/stable/ https://vyperlang.org/
-Ada||||https://www.adaic.org/advantages/ada-overview/ http://archive.adaic.com/pol-hist/history/holwg-93/holwg-93.htm https://www.adaic.org/ada-resources/standards/
-Scheme||||https://standards.scheme.org/ https://dspace.mit.edu/handle/1721.1/5794 https://research.scheme.org/lambda-papers/ https://www.r6rs.org/final/html/r6rs/r6rs-Z-H-3.html
-Elm|elm/compiler|||https://elm-lang.org/news https://elm-lang.org/assets/papers/concurrent-frp.pdf https://elm-lang.org/news/0.1
-PureScript|purescript/purescript|||https://github.com/purescript/purescript https://www.purescript.org/ https://leanpub.com/purescript/read
-ReasonML|reasonml/reason|||https://reasonml.github.io/docs/en/what-and-why https://reasonml.github.io/ https://reasonml.github.io/blog/
-LaTeX||||https://www.latex-project.org/about/ https://lamport.azurewebsites.net/pubs/pubs.html https://www.latex-project.org/about/team/
-Wolfram Language||||https://www.wolfram.com/language/faq/ https://writings.stephenwolfram.com/2013/06/there-was-a-time-before-mathematica/ https://www.wolfram.com/company/background.html
-GNU Octave||||https://octave.org/about https://docs.octave.org/latest/History.html
-SageMath|sagemath/sage|||https://www.sagemath.org/library-press.html https://doc.sagemath.org/html/en/tutorial/introduction.html https://wstein.org/mathsoftbio/history.pdf https://wstein.org/
-Scilab||||https://www.scilab.org/about/scilab-open-source-software https://www.scilab.org/about/company/history https://www.scilab.org/scilab-history
-OWL||||https://www.w3.org/TR/2004/REC-owl-features-20040210/ https://www.w3.org/2004/OWL/ https://www.w3.org/OWL/
-SPARQL||||https://www.w3.org/TR/2008/REC-rdf-sparql-query-20080115/ https://www.w3.org/news/2008/
-Datalog||||https://www.cs.utexas.edu/~ai-lab/ https://dl.acm.org/doi/10.1145/3191315.3191317 https://souffle-lang.github.io/datalog https://docs.racket-lang.org/datalog/
-Rocq (antigo Coq)|rocq-prover/rocq|||https://rocq-prover.org/about https://rocq-prover.org/doc/V8.19.0/refman/history.html https://rocq-prover.org/refman/history.html
-Lean|leanprover/lean4|||https://lean-lang.org/about/ https://leanprover.github.io/ https://lean-lang.org/learn/ https://leanprover.github.io/papers/system.pdf
-Agda|agda/agda|||https://www.cse.chalmers.se/~ulfn/papers/thesis.pdf https://agda.readthedocs.io/en/latest/getting-started/what-is-agda.html https://wiki.portal.chalmers.se/agda/Main/HomePage
-SQL||||https://www.ibm.com/history/relational-database https://web.archive.org/web/20070926212100/http://www.almaden.ibm.com/cs/people/chamberlin/sequel-1974.pdf https://www.computerhistory.org/fellowawards/hall/donald-d-chamberlin/ https://dl.acm.org/doi/10.1145/800296.811515
-GraphQL|graphql/graphql-spec|||https://graphql.org/blog/2015-09-14-graphql/ https://engineering.fb.com/2015/09/14/core-infra/graphql-a-data-query-language/ https://graphql.org/faq/foundation/ https://spec.graphql.org/October2021/
-HCL|hashicorp/hcl|||https://github.com/hashicorp/hcl
-VHDL||||https://standards.ieee.org/ieee/1076/1609/ https://standards.ieee.org/ieee/1076/5179/ https://www.vhdl.org/
-Verilog||||https://standards.ieee.org/ieee/1364/2052/ https://www.computerhistory.org/collections/catalog/102746653 https://www.computerhistory.org/fellowawards/hall/phil-moorby/ https://computerhistory.org/profile/phil-moorby/
-Move|move-language/move|||https://move-book.com/foreword https://move-book.com/ https://diem-developers-components.netlify.app/papers/diem-move-a-language-with-programmable-resources/2020-05-26.pdf https://developers.diem.com/docs/technical-papers/move-paper/ https://move-book.com/before-we-begin/
-Gherkin|cucumber/gherkin|||https://cucumber.io/docs/gherkin/ https://cucumber.io/docs/ https://github.com/cucumber/gherkin/wiki https://cucumber.io/blog/collaboration/the-worlds-most-misunderstood-collaboration-tool/ https://cucumber.io/docs/bdd/history/
-C||||https://www.bell-labs.com/usr/dmr/www/chist.html https://www.nokia.com/bell-labs/about/dennis-m-ritchie/chist.html https://9p.io/cm/cs/who/dmr/chist.html
-Lisp||||http://jmc.stanford.edu/articles/lisp/lisp.html https://www-formal.stanford.edu/jmc/history/lisp/lisp.html
-Visual Basic||||https://learn.microsoft.com/en-us/dotnet/visual-basic/getting-started/ https://www.cooper.com/alan/father_of_vb.html http://www.cooper.com/alan/father_of_vb.html https://news.microsoft.com/source/2001/05/21/ https://news.microsoft.com/2001/05/20/visual-basic-turns-10/
-ABAP||||https://community.sap.com/topics/abap https://www.sap.com/about/company/history.html https://help.sap.com/doc/abapdocu_latest_index_htm/latest/en-US/ABENABAP.html
-Objective-C||||https://dl.acm.org/doi/10.1145/3386332 https://www.softwarepreservation.org/projects/objective-c https://www.computerhistory.org/collections/catalog/102738225 https://computerhistory.org/blog/a-short-history-of-objective-c/
-Smalltalk||||https://worrydream.com/EarlyHistoryOfSmalltalk/ http://worrydream.com/EarlyHistoryOfSmalltalk/ https://computerhistory.org/blog/introducing-the-smalltalk-zoo-48-years-of-smalltalk-history-at-chm/
+Java||||https://www.jcp.org/en/home/index https://web.archive.org/web/2010/http://www.java.com/en/javahistory/timeline.jsp https://docs.oracle.com/javase/specs/jls/se7/html/jls-0-front.html https://www.oracle.com/java/technologies/language-environment.html https://dev.java/ https://docs.oracle.com/javase/specs/jls/se6/html/j.preface.html
+Kotlin||||https://blog.jetbrains.com/kotlin/2011/07/hello-world-2/
+Haskell||||https://www.haskell.org/onlinereport/haskell2010/haskellli2.html
+F#||||https://fsharp.org/history/ https://fsharp.org/history/hopl-final/hopl-fsharp.pdf
+Erlang||||https://www.erlang.org/course/history.html https://www.erlang.org/faq/academic.html
+Bash||||https://aosabook.org/en/v1/bash.html https://tiswww.case.edu/php/chet/bash/CHANGES
+R||||https://cran.r-project.org/doc/FAQ/R-FAQ.html https://www.r-project.org/contributors.html https://cran.r-project.org/doc/html/interface98-paper/paper_2.html
+MATLAB||||https://web.archive.org/web/2023/https://www.mathworks.com/company/technical-articles/a-brief-history-of-matlab.html
+Dart||||https://web.archive.org/web/2012/http://googlecode.blogspot.com/2011/10/dart-language-for-structured-web.html
+Clojure||||https://download.clojure.org/papers/clojure-hopl-iv-final.pdf https://clojure.org/about/history
+Scala||||https://www.scala-lang.org/old/node/239
+Flutter||||https://docs.flutter.dev/resources/faq https://docs.flutter.dev/install/archive https://developers.googleblog.com/en/flutter-10-googles-portable-ui-toolkit/ https://github.com/flutter/flutter/releases/tag/v0.0.6
+Vercel Edge||||https://vercel.com/blog/edge-functions-generally-available https://vercel.com/blog/vercel-edge-functions https://nextjs.org/blog/next-12
+Netlify Functions||||https://www.netlify.com/blog/2018/03/20/netlifys-aws-lambda-functions-bring-the-backend-to-your-frontend-workflow/
+Google Cloud Functions||||https://docs.cloud.google.com/functions/docs/release-notes https://cloud.google.com/blog/products/gcp/google-cloud-functions-serverless-environment-to-build-and-connect-cloud-services_13 https://cloudplatform.googleblog.com/2017/03/Google-Cloud-Functions-a-serverless-environment-to-build-and-connect-cloud-services.html
+Terraform||||https://web.archive.org/web/2020/https://www.hashicorp.com/blog/terraform-announcement
+TeamCity||||https://www.jetbrains.com/company/ https://blog.jetbrains.com/teamcity/2006/10/ https://blog.jetbrains.com/teamcity/2021/10/teamcity-turns-15/ https://www.jetbrains.com/company/press/ https://web.archive.org/web/2007/http://www.jetbrains.com/teamcity/index.html
+Bamboo||||https://web.archive.org/web/2008/http://confluence.atlassian.com/display/BAMBOO/Bamboo+1.0+Release+Notes https://web.archive.org/web/2010/http://www.atlassian.com/about/history.jsp
+Spinnaker||||https://web.archive.org/web/2019/https://medium.com/netflix-techblog/global-continuous-delivery-with-spinnaker-2a6896c23ba7 https://spinnaker.io/docs/ https://cd.foundation/projects/
+Jaeger||||https://web.archive.org/web/2018/https://eng.uber.com/distributed-tracing/ https://www.cncf.io/projects/jaeger/
+Zipkin||||https://web.archive.org/web/2014/https://blog.twitter.com/2012/distributed-systems-tracing-with-zipkin
+PennyLane||||https://arxiv.org/abs/1811.04968
+Pascal||||https://softwarepreservation.computerhistory.org/pascal/ https://softwarepreservation.computerhistory.org/Pascal/ https://people.inf.ethz.ch/wirth/Miscellaneous/IEEE-Annals.pdf https://www.research-collection.ethz.ch/handle/20.500.11850/68910 https://pascal.hansotten.com/niklaus-wirth/
+C||||https://www.bell-labs.com/usr/dmr/www/chist.html https://www.nokia.com/bell-labs/about/dennis-m-ritchie/chist.html
+Lisp||||http://jmc.stanford.edu/articles/lisp/lisp.html http://www-formal.stanford.edu/jmc/history/lisp/lisp.html https://softwarepreservation.computerhistory.org/LISP/
+Visual Basic||||https://web.archive.org/web/2016/http://www.cooper.com/alan/father_of_vb.html https://news.microsoft.com/source/2001/05/20/
+Objective-C||||https://softwarepreservation.computerhistory.org/objective-c/ https://computerhistory.org/blog/a-short-history-of-objective-c/ https://web.archive.org/web/2020/https://dl.acm.org/doi/10.1145/3386332
+Smalltalk||||https://worrydream.com/EarlyHistoryOfSmalltalk/
+ABAP||||https://help.sap.com/doc/abapdocu_latest_index_htm/latest/en-US/ABENABAP_HISTORY.html https://community.sap.com/t5/application-development-blog-posts/a-short-history-of-abap/ba-p/13028486 https://blogs.sap.com/2008/02/29/abap-history/
 BASIC||||https://www.dartmouth.edu/basicfifty/ https://www.dartmouth.edu/basicfifty/basic.html
-Delphi||||https://blogs.embarcadero.com/happy-birthday-delphi/ https://blogs.embarcadero.com/ https://www.embarcadero.com/products/delphi https://delphi.embarcadero.com/ https://blogs.embarcadero.com/delphi-30th-anniversary/
-Ket||||https://quantumket.org/ https://pypi.org/project/ket-lang/ https://arxiv.org/abs/2006.00131
-ALGOL 60||||https://www.masswerk.at/algol60/report.htm https://www.softwarepreservation.org/projects/ALGOL/
-Simula||||https://portablesimula.github.io/github.io/ https://www.softwarepreservation.org/projects/simula https://www.nr.no/en/
-Forth||||https://www.forth.com/resources/forth-programming-language/ https://forth-standard.org/standard/rationale https://www.forth.com/forth/
-VS Code|microsoft/vscode|||https://code.visualstudio.com/blogs/2015/11/18/announcement https://code.visualstudio.com/blogs/2016/04/14/vscode-1.0
-Visual Studio||||https://news.microsoft.com/source/1997/01/28/ https://news.microsoft.com/1997/01/28/microsoft-announces-visual-studio-97-a-comprehensive-suite-of-microsoft-visual-development-tools/ https://devblogs.microsoft.com/visualstudio/happy-25th-birthday-visual-studio/ https://devblogs.microsoft.com/visualstudio/visual-studio-turns-25/
-IntelliJ IDEA|JetBrains/intellij-community|||https://www.jetbrains.com/company/ https://blog.jetbrains.com/idea/2021/01/intellij-idea-20th-anniversary/ https://blog.jetbrains.com/idea/2021/02/20-years-of-intellij-idea/ https://www.jetbrains.com/lp/intellijidea-20-anniversary/
-PyCharm||||https://blog.jetbrains.com/pycharm/2010/10/jetbrains-pycharm-1-0-released/ https://blog.jetbrains.com/pycharm/2010/10/ https://blog.jetbrains.com/pycharm/2010/
-CLion||||https://blog.jetbrains.com/clion/2015/04/clion-1-0-has-finally-arrived/ https://blog.jetbrains.com/clion/2015/04/
-WebStorm||||https://blog.jetbrains.com/webstorm/2010/05/ https://blog.jetbrains.com/webstorm/2010/ https://blog.jetbrains.com/webide/2010/05/webstorm-1-0-released/ https://blog.jetbrains.com/webide/2010/
-Eclipse||||https://www.eclipse.org/org/ https://www.eclipse.org/org/about/ https://www.eclipse.org/org/foundation/
-NetBeans|apache/netbeans|||https://netbeans.apache.org/front/main/about/history/ https://netbeans.apache.org/about/history.html https://netbeans.apache.org/front/main/about/
-Xcode||||https://www.apple.com/newsroom/2003/06/23Apple-Introduces-Xcode-the-Fastest-Way-to-Create-Mac-OS-X-Applications/ https://www.apple.com/newsroom/2003/06/23Apple-Previews-Mac-OS-X-Panther/
-Android Studio||||https://android-developers.googleblog.com/2013/05/android-studio-ide-built-for-android.html https://android-developers.googleblog.com/2014/12/android-studio-10.html
-Vim|vim/vim|||https://www.vim.org/about.php https://vimhelp.org/intro.txt.html https://moolenaar.net/habits.html https://vimhelp.org/version4.txt.html https://www.vim.org/6k/features.en.txt
-GNU Emacs||||https://www.gnu.org/software/emacs/history.html https://www.gnu.org/gnu/gnu-history.html https://www.jwz.org/doc/emacs-timeline.html https://www.gnu.org/software/emacs/manual/html_node/efaq/Origin-of-the-term-Emacs.html
-Sublime Text||||https://www.sublimetext.com/blog/articles/one-point-oh https://www.sublimetext.com/blog/ https://www.sublimehq.com/ https://www.sublimetext.com/blog/articles/category/sublime-text
-RStudio|rstudio/rstudio|||https://posit.co/blog/rstudio-new-open-source-ide-for-r/ https://posit.co/about/ https://posit.co/blog/rstudio-is-becoming-posit/
-Jupyter|jupyter/notebook|||https://jupyter.org/about https://docs.jupyter.org/en/latest/projects/architecture/content-architecture.html https://blog.jupyter.org/ https://speakerdeck.com/fperez/project-jupyter
-React|facebook/react|react||https://react.dev/community/acknowledgements https://legacy.reactjs.org/blog/2013/06/05/why-react.html https://react.foundation/
-jQuery|jquery/jquery|||https://johnresig.com/blog/barcampnyc-wrap-up/ https://blog.jquery.com/2006/08/26/jquery-10/ https://openjsf.org/projects https://jquery.org/history/
-Lodash|lodash/lodash|lodash||https://lodash.com/
-D3.js|d3/d3|d3||https://d3js.org/what-is-d3 https://d3js.org/getting-started https://observablehq.com/@mbostock/10-years-of-open-source-visualization
-NumPy|numpy/numpy||numpy|https://numpy.org/about/ https://numpy.org/history/ https://numpy.org/doc/stable/user/whatisnumpy.html
-Pandas|pandas-dev/pandas||pandas|https://pandas.pydata.org/about/
-Matplotlib|matplotlib/matplotlib||matplotlib|https://matplotlib.org/stable/project/history.html https://matplotlib.org/stable/users/project/history.html https://matplotlib.org/stable/project/license.html
-scikit-learn|scikit-learn/scikit-learn||scikit-learn|https://scikit-learn.org/stable/about.html
-PyTorch|pytorch/pytorch||torch|https://pytorch.org/foundation/ https://pytorch.org/blog/a-year-in/ https://arxiv.org/abs/1912.01703
-TensorFlow|tensorflow/tensorflow||tensorflow|https://research.google/blog/tensorflow-googles-latest-machine-learning-system-open-sourced-for-everyone/ https://arxiv.org/abs/1603.04467
-Boost|boostorg/boost|||https://www.boost.org/users/proposal.pdf https://www.boost.org/users/history/old_version_history.html https://www.boost.org/doc/user-guide/history.html https://www.boost.org/users/license.html https://www.boost.org/releases/1.0.0/ https://www.boost.org/users/people/beman_dawes.html
-OpenSSL|openssl/openssl|||https://openssl-library.org/news/changelog/ https://www.openssl.org/news/changelog.html https://openssl-foundation.org/about/ https://openssl-library.org/source/license/
-Requests|psf/requests||requests|https://requests.readthedocs.io/en/latest/community/updates/
-SQLAlchemy|sqlalchemy/sqlalchemy||SQLAlchemy|https://www.sqlalchemy.org/ https://docs.sqlalchemy.org/en/20/changelog/changelog_01.html https://www.sqlalchemy.org/foundation.html
-Tokio|tokio-rs/tokio|||https://tokio.rs/blog/2016-08-tokio https://tokio.rs/blog/2017-01-tokio-0-1 https://medium.com/@carllerche/announcing-tokio-df6bb4ddb34
-D||||https://dlang.org/overview.html https://dlang.org/changelog/ https://digitalmars.com/d/1.0/changelog1.html https://digitalmars.com/d/archives/ https://dlang.org/faq.html
-V|vlang/v|||https://vlang.io/ https://docs.vlang.io/ https://vlang.io/faq
-Hack||||https://engineering.fb.com/2014/03/20/developer-tools/hack-a-new-programming-language-for-hhvm/ https://hacklang.org/
-Logo||||https://el.media.mit.edu/logo-foundation/what_is_logo/history.html https://el.media.mit.edu/logo-foundation/what_is_logo/logo_primer.html
-Scratch||||https://scratch.mit.edu/about https://www.scratchfoundation.org/our-story https://www.media.mit.edu/projects/scratch/overview/ https://en.scratch-wiki.info/wiki/Scratch_Timeline
-LabVIEW||||https://www.ni.com/en/about-ni.html https://www.ni.com/en/shop/labview.html https://dl.acm.org/doi/10.1145/3386328 https://www.ni.com/en/about-ni/leadership/jeff-kodosky.html
-Apex||||https://developer.salesforce.com/docs/atlas.en-us.apexcode.meta/apexcode/apex_intro_what_is_apex.htm https://investor.salesforce.com/press-releases/press-release-details/2006/Salesforcecom-Previews-Apex-the-Worlds-First-On-Demand-Programming-Language/default.aspx https://www.salesforce.com/news/stories/the-history-of-salesforce/
-PL/SQL||||https://docs.oracle.com/en/database/oracle/oracle-database/19/lnpls/overview.html https://blogs.oracle.com/oraclemagazine/ https://www.oracle.com/database/technologies/appdev/plsql.html
+Delphi||||https://blogs.embarcadero.com/delphi-30th-anniversary/ https://blogs.embarcadero.com/celebrating-25-years-of-delphi/ https://blogs.embarcadero.com/24-years-of-delphi/ https://web.archive.org/web/1997/http://www.borland.com/delphi/ https://delphi.embarcadero.com/
+Simula||||https://softwarepreservation.computerhistory.org/simula/ https://web.archive.org/web/2020/https://www.ub.uio.no/fag/informatikk-matematikk/informatikk/faglig/bibliografier/no10966.html https://web.archive.org/web/2020/http://www.mn.uio.no/ifi/english/about/kristen-nygaard/
+Forth||||https://www.forth.com/resources/forth-programming-language/
+SQL||||https://www.ibm.com/history/relational-database https://web.archive.org/web/2020/https://dl.acm.org/doi/10.1145/800296.811515 https://www.nist.gov/publications/sql
+Datalog||||https://docs.racket-lang.org/datalog/ https://souffle-lang.github.io/ https://web.archive.org/web/2019/https://dl.acm.org/doi/10.1145/3191315.3191317 https://www.ccs.neu.edu/home/ramsdell/tools/datalog/datalog.html
+Verilog||||https://www.computerhistory.org/collections/catalog/102746653 https://archive.computerhistory.org/resources/access/text/2013/11/102746653-05-01-acc.pdf https://computerhistory.org/profile/philip-moorby/ https://www.computerhistory.org/fellowawards/hall/philip-moorby/
+LaTeX||||https://www.latex-project.org/help/documentation/ https://lamport.azurewebsites.net/pubs/pubs.html https://ctan.org/pkg/latex-209 https://www.latex-project.org/about/history/ https://lamport.azurewebsites.net/pubs/lamport-latex-interview.pdf
+Gherkin||||https://cucumber.io/docs/ https://github.com/cucumber/gherkin https://web.archive.org/web/2015/https://github.com/cucumber/gherkin/blob/master/History.md https://github.com/cucumber/gherkin2/blob/master/History.md https://rubygems.org/api/v1/versions/gherkin.json https://cucumber.io/blog/
+Boost||||https://www.boost.org/doc/user-guide/boost-history.html https://www.boost.org/doc/user-guide/bsl.html https://www.boost.org/history/
+OpenSSL||||https://openssl-library.org/news/changelog/index.html https://openssl.foundation/about/history https://openssl.foundation/about/about-us https://github.com/openssl/openssl/blob/master/CHANGES.md
+PyCharm||||https://web.archive.org/web/2011/http://blog.jetbrains.com/pycharm/2010/10/jetbrains-pycharm-1-0-released/ https://web.archive.org/web/2010/http://www.jetbrains.com/pycharm/ https://www.jetbrains.com/pycharm/download/other/ https://blog.jetbrains.com/pycharm/2020/10/pycharm-10-years/
+WebStorm||||https://blog.jetbrains.com/webstorm/2020/05/webstorm-turns-10/ https://blog.jetbrains.com/webstorm/2020/05/10-years-of-webstorm/ https://web.archive.org/web/2011/http://blog.jetbrains.com/webide/2010/05/webstorm-1-0-released/ https://www.jetbrains.com/webstorm/whatsnew/ https://web.archive.org/web/2010/http://www.jetbrains.com/webstorm/
+CLion||||https://blog.jetbrains.com/clion/2015/04/clion-1-0-has-finally-arrived/
+NetBeans||||https://netbeans.apache.org/front/main/about/history/
+Vim||||https://vimhelp.org/version4.txt.html https://vimhelp.org/uganda.txt.html https://web.archive.org/web/2020/https://moolenaar.net/vim.html https://www.vim.org/news/news.php
+PyTorch|pytorch/pytorch|||https://pytorch.org/blog/a-year-in/ https://pytorch.org/blog/
+Tokio||||https://tokio.rs/blog/2017-01-tokio-0-1
+NumPy||||https://numpy.org/about/
+Scratch||||https://scratch.mit.edu/about https://www.scratchfoundation.org/our-story https://en.scratch-wiki.info/wiki/Scratch_Timeline https://www.media.mit.edu/projects/scratch/overview/ https://web.media.mit.edu/~mres/papers/Scratch-CACM-final.pdf
+Logo||||https://el.media.mit.edu/logo-foundation/what_is_logo/history.html
+LabVIEW||||https://web.archive.org/web/2020/https://dl.acm.org/doi/10.1145/3386328 https://www.ni.com/en/about-ni.html https://web.archive.org/web/2019/https://www.ni.com/newsletter/51141/en/
+Apex||||https://web.archive.org/web/2007/http://www.salesforce.com/company/news-press/press-releases/2006/10/061009-2.jsp https://www.salesforce.com/news/press-releases/2006/10/09/salesforce-com-announces-apex/ https://developer.salesforce.com/docs/atlas.en-us.apexcode.meta/apexcode/apex_intro.htm
+PL/SQL||||https://docs.oracle.com/en/database/oracle/oracle-database/19/lnpls/release-changes.html https://web.archive.org/web/2015/http://www.oracle.com/technetwork/issue-archive/2011/11-mar/o21plsql-242570.html https://www.oracle.com/database/50-years-relational-database/
+Splunk||||https://www.splunk.com/en_us/about-splunk.html
+Datadog||||https://www.datadoghq.com/about/ https://www.sec.gov/Archives/edgar/data/1561550/000119312519227783/d745413ds1.htm
+New Relic||||https://www.sec.gov/Archives/edgar/data/1448056/000119312514405684/d749640ds1.htm https://newrelic.com/about
+AppDynamics||||https://www.sec.gov/Archives/edgar/data/1423774/000119312516807242/d267366ds1.htm
+MySQL||||https://web.archive.org/web/2024/https://dev.mysql.com/doc/refman/8.0/en/history.html https://web.archive.org/web/2008/http://www.mysql.com/company/ https://mariadb.org/about/
+Neon||||https://neon.com/about-us https://neon.com/blog/neon-serverless-postgres-is-here
+PlanetScale||||https://planetscale.com/about https://vitess.io/docs/overview/history/
+Firebase||||https://firebase.blog/posts/2014/10/firebase-is-joining-google/ https://web.archive.org/web/2013/https://www.firebase.com/blog/2012-04-12-firebase-is-launching.html https://web.archive.org/web/2012/https://www.firebase.com/
+Redis||||https://antirez.com/news/128 https://redis.io/about/about-company/
+KeystoneJS|keystonejs/keystone-classic|keystone||https://github.com/keystonejs/keystone-classic
+Vue.js|vuejs/vue|||https://blog.evanyou.me/2014/02/11/first-week-of-launching-an-oss-project/
+Q#||||https://azure.microsoft.com/en-us/blog/quantum/2017/12/11/announcing-microsoft-quantum-development-kit/ https://learn.microsoft.com/en-us/azure/quantum/qsharp-overview
+GitLab CI|gitlabhq/gitlab-ci|||https://github.com/gitlabhq/gitlab-ci
+Cassandra||||https://engineering.fb.com/2008/08/25/core-infra/cassandra-a-structured-storage-system-on-a-p2p-network/ https://cassandra.apache.org/_/cassandra-basics.html
