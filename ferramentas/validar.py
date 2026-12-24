@@ -1,6 +1,8 @@
 """Confere o modelo canônico (pasta dados/) e a igualdade com os arquivos dos sites.
 
-Uso: python3 ferramentas/validar.py
+Uso:
+  python3 ferramentas/validar.py          confere tudo
+  python3 ferramentas/validar.py gerar    confere dados/ e reescreve os arquivos dos sites
 """
 import collections, datetime, hashlib, ipaddress, json, pathlib, re, sys
 from urllib.parse import urlsplit
@@ -207,9 +209,25 @@ def comparar(b, publicado=None):
     return difs
 
 
+def texto(objeto):
+    """Forma única de gravar JSON, para que os mesmos dados gerem sempre os mesmos bytes."""
+    return json.dumps(objeto, ensure_ascii=False, indent=2) + '\n'
+
+
+def fora_da_forma(b):
+    """Arquivos que não têm exatamente os bytes que seriam gerados."""
+    esperado = {f'sites/{s}/linguagens.json': gerar(b, s) for s in ('geral', 'dev')} | {'dados/fontes.json': b['fontes']}
+    esperado |= {f'dados/itens/{i}.json': x for i, x in b['itens'].items()}
+    return [f'{p}: difere do arquivo gerado; rode "validar.py gerar"' for p, x in esperado.items() if (RAIZ / p).read_text(encoding='utf-8') != texto(x)]
+
+
 if __name__ == '__main__':
     base = carregar()
-    problemas = validar(base) or comparar(base)
+    problemas = validar(base)
+    if not problemas and sys.argv[1:] == ['gerar']:
+        for s in ('geral', 'dev'):
+            (RAIZ / f'sites/{s}/linguagens.json').write_text(texto(gerar(base, s)), encoding='utf-8')
+    problemas = problemas or comparar(base) or fora_da_forma(base)
     if problemas:
         sys.exit('\n'.join(problemas))
     af = collections.Counter((a['alvo'].split('/')[0], a['estado']) for x in base['itens'].values() for a in x['afirmacoes'])

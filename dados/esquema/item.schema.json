@@ -351,11 +351,6 @@
             }
           }
         }
-      },
-      "else": {
-        "required": [
-          "subtipo"
-        ]
       }
     },
     {
@@ -461,7 +456,10 @@
               }
             }
           }
-        }
+        },
+        "required": [
+          "subtipo"
+        ]
       }
     },
     {
@@ -500,7 +498,10 @@
               }
             }
           }
-        }
+        },
+        "required": [
+          "subtipo"
+        ]
       }
     },
     {
@@ -513,6 +514,7 @@
       },
       "then": {
         "properties": {
+          "subtipo": false,
           "atributos": {
             "type": "object",
             "additionalProperties": false,

@@ -1,0 +1,39 @@
+# Uso: ALEXANDRIA_SENHA=$(openssl rand -hex 24) docker compose up --build
+services:
+  banco:
+    image: postgres:17-alpine@sha256:84962f84a57fd2e6333de040999ad81cb6497e10bbf428579955fec06c5db325
+    environment:
+      POSTGRES_USER: alexandria
+      POSTGRES_DB: alexandria
+      POSTGRES_PASSWORD: ${ALEXANDRIA_SENHA:?defina uma senha descartável}
+      POSTGRES_INITDB_ARGS: --locale=C --encoding=UTF8 --auth-host=scram-sha-256
+    tmpfs: [/var/lib/postgresql/data]  # nada fica gravado; sem porta publicada
+    networks: [interna]
+    healthcheck:
+      test: [CMD, pg_isready, -h, 127.0.0.1, -U, alexandria]
+      interval: 2s
+      retries: 30
+  ferramentas:
+    build: { context: ., dockerfile: banco/ferramentas.Dockerfile }
+    user: ${ALEXANDRIA_UID:-1000}
+    command: [ferramentas/validar.py]
+    environment:
+      PGHOST: banco
+      PGUSER: alexandria
+      PGDATABASE: alexandria
+      PGPASSWORD: ${ALEXANDRIA_SENHA:?defina uma senha descartável}
+      ALEXANDRIA_COMMIT: ${ALEXANDRIA_COMMIT:-}
+    volumes: ['./:/repo:ro', './saida:/saida']
+    networks: [interna]
+    depends_on: { banco: { condition: service_healthy } }
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: ['no-new-privileges:true']
+  site:
+    build: { context: ., dockerfile: banco/site.Dockerfile, args: { SITE: '${SITE:-geral}' } }
+    ports: ['127.0.0.1:8080:8080']  # só na própria máquina
+    cap_drop: [ALL]
+    security_opt: ['no-new-privileges:true']
+networks:
+  interna: { internal: true }
