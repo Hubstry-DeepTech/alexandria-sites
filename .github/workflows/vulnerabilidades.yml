@@ -23,7 +23,7 @@ jobs:
       - name: Reprovar falha crítica que já tenha correção; listar as graves
         run: |
           docker build -q -t alexandria-ferramentas -f banco/ferramentas.Dockerfile .
-          docker build -q -t alexandria-site -f banco/site.Dockerfile --build-arg SITE=geral .
+          docker build --progress=plain -t alexandria-site -f banco/site.Dockerfile --build-arg SITE=geral .
           docker build -q -t alexandria-postgres -f banco/postgres.Dockerfile banco
           grype db update -q
           # O Grype só reconhece bibliotecas em arquivos chamados requirements.txt. A isca prova que ele está lendo.

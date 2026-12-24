@@ -2,7 +2,9 @@
 FROM nginxinc/nginx-unprivileged:stable-alpine@sha256:f5116ed4606f3eb015dd4a8e28cb9b351476dc0ad4bc6e9f93b19cec130cdf03
 # A imagem oficial demora a incorporar correções de segurança; elas entram aqui, na montagem
 USER root
-RUN apk upgrade --no-cache
+RUN wget -qO /etc/apk/keys/nginx_signing.rsa.pub https://nginx.org/keys/nginx_signing.rsa.pub \
+  && sha256sum /etc/apk/keys/nginx_signing.rsa.pub \
+  && apk upgrade --no-cache -X "https://nginx.org/packages/alpine/v$(grep -oE '^[0-9]+\.[0-9]+' /etc/alpine-release)/main"
 USER 101
 ARG SITE=geral
 COPY sites/${SITE} /usr/share/nginx/html
