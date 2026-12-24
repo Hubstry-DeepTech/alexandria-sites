@@ -14,6 +14,12 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - run: bash testes/instalar.sh grype
+      - name: Mostrar se há versão mais nova de cada imagem de base
+        run: |
+          grep -hoE '[a-z0-9./-]+:[a-z0-9.-]+@sha256:[0-9a-f]{64}' banco/*.Dockerfile docker-compose.yml | sort -u | while IFS=@ read -r nome fixada; do
+            atual="$(docker buildx imagetools inspect "$nome" --format '{{json .Manifest.Digest}}' | tr -d '"')"
+            if [ "$atual" = "$fixada" ]; then echo "em dia: $nome"; else echo "há mais nova: $nome@$atual"; fi
+          done
       - name: Reprovar falha crítica que já tenha correção; listar as graves
         run: |
           docker build -q -t alexandria-ferramentas -f banco/ferramentas.Dockerfile .

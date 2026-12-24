@@ -7,7 +7,7 @@
 #   etapa-5b.sh conferir            novo inventário, comparação com o primeiro e prova de que nada ficou pendente
 set -euo pipefail
 cd "$(dirname "$0")/.."; umask 077
-D="${HOME:?}/.alexandria-5b"; mkdir -p "$D"; export PATH="/tmp/ferramentas:$PATH"
+D="${HOME:?}/.alexandria-5b"; mkdir -p "$D"; export PATH="$PATH:/tmp/ferramentas"
 CONTA_AWS=000185047928
 preparar() {
   [ "$(gcloud projects describe hubstry-app --format='value(projectId)')" = hubstry-app ] || { echo "Entre no Google Cloud com a conta que administra o hubstry-app"; exit 1; }
