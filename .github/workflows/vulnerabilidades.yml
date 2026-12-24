@@ -1,0 +1,36 @@
+name: Procurar vulnerabilidades nas imagens
+on:
+  pull_request:
+    paths: [banco/**, docker-compose.yml, ferramentas/requisitos*.txt, testes/instalar.sh, .github/workflows/vulnerabilidades.yml]
+  schedule:
+    - cron: '23 9 * * 1'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  imagens:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - run: bash testes/instalar.sh grype
+      - name: Reprovar falha crítica que já tenha correção; listar as graves
+        run: |
+          docker build -q -t alexandria-ferramentas -f banco/ferramentas.Dockerfile .
+          docker build -q -t alexandria-site -f banco/site.Dockerfile --build-arg SITE=geral .
+          grype db update -q
+          FALHOU=0
+          for i in alexandria-ferramentas alexandria-site "$(grep -oE 'postgres:[^ ]+' docker-compose.yml)" "file:ferramentas/requisitos-nuvem.txt"; do
+            case "$i" in file:*) A="$i" ;; postgres:*) docker pull -q "$i" > /dev/null; A="docker:$i" ;; *) A="docker:$i" ;; esac
+            echo "== $i"
+            grype "$A" -q -o json > /tmp/r.json
+            python3 - <<'P' || FALHOU=1
+          import collections, json, sys
+          m = json.load(open('/tmp/r.json'))['matches']
+          print('todas:', dict(collections.Counter(x['vulnerability']['severity'] for x in m)))
+          graves = {(x['vulnerability']['severity'], x['vulnerability']['id'], x['artifact']['name'], x['artifact']['version'], ','.join(x['vulnerability']['fix']['versions'])) for x in m if x['vulnerability']['severity'] in ('Critical', 'High') and x['vulnerability']['fix']['state'] == 'fixed'}
+          for g in sorted(graves): print(*g)
+          sys.exit(any(g[0] == 'Critical' for g in graves))
+          P
+          done
+          exit $FALHOU

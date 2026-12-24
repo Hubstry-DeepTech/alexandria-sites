@@ -1,0 +1,4 @@
+-r requisitos.in
+boto3==1.45.8
+google-cloud-bigquery==3.47.2
+google-cloud-storage==3.18.2

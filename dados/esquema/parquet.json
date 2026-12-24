@@ -1,0 +1,782 @@
+{
+  "colecao": {
+    "chave": [
+      "unica"
+    ],
+    "colunas": [
+      {
+        "nome": "unica",
+        "tipo": "BOOL",
+        "obrigatorio": true
+      },
+      {
+        "nome": "versao_esquema",
+        "tipo": "STRING",
+        "obrigatorio": true
+      },
+      {
+        "nome": "atlas_versao",
+        "tipo": "STRING",
+        "obrigatorio": true
+      },
+      {
+        "nome": "atlas_sha256",
+        "tipo": "STRING",
+        "obrigatorio": true
+      }
+    ]
+  },
+  "atlas_posicao": {
+    "chave": [
+      "posicao_id"
+    ],
+    "colunas": [
+      {
+        "nome": "posicao_id",
+        "tipo": "STRING",
+        "obrigatorio": true
+      },
+      {
+        "nome": "ordem",
+        "tipo": "INT64",
+        "obrigatorio": true
+      },
+      {
+        "nome": "nome",
+        "tipo": "STRING",
+        "obrigatorio": true
+      },
+      {
+        "nome": "tipo",
+        "tipo": "STRING",
+        "obrigatorio": true
+      }
+    ]
+  },
+  "atlas_subarea": {
+    "chave": [
+      "subarea_id"
+    ],
+    "colunas": [
+      {
+        "nome": "subarea_id",
+        "tipo": "STRING",
+        "obrigatorio": true
+      },
+      {
+        "nome": "ordem",
+        "tipo": "INT64",
+        "obrigatorio": true
+      },
+      {
+        "nome": "nome",
+        "tipo": "STRING",
+        "obrigatorio": true
+      },
+      {
+        "nome": "posicao_id",
+        "tipo": "STRING",
+        "obrigatorio": true
+      }
+    ]
+  },
+  "fonte": {
+    "chave": [
+      "fonte_id"
+    ],
+    "colunas": [
+      {
+        "nome": "fonte_id",
+        "tipo": "STRING",
+        "obrigatorio": true
+      },
+      {
+        "nome": "endereco",
+        "tipo": "STRING",
+        "obrigatorio": true
+      },
+      {
+        "nome": "titulo",
+        "tipo": "STRING",
+        "obrigatorio": false
+      },
+      {
+        "nome": "organizacao",
+        "tipo": "STRING",
+        "obrigatorio": false
+      },
+      {
+        "nome": "tipo_fonte",
+        "tipo": "STRING",
+        "obrigatorio": true
+      },
+      {
+        "nome": "classificacao",
+        "tipo": "STRING",
+        "obrigatorio": false
+      },
+      {
+        "nome": "data_acesso",
+        "tipo": "DATE",
+        "obrigatorio": false
+      },
+      {
+        "nome": "link_estado",
+        "tipo": "STRING",
+        "obrigatorio": true
+      },
+      {
+        "nome": "link_data",
+        "tipo": "DATE",
+        "obrigatorio": true
+      },
+      {
+        "nome": "link_codigo",
+        "tipo": "INT64",
+        "obrigatorio": false
+      }
+    ]
+  },
+  "item": {
+    "chave": [
+      "item_id"
+    ],
+    "colunas": [
+      {
+        "nome": "item_id",
+        "tipo": "STRING",
+        "obrigatorio": true
+      },
+      {
+        "nome": "nome",
+        "tipo": "STRING",
+        "obrigatorio": true
+      },
+      {
+        "nome": "natureza",
+        "tipo": "STRING",
+        "obrigatorio": true
+      },
+      {
+        "nome": "subtipo",
+        "tipo": "STRING",
+        "obrigatorio": false
+      },
+      {
+        "nome": "dominio",
+        "tipo": "STRING",
+        "obrigatorio": true
+      },
+      {
+        "nome": "classificacao",
+        "tipo": "STRING",
+        "obrigatorio": true
+      },
+      {
+        "nome": "autoria",
+        "tipo": "STRING",
+        "obrigatorio": true
+      },
+      {
+        "nome": "organizacao",
+        "tipo": "STRING",
+        "obrigatorio": true
+      },
+      {
+        "nome": "proposito",
+        "tipo": "STRING",
+        "obrigatorio": true
+      },
+      {
+        "nome": "documentacao",
+        "tipo": "STRING",
+        "obrigatorio": true
+      }
+    ]
+  },
+  "item_area": {
+    "chave": [
+      "item_id",
+      "ordem"
+    ],
+    "colunas": [
+      {
+        "nome": "item_id",
+        "tipo": "STRING",
+        "obrigatorio": true
+      },
+      {
+        "nome": "ordem",
+        "tipo": "INT64",
+        "obrigatorio": true
+      },
+      {
+        "nome": "subarea_id",
+        "tipo": "STRING",
+        "obrigatorio": true
+      }
+    ]
+  },
+  "item_tecnico": {
+    "chave": [
+      "item_id"
+    ],
+    "colunas": [
+      {
+        "nome": "item_id",
+        "tipo": "STRING",
+        "obrigatorio": true
+      },
+      {
+        "nome": "natureza",
+        "tipo": "STRING",
+        "obrigatorio": true
+      },
+      {
+        "nome": "exemplo",
+        "tipo": "STRING",
+        "obrigatorio": false
+      },
+      {
+        "nome": "condicional",
+        "tipo": "STRING",
+        "obrigatorio": false
+      },
+      {
+        "nome": "repeticao",
+        "tipo": "STRING",
+        "obrigatorio": false
+      },
+      {
+        "nome": "licenca",
+        "tipo": "STRING",
+        "obrigatorio": false
+      },
+      {
+        "nome": "regime",
+        "tipo": "STRING",
+        "obrigatorio": false
+      },
+      {
+        "nome": "nota_licenca",
+        "tipo": "STRING",
+        "obrigatorio": false
+      }
+    ]
+  },
+  "item_referencia": {
+    "chave": [
+      "item_id"
+    ],
+    "colunas": [
+      {
+        "nome": "item_id",
+        "tipo": "STRING",
+        "obrigatorio": true
+      },
+      {
+        "nome": "natureza",
+        "tipo": "STRING",
+        "obrigatorio": true
+      },
+      {
+        "nome": "versao_vigente",
+        "tipo": "STRING",
+        "obrigatorio": false
+      },
+      {
+        "nome": "ambito",
+        "tipo": "STRING",
+        "obrigatorio": false
+      },
+      {
+        "nome": "licenca",
+        "tipo": "STRING",
+        "obrigatorio": false
+      },
+      {
+        "nome": "regime",
+        "tipo": "STRING",
+        "obrigatorio": false
+      },
+      {
+        "nome": "nota_licenca",
+        "tipo": "STRING",
+        "obrigatorio": false
+      }
+    ]
+  },
+  "item_paradigma": {
+    "chave": [
+      "item_id",
+      "ordem"
+    ],
+    "colunas": [
+      {
+        "nome": "item_id",
+        "tipo": "STRING",
+        "obrigatorio": true
+      },
+      {
+        "nome": "ordem",
+        "tipo": "INT64",
+        "obrigatorio": true
+      },
+      {
+        "nome": "valor",
+        "tipo": "STRING",
+        "obrigatorio": true
+      }
+    ]
+  },
+  "item_recurso": {
+    "chave": [
+      "item_id",
+      "ordem"
+    ],
+    "colunas": [
+      {
+        "nome": "item_id",
+        "tipo": "STRING",
+        "obrigatorio": true
+      },
+      {
+        "nome": "ordem",
+        "tipo": "INT64",
+        "obrigatorio": true
+      },
+      {
+        "nome": "valor",
+        "tipo": "STRING",
+        "obrigatorio": true
+      }
+    ]
+  },
+  "item_operador_matematico": {
+    "chave": [
+      "item_id",
+      "ordem"
+    ],
+    "colunas": [
+      {
+        "nome": "item_id",
+        "tipo": "STRING",
+        "obrigatorio": true
+      },
+      {
+        "nome": "ordem",
+        "tipo": "INT64",
+        "obrigatorio": true
+      },
+      {
+        "nome": "valor",
+        "tipo": "STRING",
+        "obrigatorio": true
+      }
+    ]
+  },
+  "item_operador_logico": {
+    "chave": [
+      "item_id",
+      "ordem"
+    ],
+    "colunas": [
+      {
+        "nome": "item_id",
+        "tipo": "STRING",
+        "obrigatorio": true
+      },
+      {
+        "nome": "ordem",
+        "tipo": "INT64",
+        "obrigatorio": true
+      },
+      {
+        "nome": "valor",
+        "tipo": "STRING",
+        "obrigatorio": true
+      }
+    ]
+  },
+  "item_ferramenta": {
+    "chave": [
+      "item_id",
+      "ordem"
+    ],
+    "colunas": [
+      {
+        "nome": "item_id",
+        "tipo": "STRING",
+        "obrigatorio": true
+      },
+      {
+        "nome": "ordem",
+        "tipo": "INT64",
+        "obrigatorio": true
+      },
+      {
+        "nome": "valor",
+        "tipo": "STRING",
+        "obrigatorio": true
+      }
+    ]
+  },
+  "item_biblioteca": {
+    "chave": [
+      "item_id",
+      "ordem"
+    ],
+    "colunas": [
+      {
+        "nome": "item_id",
+        "tipo": "STRING",
+        "obrigatorio": true
+      },
+      {
+        "nome": "ordem",
+        "tipo": "INT64",
+        "obrigatorio": true
+      },
+      {
+        "nome": "valor",
+        "tipo": "STRING",
+        "obrigatorio": true
+      }
+    ]
+  },
+  "item_sistema": {
+    "chave": [
+      "item_id",
+      "ordem"
+    ],
+    "colunas": [
+      {
+        "nome": "item_id",
+        "tipo": "STRING",
+        "obrigatorio": true
+      },
+      {
+        "nome": "ordem",
+        "tipo": "INT64",
+        "obrigatorio": true
+      },
+      {
+        "nome": "valor",
+        "tipo": "STRING",
+        "obrigatorio": true
+      }
+    ]
+  },
+  "evento": {
+    "chave": [
+      "item_id",
+      "evento_id"
+    ],
+    "colunas": [
+      {
+        "nome": "item_id",
+        "tipo": "STRING",
+        "obrigatorio": true
+      },
+      {
+        "nome": "evento_id",
+        "tipo": "STRING",
+        "obrigatorio": true
+      },
+      {
+        "nome": "ordem",
+        "tipo": "INT64",
+        "obrigatorio": true
+      },
+      {
+        "nome": "tipo_evento",
+        "tipo": "STRING",
+        "obrigatorio": true
+      },
+      {
+        "nome": "data",
+        "tipo": "DATE",
+        "obrigatorio": true
+      },
+      {
+        "nome": "precisao",
+        "tipo": "STRING",
+        "obrigatorio": true
+      },
+      {
+        "nome": "descricao",
+        "tipo": "STRING",
+        "obrigatorio": false
+      }
+    ]
+  },
+  "item_traducao": {
+    "chave": [
+      "item_id",
+      "idioma"
+    ],
+    "colunas": [
+      {
+        "nome": "item_id",
+        "tipo": "STRING",
+        "obrigatorio": true
+      },
+      {
+        "nome": "idioma",
+        "tipo": "STRING",
+        "obrigatorio": true
+      },
+      {
+        "nome": "proposito",
+        "tipo": "STRING",
+        "obrigatorio": true
+      },
+      {
+        "nome": "autoria",
+        "tipo": "STRING",
+        "obrigatorio": true
+      },
+      {
+        "nome": "organizacao",
+        "tipo": "STRING",
+        "obrigatorio": true
+      },
+      {
+        "nome": "licenca",
+        "tipo": "STRING",
+        "obrigatorio": false
+      },
+      {
+        "nome": "nota_licenca",
+        "tipo": "STRING",
+        "obrigatorio": false
+      }
+    ]
+  },
+  "evento_traducao": {
+    "chave": [
+      "item_id",
+      "evento_id",
+      "idioma"
+    ],
+    "colunas": [
+      {
+        "nome": "item_id",
+        "tipo": "STRING",
+        "obrigatorio": true
+      },
+      {
+        "nome": "evento_id",
+        "tipo": "STRING",
+        "obrigatorio": true
+      },
+      {
+        "nome": "idioma",
+        "tipo": "STRING",
+        "obrigatorio": true
+      },
+      {
+        "nome": "descricao",
+        "tipo": "STRING",
+        "obrigatorio": true
+      }
+    ]
+  },
+  "afirmacao": {
+    "chave": [
+      "item_id",
+      "ordem"
+    ],
+    "colunas": [
+      {
+        "nome": "item_id",
+        "tipo": "STRING",
+        "obrigatorio": true
+      },
+      {
+        "nome": "ordem",
+        "tipo": "INT64",
+        "obrigatorio": true
+      },
+      {
+        "nome": "alvo",
+        "tipo": "STRING",
+        "obrigatorio": true
+      },
+      {
+        "nome": "evento_id",
+        "tipo": "STRING",
+        "obrigatorio": false
+      },
+      {
+        "nome": "valor",
+        "tipo": "STRING",
+        "obrigatorio": true
+      },
+      {
+        "nome": "estado",
+        "tipo": "STRING",
+        "obrigatorio": true
+      },
+      {
+        "nome": "referencia_editorial",
+        "tipo": "BOOL",
+        "obrigatorio": true
+      },
+      {
+        "nome": "motivo",
+        "tipo": "STRING",
+        "obrigatorio": false
+      },
+      {
+        "nome": "data_conferencia",
+        "tipo": "DATE",
+        "obrigatorio": false
+      }
+    ]
+  },
+  "evidencia": {
+    "chave": [
+      "item_id",
+      "afirmacao",
+      "ordem"
+    ],
+    "colunas": [
+      {
+        "nome": "item_id",
+        "tipo": "STRING",
+        "obrigatorio": true
+      },
+      {
+        "nome": "afirmacao",
+        "tipo": "INT64",
+        "obrigatorio": true
+      },
+      {
+        "nome": "ordem",
+        "tipo": "INT64",
+        "obrigatorio": true
+      },
+      {
+        "nome": "fonte_id",
+        "tipo": "STRING",
+        "obrigatorio": true
+      },
+      {
+        "nome": "localizacao",
+        "tipo": "STRING",
+        "obrigatorio": false
+      }
+    ]
+  },
+  "relacao": {
+    "chave": [
+      "item_id",
+      "ordem"
+    ],
+    "colunas": [
+      {
+        "nome": "item_id",
+        "tipo": "STRING",
+        "obrigatorio": true
+      },
+      {
+        "nome": "ordem",
+        "tipo": "INT64",
+        "obrigatorio": true
+      },
+      {
+        "nome": "tipo",
+        "tipo": "STRING",
+        "obrigatorio": true
+      },
+      {
+        "nome": "destino",
+        "tipo": "STRING",
+        "obrigatorio": true
+      }
+    ]
+  },
+  "publicacao": {
+    "chave": [
+      "item_id",
+      "site"
+    ],
+    "colunas": [
+      {
+        "nome": "item_id",
+        "tipo": "STRING",
+        "obrigatorio": true
+      },
+      {
+        "nome": "site",
+        "tipo": "STRING",
+        "obrigatorio": true
+      },
+      {
+        "nome": "posicao",
+        "tipo": "INT64",
+        "obrigatorio": true
+      },
+      {
+        "nome": "categoria",
+        "tipo": "STRING",
+        "obrigatorio": false
+      },
+      {
+        "nome": "subgrupo",
+        "tipo": "STRING",
+        "obrigatorio": false
+      },
+      {
+        "nome": "memoria",
+        "tipo": "STRING",
+        "obrigatorio": false
+      },
+      {
+        "nome": "memoria_grupo",
+        "tipo": "STRING",
+        "obrigatorio": false
+      },
+      {
+        "nome": "alvo_compilacao",
+        "tipo": "STRING",
+        "obrigatorio": false
+      },
+      {
+        "nome": "ambiente_execucao",
+        "tipo": "STRING",
+        "obrigatorio": false
+      }
+    ]
+  },
+  "publicacao_plataforma": {
+    "chave": [
+      "item_id",
+      "site",
+      "ordem"
+    ],
+    "colunas": [
+      {
+        "nome": "item_id",
+        "tipo": "STRING",
+        "obrigatorio": true
+      },
+      {
+        "nome": "site",
+        "tipo": "STRING",
+        "obrigatorio": true
+      },
+      {
+        "nome": "ordem",
+        "tipo": "INT64",
+        "obrigatorio": true
+      },
+      {
+        "nome": "valor",
+        "tipo": "STRING",
+        "obrigatorio": true
+      }
+    ]
+  }
+}

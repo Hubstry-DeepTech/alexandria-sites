@@ -21,8 +21,13 @@ for n in 1 2; do
   rodar ferramentas/banco.py importar >/dev/null
   rodar ferramentas/banco.py importar
   rodar ferramentas/banco.py exportar "/saida/$n"
+  rodar ferramentas/pacote.py gerar "/saida/pacote-$n"
+  [ "$n" = 2 ] || rodar testes/test_pacote.py
 done
 diff -r saida/1 saida/2
+diff -r saida/pacote-1 saida/pacote-2
+echo "OK: dois pacotes Parquet iguais, byte a byte"
+python3 -c 'import json; [print(t["sha256"], t["linhas"], t["arquivo"]) for t in json.load(open("saida/pacote-1/manifesto.json"))["parquet"]["tabelas"].values()]'
 for p in dados/itens dados/fontes.json sites/geral/linguagens.json sites/dev/linguagens.json; do diff -r "$p" "saida/1/$p"; done
 echo "OK: duas montagens iguais entre si e ao repositório"
 for s in geral dev; do
