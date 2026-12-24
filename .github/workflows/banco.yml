@@ -20,3 +20,38 @@ jobs:
           path: saida/1/manifesto.json
           if-no-files-found: error
           retention-days: 7
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: pacote-alexandria
+          path: saida/pacote-1/
+          if-no-files-found: error
+          retention-days: 7
+  multicloud:
+    needs: banco
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: pacote-alexandria
+          path: /tmp/pacote
+      - name: Instalar as ferramentas de teste, com versão e SHA-256 fixos
+        run: bash testes/instalar.sh tofu fake-gcs-server
+      - name: Testar envio, carga, limites e recuperação com nuvens simuladas
+        env:
+          STORAGE_EMULATOR_HOST: http://127.0.0.1:4443
+        run: |
+          python3 -m venv /tmp/venv
+          /tmp/venv/bin/pip install -q --require-hashes --only-binary :all: -r ferramentas/requisitos-teste.txt
+          TZ=UTC fake-gcs-server -backend memory -scheme http -port 4443 -public-host 127.0.0.1:4443 > /tmp/gcs.log 2>&1 &
+          for i in $(seq 20); do curl -fsS -o /dev/null http://127.0.0.1:4443/storage/v1/b?project=teste && break; sleep 1; done
+          /tmp/venv/bin/python testes/test_nuvem.py /tmp/pacote
+      - name: Conferir a infraestrutura com planos simulados
+        run: |
+          tofu fmt -check -recursive infra/tofu
+          bash testes/plano-simulado.sh /tmp/planos
+          python3 testes/test_plano.py /tmp/planos
+          bash testes/provisionamento.sh

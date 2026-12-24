@@ -1,0 +1,33 @@
+name: Provar que outro fluxo não entra nas nuvens de dados
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  provar:
+    if: github.ref == 'refs/heads/main' && vars.ALEXANDRIA_PROVEDOR_GCP != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - name: Tentar entrar nas duas nuvens (as duas precisam recusar, por falta de autorização)
+        env:
+          PROVEDOR: ${{ vars.ALEXANDRIA_PROVEDOR_GCP }}
+        run: |
+          umask 077; T="$(mktemp -d)"; trap 'rm -rf "$T"' EXIT
+          ficha() { curl -fsS -G -H "Authorization: bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" --data-urlencode "audience=$1" "$ACTIONS_ID_TOKEN_REQUEST_URL" | python3 -c 'import json,sys; print(json.load(sys.stdin)["value"], end="")'; }
+          ficha sts.amazonaws.com > "$T/aws"; ficha "https://iam.googleapis.com/$PROVEDOR" > "$T/gcp"
+          if S="$(aws sts assume-role-with-web-identity --role-arn arn:aws:iam::000185047928:role/github-alexandria-dados --role-session-name prova --region us-east-1 --web-identity-token "file://$T/aws" --query AssumedRoleUser.Arn --output text 2>&1)"; then
+            echo "FALHA: este fluxo entrou na AWS"; exit 1
+          fi
+          grep -q '(AccessDenied)' <<< "$S" || { echo "INCONCLUSIVO na AWS: $S"; exit 1; }
+          echo "OK: a AWS recusou"
+          C="$(curl -sS -o "$T/resposta" -w '%{http_code}' https://sts.googleapis.com/v1/token \
+            --data-urlencode grant_type=urn:ietf:params:oauth:grant-type:token-exchange --data-urlencode "audience=//iam.googleapis.com/$PROVEDOR" \
+            --data-urlencode scope=https://www.googleapis.com/auth/cloud-platform --data-urlencode requested_token_type=urn:ietf:params:oauth:token-type:access_token \
+            --data-urlencode subject_token_type=urn:ietf:params:oauth:token-type:jwt --data-urlencode "subject_token@$T/gcp")"
+          [ "$C" != 200 ] || { echo "FALHA: este fluxo entrou no Google Cloud"; exit 1; }
+          grep -q 'attribute condition' "$T/resposta" || { echo "INCONCLUSIVO no Google Cloud ($C):"; cat "$T/resposta"; exit 1; }
+          echo "OK: o Google Cloud recusou pela condição de identidade"

@@ -45,6 +45,17 @@ O PostgreSQL é montado do zero a partir de `dados/`, a cada execução, e desca
 
 A senha do banco é sorteada a cada execução, e nenhuma porta dele é publicada.
 
+## Dados nas nuvens
+
+O GitHub continua sendo a fonte de verdade. Os mesmos arquivos vão, em paralelo, para o S3 (AWS) e o Cloud Storage (Google Cloud), e deste para o BigQuery. **Nada foi criado nas nuvens ainda:** o fluxo `dados.yml` fica parado até existirem as variáveis `ALEXANDRIA_PROVAS`, para os testes de acesso, e `ALEXANDRIA_NUVEM`, para o envio dos dados. O provisionamento está em `infra/etapa-5b.md`.
+
+- **Pacote.** `ferramentas/pacote.py` grava um arquivo Parquet por tabela e um manifesto com commit, versões, contagens e dois SHA-256: o do arquivo e o do conteúdo. O segundo permite comparar o PostgreSQL com o BigQuery linha a linha, com tipos e nulos. Os tipos ficam em `dados/esquema/parquet.json`.
+- **Ativação.** `ferramentas/nuvem.py` carrega todas as tabelas com o nome do commit. Só depois de validar o conjunto ele troca a versão ativa, que é uma única linha. A anterior continua disponível.
+- **Limites.** `ferramentas/limites.py` recusa consultas acima de 20 GiB, 50 GiB por dia ou 500 GiB por mês. São controles deste programa, não cotas do Google. O registro de consumo só cresce; se um pedaço sumir, nada é consultado.
+- **Retenção.** São duas regras. Ficam guardados os cinco últimos pacotes completos, a versão ativa e a anterior. Já as versões internas de cada objeto, criadas quando algo é apagado ou trocado, duram 30 dias nos buckets.
+- **Infraestrutura.** `infra/tofu/` tem um estado para cada nuvem. `conferir_plano.py` reprova qualquer plano que alcance algo fora da Alexandria ou mude quem entra e o que pode fazer.
+- **Permissões.** Quem provisiona é o fundador, com entrada temporária. O fluxo de dados usa outra identidade, que não cria nem destrói infraestrutura. O papel que publica os sites não muda.
+
 ## Como publicar
 
 1. Abra um pull request. O GitHub Actions confere os dados, usa as duas páginas num navegador simulado e testa a publicação com uma AWS (Amazon Web Services) de mentira.

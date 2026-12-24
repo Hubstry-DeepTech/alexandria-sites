@@ -1,0 +1,48 @@
+name: Procurar vulnerabilidades nas imagens
+on:
+  pull_request:
+    paths: [banco/**, docker-compose.yml, ferramentas/requisitos*.txt, testes/instalar.sh, .github/workflows/vulnerabilidades.yml]
+  schedule:
+    - cron: '23 9 * * 1'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  imagens:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - run: bash testes/instalar.sh grype
+      - name: Mostrar se há versão mais nova de cada imagem de base
+        run: |
+          grep -hoE '[a-z0-9./-]+:[a-z0-9.-]+@sha256:[0-9a-f]{64}' banco/*.Dockerfile | sort -u | while IFS=@ read -r nome fixada; do
+            atual="$(docker buildx imagetools inspect "$nome" --format '{{json .Manifest.Digest}}' | tr -d '"')"
+            if [ "$atual" = "$fixada" ]; then echo "em dia: $nome"; else echo "há mais nova: $nome@$atual"; fi
+          done
+      - name: Reprovar falha crítica que já tenha correção; listar as graves
+        run: |
+          docker build -q -t alexandria-ferramentas -f banco/ferramentas.Dockerfile .
+          docker build --progress=plain -t alexandria-site -f banco/site.Dockerfile --build-arg SITE=geral .
+          docker build -q -t alexandria-postgres -f banco/postgres.Dockerfile banco
+          grype db update -q
+          # O Grype só reconhece bibliotecas em arquivos chamados requirements.txt. A isca prova que ele está lendo.
+          mkdir -p /tmp/isca /tmp/bibliotecas
+          echo 'urllib3==1.24.1' > /tmp/isca/requirements.txt; cp ferramentas/requisitos-teste.txt /tmp/bibliotecas/requirements.txt
+          [ "$(grype dir:/tmp/isca -q -o json | python3 -c 'import json,sys; print(len(json.load(sys.stdin)["matches"]))')" -gt 0 ] || { echo "A busca não achou nem a isca"; exit 1; }
+          FALHOU=0
+          for i in docker:alexandria-ferramentas docker:alexandria-site docker:alexandria-postgres dir:/tmp/bibliotecas; do
+            echo "== $i"
+            grype "$i" -q -o json > /tmp/r.json
+            python3 - <<'P' || FALHOU=1
+          import collections, json, sys
+          m = json.load(open('/tmp/r.json'))['matches']
+          print('todas:', dict(collections.Counter(x['vulnerability']['severity'] for x in m)))
+          graves = {(x['vulnerability']['severity'], x['vulnerability']['id'], x['artifact']['name'], x['artifact']['version'], ','.join(x['vulnerability']['fix']['versions'])) for x in m if x['vulnerability']['severity'] in ('Critical', 'High') and x['vulnerability']['fix']['state'] == 'fixed'}
+          for g in sorted(graves): print(*g)
+          for x in m:
+            if x['vulnerability']['severity'] == 'Critical' and x['vulnerability']['fix']['state'] != 'fixed': print('SEM CORREÇÃO', x['vulnerability']['id'], x['artifact']['name'], x['artifact']['version'], x['vulnerability']['fix']['state'], x['vulnerability'].get('dataSource'))
+          sys.exit(any(g[0] == 'Critical' for g in graves))
+          P
+          done
+          exit $FALHOU
