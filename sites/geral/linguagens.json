@@ -4816,8 +4816,8 @@
     "documentacao_oficial": "https://www.jetbrains.com/help/pycharm/",
     "categoria": "IDE",
     "subgrupo": "Ambientes completos",
-    "marco_ano": "lançamento",
-    "fonte_ano": "https://resources.jetbrains.com/storage/products/jetbrains/docs/corporate-overview/en-us/jetbrains_corporate_overview.pdf"
+    "marco_ano": "versão 1.0",
+    "fonte_ano": "https://blog.jetbrains.com/blog/2010/10/13/pr_131010/"
   },
   {
     "nome": "CLion",
