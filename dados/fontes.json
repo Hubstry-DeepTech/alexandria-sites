@@ -370,8 +370,9 @@
     "classificacao": "revisada",
     "data_acesso": "2026-12-24",
     "verificacao_automatica": {
-      "estado": "acessivel",
-      "data": "2026-12-24"
+      "estado": "nao_verificada",
+      "data": "2026-12-24",
+      "codigo": 403
     }
   },
   {
