@@ -43,6 +43,11 @@ carregarLinguagens();
 function mostrarConferencia() {
   const alvo = document.getElementById('conferencia');
   if (alvo) alvo.textContent = `${linguagens.filter(l => l.fonte_ano).length} / ${linguagens.length}`;
+  const alvoAutor = document.getElementById('conferencia-autor');
+  if (alvoAutor) {
+    const base = linguagens.filter(l => l.categoria === 'Linguagem');
+    alvoAutor.textContent = `${base.filter(l => l.fonte_autor).length} / ${base.length}`;
+  }
 }
 
 // Utilitário para normalizar texto (caixa/acentos)
@@ -75,12 +80,19 @@ function anoComFonte(lang) {
   return `<div><b>Ano:</b> ${esc(ano)} (${esc(lang.marco_ano)}) · <a href="${esc(lang.fonte_ano)}" target="_blank" rel="noopener" style="color:var(--amarelo)">fonte</a></div>`;
 }
 
+// Criação com o link da fonte da autoria (conferida nas linguagens)
+function autorComFonte(lang) {
+  const base = `<b>Criação:</b> ${esc(lang.autor)}`;
+  if (lang.fonte_autor) return `<div>${base} · <a href="${esc(lang.fonte_autor)}" target="_blank" rel="noopener" style="color:var(--amarelo)">fonte</a></div>`;
+  return `<div>${base}${lang.categoria === 'Linguagem' ? ' <span class="sem-fonte">autoria a confirmar</span>' : ''}</div>`;
+}
+
 // Corpo da ficha, usado no detalhe, na busca e na comparação
 function corpoFicha(lang) {
   return `<div style="margin-bottom:0.5em;">${badgeCategoria(lang.categoria)}</div>
     <h2>${esc(lang.nome)}</h2>
     ${anoComFonte(lang)}
-    ${campo("Criação", lang.autor)}
+    ${autorComFonte(lang)}
     ${campo("Organização", lang.empresa)}
     ${campo("Uso", lang.propósito)}
     ${campoArr("Paradigmas", lang.paradigma)}
