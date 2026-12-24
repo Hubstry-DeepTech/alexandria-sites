@@ -32,6 +32,9 @@ jobs:
       id-token: write
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - name: Mostrar como este fluxo se identifica à AWS
+        continue-on-error: true
+        run: bash infra/aws/mostrar-identidade.sh
       - uses: aws-actions/configure-aws-credentials@789683517d297d8e6dae7a179e3ab5483a61a739 # v6
         with:
           role-to-assume: arn:aws:iam::000185047928:role/github-alexandria-sites

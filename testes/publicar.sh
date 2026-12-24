@@ -29,14 +29,24 @@ preparar; ! FALHA_NO_ENVIO=5 bash infra/aws/publicar.sh >/dev/null 2>&1; antigos
 preparar; ! ESTRAGA=1 bash infra/aws/publicar.sh >/dev/null 2>&1; antigos
 preparar; ! SEM_COPIA=1 bash infra/aws/publicar.sh >/dev/null 2>&1; antigos; [ "$(cat "$T/n")" = 0 ]
 echo "OK: publica; e volta à versão anterior se o envio ou a conferência falhar"
-# Ensaio do teste real de volta à versão anterior: aprova quando restaura e reprova quando não restaura
+# Ensaio do teste real de volta à versão anterior
 no_ar() { rm -rf "$T/s3" "$T/ev"; echo 0 > "$T/n"; mkdir -p "$T/s3"; cp -r sites/geral "$T/s3/alexandria-landing-2025"; cp -r sites/dev "$T/s3/alexandria-hubstry"; }
+fase() { bash testes/rollback-real.sh "$1" "$T/ev" >/dev/null 2>&1; }
 if [ -z "$(git status --porcelain -- sites)" ]; then
-  export ALEXANDRIA_TESTE_ROLLBACK=sim
-  no_ar; bash testes/rollback-real.sh "$T/ev" >/dev/null; grep -q ': APROVADO' "$T/ev/resultado.md"; grep -q teste-rollback "$T/ev/marcado-dev.html"; cmp "$T/s3/alexandria-hubstry/index.html" sites/dev/index.html
-  no_ar; ! FALHA_NO_ENVIO=9 bash testes/rollback-real.sh "$T/ev" >/dev/null 2>&1; grep -q ': REPROVADO' "$T/ev/resultado.md"
-  no_ar; echo x >> "$T/s3/alexandria-hubstry/app.js"; ! bash testes/rollback-real.sh "$T/ev" >/dev/null 2>&1; [ "$(cat "$T/n")" = 0 ]
-  no_ar; ! ALEXANDRIA_TESTE_ROLLBACK= bash testes/rollback-real.sh "$T/ev" >/dev/null 2>&1; [ "$(cat "$T/n")" = 0 ]
-  [ -z "$(git status --porcelain -- sites)" ]
-  echo "OK: o teste real aprova a restauração, reprova a falha e não começa sem autorização ou com sites diferentes"
+  export ALEXANDRIA_TESTE_ROLLBACK=sim; I="$T/s3/alexandria-hubstry/index.html"
+  no_ar; fase preparar; [ "$(cat "$T/n")" = 0 ]; [ ! -e "$T/ev/operacoes.log" ]  # a cópia vem antes de qualquer escrita
+  fase testar; grep -q ': APROVADO' "$T/ev/resultado.md"; grep -q 'realizado na AWS: 12 envios ao S3 concluídos, 0 com erro e 4 invalidações' "$T/ev/resultado.md"
+  grep -q teste-rollback "$T/ev/marcado-dev.html"; cmp "$I" sites/dev/index.html
+  # A restauração automática falha: reprova, e a contingência recupera e registra
+  no_ar; fase preparar; ! FALHA_NO_ENVIO=9 fase testar; grep -q ': REPROVADO' "$T/ev/resultado.md"; grep -q '8 envios ao S3 concluídos, 1 com erro' "$T/ev/resultado.md"; ! cmp -s "$I" sites/dev/index.html
+  fase contingencia; grep -q ': RECUPERADO' "$T/ev/contingencia.md"; grep -q 'AWS: 6 envios ao S3 concluídos, 0 com erro e 2 invalidações' "$T/ev/contingencia.md"; cmp "$I" sites/dev/index.html
+  # A contingência também falha: diz isso
+  no_ar; fase preparar; ! FALHA_NO_ENVIO=9 fase testar; ! FALHA_NO_ENVIO=11 fase contingencia; grep -q 'NÃO RECUPERADO' "$T/ev/contingencia.md"
+  # Não começa sem cópia, com cópia adulterada, com sites diferentes do repositório ou sem autorização
+  no_ar; ! fase testar
+  no_ar; fase preparar; echo x >> "$T/ev/antes/dev/app.js"; ! fase testar
+  no_ar; echo x >> "$T/s3/alexandria-hubstry/app.js"; ! fase preparar
+  no_ar; ! ALEXANDRIA_TESTE_ROLLBACK= fase preparar
+  [ "$(cat "$T/n")" = 0 ]; [ -z "$(git status --porcelain -- sites)" ]
+  echo "OK: ensaio do teste real, da reprovação e da contingência"
 fi
