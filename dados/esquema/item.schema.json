@@ -50,17 +50,34 @@
         "norma-tecnica",
         "metodologia",
         "framework-de-governanca",
-        "guia"
+        "guia",
+        "motor-de-processamento",
+        "orquestrador-de-fluxos",
+        "transformacao-de-dados",
+        "sgbd-analitico-embarcado",
+        "servico-de-analise-de-dados",
+        "plataforma-de-mlops",
+        "biblioteca-de-modelos",
+        "execucao-de-modelos",
+        "inferencia-de-modelos",
+        "computacao-distribuida",
+        "formato-de-tabela",
+        "formato-de-arquivo",
+        "formato-de-modelo"
       ]
     },
     "dominio": {
       "enum": [
+        "analise-de-dados",
         "aplicacoes-web",
         "aplicativos-moveis",
         "aprendizado-de-maquina",
+        "armazenamento-de-dados",
         "automacao",
         "bancos-de-dados",
+        "ciclo-de-vida-de-modelos",
         "computacao-cientifica",
+        "computacao-distribuida",
         "computacao-quantica",
         "computacao-sem-servidor",
         "conteineres",
@@ -69,14 +86,18 @@
         "dados-e-configuracao",
         "desenvolvimento-geral",
         "documentos-e-conhecimento",
+        "engenharia-de-dados",
         "ensino-de-programacao",
         "execucao-de-codigo",
         "ferramentas-de-desenvolvimento",
         "gestao-de-conteudo",
+        "inferencia-de-modelos",
         "infraestrutura-como-codigo",
         "integracao-e-entrega-continuas",
         "interface-web",
+        "interoperabilidade-de-modelos",
         "observabilidade",
+        "processamento-de-dados",
         "programacao-funcional-e-logica",
         "projeto-de-hardware",
         "servidores-e-apis",
@@ -347,6 +368,14 @@
               "licenca": {
                 "type": "string",
                 "minLength": 1
+              },
+              "regime": {
+                "enum": [
+                  "software_aberto",
+                  "especificacao_aberta",
+                  "servico_proprietario",
+                  "software_proprietario"
+                ]
               }
             }
           }
@@ -374,7 +403,17 @@
               "ambiente-de-execucao",
               "ferramenta-de-operacao",
               "ferramenta-de-observabilidade",
-              "banco-de-dados"
+              "banco-de-dados",
+              "motor-de-processamento",
+              "orquestrador-de-fluxos",
+              "transformacao-de-dados",
+              "sgbd-analitico-embarcado",
+              "servico-de-analise-de-dados",
+              "plataforma-de-mlops",
+              "biblioteca-de-modelos",
+              "execucao-de-modelos",
+              "inferencia-de-modelos",
+              "computacao-distribuida"
             ]
           },
           "atributos": {
@@ -453,6 +492,14 @@
                   "minLength": 1
                 },
                 "minItems": 1
+              },
+              "regime": {
+                "enum": [
+                  "software_aberto",
+                  "especificacao_aberta",
+                  "servico_proprietario",
+                  "software_proprietario"
+                ]
               }
             }
           }
@@ -514,7 +561,13 @@
       },
       "then": {
         "properties": {
-          "subtipo": false,
+          "subtipo": {
+            "enum": [
+              "formato-de-tabela",
+              "formato-de-arquivo",
+              "formato-de-modelo"
+            ]
+          },
           "atributos": {
             "type": "object",
             "additionalProperties": false,
@@ -523,10 +576,25 @@
               "versao_vigente": {
                 "type": "string",
                 "minLength": 1
+              },
+              "regime": {
+                "enum": [
+                  "software_aberto",
+                  "especificacao_aberta",
+                  "servico_proprietario",
+                  "software_proprietario"
+                ]
+              },
+              "licenca": {
+                "type": "string",
+                "minLength": 1
               }
             }
           }
-        }
+        },
+        "required": [
+          "subtipo"
+        ]
       }
     }
   ],

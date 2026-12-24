@@ -13,7 +13,7 @@ import validar as v
 
 LISTAS = {'paradigmas': 'item_paradigma', 'recursos': 'item_recurso', 'operadores_matematicos': 'item_operador_matematico',
           'operadores_logicos': 'item_operador_logico', 'ferramentas': 'item_ferramenta', 'bibliotecas': 'item_biblioteca', 'sistemas': 'item_sistema'}
-TECNICOS, REFERENCIA = ('exemplo', 'condicional', 'repeticao', 'licenca'), ('versao_vigente', 'ambito')
+TECNICOS, REFERENCIA = ('exemplo', 'condicional', 'repeticao', 'licenca', 'regime'), ('versao_vigente', 'ambito', 'licenca', 'regime')
 ROTULOS = ('memoria', 'memoria_grupo', 'alvo_compilacao', 'ambiente_execucao')
 TABELAS = ('colecao', 'atlas_posicao', 'atlas_subarea', 'fonte', 'item', 'item_area', 'item_tecnico', 'item_referencia', *LISTAS.values(),
            'evento', 'afirmacao', 'evidencia', 'relacao', 'publicacao', 'publicacao_plataforma')

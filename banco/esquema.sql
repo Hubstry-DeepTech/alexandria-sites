@@ -8,6 +8,7 @@ CREATE TYPE natureza AS ENUM ('linguagem', 'software', 'servico_nuvem', 'protoco
 CREATE TYPE estado_afirmacao AS ENUM ('confirmada', 'a_confirmar', 'divergente', 'nao_se_aplica');
 CREATE TYPE tipo_fonte AS ENUM ('primaria', 'secundaria', 'terciaria', 'nao_classificada');
 CREATE TYPE estado_link AS ENUM ('acessivel', 'nao_verificada', 'quebrada', 'recusada');
+CREATE TYPE regime_licenca AS ENUM ('software_aberto', 'especificacao_aberta', 'servico_proprietario', 'software_proprietario');
 CREATE TYPE precisao AS ENUM ('ano', 'mes', 'dia');
 CREATE TYPE site AS ENUM ('geral', 'dev');
 
@@ -43,21 +44,22 @@ CREATE TABLE item (
   autoria texto NOT NULL, organizacao texto NOT NULL, proposito texto NOT NULL,
   documentacao text NOT NULL REFERENCES fonte,
   UNIQUE (item_id, natureza),
-  -- Linguagens e protocolos não têm subtipo; as demais naturezas exigem
-  CHECK ((natureza IN ('linguagem', 'protocolo_padrao')) = (subtipo IS NULL))
+  -- Só as linguagens não têm subtipo
+  CHECK ((natureza = 'linguagem') = (subtipo IS NULL))
 );
 CREATE TABLE item_area (item_id identificador REFERENCES item, ordem int, subarea_id identificador NOT NULL REFERENCES atlas_subarea, PRIMARY KEY (item_id, ordem), UNIQUE (item_id, subarea_id));
 
 -- Atributos próprios de cada natureza. A chave composta impede ligar, por exemplo, uma norma a operadores de linguagem
 CREATE TABLE item_tecnico (
   item_id identificador PRIMARY KEY, natureza natureza NOT NULL CHECK (natureza IN ('linguagem', 'software', 'servico_nuvem')),
-  exemplo texto, condicional texto, repeticao texto, licenca texto,
+  exemplo texto, condicional texto, repeticao texto, licenca texto, regime regime_licenca,
   FOREIGN KEY (item_id, natureza) REFERENCES item (item_id, natureza)
 );
 CREATE TABLE item_referencia (
   item_id identificador PRIMARY KEY, natureza natureza NOT NULL CHECK (natureza IN ('norma_metodo', 'protocolo_padrao')),
-  versao_vigente texto, ambito texto,
-  FOREIGN KEY (item_id, natureza) REFERENCES item (item_id, natureza), CHECK (natureza <> 'norma_metodo' OR ambito IS NOT NULL)
+  versao_vigente texto, ambito texto, licenca texto, regime regime_licenca,
+  FOREIGN KEY (item_id, natureza) REFERENCES item (item_id, natureza),
+  CHECK (natureza <> 'norma_metodo' OR (ambito IS NOT NULL AND licenca IS NULL AND regime IS NULL))
 );
 CREATE TABLE item_paradigma (item_id identificador REFERENCES item_tecnico, ordem int, valor texto NOT NULL, PRIMARY KEY (item_id, ordem));
 CREATE TABLE item_recurso (item_id identificador REFERENCES item_tecnico, ordem int, valor texto NOT NULL, PRIMARY KEY (item_id, ordem));

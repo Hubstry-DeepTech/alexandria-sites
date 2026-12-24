@@ -1,0 +1,101 @@
+{
+  "item_id": "dbt-core",
+  "nome": "dbt Core",
+  "natureza": "software",
+  "subtipo": "transformacao-de-dados",
+  "dominio": "engenharia-de-dados",
+  "areas_atlas": [
+    "arquitetura-de-dados"
+  ],
+  "classificacao": "proposta",
+  "autoria": "Chris Merrick (primeiras linhas), Drew Banin e outros",
+  "organizacao": "dbt Labs, antes Fishtown Analytics",
+  "proposito": "Transformação de dados com SQL dentro do banco analítico; não inclui a plataforma comercial da dbt Labs",
+  "documentacao": "f-e9ae7bab00",
+  "eventos": [
+    {
+      "evento_id": "origem",
+      "tipo_evento": "primeiro_commit",
+      "data": "2016-03-09",
+      "precisao_temporal": "dia",
+      "descricao": "primeiro commit no repositório oficial"
+    },
+    {
+      "evento_id": "versao-1-0",
+      "tipo_evento": "versao_1_0",
+      "data": "2021-12-03",
+      "precisao_temporal": "dia",
+      "descricao": "versão 1.0 do dbt Core"
+    }
+  ],
+  "afirmacoes": [
+    {
+      "alvo": "eventos/origem/data",
+      "valor": "2016-03-09",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-24",
+      "evidencias": [
+        {
+          "fonte_id": "f-79d0852520",
+          "localizacao": "Data do commit"
+        }
+      ]
+    },
+    {
+      "alvo": "eventos/versao-1-0/data",
+      "valor": "2021-12-03",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-24",
+      "evidencias": [
+        {
+          "fonte_id": "f-ba579e0522",
+          "localizacao": "Histórico de versões"
+        }
+      ]
+    },
+    {
+      "alvo": "autoria",
+      "valor": "Chris Merrick (primeiras linhas), Drew Banin e outros",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-24",
+      "evidencias": [
+        {
+          "fonte_id": "f-a739df6930",
+          "localizacao": "Abertura, sobre as primeiras linhas de código, e assinatura do texto"
+        }
+      ]
+    },
+    {
+      "alvo": "atributos/licenca",
+      "valor": "Apache 2.0, para o código do repositório; o pacote \"dbt\" do PyPI declara licença proprietária",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-24",
+      "evidencias": [
+        {
+          "fonte_id": "f-2612599b15",
+          "localizacao": "Seção sobre a versão 2.0"
+        },
+        {
+          "fonte_id": "f-e314ca4e21",
+          "localizacao": "Campo de licença do pacote"
+        }
+      ]
+    }
+  ],
+  "atributos": {
+    "licenca": "Apache 2.0, para o código do repositório; o pacote \"dbt\" do PyPI declara licença proprietária",
+    "regime": "software_aberto"
+  },
+  "publicacao": {
+    "geral": {
+      "posicao": 187,
+      "categoria": "Dados e análise",
+      "subgrupo": "Orquestração e transformação",
+      "rotulos": {}
+    }
+  }
+}

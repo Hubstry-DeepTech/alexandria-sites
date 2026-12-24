@@ -110,6 +110,15 @@ class Modelo(unittest.TestCase):
     def test_atributo_estranho_a_natureza(self):
         self.x['atributos']['versao_vigente'] = '3'; self.recusa('versao_vigente')
 
+    def test_regime_exige_afirmacao_sobre_a_licenca(self):
+        self.x['atributos'] |= {'licenca': 'PSF', 'regime': 'software_aberto'}; self.recusa('sem afirmação sobre a licença')
+
+    def test_formato_nao_aceita_atributo_de_linguagem(self):
+        self.b['itens']['apache-parquet']['atributos']['paradigmas'] = ['x']; self.recusa('paradigmas')
+
+    def test_varios_eventos_exigem_descricao(self):
+        del self.b['itens']['duckdb']['eventos'][1]['descricao']; self.recusa('precisa descrever cada um')
+
     def test_norma_exige_subtipo_e_ambito(self):
         self.x['natureza'] = 'norma_metodo'; self.recusa('subtipo'); self.recusa('ambito')
 

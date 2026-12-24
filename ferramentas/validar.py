@@ -17,7 +17,14 @@ AUSENTE = object()  # campo que não existe, diferente de campo nulo
 ATRIBUTOS = {'paradigmas': 'paradigma', 'exemplo': 'hello_world', 'recursos': 'formas_sintáticas_principais',
              'condicional': 'estrutura_condicional', 'repeticao': 'estrutura_loop',
              'operadores_matematicos': 'operadores_matemáticos', 'operadores_logicos': 'operadores_lógicos',
-             'ferramentas': 'ides_principais', 'bibliotecas': 'bibliotecas_principais', 'licenca': 'licenca', 'sistemas': 'sistemas'}
+             'ferramentas': 'ides_principais', 'bibliotecas': 'bibliotecas_principais', 'licenca': 'licenca', 'regime': 'regime', 'sistemas': 'sistemas'}
+# Nome do tipo mostrado nas fichas das categorias novas
+TIPOS = {'motor-de-processamento': 'Motor de processamento distribuído', 'orquestrador-de-fluxos': 'Orquestrador de fluxos de trabalho',
+         'transformacao-de-dados': 'Ferramenta de transformação de dados', 'sgbd-analitico-embarcado': 'Banco de dados analítico embarcado',
+         'servico-de-analise-de-dados': 'Serviço gerenciado de análise de dados', 'formato-de-tabela': 'Formato aberto de tabela',
+         'formato-de-arquivo': 'Formato aberto de arquivo', 'formato-de-modelo': 'Formato aberto de modelo', 'plataforma-de-mlops': 'Plataforma de operação de modelos (MLOps)',
+         'biblioteca-de-modelos': 'Biblioteca de modelos', 'execucao-de-modelos': 'Ambiente de execução de modelos',
+         'inferencia-de-modelos': 'Motor de inferência de modelos', 'computacao-distribuida': 'Framework de computação distribuída'}
 ROTULOS = {'memoria': 'gerenciamento_memoria', 'memoria_grupo': 'memoria_grupo', 'alvo_compilacao': 'alvo_compilacao',
            'ambiente_execucao': 'ambiente_execucao', 'plataformas': 'plataformas'}
 
@@ -130,6 +137,8 @@ def validar(b):
         ids = [v['evento_id'] for v in x['eventos']]
         if len(set(ids)) != len(ids):
             e('evento repetido')
+        if len(x['eventos']) > 1 and any('descricao' not in v for v in x['eventos']):
+            e('item com vários eventos precisa descrever cada um')
         for v in x['eventos']:
             if PRECISAO[len(v['data'])] != v['precisao_temporal']:
                 e(f'evento {v["evento_id"]}: data e precisão não combinam')
@@ -148,6 +157,8 @@ def validar(b):
         for alvo in ['autoria'] + [f'eventos/{v}/data' for v in ids]:
             if alvo not in por_alvo:
                 e(f'{alvo}: sem afirmação')
+        if 'regime' in x['atributos'] and 'atributos/licenca' not in por_alvo:
+            e('regime informado sem afirmação sobre a licença')
         for alvo, l in por_alvo.items():
             atual = valor_do_alvo(x, alvo)
             if atual is None:
@@ -185,7 +196,17 @@ def gerar(b, site):
         for alvo, campo in ((f'eventos/{origem["evento_id"]}/data', 'fonte_ano'), ('autoria', 'fonte_autor')):
             if ref[alvo].get('evidencias'):
                 ficha[campo] = fontes[ref[alvo]['evidencias'][0]['fonte_id']]
+        if len(x['eventos']) > 1:  # linha do tempo: separa início, anúncio, versão pública e versão 1.0
+            ficha['marcos'] = []
+            for ev in sorted(x['eventos'], key=lambda ev: (ev['data'], ev['evento_id'])):
+                provas = ref[f'eventos/{ev["evento_id"]}/data'].get('evidencias')
+                ficha['marcos'].append({'data': ev['data'], 'marco': ev['descricao']} | ({'fonte': fontes[provas[0]['fonte_id']]} if provas else {}))
+        if x.get('subtipo') in TIPOS:
+            ficha['tipo'] = TIPOS[x['subtipo']]
         ficha.update({ATRIBUTOS[k]: v for k, v in x['atributos'].items()})
+        if 'evidencias' in ref.get('atributos/licenca', {}):
+            ficha['fonte_licenca'] = fontes[ref['atributos/licenca']['evidencias'][0]['fonte_id']]
+            ficha['licenca_conferida'] = ref['atributos/licenca']['data_conferencia']
         ficha.update({ROTULOS[k]: v for k, v in pub['rotulos'].items()})
         if site == 'geral':
             ficha.update(categoria=pub['categoria'], subgrupo=pub['subgrupo'])

@@ -20,9 +20,10 @@ Os dados de cada site ficam em `linguagens.json`.
 
 Cada item tem um arquivo em `dados/itens/`, com identificador fixo (`item_id`). A forma é definida em `dados/esquema/` e não depende de banco de dados.
 
-- **Natureza, domínio e área.** `natureza` diz o que o item é; `dominio`, a que campo técnico pertence; `areas_atlas`, onde atua na gestão de TI (Tecnologia da Informação). As categorias dos sites ficam em `publicacao`, só para navegação.
+- **Natureza, domínio e área.** `natureza` diz o que o item é; `dominio`, a que campo técnico pertence; `areas_atlas`, onde atua na gestão de TI (Tecnologia da Informação). As categorias dos sites ficam em `publicacao`, só para navegação. Os grupos (Programar, Dados e IA, Operar) existem apenas na tela, em `sites/geral/app.js`.
 - **Classificação proposta.** `classificacao: proposta` indica que o autor do Atlas ainda não aprovou a área escolhida.
-- **Eventos.** Cada data traz `tipo_evento` e `precisao_temporal`.
+- **Eventos.** Cada data traz `tipo_evento` e `precisao_temporal`. O primeiro da lista é o ano mostrado na ficha. Se houver mais de um, a ficha ganha uma linha do tempo.
+- **Licença.** Nas categorias de dados e IA, `regime` separa software aberto, especificação aberta e serviço proprietário. A licença tem fonte e data de conferência.
 - **Afirmações.** Dizem a que campo se referem, o valor, o estado e as evidências. O valor publicado precisa ser igual ao da afirmação com `referencia_editorial`. Fontes que discordam ficam registradas como `divergente`, com o motivo da escolha.
 - **Fontes.** `tipo_fonte` separa primária (criador, organização responsável, documento original, norma), secundária (relato de outra instituição ou retrospectivo) e terciária. `classificacao: inferida` avisa que o tipo veio de regra automática, sem revisão. Links só de documentação ficam como `nao_classificada`.
 - **Links.** `verificacao_automatica` registra `acessivel`, `nao_verificada` (o site bloqueou o robô), `quebrada` ou `recusada` (endereço barrado por segurança).

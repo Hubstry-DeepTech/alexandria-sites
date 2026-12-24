@@ -5389,5 +5389,245 @@
     "linguagens_relacionadas": [
       "Rust"
     ]
+  },
+  {
+    "nome": "Apache Spark",
+    "ano_de_lançamento": 2010,
+    "empresa": "UC Berkeley (origem); Apache Software Foundation (mantenedora)",
+    "autor": "Pesquisadores do AMPLab, da UC Berkeley",
+    "propósito": "Processamento distribuído de grandes volumes de dados",
+    "documentacao_oficial": "https://spark.apache.org/docs/latest/",
+    "marco_ano": "abertura do código",
+    "fonte_ano": "https://spark.apache.org/history.html",
+    "fonte_autor": "https://spark.apache.org/history.html",
+    "marcos": [
+      {
+        "data": "2009",
+        "marco": "início como projeto de pesquisa",
+        "fonte": "https://spark.apache.org/history.html"
+      },
+      {
+        "data": "2010",
+        "marco": "abertura do código",
+        "fonte": "https://spark.apache.org/history.html"
+      },
+      {
+        "data": "2013",
+        "marco": "entrada na Apache Software Foundation",
+        "fonte": "https://spark.apache.org/history.html"
+      }
+    ],
+    "tipo": "Motor de processamento distribuído",
+    "licenca": "Apache 2.0",
+    "regime": "software_aberto",
+    "fonte_licenca": "https://github.com/apache/spark/blob/HEAD/LICENSE",
+    "licenca_conferida": "2026-12-24",
+    "categoria": "Dados e análise",
+    "subgrupo": "Processamento e análise"
+  },
+  {
+    "nome": "Apache Airflow",
+    "ano_de_lançamento": 2015,
+    "empresa": "Airbnb (origem); Apache Software Foundation (mantenedora)",
+    "autor": "Maxime Beauchemin",
+    "propósito": "Programação e acompanhamento de fluxos de trabalho de dados",
+    "documentacao_oficial": "https://airflow.apache.org/docs/",
+    "marco_ano": "anúncio público",
+    "fonte_ano": "https://airflow.apache.org/docs/apache-airflow/stable/project.html",
+    "fonte_autor": "https://airflow.apache.org/docs/apache-airflow/stable/project.html",
+    "marcos": [
+      {
+        "data": "2014-10",
+        "marco": "início do projeto na Airbnb",
+        "fonte": "https://airflow.apache.org/docs/apache-airflow/stable/project.html"
+      },
+      {
+        "data": "2015-06",
+        "marco": "anúncio público",
+        "fonte": "https://airflow.apache.org/docs/apache-airflow/stable/project.html"
+      },
+      {
+        "data": "2016-03",
+        "marco": "entrada na incubadora da Apache",
+        "fonte": "https://airflow.apache.org/docs/apache-airflow/stable/project.html"
+      },
+      {
+        "data": "2019-01",
+        "marco": "projeto principal da Apache",
+        "fonte": "https://airflow.apache.org/docs/apache-airflow/stable/project.html"
+      }
+    ],
+    "tipo": "Orquestrador de fluxos de trabalho",
+    "licenca": "Apache 2.0",
+    "regime": "software_aberto",
+    "fonte_licenca": "https://github.com/apache/airflow/blob/HEAD/LICENSE",
+    "licenca_conferida": "2026-12-24",
+    "categoria": "Dados e análise",
+    "subgrupo": "Orquestração e transformação"
+  },
+  {
+    "nome": "dbt Core",
+    "ano_de_lançamento": 2016,
+    "empresa": "dbt Labs, antes Fishtown Analytics",
+    "autor": "Chris Merrick (primeiras linhas), Drew Banin e outros",
+    "propósito": "Transformação de dados com SQL dentro do banco analítico; não inclui a plataforma comercial da dbt Labs",
+    "documentacao_oficial": "https://docs.getdbt.com/",
+    "marco_ano": "primeiro commit no repositório oficial",
+    "fonte_ano": "https://github.com/dbt-labs/dbt-core/commit/fd7567fb4dd60530a512f3e6218050cb66f0dcea",
+    "fonte_autor": "https://www.getdbt.com/blog/on-two-years-of-dbt",
+    "marcos": [
+      {
+        "data": "2016-03-09",
+        "marco": "primeiro commit no repositório oficial",
+        "fonte": "https://github.com/dbt-labs/dbt-core/commit/fd7567fb4dd60530a512f3e6218050cb66f0dcea"
+      },
+      {
+        "data": "2021-12-03",
+        "marco": "versão 1.0 do dbt Core",
+        "fonte": "https://pypi.org/project/dbt-core/1.0.0/"
+      }
+    ],
+    "tipo": "Ferramenta de transformação de dados",
+    "licenca": "Apache 2.0, para o código do repositório; o pacote \"dbt\" do PyPI declara licença proprietária",
+    "regime": "software_aberto",
+    "fonte_licenca": "https://github.com/dbt-labs/dbt-core/blob/HEAD/README.md",
+    "licenca_conferida": "2026-12-24",
+    "categoria": "Dados e análise",
+    "subgrupo": "Orquestração e transformação"
+  },
+  {
+    "nome": "DuckDB",
+    "ano_de_lançamento": 2019,
+    "empresa": "CWI (origem); DuckDB Foundation",
+    "autor": "Mark Raasveldt e Hannes Mühleisen",
+    "propósito": "Consultas analíticas em SQL dentro do próprio programa, sem servidor separado",
+    "documentacao_oficial": "https://duckdb.org/docs/",
+    "marco_ano": "primeira versão no PyPI",
+    "fonte_ano": "https://pypi.org/project/duckdb/0.0.2/",
+    "fonte_autor": "https://duckdb.org/faq",
+    "marcos": [
+      {
+        "data": "2018-07-13",
+        "marco": "primeiro commit no repositório oficial",
+        "fonte": "https://github.com/duckdb/duckdb/commit/ba75d81601913782d28a3878707d135319f38bdd"
+      },
+      {
+        "data": "2019-05-08",
+        "marco": "primeira versão no PyPI",
+        "fonte": "https://pypi.org/project/duckdb/0.0.2/"
+      },
+      {
+        "data": "2024-06-03",
+        "marco": "versão 1.0",
+        "fonte": "https://pypi.org/project/duckdb/1.0.0/"
+      }
+    ],
+    "tipo": "Banco de dados analítico embarcado",
+    "licenca": "MIT",
+    "regime": "software_aberto",
+    "fonte_licenca": "https://github.com/duckdb/duckdb/blob/HEAD/LICENSE",
+    "licenca_conferida": "2026-12-24",
+    "categoria": "Dados e análise",
+    "subgrupo": "Processamento e análise"
+  },
+  {
+    "nome": "BigQuery",
+    "ano_de_lançamento": 2010,
+    "empresa": "Google Cloud",
+    "autor": "Equipe do Google",
+    "propósito": "Serviço gerenciado de análise de grandes volumes de dados com SQL",
+    "documentacao_oficial": "https://cloud.google.com/bigquery/docs",
+    "marco_ano": "anúncio público, em prévia restrita",
+    "fonte_ano": "https://developers.googleblog.com/2010/05/bigquery-and-prediction-api-get-more.html",
+    "fonte_autor": "https://developers.googleblog.com/2010/05/bigquery-and-prediction-api-get-more.html",
+    "marcos": [
+      {
+        "data": "2010-05-19",
+        "marco": "anúncio público, em prévia restrita",
+        "fonte": "https://developers.googleblog.com/2010/05/bigquery-and-prediction-api-get-more.html"
+      },
+      {
+        "data": "2012-05-01",
+        "marco": "abertura a todas as empresas",
+        "fonte": "https://developers.googleblog.com/2012/05/google-bigquery-brings-big-data.html"
+      }
+    ],
+    "tipo": "Serviço gerenciado de análise de dados",
+    "licenca": "Serviço proprietário, regido pelos termos de serviço do Google Cloud",
+    "regime": "servico_proprietario",
+    "fonte_licenca": "https://cloud.google.com/terms",
+    "licenca_conferida": "2026-12-24",
+    "categoria": "Dados e análise",
+    "subgrupo": "Processamento e análise"
+  },
+  {
+    "nome": "Apache Iceberg",
+    "ano_de_lançamento": 2017,
+    "empresa": "Netflix (origem); Apache Software Foundation (mantenedora)",
+    "autor": "Ryan Blue, Daniel Weeks e outros",
+    "propósito": "Formato aberto de tabela para grandes conjuntos de dados analíticos",
+    "documentacao_oficial": "https://iceberg.apache.org/spec/",
+    "marco_ano": "primeira publicação do código",
+    "fonte_ano": "https://github.com/apache/iceberg/commit/a5eb3f6ba171ecfc517a4f09ae9654e7d8ae0291",
+    "fonte_autor": "https://softwareengineeringdaily.com/2024/03/07/iceberg-at-netflix-and-beyond-with-ryan-blue/",
+    "marcos": [
+      {
+        "data": "2017-12-13",
+        "marco": "primeira publicação do código",
+        "fonte": "https://github.com/apache/iceberg/commit/a5eb3f6ba171ecfc517a4f09ae9654e7d8ae0291"
+      },
+      {
+        "data": "2018-11-16",
+        "marco": "entrada na incubadora da Apache",
+        "fonte": "https://incubator.apache.org/projects/iceberg.html"
+      },
+      {
+        "data": "2020-05-20",
+        "marco": "projeto principal da Apache",
+        "fonte": "https://incubator.apache.org/projects/iceberg.html"
+      }
+    ],
+    "tipo": "Formato aberto de tabela",
+    "licenca": "Especificação e código sob Apache 2.0",
+    "regime": "especificacao_aberta",
+    "fonte_licenca": "https://github.com/apache/iceberg/blob/HEAD/LICENSE",
+    "licenca_conferida": "2026-12-24",
+    "categoria": "Dados e análise",
+    "subgrupo": "Formatos abertos"
+  },
+  {
+    "nome": "Apache Parquet",
+    "ano_de_lançamento": 2013,
+    "empresa": "Twitter e Cloudera (origem); Apache Software Foundation (mantenedora)",
+    "autor": "Equipes do Twitter e da Cloudera",
+    "propósito": "Formato aberto de arquivo que guarda os dados por coluna",
+    "documentacao_oficial": "https://parquet.apache.org/docs/",
+    "marco_ano": "anúncio público",
+    "fonte_ano": "https://blog.cloudera.com/?p=132829",
+    "fonte_autor": "https://blog.cloudera.com/?p=132829",
+    "marcos": [
+      {
+        "data": "2013",
+        "marco": "versão 1.0",
+        "fonte": "https://blog.twitter.com/2013/announcing-parquet-10-columnar-storage-for-hadoop"
+      },
+      {
+        "data": "2013-01-10",
+        "marco": "primeiro commit no repositório da especificação",
+        "fonte": "https://github.com/apache/parquet-format/commit/d3c396b55438a9b79e18dd4b33c0c7844e0928c1"
+      },
+      {
+        "data": "2013-03",
+        "marco": "anúncio público",
+        "fonte": "https://blog.cloudera.com/?p=132829"
+      }
+    ],
+    "tipo": "Formato aberto de arquivo",
+    "licenca": "Especificação e código sob Apache 2.0",
+    "regime": "especificacao_aberta",
+    "fonte_licenca": "https://github.com/apache/parquet-format/blob/HEAD/LICENSE",
+    "licenca_conferida": "2026-12-24",
+    "categoria": "Dados e análise",
+    "subgrupo": "Formatos abertos"
   }
 ]

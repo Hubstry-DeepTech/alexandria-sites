@@ -15,6 +15,7 @@ jobs:
       - run: node testes/verificar.js
       - run: npm ci --ignore-scripts --no-audit --no-fund && npm test
         working-directory: testes
+      - run: node testes/larguras.js
       - run: bash testes/publicar.sh
       - run: bash testes/restringir.sh
       - name: Conferir o modelo canônico e a igualdade com os sites

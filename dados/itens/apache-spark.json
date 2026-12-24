@@ -1,0 +1,118 @@
+{
+  "item_id": "apache-spark",
+  "nome": "Apache Spark",
+  "natureza": "software",
+  "subtipo": "motor-de-processamento",
+  "dominio": "processamento-de-dados",
+  "areas_atlas": [
+    "analise",
+    "arquitetura-de-dados"
+  ],
+  "classificacao": "proposta",
+  "autoria": "Pesquisadores do AMPLab, da UC Berkeley",
+  "organizacao": "UC Berkeley (origem); Apache Software Foundation (mantenedora)",
+  "proposito": "Processamento distribuído de grandes volumes de dados",
+  "documentacao": "f-479dfe0120",
+  "eventos": [
+    {
+      "evento_id": "origem",
+      "tipo_evento": "abertura_codigo",
+      "data": "2010",
+      "precisao_temporal": "ano",
+      "descricao": "abertura do código"
+    },
+    {
+      "evento_id": "inicio",
+      "tipo_evento": "inicio_projeto",
+      "data": "2009",
+      "precisao_temporal": "ano",
+      "descricao": "início como projeto de pesquisa"
+    },
+    {
+      "evento_id": "apache",
+      "tipo_evento": "outro",
+      "data": "2013",
+      "precisao_temporal": "ano",
+      "descricao": "entrada na Apache Software Foundation"
+    }
+  ],
+  "afirmacoes": [
+    {
+      "alvo": "eventos/origem/data",
+      "valor": "2010",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-24",
+      "evidencias": [
+        {
+          "fonte_id": "f-45943a8dca",
+          "localizacao": "History, primeiro parágrafo"
+        }
+      ]
+    },
+    {
+      "alvo": "eventos/inicio/data",
+      "valor": "2009",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-24",
+      "evidencias": [
+        {
+          "fonte_id": "f-45943a8dca",
+          "localizacao": "History, primeiro parágrafo"
+        }
+      ]
+    },
+    {
+      "alvo": "eventos/apache/data",
+      "valor": "2013",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-24",
+      "evidencias": [
+        {
+          "fonte_id": "f-45943a8dca",
+          "localizacao": "History, primeiro parágrafo"
+        }
+      ]
+    },
+    {
+      "alvo": "autoria",
+      "valor": "Pesquisadores do AMPLab, da UC Berkeley",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-24",
+      "evidencias": [
+        {
+          "fonte_id": "f-45943a8dca",
+          "localizacao": "History, primeiro parágrafo"
+        }
+      ]
+    },
+    {
+      "alvo": "atributos/licenca",
+      "valor": "Apache 2.0",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-24",
+      "evidencias": [
+        {
+          "fonte_id": "f-9b430635fd",
+          "localizacao": "Título do arquivo"
+        }
+      ]
+    }
+  ],
+  "atributos": {
+    "licenca": "Apache 2.0",
+    "regime": "software_aberto"
+  },
+  "publicacao": {
+    "geral": {
+      "posicao": 185,
+      "categoria": "Dados e análise",
+      "subgrupo": "Processamento e análise",
+      "rotulos": {}
+    }
+  }
+}
