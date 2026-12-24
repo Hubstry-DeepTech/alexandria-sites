@@ -34,6 +34,9 @@ for (const site of ['geral', 'dev']) {
       p.window.mostrarDetalhes(x.nome); const t = p.$('detalheConteudo').textContent;
       assert.ok(t.includes(x.nome)); assert.doesNotMatch(t, /undefined/, x.nome);
       assert.equal(/a confirmar em fonte primária/.test(t), !x.fonte_ano, x.nome);
+      const lingua = site === 'dev' || x.categoria === 'Linguagem';
+      assert.equal(/autoria a confirmar/.test(t), lingua && !x.fonte_autor, x.nome);
+      if (x.fonte_autor) assert.ok([...p.$('detalheConteudo').querySelectorAll('a')].some(a => a.getAttribute('href') === x.fonte_autor), x.nome);
     }
   });
   test(`${site}: texto malicioso não vira código`, async () => {

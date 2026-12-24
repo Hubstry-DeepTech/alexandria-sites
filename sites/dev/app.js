@@ -30,6 +30,11 @@ async function carregarLinguagens() {
     renderCards(linguagens);
     const conf = document.getElementById('conferencia');
     if (conf) conf.textContent = `${linguagens.filter(l => l.fonte_ano).length} de ${linguagens.length}`;
+    const alvoAutor = document.getElementById('conferencia-autor');
+    if (alvoAutor) {
+      const base = linguagens;
+      alvoAutor.textContent = `${base.filter(l => l.fonte_autor).length} de ${base.length}`;
+    }
     resultados.innerHTML = "";
   } catch (e) {
     cards.innerHTML = `<div style="color:#ffb300;text-align:center;margin-top:2em;">Erro ao carregar dados: ${e.message}</div>`;
@@ -95,11 +100,18 @@ function anoComFonte(lang) {
   return `<div><b>Ano:</b> ${esc(ano)} (${esc(lang.marco_ano)}) · <a href="${esc(lang.fonte_ano)}" target="_blank" rel="noopener" style="color:inherit">fonte</a></div>`;
 }
 
+// Criação com o link da fonte da autoria
+function autorComFonte(lang) {
+  const base = `<b>Criação:</b> ${esc(lang.autor)}`;
+  if (lang.fonte_autor) return `<div>${base} · <a href="${esc(lang.fonte_autor)}" target="_blank" rel="noopener" style="color:inherit">fonte</a></div>`;
+  return `<div>${base} <span class="sem-fonte">autoria a confirmar</span></div>`;
+}
+
 // Corpo da ficha, usado no detalhe, na busca e na comparação
 function corpoFicha(lang) {
   return `<h2>${esc(lang.nome)}</h2>
     ${anoComFonte(lang)}
-    ${campo('Criação', lang.autor)}
+    ${autorComFonte(lang)}
     ${campo('Organização', lang.empresa)}
     ${campo('Uso', lang.propósito)}
     ${campo('Paradigmas', lang.paradigma)}

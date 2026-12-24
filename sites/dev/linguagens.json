@@ -4,6 +4,7 @@
     "ano_de_lançamento": 1995,
     "empresa": "Sun Microsystems (origem); Oracle",
     "autor": "James Gosling",
+    "fonte_autor": "https://docs.oracle.com/javase/specs/jls/se6/html/j.preface.html",
     "paradigma": [
       "Orientado a Objetos"
     ],
@@ -49,6 +50,7 @@
     "ano_de_lançamento": 2003,
     "empresa": "EPFL",
     "autor": "Martin Odersky",
+    "fonte_autor": "https://www.scala-lang.org/old/node/239",
     "paradigma": [
       "Orientado a Objetos",
       "Funcional"
@@ -139,6 +141,7 @@
     "ano_de_lançamento": 2003,
     "empresa": "Projeto independente (origem); Apache Software Foundation (mantenedora)",
     "autor": "James Strachan",
+    "fonte_autor": "https://github.com/jstrachan",
     "paradigma": [
       "Multiparadigma",
       "Orientado a Objetos",
@@ -187,6 +190,7 @@
     "ano_de_lançamento": 2007,
     "empresa": "Rich Hickey (origem); Cognitect (mantenedora)",
     "autor": "Rich Hickey",
+    "fonte_autor": "https://clojure.org/dev/dev",
     "paradigma": [
       "Funcional"
     ],
@@ -225,13 +229,16 @@
       "or",
       "not"
     ],
-    "documentacao_oficial": "https://clojure.org/guides/getting_started"
+    "documentacao_oficial": "https://clojure.org/guides/getting_started",
+    "marco_ano": "primeiras versões publicadas",
+    "fonte_ano": "https://sourceforge.net/projects/clojure/files/clojure/"
   },
   {
     "nome": "TypeScript",
     "ano_de_lançamento": 2012,
     "empresa": "Microsoft",
     "autor": "Anders Hejlsberg",
+    "fonte_autor": "https://github.blog/developer-skills/programming-languages-and-frameworks/typescripts-rise-in-the-ai-era-insights-from-lead-architect-anders-hejlsberg/",
     "paradigma": [
       "Orientado a Objetos",
       "Funcional"
@@ -278,6 +285,7 @@
     "ano_de_lançamento": 2012,
     "empresa": "Evan Czaplicki (independente)",
     "autor": "Evan Czaplicki",
+    "fonte_autor": "https://elm-lang.org/assets/papers/concurrent-frp.pdf",
     "paradigma": [
       "Funcional"
     ],
@@ -367,6 +375,7 @@
     "ano_de_lançamento": 1995,
     "empresa": "Netscape",
     "autor": "Brendan Eich",
+    "fonte_autor": "https://tc39.es/ecma262/multipage/",
     "paradigma": [
       "Orientado a Objetos",
       "Funcional",
@@ -505,6 +514,7 @@
     "ano_de_lançamento": 2011,
     "empresa": "Plataformatec (origem); comunidade",
     "autor": "José Valim",
+    "fonte_autor": "https://elixir-lang.org/blog/2013/08/08/elixir-design-goals/",
     "paradigma": [
       "Funcional",
       "Concorrente"
@@ -549,6 +559,7 @@
     "ano_de_lançamento": 1987,
     "empresa": "Ericsson",
     "autor": "Joe Armstrong, Robert Virding e Mike Williams",
+    "fonte_autor": "https://www.erlang.org/faq/academic.html",
     "paradigma": [
       "Funcional",
       "Concorrente"
@@ -596,6 +607,7 @@
     "ano_de_lançamento": 1995,
     "empresa": "PHP Group",
     "autor": "Rasmus Lerdorf",
+    "fonte_autor": "https://www.php.net/manual/en/history.php.php",
     "paradigma": [
       "Imperativa",
       "Orientado a Objetos",
@@ -643,6 +655,7 @@
     "ano_de_lançamento": 1991,
     "empresa": "CWI (origem); Python Software Foundation (mantenedora)",
     "autor": "Guido van Rossum",
+    "fonte_autor": "https://docs.python.org/3/license.html",
     "paradigma": [
       "Multiparadigma",
       "Orientado a Objetos",
@@ -691,6 +704,7 @@
     "ano_de_lançamento": 1972,
     "empresa": "Bell Labs",
     "autor": "Dennis Ritchie",
+    "fonte_autor": "https://9p.io/who/dmr/chist.html",
     "paradigma": [
       "Imperativa",
       "Procedural"
@@ -736,6 +750,7 @@
     "ano_de_lançamento": 1985,
     "empresa": "Bell Labs (AT&T)",
     "autor": "Bjarne Stroustrup",
+    "fonte_autor": "https://www.stroustrup.com/",
     "paradigma": [
       "Multiparadigma",
       "Orientado a Objetos",
@@ -785,6 +800,7 @@
     "ano_de_lançamento": 2000,
     "empresa": "Microsoft",
     "autor": "Anders Hejlsberg, Scott Wiltamuth e Peter Golde",
+    "fonte_autor": "https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/language-specification/introduction",
     "paradigma": [
       "Orientado a Objetos",
       "Funcional",
@@ -834,6 +850,7 @@
     "ano_de_lançamento": 2009,
     "empresa": "Google",
     "autor": "Rob Pike, Ken Thompson, Robert Griesemer",
+    "fonte_autor": "https://go.dev/doc/faq",
     "paradigma": [
       "Concorrente",
       "Imperativa"
@@ -879,6 +896,7 @@
     "ano_de_lançamento": 1995,
     "empresa": "Yukihiro Matsumoto (origem); comunidade Ruby",
     "autor": "Yukihiro Matsumoto",
+    "fonte_autor": "https://www.ruby-lang.org/en/about/",
     "paradigma": [
       "Orientado a Objetos"
     ],
@@ -923,6 +941,7 @@
     "ano_de_lançamento": 1987,
     "empresa": "Larry Wall (origem); The Perl and Raku Foundation (apoio)",
     "autor": "Larry Wall",
+    "fonte_autor": "https://perldoc.perl.org/perlfaq1",
     "paradigma": [
       "Procedural",
       "Orientado a Objetos",
@@ -969,6 +988,7 @@
     "ano_de_lançamento": 1993,
     "empresa": "Universidade de Auckland (origem); R Foundation (mantenedora)",
     "autor": "Ross Ihaka, Robert Gentleman",
+    "fonte_autor": "https://www.r-project.org/contributors.html",
     "paradigma": [
       "Funcional",
       "Vetorial"
@@ -1017,6 +1037,7 @@
     "ano_de_lançamento": 1984,
     "empresa": "MathWorks",
     "autor": "Cleve Moler",
+    "fonte_autor": "https://www.mathworks.com/company/technical-articles/a-brief-history-of-matlab.html",
     "paradigma": [
       "Vetorial",
       "Procedural"
@@ -1062,6 +1083,7 @@
     "ano_de_lançamento": 1984,
     "empresa": "Productivity Products International, depois Stepstone (origem); Apple",
     "autor": "Brad Cox e Tom Love",
+    "fonte_autor": "https://hopl4.sigplan.org/details/hopl-4-papers/18/The-Origins-of-Objective-C-at-PPI-Stepstone-and-its-Evolution-at-NeXT",
     "paradigma": [
       "Orientado a Objetos"
     ],
@@ -1101,6 +1123,7 @@
     "ano_de_lançamento": 1990,
     "empresa": "Comitê Haskell",
     "autor": "Simon Peyton Jones, Paul Hudak, Philip Wadler e outros",
+    "fonte_autor": "https://www.haskell.org/onlinereport/haskell2010/haskellli2.html",
     "paradigma": [
       "Funcional",
       "Avaliação preguiçosa"
@@ -1147,6 +1170,7 @@
     "ano_de_lançamento": 1993,
     "empresa": "PUC-Rio",
     "autor": "Roberto Ierusalimschy, Waldemar Celes, Luiz Henrique de Figueiredo",
+    "fonte_autor": "https://www.lua.org/authors.html",
     "paradigma": [
       "Imperativa",
       "Funcional"
@@ -1193,6 +1217,7 @@
     "ano_de_lançamento": 1957,
     "empresa": "IBM",
     "autor": "John Backus",
+    "fonte_autor": "https://www.ibm.com/history/fortran",
     "paradigma": [
       "Procedural",
       "Imperativa"
@@ -1238,6 +1263,7 @@
     "ano_de_lançamento": 2012,
     "empresa": "MIT (origem); comunidade",
     "autor": "Jeff Bezanson, Stefan Karpinski, Viral Shah, Alan Edelman",
+    "fonte_autor": "https://julialang.org/blog/2012/02/why-we-created-julia/",
     "paradigma": [
       "Multiparadigma",
       "Funcional"
@@ -1284,6 +1310,7 @@
     "ano_de_lançamento": 1970,
     "empresa": "ETH Zurich",
     "autor": "Niklaus Wirth",
+    "fonte_autor": "https://doi.org/10.3929/ethz-a-004150844",
     "paradigma": [
       "Procedural",
       "Estruturada"
@@ -1330,6 +1357,7 @@
     "ano_de_lançamento": 1983,
     "empresa": "Departamento de Defesa dos EUA",
     "autor": "Jean Ichbiah e equipe (Ada 83)",
+    "fonte_autor": "https://www.adaic.org/advantages/ada-overview/",
     "paradigma": [
       "Orientado a Objetos",
       "Procedural",
@@ -1378,6 +1406,7 @@
     "ano_de_lançamento": 1972,
     "empresa": "Xerox PARC",
     "autor": "Alan Kay, Dan Ingalls, Adele Goldberg e outros",
+    "fonte_autor": "https://worrydream.com/EarlyHistoryOfSmalltalk/",
     "paradigma": [
       "Orientado a Objetos"
     ],
@@ -1419,6 +1448,7 @@
     "ano_de_lançamento": 1958,
     "empresa": "MIT",
     "autor": "John McCarthy",
+    "fonte_autor": "https://www-formal.stanford.edu/jmc/history/lisp/lisp.html",
     "paradigma": [
       "Funcional",
       "Metaprogramação"
@@ -1461,6 +1491,7 @@
     "ano_de_lançamento": 1975,
     "empresa": "MIT",
     "autor": "Gerald Jay Sussman e Guy L. Steele Jr.",
+    "fonte_autor": "https://dspace.mit.edu/handle/1721.1/5794",
     "paradigma": [
       "Funcional"
     ],
@@ -1504,6 +1535,7 @@
     "ano_de_lançamento": 2002,
     "empresa": "Microsoft Research",
     "autor": "Don Syme",
+    "fonte_autor": "https://fsharp.org/history/",
     "paradigma": [
       "Funcional",
       "Orientado a Objetos"
@@ -1550,6 +1582,7 @@
     "ano_de_lançamento": 1996,
     "empresa": "INRIA",
     "autor": "Xavier Leroy, Jérôme Vouillon, Damien Doligez e Didier Rémy",
+    "fonte_autor": "https://ocaml.org/about",
     "paradigma": [
       "Funcional",
       "Imperativa"
@@ -1593,7 +1626,8 @@
     "nome": "Crystal",
     "ano_de_lançamento": 2014,
     "empresa": "Manas Technology (origem); comunidade",
-    "autor": "Ary Borenszweig, Juan Wajnerman e outros",
+    "autor": "Ary Borenszweig, Brian J. Cardiff e equipe da Manas",
+    "fonte_autor": "https://crystal-lang.org/team/",
     "paradigma": [
       "Orientado a Objetos",
       "Funcional"
@@ -1639,6 +1673,7 @@
     "ano_de_lançamento": 2008,
     "empresa": "Comunidade",
     "autor": "Andreas Rumpf",
+    "fonte_autor": "https://nim-lang.org/docs/manual.html",
     "paradigma": [
       "Multiparadigma",
       "Orientado a Objetos",
@@ -1687,6 +1722,7 @@
     "ano_de_lançamento": 2001,
     "empresa": "Digital Mars",
     "autor": "Walter Bright",
+    "fonte_autor": "https://dlang.org/foundation/about.html",
     "paradigma": [
       "Multiparadigma"
     ],
@@ -1730,6 +1766,7 @@
     "ano_de_lançamento": 2019,
     "empresa": "Comunidade",
     "autor": "Alexander Medvednikov",
+    "fonte_autor": "https://github.com/medvednikov",
     "paradigma": [
       "Imperativa"
     ],
@@ -1770,6 +1807,7 @@
     "ano_de_lançamento": 2016,
     "empresa": "Zig Software Foundation",
     "autor": "Andrew Kelley",
+    "fonte_autor": "https://andrewkelley.me/post/intro-to-zig.html",
     "paradigma": [
       "Imperativa",
       "Procedural"
@@ -1812,6 +1850,7 @@
     "ano_de_lançamento": 2014,
     "empresa": "Meta (Facebook)",
     "autor": "Julien Verlaguet, Alok Menghrajani e equipe do Facebook",
+    "fonte_autor": "https://engineering.fb.com/2014/03/20/developer-tools/hack-a-new-programming-language-for-hhvm/",
     "paradigma": [
       "Orientado a Objetos",
       "Funcional",
@@ -1897,6 +1936,7 @@
     "ano_de_lançamento": 1989,
     "empresa": "GNU Project (FSF)",
     "autor": "Brian Fox",
+    "fonte_autor": "https://tiswww.case.edu/php/chet/bash/FAQ",
     "paradigma": [
       "Imperativa",
       "Scripts"
@@ -1938,6 +1978,7 @@
     "ano_de_lançamento": 1991,
     "empresa": "Microsoft",
     "autor": "Alan Cooper (protótipo) e equipe da Microsoft",
+    "fonte_autor": "https://computerhistory.org/profile/alan-cooper/",
     "paradigma": [
       "Orientado a Objetos",
       "Orientado a eventos"
@@ -1978,6 +2019,7 @@
     "ano_de_lançamento": 1967,
     "empresa": "Bolt, Beranek and Newman",
     "autor": "Wally Feurzeig, Seymour Papert, Cynthia Solomon e outros",
+    "fonte_autor": "https://el.media.mit.edu/logo-foundation/what_is_logo/history.html",
     "paradigma": [
       "Procedural",
       "Funcional"
@@ -2016,6 +2058,7 @@
     "ano_de_lançamento": 2007,
     "empresa": "MIT Media Lab (origem); Scratch Foundation",
     "autor": "Mitchel Resnick e equipe",
+    "fonte_autor": "https://www.scratchfoundation.org/home",
     "paradigma": [
       "Visual"
     ],
@@ -2052,6 +2095,7 @@
     "ano_de_lançamento": 1986,
     "empresa": "National Instruments",
     "autor": "Jeff Kodosky e equipe",
+    "fonte_autor": "https://www.automation.com/article/national-instruments-celebrates-30th-company-anniv",
     "paradigma": [
       "Visual",
       "Fluxo de dados"
@@ -2091,6 +2135,7 @@
     "ano_de_lançamento": 1983,
     "empresa": "SAP",
     "autor": "Gerd Rodé e equipe da SAP",
+    "fonte_autor": "https://news.sap.com/2023/10/celebrating-abap-programming-language-turns-40/",
     "paradigma": [
       "Procedural",
       "Orientado a Objetos"
@@ -2132,6 +2177,7 @@
     "ano_de_lançamento": 2006,
     "empresa": "Salesforce",
     "autor": "Equipe da Salesforce",
+    "fonte_autor": "https://news.thomasnet.com/fullstory/salesforce-com-announces-apex-the-world-s-first-on-demand-programming-language-and-platform-496068/",
     "paradigma": [
       "Orientado a Objetos"
     ],
@@ -2209,6 +2255,7 @@
     "ano_de_lançamento": 2017,
     "empresa": "Microsoft",
     "autor": "Equipe da Microsoft",
+    "fonte_autor": "https://azure.microsoft.com/en-us/blog/quantum/2017/12/11/announcing-microsoft-quantum-development-kit/",
     "paradigma": [
       "Quântico",
       "Imperativa",
@@ -2250,6 +2297,7 @@
     "ano_de_lançamento": 1959,
     "empresa": "CODASYL",
     "autor": "Comitê CODASYL, com influência da FLOW-MATIC, de Grace Hopper",
+    "fonte_autor": "https://www.ibm.com/think/topics/cobol",
     "paradigma": [
       "Procedural",
       "Imperativa"
@@ -2296,6 +2344,7 @@
     "ano_de_lançamento": 1974,
     "empresa": "IBM",
     "autor": "Donald D. Chamberlin, Raymond F. Boyce",
+    "fonte_autor": "https://www.ibm.com/history/relational-database",
     "paradigma": [
       "Declarativa"
     ],
@@ -2341,6 +2390,7 @@
     "ano_de_lançamento": 1972,
     "empresa": "Universidade de Aix-Marseille",
     "autor": "Alain Colmerauer, Philippe Roussel, com Robert Kowalski",
+    "fonte_autor": "https://softwarepreservation.computerhistory.org/prolog/",
     "paradigma": [
       "Lógica",
       "Declarativa"
@@ -2386,6 +2436,7 @@
     "ano_de_lançamento": 2015,
     "empresa": "Mozilla (origem); Rust Foundation (mantenedora)",
     "autor": "Graydon Hoare",
+    "fonte_autor": "https://github.com/graydon/rust-prehistory",
     "paradigma": [
       "Imperativa",
       "Funcional",
@@ -2432,6 +2483,7 @@
     "ano_de_lançamento": 2014,
     "empresa": "Apple",
     "autor": "Chris Lattner",
+    "fonte_autor": "https://www.nondot.org/sabre/",
     "paradigma": [
       "Orientado a Objetos",
       "Funcional",
@@ -2478,6 +2530,7 @@
     "ano_de_lançamento": 2006,
     "empresa": "Microsoft",
     "autor": "Jeffrey Snover",
+    "fonte_autor": "https://learn.microsoft.com/en-us/powershell/scripting/overview",
     "paradigma": [
       "Imperativa",
       "Orientado a Objetos",
@@ -2525,6 +2578,7 @@
     "ano_de_lançamento": 1964,
     "empresa": "Dartmouth College",
     "autor": "John Kemeny, Thomas Kurtz",
+    "fonte_autor": "https://www.dartmouth.edu/basicfifty/basic.html",
     "paradigma": [
       "Imperativa",
       "Procedural"
@@ -2565,6 +2619,7 @@
     "ano_de_lançamento": 1995,
     "empresa": "Borland (origem); Embarcadero (mantenedora)",
     "autor": "Anders Hejlsberg e equipe da Borland",
+    "fonte_autor": "https://delphi.embarcadero.com/",
     "paradigma": [
       "Orientado a Objetos",
       "Procedural",
@@ -2612,6 +2667,7 @@
     "ano_de_lançamento": 2020,
     "empresa": "Universidade Federal de Santa Catarina (UFSC)",
     "autor": "Evandro Chagas Ribeiro da Rosa, Rafael de Santiago",
+    "fonte_autor": "https://arxiv.org/abs/2006.00131",
     "paradigma": [
       "Quântico",
       "Imperativa"
@@ -2652,6 +2708,7 @@
     "ano_de_lançamento": 1960,
     "empresa": "Comitê internacional (ACM e GAMM)",
     "autor": "Peter Naur (editor do relatório), John Backus e outros",
+    "fonte_autor": "https://www.masswerk.at/algol60/report.htm",
     "paradigma": [
       "Imperativa",
       "Procedural",
@@ -2690,6 +2747,7 @@
     "ano_de_lançamento": 1967,
     "empresa": "Norwegian Computing Center",
     "autor": "Ole-Johan Dahl, Kristen Nygaard",
+    "fonte_autor": "https://www.uio.no/om/aktuelt/rektorbloggen/2017/50-years-anniversary-of-simula-the-first-object-or.html",
     "paradigma": [
       "Orientado a Objetos",
       "Procedural"
@@ -2730,6 +2788,7 @@
     "ano_de_lançamento": 1970,
     "empresa": "Independente (Charles H. Moore)",
     "autor": "Charles H. Moore",
+    "fonte_autor": "https://www.forth.com/resources/forth-programming-language/",
     "paradigma": [
       "Imperativa",
       "Orientado a pilha"

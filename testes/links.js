@@ -1,7 +1,7 @@
-// Confere os links de documentação e de fonte do ano das fichas dos dois sites. Uso: node testes/links.js
+// Confere os links de documentação e das fontes de ano e autoria das fichas dos dois sites. Uso: node testes/links.js
 const fichas = [...require('../sites/geral/linguagens.json'), ...require('../sites/dev/linguagens.json')];
 const vistos = new Set();
-const itens = fichas.flatMap(x => [x.documentacao_oficial, x.fonte_ano].filter(Boolean).map(u => ({ nome: x.nome, url: u })))
+const itens = fichas.flatMap(x => [x.documentacao_oficial, x.fonte_ano, x.fonte_autor].filter(Boolean).map(u => ({ nome: x.nome, url: u })))
   .filter(i => !vistos.has(i.url) && vistos.add(i.url));
 const UA = 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0 Safari/537.36';
 async function ver(x) {
