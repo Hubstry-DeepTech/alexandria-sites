@@ -6,7 +6,7 @@ Linguagem publicada pela Anthropic em 17/12/2026. A ficha foi escrita a partir d
 |---|---|---|
 | Data | 17/12/2026, publicação do código | Commit "Initial release", o único do histórico em 26/12/2026 |
 | Autoria | Equipe da Anthropic | `README.md`, licença |
-| Propósito | Programação de sistemas com prova formal; prévia de pesquisa | `README.md`, abertura e considerações de segurança |
+| Propósito | Programação de sistemas com verificação formal da MIR (representação intermediária do compilador) até o executável; prévia de pesquisa. A tradução do código-fonte para a MIR é aceita sem prova | `README.md`, abertura, visão geral e considerações de segurança |
 | Memória | Ownership e tipos lineares | `rattle/docs/GUIDE.md`, "Types are linear unless they implement Drop" |
 | Compila para | Código de máquina x86-64 | `README.md`, visão geral |
 | Plataforma | Linux x86-64 | `rattle/README.md`, "Limitations" |

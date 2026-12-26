@@ -2829,7 +2829,7 @@
     "ano_de_lançamento": 2026,
     "empresa": "Anthropic",
     "autor": "Equipe da Anthropic",
-    "propósito": "Programação de sistemas com prova formal do código até o executável; prévia de pesquisa, não indicada para produção",
+    "propósito": "Programação de sistemas com verificação formal da representação intermediária (MIR) até o executável; prévia de pesquisa, não indicada para produção",
     "documentacao_oficial": "https://github.com/anthropics/rattle/blob/main/rattle/docs/GUIDE.md",
     "marco_ano": "publicação do código, em prévia de pesquisa",
     "fonte_ano": "https://github.com/anthropics/rattle/commit/3237c1496bb7566637d2bacf51c67d8c984d4e56",

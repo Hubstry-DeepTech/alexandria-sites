@@ -9,7 +9,7 @@
   "classificacao": "proposta",
   "autoria": "Equipe da Anthropic",
   "organizacao": "Anthropic",
-  "proposito": "Programação de sistemas com prova formal do código até o executável; prévia de pesquisa, não indicada para produção",
+  "proposito": "Programação de sistemas com verificação formal da representação intermediária (MIR) até o executável; prévia de pesquisa, não indicada para produção",
   "documentacao": "f-855549c9d3",
   "eventos": [
     {
@@ -49,14 +49,14 @@
     },
     {
       "alvo": "proposito",
-      "valor": "Programação de sistemas com prova formal do código até o executável; prévia de pesquisa, não indicada para produção",
+      "valor": "Programação de sistemas com verificação formal da representação intermediária (MIR) até o executável; prévia de pesquisa, não indicada para produção",
       "estado": "confirmada",
       "referencia_editorial": true,
       "data_conferencia": "2026-12-26",
       "evidencias": [
         {
           "fonte_id": "f-778518f139",
-          "localizacao": "Abertura e Security considerations"
+          "localizacao": "Abertura, Overview e Security considerations"
         }
       ]
     }
