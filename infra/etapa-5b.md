@@ -1,19 +1,25 @@
 # Etapa 5B: procedimento de provisionamento
 
-Cria os recursos de dados da Alexandria no projeto `hubstry-app` (Google Cloud) e na conta AWS (Amazon Web Services) da Hubstry. **Nada daqui foi executado na etapa 5A.**
+Cria os recursos de dados da Alexandria no projeto `innate-gizmo-464917-m6` (Google Cloud) e na conta AWS (Amazon Web Services) da Hubstry. **Nada daqui foi executado ainda.**
+
+O projeto do Google é o que recebe os créditos de startup. A etapa 5A apontava para outro, da conta pessoal, e o roteiro agora recusa qualquer projeto ligado a outra conta de faturamento.
+
+As frentes que já usam esse projeto não são tocadas. O fluxo não vê os dados delas nem os metadados dos seus jobs, e a fase 5 só aceita acréscimos da Alexandria.
 
 ## O que será criado
 
 | Onde | Recurso | Nome |
 |---|---|---|
-| Google Cloud | Bucket do estado do OpenTofu | `hubstry-app-alexandria-estado` |
-| Google Cloud | Bucket de dados, com versões | `hubstry-app-alexandria-dados` |
+| Google Cloud | Bucket do estado do OpenTofu | `innate-gizmo-464917-m6-alexandria-estado` |
+| Google Cloud | Bucket de dados, com versões | `innate-gizmo-464917-m6-alexandria-dados` |
 | Google Cloud | Conjunto de dados do BigQuery | `alexandria` |
 | Google Cloud | Conta de serviço, sem chave | `alexandria-dados` |
 | Google Cloud | Federação de identidade com o GitHub | `alexandria-github` |
-| Google Cloud | Papel que só cria e lista jobs | `alexandria_jobs` |
+| Google Cloud | Papel que só cria jobs | `alexandria_jobs` |
 | Google Cloud | Alerta mensal bruto | R$ 30 |
 | AWS | Bucket de dados, com versões e sem acesso público | `hubstry-alexandria-dados` |
+| AWS | Banco no Glue Data Catalog, o catálogo das tabelas | `alexandria` |
+| AWS | Grupo de trabalho do Athena, com teto de 1 GB por consulta | `alexandria` |
 | AWS | Papel do fluxo de dados | `github-alexandria-dados` |
 | AWS | Alerta mensal bruto | US$ 10 |
 
@@ -42,7 +48,60 @@ As provas e o envio de dados têm chaves separadas, em variáveis do repositóri
 - **Fase 6, provas:** `ALEXANDRIA_PROVEDOR_GCP`, com o valor mostrado na fase 5, e `ALEXANDRIA_PROVAS=sim`. Nenhum dado é enviado.
 - **Etapa 5C, primeira carga:** `ALEXANDRIA_NUVEM=sim`, só depois de nova autorização. A partir daí, cada mudança em `dados/` é publicada sozinha.
 
+## Etapa 5C: carga e sincronização
+
+1. Rodar `dados.yml` com a ação `publicar`. As duas nuvens recebem, carregam e conferem os dados antes de qualquer troca.
+2. Depois da segunda versão, rodar `ativar` com o commit da primeira e, em seguida, com o da segunda. É o ensaio de retorno.
+3. Conferir o gasto com a consulta da seção "Gasto real".
+
+**Se a execução cair no meio,** a seguinte conserta antes de fazer qualquer outra coisa. Uma conferência diária também roda sozinha, para o estado incompleto não esperar a próxima mudança nos dados.
+
+| O que a execução encontra | O que faz |
+|---|---|
+| Nuvens em versões diferentes | Leva todas à que foi ativada por último |
+| A mais recente não passa na conferência | Volta todas à outra versão |
+| Mesma versão, mas resultado errado | Volta todas à anterior |
+| Falta de conexão ou limite estourado | Para e avisa, sem trocar nada |
+
+## Limites de consumo
+
+| | BigQuery | Athena |
+|---|---|---|
+| Por consulta | 20 GiB | 1 GB, imposto também pelo grupo de trabalho |
+| Por dia | 50 GiB | sem limite próprio |
+| Por mês | 500 GiB | 50 GB |
+
+- **Consultas simultâneas:** cada uma reserva o valor máximo antes de começar.
+- **Canceladas ou interrompidas:** contam pelo que leram, com o mínimo cobrado. Se o fluxo cair, ele manda cancelar a consulta.
+- **Respostas do Athena:** apagadas depois de um dia, inclusive as parciais.
+- **Versões antigas:** ficam as cinco últimas, a ativa e a anterior. O que for apagado some de vez em 30 dias.
+- **Tentativa de contorno:** o fluxo não pode mudar o teto, usar outro grupo de trabalho nem apagar ou trocar o registro de consumo.
+
+Quem administra as contas pode consultar por fora do fluxo. No BigQuery, isso não entra no registro.
+
+## Gasto real
+
+No Google, a exportação de faturamento já existe no projeto. O resultado `liquido` precisa ser zero enquanto os créditos cobrirem o gasto. Trocar `TABELA_DE_FATURAMENTO` pelo nome da tabela exportada:
+
+```sql
+SELECT service.description AS servico, ROUND(SUM(cost), 4) AS bruto,
+  ROUND(SUM(cost) + SUM(IFNULL((SELECT SUM(c.amount) FROM UNNEST(credits) AS c), 0)), 4) AS liquido
+FROM `TABELA_DE_FATURAMENTO`
+WHERE EXISTS (SELECT 1 FROM UNNEST(labels) AS l WHERE l.key = 'projeto' AND l.value = 'alexandria')
+  AND usage_start_time >= TIMESTAMP_TRUNC(CURRENT_TIMESTAMP(), MONTH)
+GROUP BY servico ORDER BY bruto DESC
+```
+
+Na AWS, o mesmo aparece no Cost Explorer, com o filtro pela etiqueta `hubstry:alexandria`.
+
+## Validade
+
+O fluxo para sozinho em **01/08/2027**, antes do vencimento do crédito do Google, em 21/08/2027. Avisa desde 45 dias antes. Depois disso, ou se renova por pull request, ou se segue [`desligar.md`](desligar.md).
+
 ## A confirmar com as contas reais
+
+- **Cobertura dos créditos.** Os saldos já foram informados pelo fundador. Falta ver, na página de créditos da AWS, se S3, Athena e Glue constam como serviços cobertos. Na lista pública de exclusões consultada, nenhum dos três aparece.
+- **Primeira prova do Athena.** Os testes conferem o SQL num Trino, o motor em que o Athena se baseia, e o formato dos pedidos. Permissões, catálogo e cobrança só se provam na conta real.
 
 - **APIs do Google.** A fase 1 lista as que estão ativas. São necessárias `bigquery`, `storage`, `iam`, `iamcredentials`, `sts`, `cloudresourcemanager` e `billingbudgets`. Se faltar alguma, a ativação entra no pedido de aprovação, e o inventário inicial é refeito depois dela: basta renomear a pasta `~/.alexandria-5b/antes`.
 - **Filtro do alerta na AWS.** A etiqueta `hubstry:alexandria`, com valor `dados`, precisa estar ativa no faturamento. Ela pode levar até 24 horas para aparecer e outras 24 para valer. Até lá, o alerta mostra zero, e isso não significa gasto zero. Ativá-la muda uma configuração da conta e pede autorização própria. A chave é exclusiva da Alexandria. A chave genérica `projeto` não deve ser ativada.
@@ -59,12 +118,4 @@ As provas e o envio de dados têm chaves separadas, em variáveis do repositóri
 
 ## Destruição
 
-Não há comando pronto, de propósito. Buckets de dados e conjunto de dados têm `prevent_destroy`, e bucket com conteúdo não é apagado.
-
-1. Desligar o fluxo: apagar as variáveis `ALEXANDRIA_NUVEM` e `ALEXANDRIA_PROVAS`.
-2. Abrir um pull request que retira `prevent_destroy`, com o motivo.
-3. Gerar `tofu plan -destroy` em cada nuvem e passar por `conferir_plano.py` com `--destruir`, que só aceita os recursos da lista.
-4. Com a aprovação do fundador, esvaziar os dois buckets de dados e as tabelas, e aplicar.
-5. Rodar `inventario.sh` de novo e conferir que as outras frentes continuam iguais. O bucket de estado sai por último, ou fica.
-
-O GitHub continua com todos os dados; destruir a nuvem não perde nada da Alexandria.
+Ver [`desligar.md`](desligar.md). O GitHub continua com todos os dados; destruir a nuvem não perde nada da Alexandria.

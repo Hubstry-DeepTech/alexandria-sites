@@ -29,7 +29,7 @@ jobs:
   multicloud:
     needs: banco
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
@@ -49,6 +49,8 @@ jobs:
           TZ=UTC fake-gcs-server -backend memory -scheme http -port 4443 -public-host 127.0.0.1:4443 > /tmp/gcs.log 2>&1 &
           for i in $(seq 20); do curl -fsS -o /dev/null http://127.0.0.1:4443/storage/v1/b?project=teste && break; sleep 1; done
           /tmp/venv/bin/python testes/test_nuvem.py /tmp/pacote
+      - name: Rodar o SQL do Athena num Trino de verdade, o motor em que ele se baseia
+        run: bash testes/trino.sh /tmp/pacote /tmp/venv/bin/python
       - name: Conferir a infraestrutura com planos simulados
         run: |
           tofu fmt -check -recursive infra/tofu

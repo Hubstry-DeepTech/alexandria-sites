@@ -1,7 +1,8 @@
 """Envio, carga, ativação e limites, com nuvens simuladas. Não usa credencial nem acessa a internet.
 
-O S3 é simulado pelo moto e o Cloud Storage, pelo fake-gcs-server (se STORAGE_EMULATOR_HOST estiver definido; senão,
-por um balde em memória). O BigQuery é imitado sobre o DuckDB: prova a lógica daqui, não o comportamento do Google.
+O S3 e o Glue são simulados pelo moto e o Cloud Storage, pelo fake-gcs-server (se STORAGE_EMULATOR_HOST estiver definido;
+senão, por um balde em memória). O BigQuery e o Athena são imitados sobre o DuckDB: prova a lógica daqui, não o
+comportamento dos serviços. O SQL do Athena roda também num Trino de verdade, em testes/trino.sh.
 Uso: test_nuvem.py PASTA_DO_PACOTE
 """
 import datetime, json, os, pathlib, re, shutil, sys, tempfile, threading, unittest, uuid
@@ -10,11 +11,12 @@ sys.path[:0] = [str(pathlib.Path(__file__).parent.parent / p) for p in ('ferrame
 import boto3, duckdb
 from moto import mock_aws
 import limites, nuvem, pacote, validar as v
-from limites import GIB, MIB, Conflito, LimiteExcedido, Limitador, RegistroPerdido
+from limites import ATHENA, GB, GIB, MIB, Conflito, LimiteExcedido, Limitador, RegistroPerdido
 
 PACOTE = pathlib.Path(sys.argv.pop(1)) if len(sys.argv) > 1 and not sys.argv[1].startswith('-') else None
 AGORA = datetime.datetime(2027, 1, 15, 12, tzinfo=datetime.timezone.utc)
 C1, C2 = 'a' * 40, 'b' * 40
+RASCUNHO = tempfile.TemporaryDirectory()
 
 
 class BaldeMemoria:
@@ -39,6 +41,9 @@ class BaldeMemoria:
 
     def apagar(self, nome):
         del self.o[nome]
+
+    def trocar(self, nome, dados):
+        self.o.pop(nome, None); self.criar(nome, dados)
 
 
 def balde_gcs():
@@ -91,7 +96,7 @@ class MotorFalso:
     def definir_visao(self, nome, sql):
         self.falhar('visao', nome)
         self.vis[nome] = sql
-        self.d.execute(f'CREATE OR REPLACE VIEW {nome} AS ' + sql.replace('`hubstry-app.alexandria.', '`').replace('`', '"'))
+        self.d.execute(f'CREATE OR REPLACE VIEW {nome} AS ' + sql.replace(f'`{nuvem.PROJETO}.alexandria.', '`').replace('`', '"'))
 
     def carregar_parquet(self, endereco, tabela, colunas):
         self.falhar('carregar', tabela)
@@ -109,7 +114,44 @@ class MotorFalso:
         return self.d.execute(f'SELECT * FROM {tabela}').fetchall()
 
     def apagar_tabela(self, tabela):
-        self.d.execute(f'DROP TABLE IF EXISTS {tabela}')
+        self.d.execute(f'DROP TABLE IF EXISTS {tabela}'); self.esq.pop(tabela, None)
+
+    def tabelas(self):
+        return [r[0] for r in self.d.execute("SELECT table_name FROM duckdb_tables() WHERE table_name <> 'versao'").fetchall()]
+
+
+class MotorAthenaFalso:
+    """Imita o que nuvem.py usa do Athena: lê os arquivos que estão no balde na hora da consulta."""
+
+    def __init__(self, balde):
+        self.d, self.balde, self.jobs, self.tab, self.vis, self.pasta = duckdb.connect(), balde, {}, {}, {}, tempfile.mkdtemp(dir=RASCUNHO.name)
+        self.d.execute('CREATE MACRO json_format(j) AS j::VARCHAR')
+        self.falhar, self.lido = lambda op, alvo: None, 10 * 10**6
+
+    def colunas(self, t): return self.vis[t][0] if t in self.vis else [(n, 'STRING' if x == 'TIMESTAMP' else x) for n, x in self.tab[t][0]] if t in self.tab else None
+    def local(self, t): return f's3://{self.balde.nome}/{self.tab[t][1]}' if t in self.tab else None
+    def criar_tabela(self, t, colunas, pasta, parquet=True): self.tab[t] = (colunas, pasta, parquet)
+
+    def definir_visao(self, nome, sql):
+        self.falhar('visao', nome); self.vis[nome] = (self.tab[f'dados_{nome}'][0][1:], sql)
+
+    def simular(self, sql, parametros): return ATHENA.por_consulta, None
+
+    def executar(self, sql, parametros, job, teto):
+        self.falhar('executar', sql)
+        for t, (colunas, pasta, parquet) in self.tab.items():
+            nomes = sorted(self.balde.listar(pasta)); arqs = []
+            for n in nomes:
+                f = pathlib.Path(self.pasta, n.replace('/', '_')); f.write_bytes(self.balde.ler(n)[0]); arqs.append(str(f))
+            tipos = pacote.DUCKDB | {'TIMESTAMP': 'VARCHAR'}
+            fonte = f"read_parquet({arqs})" if parquet else f"read_json({arqs}, format='newline_delimited', columns={ {n: tipos[x] for n, x in colunas} })"
+            self.d.execute(f'CREATE OR REPLACE VIEW {t} AS ' + (f'SELECT * FROM {fonte}' if arqs else 'SELECT ' + ', '.join(f'NULL::{tipos[x]} AS "{n}"' for n, x in colunas) + ' WHERE false'))
+        for t, (_, consulta) in self.vis.items(): self.d.execute(f'CREATE OR REPLACE VIEW "{t}" AS {consulta}')
+        self.jobs[job] = {'id': job, 'criado': AGORA, 'terminado': True, 'faturado': self.lido, 'teto': teto}
+        return self.d.execute(sql).fetchall()
+
+    def jobs_desde(self, inicio): return [dict(j) for j in self.jobs.values() if j['criado'] >= inicio]
+    def existe(self, job): return job in self.jobs
 
 
 class Limites(unittest.TestCase):
@@ -210,7 +252,7 @@ class Limites(unittest.TestCase):
         (e,) = self.registro()['jobs'].values(); self.assertIsNone(e['faturado'])
         self.m.falhar = lambda *a: None; self.agora += datetime.timedelta(minutes=61)
         self.l.consultar('SELECT 1')
-        self.assertIn('nunca chegou ao BigQuery', {e['origem'] for e in self.registro()['jobs'].values()})
+        self.assertIn('nunca chegou ao serviço', {e['origem'] for e in self.registro()['jobs'].values()})
 
     def test_execucoes_simultaneas_nao_furam_o_limite(self):
         self.m.previsto = 10 * GIB - MIB  # cinco consultas de 10 GiB cabem num dia
@@ -242,10 +284,10 @@ class PedidosAoBigQuery(unittest.TestCase):
     def setUp(self):
         from google.auth.credentials import AnonymousCredentials
         from google.cloud import bigquery
-        c = bigquery.Client('hubstry-app', AnonymousCredentials()); self.pedidos = []
+        c = bigquery.Client('innate-gizmo-464917-m6', AnonymousCredentials()); self.pedidos = []
         def api(**k):
             self.pedidos.append(k); q = k.get('data', {})
-            return {'jobReference': q.get('jobReference', {'jobId': 'x', 'projectId': 'hubstry-app', 'location': 'US'}), 'configuration': q.get('configuration', {}), 'status': {'state': 'DONE'},
+            return {'jobReference': q.get('jobReference', {'jobId': 'x', 'projectId': 'innate-gizmo-464917-m6', 'location': 'US'}), 'configuration': q.get('configuration', {}), 'status': {'state': 'DONE'},
                     'statistics': {'totalBytesProcessed': '7', 'query': {'totalBytesProcessed': '7', 'totalBytesBilled': '0', 'referencedTables': [{'projectId': 'p', 'datasetId': 'd', 'tableId': 't'}]}}, 'jobComplete': True, 'totalRows': '0', 'schema': {'fields': []}}
         c._connection.api_request = api
         self.m = nuvem.MotorBigQuery(c)
@@ -258,7 +300,131 @@ class PedidosAoBigQuery(unittest.TestCase):
         self.m.executar('SELECT @versao', {'versao': C1}, 'alexandria-1', 123)
         d = self.pedidos[0]['data']; q = d['configuration']['query']
         self.assertEqual((q['maximumBytesBilled'], q['useLegacySql'], d['configuration']['labels'], d['jobReference']['jobId'], d['jobReference']['location']), ('123', False, {'projeto': 'alexandria'}, 'alexandria-1', 'US'))
-        self.assertEqual(q['defaultDataset'], {'projectId': 'hubstry-app', 'datasetId': 'alexandria'})
+        self.assertEqual(q['defaultDataset'], {'projectId': 'innate-gizmo-464917-m6', 'datasetId': 'alexandria'})
+
+
+class LimitesDoAthena(unittest.TestCase):
+    def setUp(self):
+        self.b, self.agora = BaldeMemoria(), AGORA; self.b.nome = 'x'
+        self.m = MotorAthenaFalso(self.b); self.l = self.limitador()
+
+    def limitador(self): return Limitador(self.b, self.m, lambda: self.agora, limites=ATHENA, tentativas=200)
+
+    def test_reserva_o_teto_e_registra_o_que_foi_lido(self):
+        self.l.consultar('SELECT 1')
+        nomes = sorted(self.b.listar('controle/2027-01/'))
+        primeiro, ultimo = (list(json.loads(self.b.ler(n)[0])['jobs'].values())[0] for n in (nomes[0], nomes[-1]))
+        self.assertEqual((primeiro['reservado'], primeiro['faturado'], ultimo['faturado']), (GB, None, 10 * 10**6))
+
+    def test_limite_mensal_de_50_gb(self):
+        self.m.lido = GB
+        for _ in range(50): self.l.consultar('SELECT 1')
+        with self.assertRaises(LimiteExcedido): self.l.consultar('SELECT 1')
+        self.assertEqual(len(self.m.jobs), 50)
+        self.agora = datetime.datetime(2027, 2, 1, tzinfo=datetime.timezone.utc); self.l.consultar('SELECT 1')
+
+    def test_consultas_simultaneas_nao_passam_do_mes(self):
+        self.m.lido = GB; self.b.criar('controle/2027-01/00000001.json', b'{"mes": "2027-01", "jobs": {}}')
+        for i in range(45): self.m.jobs[f'f{i}'] = {'id': f'f{i}', 'criado': AGORA, 'terminado': True, 'faturado': GB, 'teto': GB}
+        trava, original, fora, erros, largada = threading.Lock(), self.m.executar, [], [], threading.Barrier(12)
+        def um_por_vez(*a):
+            with trava: return original(*a)
+        self.m.executar = um_por_vez
+        def uma():
+            l = self.limitador(); largada.wait()
+            try: l.consultar('SELECT 1')
+            except LimiteExcedido: fora.append(1)
+            except Exception as e: erros.append(e)
+        ts = [threading.Thread(target=uma) for _ in range(12)]; [t.start() for t in ts]; [t.join() for t in ts]
+        self.assertEqual((erros, len(fora), len(self.m.jobs)), ([], 7, 50))
+
+    def test_consulta_feita_por_fora_no_mesmo_grupo_conta(self):
+        self.l.consultar('SELECT 1')
+        for i in range(50): self.m.jobs[f'f{i}'] = {'id': f'f{i}', 'criado': AGORA, 'terminado': True, 'faturado': GB, 'teto': GB}
+        with self.assertRaises(LimiteExcedido): self.l.consultar('SELECT 1')
+
+
+class PedidosAoAthena(unittest.TestCase):
+    """O cliente oficial confere cada pedido contra a definição do serviço."""
+    CEDO = AGORA - datetime.timedelta(days=1)
+
+    def setUp(self):
+        from botocore.stub import ANY, Stubber
+        k = dict(region_name='us-east-1', aws_access_key_id='x', aws_secret_access_key='x')
+        self.c, self.any = boto3.client('athena', **k), ANY
+        self.st = Stubber(self.c); self.st.activate(); self.addCleanup(self.st.deactivate)
+        self.m = nuvem.MotorAthena(self.c, None, espera=0)
+
+    @staticmethod
+    def execucao(estado, lido=0, sql='SELECT 1', tipo='DML', i='e1'):
+        return {'QueryExecutionId': i, 'Query': sql, 'StatementType': tipo, 'Status': {'State': estado, 'SubmissionDateTime': AGORA}, 'Statistics': {'DataScannedInBytes': lido}}
+
+    def enviar(self, *estados):
+        job = 'alexandria-' + 'a' * 32
+        self.st.add_response('start_query_execution', {'QueryExecutionId': 'e1'}, {'QueryString': f'/* {job} */ SELECT 1', 'WorkGroup': 'alexandria', 'ClientRequestToken': job,
+                             'QueryExecutionContext': {'Catalog': 'AwsDataCatalog', 'Database': 'alexandria'}})
+        for e in estados: self.st.add_response('get_query_execution', {'QueryExecution': self.execucao(e, 12_300_001, f'/* {job} */ SELECT 1')}, {'QueryExecutionId': 'e1'})
+        return job
+
+    def listar(self, execucoes):
+        self.st.add_response('list_query_executions', {'QueryExecutionIds': [e['QueryExecutionId'] for e in execucoes]}, {'WorkGroup': 'alexandria'})
+
+    def test_execucao_tipos_e_consumo(self):
+        job = self.enviar('QUEUED', 'RUNNING', 'SUCCEEDED')
+        celula = lambda x: {} if x is None else {'VarCharValue': x}
+        self.st.add_response('get_query_results', {'ResultSet': {'ResultSetMetadata': {'ColumnInfo': [{'Name': n, 'Type': t} for n, t in (('a', 'bigint'), ('b', 'varchar'), ('c', 'boolean'), ('d', 'varchar'))]},
+                             'Rows': [{'Data': [celula(x) for x in l]} for l in (('a', 'b', 'c', 'd'), ('7', '', 'true', None))]}}, {'QueryExecutionId': 'e1'})
+        self.assertEqual(self.m.executar('SELECT 1', None, job, GB), [(7, '', True, None)])
+        self.listar([self.execucao('SUCCEEDED')])  # já conhecida: não pede os detalhes de novo
+        self.assertEqual(self.m.jobs_desde(self.CEDO), [{'id': job, 'criado': AGORA, 'terminado': True, 'faturado': 13 * 10**6, 'teto': GB}])
+        self.st.assert_no_pending_responses()
+
+    def test_interrupcao_cancela_a_consulta(self):
+        job = self.enviar('RUNNING'); self.st.add_response('stop_query_execution', {}, {'QueryExecutionId': 'e1'})
+        with mock.patch.object(nuvem.time, 'sleep', side_effect=KeyboardInterrupt), self.assertRaises(KeyboardInterrupt): self.m.executar('SELECT 1', None, job, GB)
+        self.st.assert_no_pending_responses()
+
+    def test_cancelada_por_teto_falha_e_conta(self):
+        job = self.enviar('CANCELLED')
+        with self.assertRaisesRegex(RuntimeError, 'CANCELLED'): self.m.executar('SELECT 1', None, job, GB)
+        self.listar([self.execucao('CANCELLED')]); self.assertEqual(self.m.jobs_desde(self.CEDO)[0]['faturado'], 13 * 10**6)
+
+    def test_o_que_conta_no_consumo(self):
+        casos = [('SUCCEEDED', 0, 'DML', 10 * 10**6), ('SUCCEEDED', 25_000_000, 'DML', 25 * 10**6), ('CANCELLED', 3, 'DML', 10 * 10**6), ('FAILED', 0, 'DML', 0), ('SUCCEEDED', 0, 'DDL', 0)]
+        for estado, lido, tipo, espera in casos: self.assertEqual(self.m._resumo(self.execucao(estado, lido, tipo=tipo))['faturado'], espera, (estado, tipo))
+        andando = self.m._resumo(self.execucao('RUNNING')); self.assertEqual((andando['terminado'], andando['teto']), (False, GB))
+
+    def test_definicoes_no_catalogo(self):
+        from botocore.stub import Stubber
+        g = boto3.client('glue', region_name='us-east-1', aws_access_key_id='x', aws_secret_access_key='x'); st = Stubber(g); m = nuvem.MotorAthena(None, g)
+        qual, cs = {'DatabaseName': 'alexandria', 'Name': 'dados_x'}, [('versao', 'STRING'), ('n', 'INT64'), ('b', 'BOOL'), ('d', 'DATE')]
+        colunas = [{'Name': n, 'Type': t} for n, t in (('versao', 'string'), ('n', 'bigint'), ('b', 'boolean'), ('d', 'date'))]
+        base = 'org.apache.hadoop.hive.ql.io.parquet.'
+        st.add_client_error('get_table', 'EntityNotFoundException', expected_params=qual)
+        pedido = {'DatabaseName': 'alexandria', 'TableInput': {'Name': 'dados_x', 'TableType': 'EXTERNAL_TABLE', 'Parameters': {'EXTERNAL': 'TRUE', 'classification': 'parquet'}, 'StorageDescriptor': {
+            'Columns': colunas, 'Location': 's3://hubstry-alexandria-dados/athena/dados/x/', 'InputFormat': base + 'MapredParquetInputFormat', 'OutputFormat': base + 'MapredParquetOutputFormat',
+            'SerdeInfo': {'SerializationLibrary': base + 'serde.ParquetHiveSerDe'}}}}
+        st.add_response('create_table', {}, pedido); st.add_client_error('create_table', 'AlreadyExistsException', expected_params=pedido)
+        st.add_response('get_table', {'Table': {'Name': 'dados_x', 'StorageDescriptor': {'Columns': colunas}}}, qual)
+        with st:
+            self.assertIsNone(m.colunas('dados_x'))
+            for _ in range(2): m.criar_tabela('dados_x', cs, 'athena/dados/x/')  # repetir não falha
+            self.assertEqual(m.colunas('dados_x'), cs); st.assert_no_pending_responses()
+
+    @mock_aws
+    def test_objeto_ausente_sem_permissao_de_listar_tudo(self):
+        """O S3 responde "acesso negado" para o que não existe; e um negado de verdade não pode virar ausência."""
+        from botocore.exceptions import ClientError
+        c = boto3.client('s3', region_name='us-east-1', aws_access_key_id='x', aws_secret_access_key='x'); c.create_bucket(Bucket=nuvem.BALDE_AWS); b = nuvem.BaldeS3(c)
+        negar = ClientError({'Error': {'Code': 'AccessDenied'}}, 'GetObject'); b.trocar('athena/ativa/versao.json', b'1')
+        with mock.patch.object(c, 'get_object', side_effect=negar):
+            self.assertEqual(b.ler('athena/ativa/outro.json'), (None, None))
+            with self.assertRaises(ClientError): b.ler('athena/ativa/versao.json')
+
+    def test_execucao_sem_resposta_impede_a_conferencia(self):
+        self.listar([self.execucao('RUNNING')])
+        self.st.add_response('batch_get_query_execution', {'QueryExecutions': [], 'UnprocessedQueryExecutionIds': [{'QueryExecutionId': 'e1'}]}, {'QueryExecutionIds': ['e1']})
+        with self.assertRaisesRegex(RuntimeError, 'consumo'): self.m.jobs_desde(self.CEDO)
 
 
 @unittest.skipUnless(PACOTE, 'informe a pasta do pacote')
@@ -271,6 +437,9 @@ class Publicacao(unittest.TestCase):
         self.s3, self.gcs = nuvem.BaldeS3(self.c), balde_gcs()
         self.m = MotorFalso(self.gcs)
         self.a = nuvem.Armazem(self.m, Limitador(self.gcs, self.m, lambda: AGORA), v.ler(pacote.ESQUEMA))
+        self.ma = MotorAthenaFalso(self.s3)
+        self.at = nuvem.ArmazemAthena(self.ma, Limitador(self.s3, self.ma, lambda: AGORA, limites=ATHENA), self.a.esquema, self.s3)
+        self.baldes, self.armazens = (self.s3, self.gcs), (self.a, self.at)
 
     def pacote(self, commit, mudar=None):
         """Mesmo pacote com outro commit e, se pedido, um item a menos em item_paradigma."""
@@ -286,7 +455,7 @@ class Publicacao(unittest.TestCase):
 
     def publicar(self, d):
         with mock.patch('builtins.print'):
-            nuvem.publicar(d, self.s3, self.gcs, self.a)
+            nuvem.publicar(d, self.baldes, self.armazens)
 
     def linhas(self):
         return self.m.d.execute('SELECT count(*) FROM item_paradigma').fetchone()[0]
@@ -295,11 +464,11 @@ class Publicacao(unittest.TestCase):
         a, b = self.pacote(C1), self.pacote(C2, True)
         self.publicar(a); n = self.linhas(); jobs = len(self.m.jobs)
         self.assertEqual(self.a.ativa(), (C1, None))
-        self.publicar(a)  # repetir não grava de novo: só as três consultas
-        self.assertEqual((len(self.m.jobs) - jobs, self.linhas(), self.a.ativa()), (3, n, (C1, None)))
+        self.publicar(a)  # repetir não grava de novo: três consultas da conferência inicial e três da final
+        self.assertEqual((len(self.m.jobs) - jobs, self.linhas(), self.a.ativa()), (6, n, (C1, None)))
         self.publicar(b)
         self.assertEqual((self.linhas(), self.a.ativa()), (n - 1, (C2, C1)))
-        nuvem.voltar(C1, self.gcs, self.a)
+        nuvem.voltar(C1, self.baldes, self.armazens)
         self.assertEqual((self.linhas(), self.a.ativa()), (n, (C1, C2)))
 
     def test_falha_no_meio_da_carga_mantem_a_versao_anterior(self):
@@ -371,7 +540,7 @@ class Publicacao(unittest.TestCase):
         a = self.pacote(C1); self.publicar(a)
         self.m.esq['dados_item'] = self.m.esq['dados_item'][:-1]; antes = len(self.m.jobs)
         with self.assertRaisesRegex(nuvem.Divergencia, 'migração'): self.publicar(self.pacote(C2, True))
-        self.assertEqual((len(self.m.jobs), self.a.ativa()[0]), (antes, C1))
+        self.assertEqual((len(self.m.jobs) - antes, self.a.ativa()[0], self.at.ativa()[0]), (3, C1, C1))  # só a conferência inicial
 
     def test_arquivo_alterado_no_destino_ou_no_pacote_reprova(self):
         a = self.pacote(C1)
@@ -397,9 +566,9 @@ class Publicacao(unittest.TestCase):
         for b in (self.s3, self.gcs): b.criar('versoes/' + 'f' * 40 + '/item.parquet', b'')  # incompleto
         ordem = {str(i) * 40: i for i in range(8)}
         with mock.patch.object(nuvem, 'versoes_completas', lambda b: sorted({n.split('/')[1] for n in b.listar('versoes/') if n.endswith('manifesto.json')}, key=ordem.get, reverse=True)):
-            self.assertEqual(nuvem.limpar((self.s3, self.gcs), self.a), {'2' * 40})
-            self.assertEqual(nuvem.limpar((self.s3, self.gcs), self.a), set())
-        nuvem.voltar('0' * 40, self.gcs, self.a)
+            self.assertEqual(nuvem.limpar(self.baldes, self.armazens), {'2' * 40})
+            self.assertEqual(nuvem.limpar(self.baldes, self.armazens), set())
+        nuvem.voltar('0' * 40, self.baldes, self.armazens)
         # O que foi apagado no S3 continua lá como versão interna
         self.assertTrue(any(x['Key'].startswith('versoes/' + '2' * 40) for x in self.c.list_object_versions(Bucket=nuvem.BALDE_AWS)['Versions']))
 
@@ -410,6 +579,177 @@ class Publicacao(unittest.TestCase):
     def test_consultas_iguais_no_parquet_e_nas_visoes(self):
         self.publicar(self.pacote(C1))
         self.assertEqual(len(nuvem.consultar_local(PACOTE, self.a.esquema)), 3)
+
+
+class Morte(BaseException):
+    """O GitHub Actions caiu: nenhum tratamento de erro chega a rodar e nada mais responde."""
+
+
+class Vida:
+    """Conta as gravações e mata a execução antes ou logo depois da de número k."""
+
+    def __init__(self, k=None, depois=False): self.k, self.depois, self.n, self.morta = k, depois, 0, False
+
+    def gravar(self, f, *a, **k):
+        if self.morta: raise Morte
+        self.n += 1; agora = self.n == self.k
+        if agora and not self.depois: self.morta = True; raise Morte
+        r = f(*a, **k)
+        if agora: self.morta = True; raise Morte
+        return r
+
+
+class Mortal:
+    GRAVAM = {'criar', 'apagar', 'trocar', 'executar', 'criar_tabela', 'definir_visao', 'carregar_parquet', 'gravar_linha', 'apagar_tabela'}
+
+    def __init__(self, alvo, vida): self.__dict__.update(alvo=alvo, vida=vida)
+
+    def __getattr__(self, nome):
+        x = getattr(self.alvo, nome)
+        if nome in self.GRAVAM: return lambda *a, **k: self.vida.gravar(x, *a, **k)
+        if self.vida.morta: raise Morte
+        return x
+
+
+@unittest.skipUnless(PACOTE, 'informe a pasta do pacote')
+class Interrupcao(unittest.TestCase):
+    """A execução cai em cada gravação possível; a seguinte precisa reconhecer e consertar, sem ajuda da que caiu."""
+    TABELAS = ('item', 'evento', 'afirmacao', 'evidencia', 'fonte', 'item_paradigma')
+
+    def setUp(self):
+        self.t = tempfile.TemporaryDirectory(); self.addCleanup(self.t.cleanup)
+        completo = v.ler(pacote.ESQUEMA); self.esquema = {t: completo[t] for t in self.TABELAS}
+        self.p = {c: self.pacote(c, i) for i, c in enumerate((C1, C2, 'c' * 40))}
+
+    def pacote(self, commit, menos):
+        """Pacote reduzido às tabelas usadas nas consultas; cada commit tem menos itens, para os resultados diferirem."""
+        d = pathlib.Path(self.t.name) / commit; d.mkdir(); m = json.loads((PACOTE / 'manifesto.json').read_text())
+        m |= {'commit': commit}; m['parquet']['tabelas'] = {t: x for t, x in m['parquet']['tabelas'].items() if t in self.TABELAS}
+        for t, x in m['parquet']['tabelas'].items():
+            regs = pacote.ler_parquet(PACOTE / x['arquivo'], self.esquema[t]); regs = regs[:len(regs) - menos] if t in ('item', 'evento') else regs
+            pacote.gravar_parquet(regs, self.esquema[t], d / x['arquivo'])
+            x |= {'linhas': len(regs), 'sha256': pacote.sha256(d / x['arquivo']), 'sha256_logico': pacote.resumo_logico(regs, self.esquema[t])}
+        (d / 'manifesto.json').write_text(v.texto(m), encoding='utf-8')
+        return d
+
+    def nuvens(self):
+        s3, gcs = BaldeMemoria(), BaldeMemoria(); s3.nome = 's3'
+        return s3, gcs, MotorFalso(gcs), MotorAthenaFalso(s3)
+
+    def execucao(self, nuvens, vida=None):
+        """Objetos novos sobre as mesmas nuvens, como numa execução nova do GitHub Actions."""
+        s3, gcs, bq, ath = (Mortal(x, vida) for x in nuvens) if vida else nuvens
+        return (s3, gcs), (nuvem.Armazem(bq, Limitador(gcs, bq, lambda: AGORA), self.esquema), nuvem.ArmazemAthena(ath, Limitador(s3, ath, lambda: AGORA, limites=ATHENA), self.esquema, s3))
+
+    def rodar(self, nuvens, acao, *a, vida=None):
+        baldes, armazens = self.execucao(nuvens, vida)
+        with mock.patch('builtins.print'), mock.patch.object(nuvem, 'datetime', RELOGIO):
+            try: return getattr(nuvem, acao)(*a, baldes, armazens)
+            except Morte: return 'morreu'
+
+    def situacao(self, nuvens):
+        baldes, (bq, at) = self.execucao(nuvens)
+        return bq.ativa()[0], at.ativa()[0]
+
+    def certas(self, nuvens, versao):
+        """As duas nuvens na versão pedida e respondendo igual ao pacote dela."""
+        baldes, armazens = self.execucao(nuvens); self.assertEqual(self.situacao(nuvens), (versao, versao))
+        gabarito = nuvem.consultar_local(self.p[versao], self.esquema)
+        for a in armazens: a.conferir_consultas(gabarito)
+
+    def test_queda_em_cada_gravacao_da_publicacao(self):
+        def pronto():
+            n = self.nuvens(); self.rodar(n, 'publicar', self.p[C1]); return n
+        conta = Vida(); self.rodar(pronto(), 'publicar', self.p[C2], vida=conta)
+        divididas = 0
+        for k in range(1, conta.n + 1):
+            for depois in (False, True):
+                with self.subTest(gravacao=k, depois=depois):
+                    n = pronto(); self.assertEqual(self.rodar(n, 'publicar', self.p[C2], vida=Vida(k, depois)), 'morreu')
+                    antes = self.situacao(n); divididas += antes[0] != antes[1]
+                    feito = self.rodar(n, 'reconciliar'); atual = self.situacao(n)
+                    self.assertEqual(bool(feito), antes[0] != antes[1]); self.assertIn(atual[0], (C1, C2)); self.certas(n, atual[0])
+                    self.rodar(n, 'publicar', self.p['c' * 40]); self.certas(n, 'c' * 40)
+                    self.assertEqual([t for t in n[2].tabelas() if t.startswith('carga_')], [])
+        self.assertGreater(divididas, 0)
+        print(f'\nInterrupção: {2 * conta.n} quedas simuladas em {conta.n} gravações; em {divididas}, só uma nuvem tinha trocado', file=sys.stderr)
+
+    def test_queda_na_primeira_publicacao(self):
+        conta = Vida(); self.rodar(self.nuvens(), 'publicar', self.p[C1], vida=conta)
+        for k in range(1, conta.n + 1, 3):
+            with self.subTest(gravacao=k):
+                n = self.nuvens(); self.rodar(n, 'publicar', self.p[C1], vida=Vida(k, True))
+                self.rodar(n, 'reconciliar'); a, b = self.situacao(n); self.assertEqual(a, b)
+                self.rodar(n, 'publicar', self.p[C2]); self.certas(n, C2)
+
+    def dividida(self):
+        """BigQuery em C2, Athena em C1."""
+        n = self.nuvens(); self.rodar(n, 'publicar', self.p[C1])
+        with mock.patch.object(nuvem.ArmazemAthena, 'trocar', side_effect=Morte): self.assertEqual(self.rodar(n, 'publicar', self.p[C2]), 'morreu')
+        self.assertEqual(self.situacao(n), (C2, C1)); return n
+
+    def test_queda_durante_a_propria_reconciliacao(self):
+        conta = Vida(); self.rodar(self.dividida(), 'reconciliar', vida=conta)
+        for k in range(1, conta.n + 1):
+            with self.subTest(gravacao=k):
+                n = self.dividida(); self.rodar(n, 'reconciliar', vida=Vida(k, True)); self.rodar(n, 'reconciliar'); self.certas(n, C2)
+
+    def test_nova_versao_estragada_faz_todas_voltarem(self):
+        n = self.dividida(); n[2].d.execute(f"UPDATE dados_item SET natureza = 'x' WHERE versao = '{C2}'")
+        self.assertIn('voltaram', self.rodar(n, 'reconciliar')); self.certas(n, C1)
+
+    def test_queda_depois_das_duas_trocas_e_antes_da_conferencia(self):
+        n = self.nuvens(); self.rodar(n, 'publicar', self.p[C1])
+        with mock.patch.object(nuvem.ArmazemAthena, 'conferir_consultas', side_effect=[None, Morte]): self.assertEqual(self.rodar(n, 'publicar', self.p[C2]), 'morreu')
+        self.assertIsNone(self.rodar(n, 'reconciliar')); self.certas(n, C2)
+        n[2].d.execute(f"UPDATE dados_item SET natureza = 'x' WHERE versao = '{C2}'")  # desta vez a versão nova não responde certo
+        self.assertIn('voltaram', self.rodar(n, 'reconciliar')); self.certas(n, C1)
+
+    def test_erro_na_segunda_nuvem_devolve_a_primeira_na_mesma_execucao(self):
+        n = self.nuvens(); self.rodar(n, 'publicar', self.p[C1])
+        with mock.patch.object(nuvem.ArmazemAthena, 'trocar', side_effect=ConnectionError), mock.patch('sys.stderr'), self.assertRaises(ConnectionError): self.rodar(n, 'publicar', self.p[C2])
+        self.certas(n, C1); self.assertIsNone(self.rodar(n, 'reconciliar'))
+
+    def test_erro_de_conexao_nao_e_tomado_por_versao_estragada(self):
+        n = self.dividida()
+        with mock.patch.object(nuvem.ArmazemAthena, 'validar', side_effect=ConnectionError), self.assertRaises(ConnectionError): self.rodar(n, 'reconciliar')
+        self.assertEqual(self.situacao(n), (C2, C1)); self.rodar(n, 'reconciliar'); self.certas(n, C2)
+
+    def test_retencao_tambem_no_athena(self):
+        n = self.nuvens()
+        for c in self.p: self.rodar(n, 'publicar', self.p[c])
+        for i in range(5): n[0].criar(f'versoes/{str(i) * 40}/manifesto.json', b'{}'); n[1].criar(f'versoes/{str(i) * 40}/manifesto.json', b'{}')
+        baldes, armazens = self.execucao(n); self.assertEqual(nuvem.limpar(baldes, armazens), {C1})
+        self.assertEqual({x.rsplit('/', 1)[1][:40] for x in n[0].listar('athena/dados/')}, {C2, 'c' * 40}); self.certas(n, 'c' * 40)
+
+
+class RelogioDeTeste:
+    """Cada ativação ganha um instante próprio, para a ordem não depender da rapidez da máquina."""
+    timezone, timedelta, date = datetime.timezone, datetime.timedelta, datetime.date
+
+    class datetime(datetime.datetime):
+        passo = 0
+        @classmethod
+        def now(cls, tz=None): cls.passo += 1; return AGORA + datetime.timedelta(seconds=cls.passo)
+
+
+RELOGIO = RelogioDeTeste
+
+
+class Validade(unittest.TestCase):
+    def test_para_antes_do_vencimento(self):
+        d = datetime.date
+        with mock.patch('builtins.print') as p:
+            nuvem.conferir_validade(d(2027, 1, 1)); p.assert_not_called()
+            nuvem.conferir_validade(d(2027, 7, 31)); self.assertIn('warning', p.call_args[0][0])
+        for dia in (d(2027, 8, 1), d(2028, 1, 1)):
+            with self.assertRaisesRegex(SystemExit, 'desligar'): nuvem.conferir_validade(dia)
+        self.assertLess(nuvem.VALIDADE, d(2027, 8, 21))
+
+    def test_vale_para_todas_as_acoes(self):
+        with mock.patch.object(nuvem, 'VALIDADE', datetime.date(2020, 1, 1)):
+            for a in (['publicar', 'x'], ['ativar', C1], ['reconciliar'], ['provas']):
+                with self.assertRaises(SystemExit): nuvem.main(*a)
 
 
 if __name__ == '__main__':

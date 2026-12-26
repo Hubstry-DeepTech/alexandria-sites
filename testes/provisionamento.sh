@@ -7,8 +7,8 @@ cat > "$T/bin/gcloud" <<'S'
 #!/usr/bin/env bash
 echo "$*" >> "$T/chamadas"
 case "$*" in
-  "projects describe hubstry-app --format=value(projectId)") echo hubstry-app ;;
-  "projects describe hubstry-app --format=value(projectNumber)") echo 42 ;;
+  "projects describe innate-gizmo-464917-m6 --format=value(projectId)") echo innate-gizmo-464917-m6 ;;
+  "projects describe innate-gizmo-464917-m6 --format=value(projectNumber)") echo 42 ;;
   "storage buckets describe"*) [ -z "${SEM_PERMISSAO:-}" ] || { echo "HTTPError 403" >&2; exit 1; }; [ -e "$T/bucket" ] || { echo "ERROR: gs://x not found: 404." >&2; exit 1; }; cat "$T/bucket" ;;
   "storage buckets create"*) echo '{"projectNumber":"42","iamConfiguration":{"uniformBucketLevelAccess":{"enabled":true},"publicAccessPrevention":"enforced"},"softDeletePolicy":{"retentionDurationSeconds":"2592000"}}' > "$T/bucket" ;;
   "storage buckets update"*) python3 - "$T/bucket" <<'P'
@@ -39,7 +39,7 @@ if grep -E ' (create|update|delete|enable|set|add)[ -]' "$T/chamadas" | grep -v 
 echo "OK: o inventário só lê, percebe mudança alheia e reprova lista sem resposta"
 # Procedimento da 5B: só aplica o plano aprovado, no commit em que ele foi feito
 R="$T/repo"; mkdir -p "$R/infra/gcp" "$R/infra/tofu/gcp" "$R/infra/tofu/aws" "$R/testes" "$T/casa"; export HOME="$T/casa"
-cp infra/etapa-5b.sh infra/inventario.sh "$R/infra/"; cp infra/gcp/criar-estado.sh "$R/infra/gcp/"; printf 'print("trava")\n' > "$R/infra/tofu/conferir_plano.py"
+cp infra/etapa-5b.sh infra/desligar.sh infra/comum.sh infra/inventario.sh "$R/infra/"; cp infra/gcp/criar-estado.sh "$R/infra/gcp/"; printf 'print("trava")\n' > "$R/infra/tofu/conferir_plano.py"
 printf '#!/usr/bin/env bash\ncase "$*" in *"get-caller-identity"*) echo "${CONTA_FALSA:-000185047928}" ;; *export-credentials*) echo ":" ;; *) echo "recurso existente" ;; esac\n' > "$T/bin/aws"
 cat > "$T/bin/tofu" <<'S'
 #!/usr/bin/env bash
@@ -51,6 +51,8 @@ cat > "$T/bin/git" <<'S'
 case "$*" in "rev-parse HEAD") cat "$T/head" ;; "rev-parse origin/main") cat "$T/head" ;; *) : ;; esac
 S
 chmod +x "$T/bin/"*; echo c1 > "$T/head"; sed -i 's/"99"/"42"/' "$T/bucket"; E5="$R/infra/etapa-5b.sh"
+recusa bash "$E5" levantar; grep -q 'créditos de startup' "$T/saida"  # projeto ligado a outra conta de faturamento
+RESUMO_DA_CONTA="$(printf %s 'recurso existente' | sha256sum | cut -c1-16)"; export RESUMO_DA_CONTA
 recusa bash "$E5" planejar; grep -q inventário "$T/saida"
 CONTA_FALSA=111 recusa bash "$E5" levantar; grep -q 'Conta AWS errada' "$T/saida"
 bash "$E5" levantar > /dev/null; recusa bash "$E5" levantar
@@ -62,3 +64,33 @@ echo c1 > "$T/head"; bash "$E5" aplicar "$G" "$A" > /dev/null; [ "$(grep -c ' ap
 recusa bash "$E5" aplicar "$G" "$A"  # um plano só vale uma vez
 bash "$E5" conferir | grep 'OK: infraestrutura' > /dev/null
 echo "OK: o procedimento da 5B só aplica o plano aprovado, no mesmo commit e uma única vez"
+
+# Desligamento: pede confirmação, só alcança os nomes da Alexandria e só remove o plano aprovado
+DS="$R/infra/desligar.sh"; : > "$T/chamadas"; : > "$T/tofu"; printf 'lifecycle { prevent_destroy = true }\n' | tee "$R/infra/tofu/gcp/main.tf" > "$R/infra/tofu/aws/main.tf"; touch "$R/infra/tofu/gcp/.terraform.lock.hcl" "$R/infra/tofu/aws/.terraform.lock.hcl"
+cat > "$T/bin/aws" <<'S'
+#!/usr/bin/env bash
+echo "aws $*" >> "$T/chamadas"
+case "$*" in *get-caller-identity*) echo 000185047928 ;; *export-credentials*) echo ":" ;;
+  *list-object-versions*) if [ -e "$T/esvaziado" ]; then echo '{}'; else echo '{"Versions":[{"Key":"a","VersionId":"1"}],"DeleteMarkers":[{"Key":"b","VersionId":"2"}]}'; fi ;;
+  *delete-objects*) cp "$HOME/.alexandria-5b/lote.json" "$T/lote"; touch "$T/esvaziado"; echo '{}' ;;
+  *get-tables*) echo '["item","dados_item"]' ;; esac
+S
+cat > "$T/bin/bq" <<'S'
+#!/usr/bin/env bash
+echo "bq $*" >> "$T/chamadas"
+case "$*" in *" ls "*) echo '[{"tableReference":{"tableId":"item"}}]' ;; esac
+S
+recusa bash "$DS"; recusa bash "$DS" esvaziar gcp; recusa bash "$DS" esvaziar aws sim; recusa bash "$DS" esvaziar tudo APAGAR-DADOS-ALEXANDRIA
+if grep -E ' (rm|delete|--clear)' "$T/chamadas"; then echo "Apagou sem confirmação"; exit 1; fi
+bash "$DS" mostrar aws | grep 'ainda tem' > /dev/null
+bash "$DS" esvaziar gcp APAGAR-DADOS-ALEXANDRIA > /dev/null; bash "$DS" esvaziar aws APAGAR-DADOS-ALEXANDRIA > /dev/null
+[ "$(python3 -c 'import json,sys; print(len(json.load(open(sys.argv[1]))["Objects"]))' "$T/lote")" = 2 ]
+if grep -E '(^| )(rm|delete|update)' "$T/chamadas" | grep -v alexandria; then echo "Alcançou algo fora da Alexandria"; exit 1; fi
+grep -q 'clear-soft-delete' "$T/chamadas"; [ "$(grep -c 'delete-table' "$T/chamadas")" = 2 ]
+for n in gcp aws; do
+  H="$(bash "$DS" planejar $n | grep -E '^[0-9a-f]{64}$')"; grep -q 'prevent_destroy = false' "$HOME/.alexandria-5b/fim-$n/main.tf"; grep -q 'prevent_destroy = true' "$R/infra/tofu/$n/main.tf"
+  recusa bash "$DS" destruir $n "$(printf 0%.0s $(seq 64))"; if grep -q ' apply ' "$T/tofu"; then echo "Removeu um plano não aprovado"; exit 1; fi
+  bash "$DS" destruir $n "$H" > /dev/null; grep -q ' apply ' "$T/tofu"; : > "$T/tofu"; recusa bash "$DS" destruir $n "$H"
+done
+recusa bash "$DS" estado; bash "$DS" estado APAGAR-ESTADO-ALEXANDRIA > /dev/null
+echo "OK: o desligamento pede confirmação, só alcança a Alexandria e só remove o plano aprovado"

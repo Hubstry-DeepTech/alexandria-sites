@@ -1,14 +1,23 @@
-"""Limites de consulta da Alexandria no BigQuery: 20 GiB por consulta, 50 GiB por dia e 500 GiB por mês (dias em UTC).
+"""Limites de consulta da Alexandria (dias e meses em UTC).
 
-São controles deste programa, não cotas do Google: quem consultar por fora dele não é impedido, só contabilizado
-quando usar a mesma conta de serviço. O registro fica no Cloud Storage como uma sequência numerada que só cresce: cada
-mudança cria um arquivo novo, e a conta de serviço não tem permissão para apagar ou trocar os anteriores. A cada consulta
-ele é conferido com os jobs que o BigQuery diz ter executado. Se faltar algum pedaço, nada é consultado.
+BigQuery: 20 GiB por consulta, 50 GiB por dia e 500 GiB por mês. Athena: 1 GB por consulta e 50 GB por mês.
+
+São controles deste programa, não cotas das nuvens: quem consultar por fora dele não é impedido, só contabilizado,
+no BigQuery quando usar a mesma conta de serviço e no Athena quando usar o mesmo grupo de trabalho. No Athena, o teto
+por consulta também é imposto pelo próprio grupo de trabalho.
+
+Cada nuvem tem o seu registro, no seu armazenamento, como uma sequência numerada que só cresce: cada mudança cria um
+arquivo novo, e a identidade do fluxo não pode apagar nem trocar os anteriores. A cada consulta ele é conferido com o que
+o serviço diz ter executado. Se faltar algum pedaço, nada é consultado. A reserva vem antes do envio e pelo valor máximo;
+por isso, consultas simultâneas, canceladas ou interrompidas não passam do limite.
 """
-import datetime, json, uuid
+import collections, datetime, json, uuid
 
 MIB, GIB = 2**20, 2**30
-POR_CONSULTA, POR_DIA, POR_MES = 20 * GIB, 50 * GIB, 500 * GIB
+GB = 10**9
+Limites = collections.namedtuple('Limites', 'por_consulta por_dia por_mes')
+BIGQUERY = Limites(20 * GIB, 50 * GIB, 500 * GIB)
+ATHENA = Limites(1 * GB, 50 * GB, 50 * GB)  # sem limite diário próprio: o mensal vale também para o dia
 MINIMO_POR_TABELA = 10 * MIB  # o BigQuery cobra pelo menos isso por tabela citada
 ETIQUETAS = {'projeto': 'alexandria'}
 SEM_JOB = datetime.timedelta(hours=1)
@@ -27,8 +36,8 @@ class Conflito(RuntimeError):
 
 
 class Limitador:
-    def __init__(self, balde, motor, agora=lambda: datetime.datetime.now(datetime.timezone.utc), tentativas=8):
-        self.balde, self.motor, self.agora, self.tentativas = balde, motor, agora, tentativas
+    def __init__(self, balde, motor, agora=lambda: datetime.datetime.now(datetime.timezone.utc), tentativas=8, limites=BIGQUERY):
+        self.balde, self.motor, self.agora, self.tentativas, self.limites = balde, motor, agora, tentativas, limites
 
     def _ultimo(self, mes):
         """Último registro do mês e o número dele. A sequência precisa estar completa desde o 1."""
@@ -64,24 +73,24 @@ class Limitador:
         raise LimiteExcedido('muitas execuções ao mesmo tempo disputam o registro de consumo; nada foi consultado')
 
     def _reconciliar(self, r, agora, numero, jobs, inicio):
-        """O que o BigQuery cobrou prevalece sobre o que foi reservado."""
+        """O que o serviço cobrou prevalece sobre o que foi reservado."""
         vistos = set()
         if jobs and not numero:
             # Todo job nasce de uma reserva. Só é normal não haver registro se ela foi feita na virada do mês.
             anterior, _ = self._ultimo(f'{inicio - datetime.timedelta(days=1):%Y-%m}')
             if any(j['id'] not in anterior['jobs'] for j in jobs):
-                raise RegistroPerdido(f'controle/{agora:%Y-%m}/: o BigQuery mostra consultas, mas o registro do mês não existe')
+                raise RegistroPerdido(f'controle/{agora:%Y-%m}/: o serviço mostra consultas, mas o registro do mês não existe')
         for j in jobs:
             vistos.add(j['id'])
-            e = r['jobs'].setdefault(j['id'], {'dia': j['criado'].strftime('%Y-%m-%d'), 'reservado': 0, 'hora': j['criado'].isoformat(), 'faturado': None, 'origem': 'encontrado no BigQuery'})
+            e = r['jobs'].setdefault(j['id'], {'dia': j['criado'].strftime('%Y-%m-%d'), 'reservado': 0, 'hora': j['criado'].isoformat(), 'faturado': None, 'origem': 'encontrado no serviço'})
             if j['terminado']:
                 e['faturado'] = j['faturado']
             else:
-                e['reservado'] = max(e['reservado'], j['teto'] or POR_CONSULTA)
+                e['reservado'] = max(e['reservado'], j['teto'] or self.limites.por_consulta)
         for i, e in r['jobs'].items():
             # Reserva sem job correspondente: o processo caiu antes de enviar a consulta
             if e['faturado'] is None and i not in vistos and agora - datetime.datetime.fromisoformat(e['hora']) > SEM_JOB and not self.motor.existe(i):
-                e['faturado'], e['origem'] = 0, 'nunca chegou ao BigQuery'
+                e['faturado'], e['origem'] = 0, 'nunca chegou ao serviço'
 
     @staticmethod
     def consumo(r, dia):
@@ -91,9 +100,9 @@ class Limitador:
     def _reservar(self, job, teto):
         def mudar(r, agora):
             dia, mes = self.consumo(r, f'{agora:%Y-%m-%d}')
-            if dia + teto > POR_DIA:
+            if dia + teto > self.limites.por_dia:
                 raise LimiteExcedido(f'limite diário: {dia / GIB:.2f} GiB usados, a consulta pede até {teto / GIB:.2f} GiB')
-            if mes + teto > POR_MES:
+            if mes + teto > self.limites.por_mes:
                 raise LimiteExcedido(f'limite mensal: {mes / GIB:.2f} GiB usados, a consulta pede até {teto / GIB:.2f} GiB')
             r['jobs'][job] = {'dia': f'{agora:%Y-%m-%d}', 'hora': agora.isoformat(), 'reservado': teto, 'faturado': None, 'origem': 'alexandria'}
         self._atualizar(mudar)
@@ -106,8 +115,11 @@ class Limitador:
     def consultar(self, sql, parametros=None):
         """Simula, confere o saldo, reserva e só então executa. Devolve as linhas."""
         previsto, tabelas = self.motor.simular(sql, parametros)
-        teto = max(-(-previsto // MIB) * MIB + tabelas * MIB, max(tabelas, 1) * MINIMO_POR_TABELA)
-        if teto > POR_CONSULTA:
+        if tabelas is None:  # o serviço não sabe prever: reserva-se o máximo que a consulta pode ler
+            teto = previsto
+        else:
+            teto = max(-(-previsto // MIB) * MIB + tabelas * MIB, max(tabelas, 1) * MINIMO_POR_TABELA)
+        if teto > self.limites.por_consulta:
             raise LimiteExcedido(f'limite por consulta: seriam até {teto / GIB:.2f} GiB')
         job = f'alexandria-{uuid.uuid4().hex}'
         self._reservar(job, teto)

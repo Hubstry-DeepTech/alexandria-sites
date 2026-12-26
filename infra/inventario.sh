@@ -12,7 +12,7 @@ if [ "${1:-}" = --comparar ]; then
   echo "OK: só há acréscimos da Alexandria"; diff -r "$2" "$3" | grep -c '^>' | sed 's/^/Linhas novas: /'; exit 0
 fi
 D="${1:?informe a pasta}"; mkdir -p "$D"; [ -z "$(ls -A "$D")" ] || { echo "A pasta precisa estar vazia"; exit 1; }
-P=hubstry-app; FALHAS=0
+P=innate-gizmo-464917-m6; FALHAS=0
 lista() { # nome, comando...
   local n="$1"; shift
   if "$@" 2>"$D/.erro" | LC_ALL=C sort > "$D/$n"; then echo "$n: $(wc -l < "$D/$n")"; else FALHAS=$((FALHAS + 1)); echo "$n: SEM ACESSO ($(head -c 200 "$D/.erro" | tr '\n' ' '))"; fi
@@ -38,6 +38,8 @@ lista aws-papeis aws iam list-roles --query 'Roles[].[RoleName]' --output text
 lista aws-papel-dos-sites aws iam get-role --role-name github-alexandria-sites --query Role.AssumeRolePolicyDocument --output json
 lista aws-provedores aws iam list-open-id-connect-providers --query 'OpenIDConnectProviderList[].[Arn]' --output text
 lista aws-cloudfront aws cloudfront list-distributions --query 'DistributionList.Items[].[Id,DomainName]' --output text
+lista aws-athena aws athena list-work-groups --region us-east-1 --query 'WorkGroups[].[Name,State]' --output text
+lista aws-glue aws glue get-databases --region us-east-1 --query 'DatabaseList[].[Name]' --output text
 lista aws-orcamentos aws budgets describe-budgets --account-id 000185047928 --query 'Budgets[].[BudgetName,BudgetLimit.Amount]' --output text
 lista aws-etiquetas-de-custo aws ce list-cost-allocation-tags --query 'CostAllocationTags[].[TagKey,Status]' --output text
 rm -f "$D/.erro"

@@ -3,7 +3,7 @@
 #   criar-estado.sh           só mostra o que faria
 #   criar-estado.sh --criar   cria, se não existir, e confere as proteções
 set -euo pipefail
-PROJETO=hubstry-app; BUCKET=hubstry-app-alexandria-estado
+PROJETO=innate-gizmo-464917-m6; BUCKET=innate-gizmo-464917-m6-alexandria-estado
 ler() { gcloud storage buckets describe "gs://$BUCKET" --project="$PROJETO" --raw --format=json; }
 [ "$(gcloud projects describe "$PROJETO" --format='value(projectId)')" = "$PROJETO" ] || { echo "Sem acesso ao projeto $PROJETO"; exit 1; }
 if ERRO="$(ler 2>&1 >/dev/null)"; then
