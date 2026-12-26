@@ -9,12 +9,27 @@ D="${HOME:?}/.alexandria-5b"; mkdir -p "$D"; export PATH="$PATH:/tmp/ferramentas
 PROJETO=innate-gizmo-464917-m6; GCS="$PROJETO-alexandria-dados"; ESTADO="$PROJETO-alexandria-estado"; S3=hubstry-alexandria-dados
 F="${1:-}"; N="${2:-}"
 # O hash inclui o plano binário e a lista completa, não só o nome do bucket.
-resumo() { (cd "$P"; sha256sum lista commit "$@" | sha256sum | cut -d' ' -f1); }
+resumo() { (cd "$P"; sha256sum lista commit rodada "$@" | sha256sum | cut -d' ' -f1); }
+inventario() {
+  if [ "$N" = estado ]; then python3 infra/lista_fim.py estado
+  else tofu -chdir="$P" show -json "$P/fim.tfplan" | python3 infra/lista_fim.py "$N" --plano; fi
+}
+propor() {
+  inventario > "$P/lista"
+  git rev-parse HEAD > "$P/commit"
+  python3 -c 'import uuid; print(uuid.uuid4())' > "$P/rodada"
+  cat "$P/lista"
+  if grep -q $'^workgroup\t' "$P/lista"; then
+    echo "Fase AWS exclusiva: apenas o grupo e seu histórico. Depois, planejar e aprovar novamente."
+  fi
+  resumo "$@"
+}
 aprovar() {
   local h="$1"; shift
   [[ "$h" =~ ^[a-f0-9]{64}$ ]] && [ "$h" = "$(resumo "$@")" ] && [ "$(git rev-parse HEAD)" = "$(cat "$P/commit")" ] || { echo "Aprovação inválida"; exit 1; }
-  python3 infra/lista_fim.py "$N" > "$P/agora"
+  inventario > "$P/agora"
   cmp "$P/lista" "$P/agora" || { echo "Inventário mudou; refaça o plano"; exit 1; }
+  mkdir "$P/consumido-$h" || { echo "Aprovação consumida; gere outro plano"; exit 1; }
 }
 esvaziar() {
   local tipo valor
@@ -31,7 +46,6 @@ esvaziar() {
       tabela)
         if [ "$N" = gcp ]; then bq --project_id="$PROJETO" rm -f -t "$PROJETO:alexandria.$valor"
         else aws glue delete-table --region us-east-1 --catalog-id "$CONTA_AWS" --database-name alexandria --name "$valor"; fi ;;
-      workgroup) aws athena delete-work-group --region us-east-1 --work-group alexandria --recursive-delete-option ;;
       bytes-*|historico|bucket) : ;; # informativos ou removidos com o recurso pai
       *) exit 1 ;;
     esac
@@ -52,21 +66,26 @@ case "$F" in
     tofu -chdir="$D/fim-$N" plan -destroy -no-color -input=false -out="$D/fim-$N/fim.tfplan" > "$D/fim-$N/saida.txt" || { cat "$D/fim-$N/saida.txt"; exit 1; }
     tofu -chdir="$D/fim-$N" show -json "$D/fim-$N/fim.tfplan" | python3 infra/tofu/conferir_plano.py "$N" --destruir
     grep '^  # ' "$P/saida.txt" || true
-    python3 infra/lista_fim.py "$N" > "$P/lista"
-    git rev-parse HEAD > "$P/commit"; cat "$P/lista"; resumo fim.tfplan ;;
+    propor fim.tfplan ;;
   destruir) preparar; no_main; tofu_pronto
     aprovar "${3:-}" fim.tfplan
     tofu -chdir="$P" show -json "$P/fim.tfplan" | python3 infra/tofu/conferir_plano.py "$N" --destruir
+    if [ "$N" = aws ] && grep -qx $'workgroup\talexandria' "$P/agora"; then
+      aws athena delete-work-group --region us-east-1 --work-group alexandria --recursive-delete-option
+      echo "Grupo removido. Não aplicar este plano. Repetir planejar aws e aprovar o novo SHA."
+      exit 0
+    fi
     esvaziar
     tofu -chdir="$P" apply -input=false "$P/fim.tfplan"; rm -rf "$P"; echo "OK: recursos da Alexandria removidos em $N" ;;
   planejar-estado|estado)
     preparar; no_main; tofu_pronto
     for n in gcp aws; do iniciar "$n"; R="$(tofu -chdir=infra/tofu/$n state list)"; [ -z "$(grep -v '^data\.' <<< "$R" || true)" ] || { echo "Ainda há recursos em $n:"; echo "$R"; exit 1; }; done
     if [ "$F" = planejar-estado ]; then
-      mkdir -p "$P"; python3 infra/lista_fim.py estado > "$P/lista"
-      git rev-parse HEAD > "$P/commit"; cat "$P/lista"; resumo
+      mkdir -p "$P"
+      propor
     else
       aprovar "${2:-}"; esvaziar
-      gcloud storage rm "gs://$ESTADO"; rm -rf "$P"
+      gcloud storage buckets delete "gs://$ESTADO" --project="$PROJETO" --quiet
+      rm -rf "$P"
     fi ;;
 esac

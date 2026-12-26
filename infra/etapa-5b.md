@@ -72,7 +72,9 @@ As provas e o envio de dados têm chaves separadas, em variáveis do repositóri
 | Por mês | 500 GiB | 50 GB |
 
 - **Consultas simultâneas:** cada uma reserva o valor máximo antes de começar.
-- **Canceladas ou interrompidas:** o programa tenta cancelar se ainda estiver rodando. Usa faturamento do BigQuery ou estimativa conservadora no Athena. Ausência de métrica final ou reserva órfã há mais de uma hora bloqueia novas consultas. Conferir o histórico e restaurar versões ou vínculos antes de retomar. Não zerar por tempo decorrido.
+- **Canceladas ou interrompidas:** o programa tenta cancelar se ainda estiver rodando. Usa faturamento do BigQuery ou estimativa conservadora no Athena. Sem prova de envio, em andamento ou sem métrica final, o teto permanece comprometido, inclusive no novo dia e mês. Outras consultas usam a margem restante. Uma métrica final posterior substitui o teto na data UTC da execução. Não há baixa por idade.
+- **Margem esgotada:** suspenda novos envios e concilie histórico e vínculos. Consulte os identificadores do último registro. Se a execução existe, recupere sua métrica oficial; não invente um valor. Uma nova passagem do limitador concilia antes de testar saldo. Se necessário, o administrador pode registrar apenas a conciliação com `limitador._atualizar(lambda *_: None)` em contexto de manutenção autorizado. Isso acrescenta uma revisão, sem consulta SQL.
+- **Interdição antes do envio:** para reservas com `porta=1` ainda não admitidas, o administrador pode chamar `limitador.impedir_envio(id, motivo)` com referência à decisão. Não há ação no Actions para isso. A mesma criação condicional em `selos/envios/` decide entre interditar e autorizar. Se houve interrupção no meio, repetir com o mesmo motivo. Só a vitória da interdição prova que o cliente não poderá enviar. Mantém o teto no dia e mês da decisão. Se o envio venceu, se o registro é legado ou se não há prova, não liberar; recuperar o histórico do provedor ou manter a margem indisponível. Nunca editar o diário, excluir selos ou restaurar por cima de uma decisão válida.
 - **Integridade:** cada gravação de controle tem testemunha em selos/. O Athena associa o identificador devolvido à reserva em controle/execucoes/. Perda simultânea de ambos os prefixos e do histórico não é detectável pelo programa.
 - **Respostas do Athena:** elegíveis para expiração após um dia; versões não atuais e uploads incompletos têm regras próprias. Não é remoção instantânea.
 - **Versões antigas:** ficam as cinco últimas, a ativa e a anterior. Versões internas têm regras de expiração; soft delete pode prolongar o custo. O inventário de desligamento mede bytes separadamente das cotas de consulta.
@@ -97,7 +99,7 @@ Na AWS, o mesmo aparece no Cost Explorer, com o filtro pela etiqueta `hubstry:al
 
 ## Validade
 
-O fluxo para sozinho em **01/08/2027**, antes do vencimento do crédito do Google, em 21/08/2027. Avisa desde 45 dias antes. Depois disso, ou se renova por pull request, ou se segue [`desligar.md`](desligar.md).
+A trava automática de **01/08/2027** permanece. O aviso começa 45 dias antes. Sem renovação, concluir o [desligamento](desligar.md) até **21/07/2027** ou antes, se o prazo da AWS exigir, para cobrir 30 dias completos de retenção antes de 21/08/2027. Não espere a trava automática.
 
 ## A confirmar com as contas reais
 
@@ -108,7 +110,7 @@ O fluxo para sozinho em **01/08/2027**, antes do vencimento do crédito do Googl
 - **Filtro do alerta na AWS.** A etiqueta `hubstry:alexandria`, com valor `dados`, precisa estar ativa no faturamento. Ela pode levar até 24 horas para aparecer e outras 24 para valer. Até lá, o alerta mostra zero, e isso não significa gasto zero. Ativá-la muda uma configuração da conta e pede autorização própria. A chave é exclusiva da Alexandria. A chave genérica `projeto` não deve ser ativada.
 - **Filtro do alerta no Google.** Depois da primeira carga, conferir no relatório de faturamento se o custo aparece com `projeto=alexandria`. Se as consultas não aparecerem com a etiqueta, o alerta cobre só o armazenamento.
 - **Moeda.** O alerta de R$ 30 só é aceito se a conta de faturamento for em reais.
-- **Registro de consumo.** A ação `provas` confirma que o fluxo não consegue apagá-lo. Se faltar algum arquivo dele, as consultas param até um administrador restaurá-lo pelas versões do bucket, em até 30 dias.
+- **Registro de consumo.** A ação `provas` usa leituras e testes de permissões. A negativa efetiva de DeleteObject, de UpdateWorkGroup e de exclusão condicional no Google é DEPENDENTE DE HOMOLOGAÇÃO REAL. Lacunas, perda da cauda comprovada ou vínculos incompatíveis interrompem a consulta; restaurar apenas a evidência íntegra pela versão original dentro da retenção. A queda antes do último selo permite completar só essa testemunha se o registro ainda existir.
 - **BigQuery.** Os testes imitam o serviço. A carga real, na 5C, será a primeira prova do comportamento dele.
 
 ## Se algo falhar

@@ -248,15 +248,16 @@ class Limites(unittest.TestCase):
         self.usado(10 * GIB)
         with self.assertRaisesRegex(LimiteExcedido, 'diário'): self.l.consultar('SELECT 1')
 
-    def test_reserva_orfa_bloqueia_ate_chegar_o_job(self):
+    def test_reserva_orfa_conta_ate_chegar_o_job(self):
         def cair(op, alvo): raise ConnectionError
         self.m.falhar = cair
         with self.assertRaises(ConnectionError): self.l.consultar('SELECT 1')
         (e,) = self.registro()['jobs'].values(); self.assertIsNone(e['faturado'])
         self.m.falhar = lambda *a: None; self.agora += datetime.timedelta(minutes=61)
-        with self.assertRaises(RegistroPerdido):
-            self.l.consultar('SELECT 1')
         i, = self.registro()['jobs']
+        self.l.consultar('SELECT 1')
+        self.assertIsNone(self.registro()['jobs'][i]['faturado'])
+        self.assertEqual(self.l.consumo(self.registro(), '2027-01-15')[0], 20*MIB)
         self.m.jobs[i] = dict(id=i, criado=AGORA, terminado=True, faturado=10*MIB, teto=10*MIB)
         self.l.consultar('SELECT 1')
         self.assertEqual(self.registro()['jobs'][i]['faturado'], 10*MIB)
@@ -278,8 +279,98 @@ class Limites(unittest.TestCase):
 
     def test_sem_faturamento_nao_vira_zero(self):
         self.usado(None)
-        with self.assertRaises(RegistroPerdido):
+        self.l.consultar('SELECT 1')
+        self.assertEqual(self.l.consumo(self.registro(), '2027-01-15')[0], 20*GIB + 10*MIB)
+
+    def test_quarenta_dias_e_mes_sem_atividade(self):
+        self.l._reservar('incerta', GIB)
+        self.agora += datetime.timedelta(days=40)
+        self.l._reservar('segunda', GIB)
+        self.agora += datetime.timedelta(days=70)
+        self.l._reservar('terceira', GIB)
+        r, _ = self.l._ultimo('2027-05')
+        self.assertEqual(self.l.consumo(r, '2027-05-05'), (3*GIB, 3*GIB))
+        self.assertIn('incerta', self.registro()['jobs'])
+
+    def test_estados_e_metrica_tardia(self):
+        self.l._reservar('x', GIB)
+        self.m.jobs['x'] = dict(id='x', criado=AGORA, terminado=False, faturado=None, teto=GIB)
+        self.l._reservar('y', GIB)
+        self.assertEqual(self.registro()['jobs']['x']['estado'], 'em_andamento')
+        self.m.jobs['x']['terminado'] = True
+        self.l._reservar('z', GIB)
+        self.assertEqual(self.registro()['jobs']['x']['estado'], 'sem_metrica')
+        self.assertEqual(self.l.consumo(self.registro(), '2027-01-15')[0], 3*GIB)
+        self.m.jobs['x']['faturado'] = 11*MIB
+        self.l._atualizar(lambda *_: None)
+        self.assertEqual(self.l.consumo(self.registro(), '2027-01-15')[0], 2*GIB + 11*MIB)
+
+    def test_orfas_esgotam_margem_sem_apagar_historico(self):
+        for i in range(5): self.l._reservar(str(i), 10*GIB)
+        self.agora += datetime.timedelta(days=40)
+        with self.assertRaises(LimiteExcedido): self.l._reservar('nova', MIB)
+        self.assertEqual(len(self.registro()['jobs']), 5)
+
+    def test_encerramento_vence_envio_atrasado_e_reciproca(self):
+        import concurrent.futures
+        pronto, retomar = threading.Event(), threading.Event()
+        original = self.l._confirmar
+        def pausa(job):
+            pronto.set()
+            self.assertTrue(retomar.wait(10))
+            original(job)
+        with mock.patch.object(self.l, '_confirmar', pausa), concurrent.futures.ThreadPoolExecutor(1) as pool:
+            futuro = pool.submit(self.l.consultar, 'SELECT 1')
+            try:
+                self.assertTrue(pronto.wait(10))
+                job, = self.registro()['jobs']
+                self.l.impedir_envio(job, 'decisão auditada')
+            finally:
+                retomar.set()
+            with self.assertRaises(Conflito): futuro.result()
+        self.assertFalse(self.m.jobs)
+        self.assertEqual(self.registro()['jobs'][job]['estado'], 'interditada')
+        self.l._reservar('outro', GIB); self.l._confirmar('outro')
+        with self.assertRaises(Conflito): self.l.impedir_envio('outro', 'não pode liberar')
+
+    def test_selo_intermediario_ausente(self):
+        self.l.consultar('SELECT 1')
+        self.b.apagar('selos/2027-01/00000001')
+        with self.assertRaises(RegistroPerdido): self.l.consultar('SELECT 1')
+
+    def test_outro_leitor_termina_selo_sem_duplicar_reserva(self):
+        original = self.b.criar
+        def criar(nome, dados):
+            if nome == 'selos/2027-01/00000001':
+                original(nome, dados)  # concorrente completou a testemunha
+            original(nome, dados)
+        with mock.patch.object(self.b, 'criar', criar):
+            self.l._reservar('a', GIB)
+        self.assertEqual(len(self.registro()['jobs']), 1)
+
+    def test_corrida_entre_leitura_e_criacao_da_porta(self):
+        original = self.b.criar
+        def criar(nome, dados):
+            if dados == b'enviar':
+                self.l.impedir_envio(nome.split('/')[-1], 'fechar antes de enviar')
+            original(nome, dados)
+        with mock.patch.object(self.b, 'criar', criar), self.assertRaises(Conflito):
             self.l.consultar('SELECT 1')
+        self.assertFalse(self.m.jobs)
+
+    def test_metrica_tardia_mes_seguinte_preserva_historico(self):
+        self.l._reservar('x', GIB)
+        self.m.jobs['x'] = dict(id='x', criado=AGORA, terminado=True, faturado=None, teto=GIB)
+        self.agora += datetime.timedelta(days=40)
+        self.l._reservar('y', GIB)
+        r = self.l._ultimo('2027-02')[0]
+        self.assertEqual(self.l.consumo(r, '2027-02-24'), (2*GIB, 2*GIB))
+        self.m.jobs['x']['faturado'] = 11*MIB
+        self.l._atualizar(lambda *_: None)
+        r = self.l._ultimo('2027-02')[0]
+        self.assertEqual(r['jobs']['x']['faturado'], 11*MIB)
+        self.assertEqual(self.l.consumo(r, '2027-02-24'), (GIB, GIB))
+        self.assertIsNone(self.registro()['jobs']['x']['faturado'])
 
     def test_virada_reserva_pendente_conta_no_novo_mes(self):
         self.agora = AGORA.replace(day=31, hour=23, minute=59)
@@ -444,13 +535,53 @@ class PedidosAoAthena(unittest.TestCase):
         andando = self.m._resumo(self.execucao('RUNNING')); self.assertEqual((andando['terminado'], andando['teto']), (False, GB))
 
     def test_sem_estatistica_final_e_sem_comentario(self):
-        e = self.execucao('CANCELLED')
-        del e['Statistics']
-        with self.assertRaises(RegistroPerdido):
-            self.m._resumo(e)
+        for estado in ('CANCELLED', 'FAILED', 'SUCCEEDED'):
+            with self.subTest(estado=estado):
+                e = self.execucao(estado)
+                del e['Statistics']
+                self.assertIsNone(self.m._resumo(e)['faturado'])
         job = 'alexandria-' + 'e' * 32
         self.m.vinculos['e1'] = job
         self.assertEqual(self.m._resumo(self.execucao('SUCCEEDED'))['id'], job)
+
+    def test_athena_rele_final_sem_metrica(self):
+        e = self.execucao('CANCELLED')
+        del e['Statistics']
+        self.listar([e]); self.st.add_response('batch_get_query_execution', {'QueryExecutions':[e]})
+        self.assertIsNone(self.m.jobs_desde(self.CEDO)[0]['faturado'])
+        e = self.execucao('CANCELLED', 15_000_000)
+        self.listar([e]); self.st.add_response('batch_get_query_execution', {'QueryExecutions':[e]})
+        self.assertEqual(self.m.jobs_desde(self.CEDO)[0]['faturado'], 15_000_000)
+
+    def test_athena_incerteza_consome_teto_mas_deixa_margem(self):
+        for estado in ('CANCELLED','FAILED'):
+            with self.subTest(estado=estado):
+                self.m.vistas.clear()
+                b = BaldeMemoria()
+                agora = AGORA
+                l = Limitador(b, self.m, lambda: agora, limites=ATHENA)
+                with mock.patch.object(self.m, 'jobs_desde', return_value=[]):
+                    l._reservar('e1', GB)
+                agora += datetime.timedelta(days=40)
+                e = self.execucao(estado)
+                del e['Statistics']
+                self.listar([e]); self.st.add_response('batch_get_query_execution', {'QueryExecutions':[e]})
+                l._reservar('independente', GB)
+                r = l._ultimo('2027-02')[0]
+                self.assertEqual(r['jobs']['e1']['estado'], 'sem_metrica')
+                self.assertEqual(l.consumo(r, '2027-02-24'), (2*GB, 2*GB))
+                e = self.execucao(estado, 12_300_001)
+                self.listar([e]); self.st.add_response('batch_get_query_execution', {'QueryExecutions':[e]})
+                l._atualizar(lambda *_: None)
+                r = l._ultimo('2027-02')[0]
+                self.assertEqual(r['jobs']['e1']['faturado'], 13_000_000)
+                self.assertEqual(l.consumo(r, '2027-02-24'), (GB, GB))
+
+    def test_vinculo_duplo_bloqueia(self):
+        self.m.registro = BaldeMemoria()
+        for i in ('a','b'): self.m.registro.criar('controle/execucoes/'+i+'/mesmo', b'1')
+        with mock.patch.object(self.m, '_execucoes', return_value=[]), self.assertRaises(RegistroPerdido):
+            self.m.jobs_desde(self.CEDO)
 
     def test_lote_incompleto_sem_lista_de_erros(self):
         self.listar([self.execucao('SUCCEEDED')])
@@ -731,20 +862,23 @@ class Interrupcao(unittest.TestCase):
                 with self.subTest(gravacao=k, depois=depois):
                     n = pronto(); self.assertEqual(self.rodar(n, 'publicar', self.p[C2], vida=Vida(k, depois)), 'morreu')
                     antes = self.situacao(n); divididas += antes[0] != antes[1]
-                    feito = self.rodar(n, 'reconciliar'); atual = self.situacao(n)
-                    self.assertEqual(bool(feito), antes[0] != antes[1]); self.assertIn(atual[0], (C1, C2)); self.certas(n, atual[0])
-                    self.rodar(n, 'publicar', self.p['c' * 40]); self.certas(n, 'c' * 40)
+                    with mock.patch.object(sys.modules[__name__], 'AGORA', AGORA + datetime.timedelta(hours=2)):
+                        feito = self.rodar(n, 'reconciliar'); atual = self.situacao(n)
+                        self.assertEqual(bool(feito), antes[0] != antes[1]); self.assertIn(atual[0], (C1, C2)); self.certas(n, atual[0])
+                        self.rodar(n, 'publicar', self.p['c' * 40]); self.certas(n, 'c' * 40)
                     self.assertEqual([t for t in n[2].tabelas() if t.startswith('carga_')], [])
         self.assertGreater(divididas, 0)
         print(f'\nInterrupção: {2 * conta.n} quedas simuladas em {conta.n} gravações; em {divididas}, só uma nuvem tinha trocado', file=sys.stderr)
 
     def test_queda_na_primeira_publicacao(self):
         conta = Vida(); self.rodar(self.nuvens(), 'publicar', self.p[C1], vida=conta)
-        for k in range(1, conta.n + 1, 3):
+        for k in range(1, conta.n + 1):
             with self.subTest(gravacao=k):
                 n = self.nuvens(); self.rodar(n, 'publicar', self.p[C1], vida=Vida(k, True))
-                self.rodar(n, 'reconciliar'); a, b = self.situacao(n); self.assertEqual(a, b)
-                self.rodar(n, 'publicar', self.p[C2]); self.certas(n, C2)
+                with mock.patch.object(sys.modules[__name__], 'AGORA', AGORA + datetime.timedelta(hours=2)):
+                    self.rodar(n, 'reconciliar'); a, b = self.situacao(n); self.assertEqual(a, b)
+                    self.rodar(n, 'publicar', self.p[C2]); self.certas(n, C2)
+        print(f'Primeira publicação: {conta.n} quedas depois de gravar; retomada +2h', file=sys.stderr)
 
     def dividida(self):
         """BigQuery em C2, Athena em C1."""
@@ -756,7 +890,10 @@ class Interrupcao(unittest.TestCase):
         conta = Vida(); self.rodar(self.dividida(), 'reconciliar', vida=conta)
         for k in range(1, conta.n + 1):
             with self.subTest(gravacao=k):
-                n = self.dividida(); self.rodar(n, 'reconciliar', vida=Vida(k, True)); self.rodar(n, 'reconciliar'); self.certas(n, C2)
+                n = self.dividida(); self.rodar(n, 'reconciliar', vida=Vida(k, True))
+                with mock.patch.object(sys.modules[__name__], 'AGORA', AGORA + datetime.timedelta(hours=2)):
+                    self.rodar(n, 'reconciliar'); self.certas(n, C2)
+        print(f'Reconciliação: {conta.n} quedas depois de gravar; retomada +2h', file=sys.stderr)
 
     def test_nova_versao_estragada_faz_todas_voltarem(self):
         n = self.dividida(); n[2].d.execute(f"UPDATE dados_item SET natureza = 'x' WHERE versao = '{C2}'")
@@ -798,6 +935,39 @@ class RelogioDeTeste:
 
 
 RELOGIO = RelogioDeTeste
+
+
+class Provas(unittest.TestCase):
+    def setUp(self):
+        from botocore.exceptions import ClientError
+        negado = ClientError({'Error': {'Code':'AccessDenied'}}, 'teste')
+        self.s3, self.ath, self.glue, self.sessao, self.gcs, self.bq = [mock.Mock() for _ in range(6)]
+        self.s3.list_objects_v2.side_effect = [{}, negado]
+        self.s3.get_object.side_effect = self.glue.get_tables.side_effect = negado
+        self.ath.get_work_group.side_effect = [{'WorkGroup': {'State':'ENABLED','Configuration': {
+            'EnforceWorkGroupConfiguration': True, 'BytesScannedCutoffPerQuery':GB,
+            'ResultConfiguration':{'OutputLocation':'s3://hubstry-alexandria-dados/athena/resultados/'}}}}, negado]
+        self.sessao.post.return_value.json.return_value = {'permissions':['bigquery.jobs.create']}
+        self.gcs.b.test_iam_permissions.return_value = []
+        self.bq.list_datasets.return_value = []
+        self.s3.delete_object.side_effect = self.ath.update_work_group.side_effect = self.gcs.apagar.side_effect = AssertionError('mutação')
+
+    def rodar(self):
+        with mock.patch('builtins.print'):
+            nuvem.provas((self.s3, self.ath, self.glue), self.sessao, self.gcs, self.bq)
+
+    def test_so_leitura(self):
+        self.rodar()
+        for cliente, permitidas in [(self.s3, {'list_objects_v2','get_object'}), (self.ath, {'get_work_group'}),
+                                    (self.glue, {'get_database','get_tables'}), (self.bq, {'list_datasets'}),
+                                    (self.gcs, {'listar','b.test_iam_permissions'})]:
+            self.assertLessEqual({c[0] for c in cliente.mock_calls}, permitidas)
+        self.sessao.post.assert_called_once()
+        self.assertTrue(self.sessao.post.call_args.args[0].endswith(':testIamPermissions'))
+
+    def test_exclusao_ampla_recusada_sem_tocar_objeto(self):
+        self.gcs.b.test_iam_permissions.return_value = ['storage.objects.delete']
+        with self.assertRaises(nuvem.Divergencia): self.rodar()
 
 
 class Fluxo(unittest.TestCase):

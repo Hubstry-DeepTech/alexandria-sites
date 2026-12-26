@@ -4,7 +4,7 @@
   nuvem.py sincronizar PASTA SHA   usa a main como destino, inclusive na conferência diária
   nuvem.py ativar VERSAO       volta as duas nuvens a uma versão já guardada, depois de validá-la de novo
   nuvem.py reconciliar         confere se as duas nuvens estão na mesma versão e corrige, se uma execução foi interrompida
-  nuvem.py provas              mostra que as duas identidades alcançam só o que é da Alexandria
+  nuvem.py provas              verifica leituras e permissões observáveis sem mutações
 
 Cada versão leva o nome do commit. As visões do BigQuery e do Athena leem um único indicador de versão ativa: trocá-lo
 troca todas as tabelas daquela nuvem de uma vez. As duas trocas são seguidas, não simultâneas. Se a execução cair entre
@@ -222,10 +222,11 @@ class MotorAthena:
         """O que conta para o limite. O mínimo cobrado é de 10 MB; o que falhou ou foi cancelado entra pelo que leu."""
         estado, tipo = e['Status']['State'], e.get('StatementType')
         lido = e.get('Statistics', {}).get('DataScannedInBytes')
-        if estado in self.FIM and tipo != 'DDL' and (lido is None or lido < 0):
-            raise RegistroPerdido('Athena não informou os bytes finais')
-        lido = lido or 0
-        faturado = 0 if tipo == 'DDL' or (estado == 'FAILED' and not lido) else max(math.ceil(lido / 1e6), 10) * 10**6
+        faturado = None
+        if tipo == 'DDL':
+            faturado = 0
+        elif type(lido) is int and lido >= 0:
+            faturado = 0 if estado == 'FAILED' and not lido else max(math.ceil(lido / 1e6), 10) * 10**6
         i = e['QueryExecutionId']
         return {'id': self.vinculos.get(i, i), 'criado': e['Status']['SubmissionDateTime'],
                 'terminado': estado in MotorAthena.FIM, 'faturado': faturado, 'teto': 0 if tipo == 'DDL' else ATHENA.por_consulta}
@@ -274,7 +275,7 @@ class MotorAthena:
     def _execucoes(self):
         """Todas as execuções do grupo de trabalho, de qualquer identidade. As terminadas não mudam e ficam guardadas."""
         ids = [i for p in self.c.get_paginator('list_query_executions').paginate(WorkGroup=GRUPO) for i in p['QueryExecutionIds']]
-        faltam = [i for i in ids if not self.vistas.get(i, {}).get('terminado')]
+        faltam = [i for i in ids if not self.vistas.get(i, {}).get('terminado') or self.vistas[i]['faturado'] is None]
         for n in range(0, len(faltam), 50):
             r = self.c.batch_get_query_execution(QueryExecutionIds=faltam[n:n + 50])
             if r.get('UnprocessedQueryExecutionIds') or {e['QueryExecutionId'] for e in r['QueryExecutions']} != set(faltam[n:n + 50]):
@@ -288,6 +289,8 @@ class MotorAthena:
                 _, _, i, job = chave.split('/')
                 if self.vinculos.setdefault(i, job) != job:
                     raise RegistroPerdido('vínculos incompatíveis no Athena')
+            if len(set(self.vinculos.values())) != len(self.vinculos):
+                raise RegistroPerdido('mais de uma execução para a reserva no Athena')
         return [e for e in self._execucoes() if e['criado'] >= inicio and (e['faturado'] or e['teto'])]
 
     def existe(self, job):
@@ -714,7 +717,7 @@ def recusado(nome, chamada):
 
 
 def provas(aws, gcp_sessao, gcs, bq):
-    """Só leitura. Mostra que o fluxo alcança a Alexandria e que não alcança as outras frentes das duas contas."""
+    """Somente leitura e consultas de permissões. Não demonstra isolamento integral."""
     s3, athena, glue = aws
     s3.list_objects_v2(Bucket=BALDE_AWS, Prefix='versoes/', MaxKeys=1); gcs.listar('versoes/')
     g = athena.get_work_group(WorkGroup=GRUPO)['WorkGroup']; c = g['Configuration']
@@ -725,17 +728,13 @@ def provas(aws, gcp_sessao, gcs, bq):
     print('OK: as duas identidades leem os dados da Alexandria, e o Athena impõe teto e destino')
     recusado('bucket dos sites', lambda: s3.list_objects_v2(Bucket='alexandria-landing-2025', MaxKeys=1))
     recusado('objeto fora das pastas do fluxo', lambda: s3.get_object(Bucket=BALDE_AWS, Key='fora/prova'))
-    recusado('apagar no registro de consumo', lambda: s3.delete_object(Bucket=BALDE_AWS, Key='controle/prova-objeto-que-nao-existe'))
     recusado('grupo de trabalho principal do Athena', lambda: athena.get_work_group(WorkGroup='primary'))
     recusado('catálogo de outra frente', lambda: glue.get_tables(DatabaseName='default'))
-    recusado('mudar o teto do Athena', lambda: athena.update_work_group(WorkGroup=GRUPO, Description=g.get('Description', '')))
-    from google.api_core.exceptions import Forbidden
-    try:
-        gcs.apagar('controle/prova-objeto-que-nao-existe')  # com permissão, a resposta seria "não encontrado"
-    except Forbidden:
-        print('OK: o Google recusou apagar no registro de consumo')
-    else:
-        raise Divergencia('a identidade do Google apaga no registro de consumo')
+    # O teste no bucket não avalia todas as condições sobre objetos individuais.
+    if 'storage.objects.delete' in gcs.b.test_iam_permissions(['storage.objects.delete']):
+        raise Divergencia('exclusão ampla no bucket de dados do Google')
+    print('DEPENDENTE DE HOMOLOGAÇÃO REAL: DeleteObject em controle/ e selos/, '
+          'UpdateWorkGroup e exclusão condicional de objetos no Google.')
     permitidas = {'bigquery.jobs.create'}
     pedidas = sorted(permitidas | {'bigquery.jobs.list', 'bigquery.jobs.listAll', 'bigquery.datasets.create', 'bigquery.datasets.get', 'bigquery.tables.get', 'bigquery.tables.getData',
                                    'bigquery.tables.updateData', 'bigquery.tables.delete', 'storage.buckets.create', 'storage.buckets.list', 'storage.objects.get', 'storage.objects.list',
@@ -748,7 +747,7 @@ def provas(aws, gcp_sessao, gcs, bq):
     # Um conjunto de dados pode dar acesso por conta própria, sem passar pelo projeto; a lista só traz os alcançáveis
     if (outros := {d.dataset_id for d in bq.list_datasets(PROJETO)} - {CONJUNTO}):
         raise Divergencia(f'conjuntos de dados de outras frentes ao alcance: {sorted(outros)}')
-    print('OK: no projeto do Google, a identidade só cria jobs e não vê os dados das outras frentes')
+    print('OK: entre as permissões de projeto testadas, só jobs.create; sem outro dataset visível na lista')
 
 
 def main(acao, *resto):
