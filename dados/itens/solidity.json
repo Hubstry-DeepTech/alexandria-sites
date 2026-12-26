@@ -8,7 +8,7 @@
   ],
   "classificacao": "proposta",
   "autoria": "Gavin Wood, Christian Reitwiessner e outros",
-  "organizacao": "Ethereum Foundation",
+  "organizacao": "Ethereum Foundation (origem); Argot Collective (mantenedora)",
   "proposito": "Contratos inteligentes na Ethereum",
   "documentacao": "f-f79f10d90e",
   "eventos": [
@@ -38,6 +38,19 @@
       "valor": "Gavin Wood, Christian Reitwiessner e outros",
       "estado": "a_confirmar",
       "referencia_editorial": true
+    },
+    {
+      "alvo": "organizacao",
+      "valor": "Ethereum Foundation (origem); Argot Collective (mantenedora)",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-26",
+      "evidencias": [
+        {
+          "fonte_id": "f-290b3453b4",
+          "localizacao": "Origem e governança"
+        }
+      ]
     }
   ],
   "atributos": {

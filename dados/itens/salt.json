@@ -9,7 +9,7 @@
   ],
   "classificacao": "proposta",
   "autoria": "Thomas Hatch",
-  "organizacao": "VMware (SaltStack)",
+  "organizacao": "SaltStack (origem); Broadcom (mantenedora)",
   "proposito": "Automação e execução remota",
   "documentacao": "f-a61ad3ac6d",
   "eventos": [
@@ -39,6 +39,19 @@
       "valor": "Thomas Hatch",
       "estado": "a_confirmar",
       "referencia_editorial": true
+    },
+    {
+      "alvo": "organizacao",
+      "valor": "SaltStack (origem); Broadcom (mantenedora)",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-26",
+      "evidencias": [
+        {
+          "fonte_id": "f-eae2118c77",
+          "localizacao": "Patrocínio e gestão"
+        }
+      ]
     }
   ],
   "atributos": {},

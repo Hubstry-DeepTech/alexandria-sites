@@ -76,7 +76,6 @@
       "subgrupo": "Dados, consulta e configuração",
       "rotulos": {
         "memoria": "N/A (query language)",
-        "alvo_compilacao": "Resolvers (server-side)",
         "ambiente_execucao": "Apollo Server / Hasura / AWS AppSync"
       }
     }

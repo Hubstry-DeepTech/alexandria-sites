@@ -44,6 +44,19 @@
           "fonte_id": "f-1a17fc7d3e"
         }
       ]
+    },
+    {
+      "alvo": "atributos/condicional",
+      "valor": "if cond:\n    ...\nelif cond2:\n    ...\nelse:\n    ...",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-26",
+      "evidencias": [
+        {
+          "fonte_id": "f-7efe65c3e6",
+          "localizacao": "Gramática de suite e if_stmt"
+        }
+      ]
     }
   ],
   "atributos": {
@@ -58,7 +71,7 @@
       "Dynamic typing",
       "List comprehensions"
     ],
-    "condicional": "if cond: ... elif cond2: ... else: ...",
+    "condicional": "if cond:\n    ...\nelif cond2:\n    ...\nelse:\n    ...",
     "repeticao": "for item in items: ...",
     "operadores_matematicos": [
       "+",

@@ -75,7 +75,7 @@
       "Dynamic typing",
       "List comprehensions"
     ],
-    "estrutura_condicional": "if cond: ... elif cond2: ... else: ...",
+    "estrutura_condicional": "if cond:\n    ...\nelif cond2:\n    ...\nelse:\n    ...",
     "estrutura_loop": "for item in items: ...",
     "operadores_matemáticos": [
       "+",
@@ -754,7 +754,7 @@
   {
     "nome": "Clojure",
     "ano_de_lançamento": 2007,
-    "empresa": "Rich Hickey (origem); Cognitect (mantenedora)",
+    "empresa": "Rich Hickey (origem); Nubank (mantenedora)",
     "autor": "Rich Hickey",
     "propósito": "JVM, web e ciência de dados",
     "documentacao_oficial": "https://clojure.org/guides/getting_started",
@@ -1149,8 +1149,8 @@
       "Redirecionamento",
       "Funções"
     ],
-    "estrutura_condicional": "if [ $cond ]; then ... else ... fi",
-    "estrutura_loop": "for i in $(seq 1 $n); do ... done",
+    "estrutura_condicional": "if [ -n \"$cond\" ]; then ...; else ...; fi",
+    "estrutura_loop": "for i in $(seq 1 \"$n\"); do ...; done",
     "operadores_matemáticos": [
       "+",
       "-",
@@ -1992,7 +1992,7 @@
   {
     "nome": "Salt",
     "ano_de_lançamento": 2011,
-    "empresa": "VMware (SaltStack)",
+    "empresa": "SaltStack (origem); Broadcom (mantenedora)",
     "autor": "Thomas Hatch",
     "propósito": "Automação e execução remota",
     "documentacao_oficial": "https://docs.saltproject.io/",
@@ -2463,7 +2463,7 @@
       "VS Code (QDK)",
       "Jupyter"
     ],
-    "gerenciamento_memoria": "Gerenciado (Qubits alocados/liberados explicitamente)",
+    "gerenciamento_memoria": "Qubits alocados com use ou borrow e liberados no fim do escopo",
     "alvo_compilacao": "Simulador ou computador quântico",
     "ambiente_execucao": "Quantum Development Kit; Azure Quantum",
     "categoria": "Linguagem",
@@ -3143,7 +3143,7 @@
   {
     "nome": "Solidity",
     "ano_de_lançamento": 2015,
-    "empresa": "Ethereum Foundation",
+    "empresa": "Ethereum Foundation (origem); Argot Collective (mantenedora)",
     "autor": "Gavin Wood, Christian Reitwiessner e outros",
     "propósito": "Contratos inteligentes na Ethereum",
     "documentacao_oficial": "https://docs.soliditylang.org/",
@@ -4138,7 +4138,6 @@
       "graphql-js"
     ],
     "gerenciamento_memoria": "N/A (query language)",
-    "alvo_compilacao": "Resolvers (server-side)",
     "ambiente_execucao": "Apollo Server / Hasura / AWS AppSync",
     "categoria": "Linguagem",
     "subgrupo": "Dados, consulta e configuração"
@@ -4380,7 +4379,7 @@
       "Reqnroll"
     ],
     "gerenciamento_memoria": "N/A (DSL de especificação)",
-    "alvo_compilacao": "Step definitions (linguagem host)",
+    "alvo_compilacao": "Pickles (formato que o Cucumber executa)",
     "ambiente_execucao": "Cucumber test runner / CI/CD",
     "categoria": "Linguagem",
     "subgrupo": "Dados, consulta e configuração"

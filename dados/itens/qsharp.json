@@ -85,7 +85,7 @@
       "categoria": "Linguagem",
       "subgrupo": "Quânticas",
       "rotulos": {
-        "memoria": "Gerenciado (Qubits alocados/liberados explicitamente)",
+        "memoria": "Qubits alocados com use ou borrow e liberados no fim do escopo",
         "alvo_compilacao": "Simulador ou computador quântico",
         "ambiente_execucao": "Quantum Development Kit; Azure Quantum"
       }
@@ -93,7 +93,7 @@
     "dev": {
       "posicao": 51,
       "rotulos": {
-        "memoria": "N/A (Quântico)"
+        "memoria": "Qubits liberados no fim do escopo"
       }
     }
   }

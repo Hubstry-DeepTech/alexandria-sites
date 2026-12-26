@@ -1,5 +1,5 @@
 """Prova que a validação aceita os dados atuais e recusa cada tipo de erro."""
-import copy, json, pathlib, sys, unittest
+import ast, copy, json, pathlib, subprocess, sys, unittest
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent / 'ferramentas'))
 import validar as v
 
@@ -143,6 +143,34 @@ class Modelo(unittest.TestCase):
                   'file:///etc/passwd', 'http://2130706433/', 'http://0x7f.1/'):
             self.assertFalse(v.endereco_aceito(u), u)
         self.assertTrue(v.endereco_aceito('https://docs.python.org/3/'))
+
+    def test_exemplos_em_python_e_bash_tem_sintaxe_valida(self):
+        """Só analisa a sintaxe; não executa o que está nas fichas."""
+        analisados = 0
+        for site in ('geral', 'dev'):
+            for f in v.ler(f'sites/{site}/linguagens.json'):
+                for campo in ('hello_world', 'estrutura_condicional', 'estrutura_loop'):
+                    if f['nome'] in ('Python', 'Cirq', 'PennyLane', 'Qiskit', 'Ket', 'SageMath'):
+                        with self.subTest(site=site, item=f['nome'], campo=campo):
+                            ast.parse(f[campo])
+                    elif f['nome'] == 'Bash':
+                        r = subprocess.run(['bash', '-n'], input=f[campo], text=True, capture_output=True)
+                        self.assertEqual(r.returncode, 0, f'{site}/{campo}: {r.stderr}')
+                    else:
+                        continue
+                    analisados += 1
+        self.assertEqual(analisados, 30)
+
+    def test_correcoes_da_auditoria_de_26_12_2026(self):
+        g, d = ({f['nome']: f for f in v.ler(f'sites/{s}/linguagens.json')} for s in ('geral', 'dev'))
+        for f in (g['Q#'], d['Q#']):
+            self.assertRegex(f['gerenciamento_memoria'], 'liberados no fim do escopo')
+        self.assertRegex(g['Gherkin']['alvo_compilacao'], '^Pickles')
+        self.assertNotIn('alvo_compilacao', g['GraphQL'])
+        for nome, atual in (('Clojure', 'Nubank'), ('Solidity', 'Argot Collective'), ('Salt', 'Broadcom')):
+            for site in (g, d):
+                if nome in site:
+                    self.assertRegex(site[nome]['empresa'], rf'\(origem\); {atual} \(mantenedora\)$')
 
 
 if __name__ == '__main__':

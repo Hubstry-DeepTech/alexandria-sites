@@ -100,7 +100,7 @@ async function carregarLinguagens() {
 }
 carregarLinguagens();
 
-// Mostra quantas fichas têm o ano conferido em fonte primária
+// Mostra quantas fichas têm fonte para o ano, primária ou secundária
 function mostrarConferencia() {
   const alvo = document.getElementById('conferencia');
   if (alvo) alvo.textContent = `${linguagens.filter(l => l.fonte_ano).length} / ${linguagens.length}`;
@@ -345,6 +345,7 @@ window.mostrarDetalhes = function(nome) {
   fichaAberta = nome;
   if (modal.style.display !== "flex") focoAnterior = document.activeElement;
   modal.style.display = "flex";
+  modal.querySelector('.conteudo').scrollTop = 0;  // sem isto, a ficha abre na posição em que a anterior parou
   modal.querySelector('.fechar')?.focus();
 };
 let fichaAberta = null, focoAnterior = null;

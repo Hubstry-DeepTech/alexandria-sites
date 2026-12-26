@@ -44,6 +44,32 @@
           "fonte_id": "f-c87ade3b21"
         }
       ]
+    },
+    {
+      "alvo": "atributos/condicional",
+      "valor": "if [ -n \"$cond\" ]; then ...; else ...; fi",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-26",
+      "evidencias": [
+        {
+          "fonte_id": "f-8ee40ed4f9",
+          "localizacao": "Sintaxe de if"
+        }
+      ]
+    },
+    {
+      "alvo": "atributos/repeticao",
+      "valor": "for i in $(seq 1 \"$n\"); do ...; done",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-26",
+      "evidencias": [
+        {
+          "fonte_id": "f-798700bbd8",
+          "localizacao": "Sintaxe de for"
+        }
+      ]
     }
   ],
   "atributos": {
@@ -57,8 +83,8 @@
       "Redirecionamento",
       "Funções"
     ],
-    "condicional": "if [ $cond ]; then ... else ... fi",
-    "repeticao": "for i in $(seq 1 $n); do ... done",
+    "condicional": "if [ -n \"$cond\" ]; then ...; else ...; fi",
+    "repeticao": "for i in $(seq 1 \"$n\"); do ...; done",
     "operadores_matematicos": [
       "+",
       "-",
