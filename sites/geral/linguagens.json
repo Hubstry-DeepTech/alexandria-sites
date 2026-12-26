@@ -4107,7 +4107,7 @@
   {
     "nome": "GraphQL",
     "ano_de_lançamento": 2015,
-    "empresa": "Facebook (origem); GraphQL Foundation (governança)",
+    "empresa": "Facebook (origem); GraphQL Foundation, na Linux Foundation (apoio)",
     "autor": "Lee Byron, Nick Schrock e equipe do Facebook",
     "propósito": "Consulta a APIs com escolha dos campos retornados",
     "documentacao_oficial": "https://graphql.org/",

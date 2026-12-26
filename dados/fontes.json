@@ -93,7 +93,7 @@
     "classificacao": "revisada",
     "data_acesso": "2026-12-26",
     "verificacao_automatica": {
-      "estado": "nao_verificada",
+      "estado": "acessivel",
       "data": "2026-12-26"
     }
   },
@@ -348,7 +348,7 @@
     "classificacao": "revisada",
     "data_acesso": "2026-12-26",
     "verificacao_automatica": {
-      "estado": "nao_verificada",
+      "estado": "acessivel",
       "data": "2026-12-26"
     }
   },
@@ -370,7 +370,7 @@
     "classificacao": "revisada",
     "data_acesso": "2026-12-26",
     "verificacao_automatica": {
-      "estado": "nao_verificada",
+      "estado": "acessivel",
       "data": "2026-12-26"
     }
   },
@@ -414,7 +414,7 @@
     "classificacao": "revisada",
     "data_acesso": "2026-12-26",
     "verificacao_automatica": {
-      "estado": "nao_verificada",
+      "estado": "acessivel",
       "data": "2026-12-26"
     }
   },
@@ -658,7 +658,7 @@
     "classificacao": "revisada",
     "data_acesso": "2026-12-26",
     "verificacao_automatica": {
-      "estado": "nao_verificada",
+      "estado": "acessivel",
       "data": "2026-12-26"
     }
   },
@@ -967,7 +967,7 @@
     "classificacao": "revisada",
     "data_acesso": "2026-12-26",
     "verificacao_automatica": {
-      "estado": "nao_verificada",
+      "estado": "acessivel",
       "data": "2026-12-26"
     }
   },
@@ -1582,17 +1582,6 @@
     }
   },
   {
-    "fonte_id": "f-877b3c4191",
-    "endereco": "https://foundation.graphql.org/",
-    "tipo_fonte": "primaria",
-    "classificacao": "revisada",
-    "data_acesso": "2026-12-26",
-    "verificacao_automatica": {
-      "estado": "nao_verificada",
-      "data": "2026-12-26"
-    }
-  },
-  {
     "fonte_id": "f-d75fdc669f",
     "endereco": "https://fsharp.org/history/",
     "tipo_fonte": "primaria",
@@ -1643,7 +1632,7 @@
     "classificacao": "revisada",
     "data_acesso": "2026-12-26",
     "verificacao_automatica": {
-      "estado": "nao_verificada",
+      "estado": "acessivel",
       "data": "2026-12-26"
     }
   },
@@ -1665,7 +1654,7 @@
     "classificacao": "revisada",
     "data_acesso": "2026-12-26",
     "verificacao_automatica": {
-      "estado": "nao_verificada",
+      "estado": "acessivel",
       "data": "2026-12-26"
     }
   },
@@ -1676,7 +1665,7 @@
     "classificacao": "revisada",
     "data_acesso": "2026-12-26",
     "verificacao_automatica": {
-      "estado": "nao_verificada",
+      "estado": "acessivel",
       "data": "2026-12-26"
     }
   },
@@ -1833,7 +1822,7 @@
     "classificacao": "revisada",
     "data_acesso": "2026-12-26",
     "verificacao_automatica": {
-      "estado": "nao_verificada",
+      "estado": "acessivel",
       "data": "2026-12-26"
     }
   },
@@ -1940,7 +1929,7 @@
     "classificacao": "revisada",
     "data_acesso": "2026-12-26",
     "verificacao_automatica": {
-      "estado": "nao_verificada",
+      "estado": "acessivel",
       "data": "2026-12-26"
     }
   },
@@ -1951,7 +1940,7 @@
     "classificacao": "revisada",
     "data_acesso": "2026-12-26",
     "verificacao_automatica": {
-      "estado": "nao_verificada",
+      "estado": "acessivel",
       "data": "2026-12-26"
     }
   },
@@ -1995,7 +1984,7 @@
     "classificacao": "revisada",
     "data_acesso": "2026-12-26",
     "verificacao_automatica": {
-      "estado": "nao_verificada",
+      "estado": "acessivel",
       "data": "2026-12-26"
     }
   },
@@ -2006,7 +1995,7 @@
     "classificacao": "revisada",
     "data_acesso": "2026-12-26",
     "verificacao_automatica": {
-      "estado": "nao_verificada",
+      "estado": "acessivel",
       "data": "2026-12-26"
     }
   },
@@ -2039,7 +2028,7 @@
     "classificacao": "revisada",
     "data_acesso": "2026-12-26",
     "verificacao_automatica": {
-      "estado": "nao_verificada",
+      "estado": "acessivel",
       "data": "2026-12-26"
     }
   },
@@ -2120,7 +2109,7 @@
     "classificacao": "revisada",
     "data_acesso": "2026-12-26",
     "verificacao_automatica": {
-      "estado": "nao_verificada",
+      "estado": "acessivel",
       "data": "2026-12-26"
     }
   },
@@ -2131,7 +2120,7 @@
     "classificacao": "revisada",
     "data_acesso": "2026-12-26",
     "verificacao_automatica": {
-      "estado": "nao_verificada",
+      "estado": "acessivel",
       "data": "2026-12-26"
     }
   },
@@ -2273,7 +2262,7 @@
     "classificacao": "revisada",
     "data_acesso": "2026-12-26",
     "verificacao_automatica": {
-      "estado": "nao_verificada",
+      "estado": "acessivel",
       "data": "2026-12-26"
     }
   },
@@ -2295,7 +2284,7 @@
     "classificacao": "revisada",
     "data_acesso": "2026-12-26",
     "verificacao_automatica": {
-      "estado": "nao_verificada",
+      "estado": "acessivel",
       "data": "2026-12-26"
     }
   },
@@ -2306,7 +2295,7 @@
     "classificacao": "revisada",
     "data_acesso": "2026-12-26",
     "verificacao_automatica": {
-      "estado": "nao_verificada",
+      "estado": "acessivel",
       "data": "2026-12-26"
     }
   },
@@ -2457,7 +2446,7 @@
     "classificacao": "revisada",
     "data_acesso": "2026-12-26",
     "verificacao_automatica": {
-      "estado": "nao_verificada",
+      "estado": "acessivel",
       "data": "2026-12-26"
     }
   },
@@ -2531,6 +2520,17 @@
     "verificacao_automatica": {
       "estado": "acessivel",
       "data": "2026-12-24"
+    }
+  },
+  {
+    "fonte_id": "f-8953b8fb6c",
+    "endereco": "https://graphql.org/foundation/",
+    "tipo_fonte": "primaria",
+    "classificacao": "revisada",
+    "data_acesso": "2026-12-26",
+    "verificacao_automatica": {
+      "estado": "nao_verificada",
+      "data": "2026-12-26"
     }
   },
   {
@@ -2746,7 +2746,7 @@
     "classificacao": "revisada",
     "data_acesso": "2026-12-26",
     "verificacao_automatica": {
-      "estado": "nao_verificada",
+      "estado": "acessivel",
       "data": "2026-12-26"
     }
   },
@@ -3489,7 +3489,7 @@
     "classificacao": "revisada",
     "data_acesso": "2026-12-26",
     "verificacao_automatica": {
-      "estado": "nao_verificada",
+      "estado": "acessivel",
       "data": "2026-12-26"
     }
   },
@@ -4082,7 +4082,7 @@
     "classificacao": "revisada",
     "data_acesso": "2026-12-26",
     "verificacao_automatica": {
-      "estado": "nao_verificada",
+      "estado": "acessivel",
       "data": "2026-12-26"
     }
   },
@@ -4624,7 +4624,7 @@
     "classificacao": "revisada",
     "data_acesso": "2026-12-26",
     "verificacao_automatica": {
-      "estado": "nao_verificada",
+      "estado": "acessivel",
       "data": "2026-12-26"
     }
   },
@@ -5001,7 +5001,7 @@
     "classificacao": "revisada",
     "data_acesso": "2026-12-26",
     "verificacao_automatica": {
-      "estado": "nao_verificada",
+      "estado": "acessivel",
       "data": "2026-12-26"
     }
   },
