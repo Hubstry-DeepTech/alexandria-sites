@@ -41,9 +41,14 @@ class Limitador:
 
     def _ultimo(self, mes):
         """Último registro do mês e o número dele. A sequência precisa estar completa desde o 1."""
+        # Ler as testemunhas antes do diário: uma gravação concorrente pode
+        # aumentar o diário, nunca produzir uma falsa perda da cauda.
+        selos = self.balde.listar(f'selos/{mes}/')
         nomes = sorted(self.balde.listar(f'controle/{mes}/'))
         if nomes != [f'controle/{mes}/{n:08d}.json' for n in range(1, len(nomes) + 1)]:
             raise RegistroPerdido(f'controle/{mes}/: a sequência tem falhas')
+        if selos and max(selos).split('/')[-1] > f'{len(nomes):08d}':
+            raise RegistroPerdido(f'controle/{mes}/: o fim do registro não existe')
         if not nomes:
             return {'mes': mes, 'jobs': {}}, 0
         bruto, _ = self.balde.ler(nomes[-1])
@@ -61,19 +66,25 @@ class Limitador:
             mes = f'{agora:%Y-%m}'
             inicio = agora.replace(day=1, hour=0, minute=0, second=0, microsecond=0)
             # Os jobs vêm primeiro: a reserva de cada um deles já tem de estar no registro lido em seguida
-            jobs = list(self.motor.jobs_desde(inicio))
+            anterior, _ = self._ultimo(f'{inicio - datetime.timedelta(days=1):%Y-%m}')
+            pendentes = {i: e for i, e in anterior['jobs'].items() if e['faturado'] is None}
+            desde = min([inicio] + [datetime.datetime.fromisoformat(e['hora']) for e in pendentes.values()])
+            jobs = [j for j in self.motor.jobs_desde(desde) if j['criado'] >= inicio or j['id'] in pendentes]
             r, numero = self._ultimo(mes)
+            for i, e in pendentes.items():
+                r['jobs'].setdefault(i, e)
             self._reconciliar(r, agora, numero, jobs, inicio)
             mudar(r, agora)
             try:
                 self.balde.criar(f'controle/{mes}/{numero + 1:08d}.json', json.dumps(r, sort_keys=True).encode())
+                self.balde.criar(f'selos/{mes}/{numero + 1:08d}', b'1')
                 return r
             except Conflito:
                 continue
         raise LimiteExcedido('muitas execuções ao mesmo tempo disputam o registro de consumo; nada foi consultado')
 
     def _reconciliar(self, r, agora, numero, jobs, inicio):
-        """O que o serviço cobrou prevalece sobre o que foi reservado."""
+        """Só um resultado final com métrica conhecida liquida uma reserva."""
         vistos = set()
         if jobs and not numero:
             # Todo job nasce de uma reserva. Só é normal não haver registro se ela foi feita na virada do mês.
@@ -81,20 +92,26 @@ class Limitador:
             if any(j['id'] not in anterior['jobs'] for j in jobs):
                 raise RegistroPerdido(f'controle/{agora:%Y-%m}/: o serviço mostra consultas, mas o registro do mês não existe')
         for j in jobs:
+            if j['id'] in vistos:
+                raise RegistroPerdido('duas execuções para a mesma reserva')
             vistos.add(j['id'])
             e = r['jobs'].setdefault(j['id'], {'dia': j['criado'].strftime('%Y-%m-%d'), 'reservado': 0, 'hora': j['criado'].isoformat(), 'faturado': None, 'origem': 'encontrado no serviço'})
             if j['terminado']:
+                if not isinstance(j['faturado'], int) or j['faturado'] < 0:
+                    raise RegistroPerdido('execução sem faturamento conhecido')
                 e['faturado'] = j['faturado']
+                e['dia'] = j['criado'].astimezone(datetime.timezone.utc).date().isoformat()
             else:
+                e['faturado'] = None
                 e['reservado'] = max(e['reservado'], j['teto'] or self.limites.por_consulta)
         for i, e in r['jobs'].items():
-            # Reserva sem job correspondente: o processo caiu antes de enviar a consulta
-            if e['faturado'] is None and i not in vistos and agora - datetime.datetime.fromisoformat(e['hora']) > SEM_JOB and not self.motor.existe(i):
-                e['faturado'], e['origem'] = 0, 'nunca chegou ao serviço'
+            if e['faturado'] is None and i not in vistos and agora - datetime.datetime.fromisoformat(e['hora']) > SEM_JOB:
+                raise RegistroPerdido(f'{i}: reserva sem execução comprovada; conferir antes de continuar')
 
     @staticmethod
     def consumo(r, dia):
-        usado = [(e['dia'], e['reservado'] if e['faturado'] is None else e['faturado']) for e in r['jobs'].values()]
+        usado = [(dia, e['reservado']) if e['faturado'] is None else (e['dia'], e['faturado'])
+                 for e in r['jobs'].values() if e['faturado'] is None or e['dia'].startswith(r['mes'])]
         return sum(b for d, b in usado if d == dia), sum(b for _, b in usado)
 
     def _reservar(self, job, teto):

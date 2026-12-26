@@ -225,8 +225,11 @@ class Limites(unittest.TestCase):
         ts = [threading.Thread(target=uma) for _ in range(5)]
         [t.start() for t in ts]; reservaram.wait()
         for n in self.b.listar('controle/2027-01/'): self.b.apagar(n)
-        self.l._reservar('nova', 20 * GIB)  # outra execução começa do zero, sem saber das cinco
-        apagado.set(); [t.join() for t in ts]
+        try:
+            with self.assertRaises(RegistroPerdido):
+                self.l._reservar('nova', 20 * GIB)
+        finally:
+            apagado.set(); [t.join() for t in ts]
         self.assertEqual((erros, len(perdidas), self.m.jobs), ([], 5, {}))
 
     def test_virada_do_mes_nao_parece_perda(self):
@@ -245,14 +248,54 @@ class Limites(unittest.TestCase):
         self.usado(10 * GIB)
         with self.assertRaisesRegex(LimiteExcedido, 'diário'): self.l.consultar('SELECT 1')
 
-    def test_reserva_orfa_so_e_liberada_depois_de_uma_hora(self):
+    def test_reserva_orfa_bloqueia_ate_chegar_o_job(self):
         def cair(op, alvo): raise ConnectionError
         self.m.falhar = cair
         with self.assertRaises(ConnectionError): self.l.consultar('SELECT 1')
         (e,) = self.registro()['jobs'].values(); self.assertIsNone(e['faturado'])
         self.m.falhar = lambda *a: None; self.agora += datetime.timedelta(minutes=61)
+        with self.assertRaises(RegistroPerdido):
+            self.l.consultar('SELECT 1')
+        i, = self.registro()['jobs']
+        self.m.jobs[i] = dict(id=i, criado=AGORA, terminado=True, faturado=10*MIB, teto=10*MIB)
         self.l.consultar('SELECT 1')
-        self.assertIn('nunca chegou ao serviço', {e['origem'] for e in self.registro()['jobs'].values()})
+        self.assertEqual(self.registro()['jobs'][i]['faturado'], 10*MIB)
+
+    def test_perda_da_cauda_mesmo_sem_job(self):
+        self.l._reservar('a', GIB)
+        self.l._reservar('b', GIB)
+        self.b.apagar(max(self.b.listar('controle/2027-01/')))
+        with self.assertRaises(RegistroPerdido):
+            self.l.consultar('SELECT 1')
+        self.assertFalse(self.m.jobs)
+
+    def test_exclusao_de_todo_prefixo_controle(self):
+        self.l._reservar('a', GIB)
+        for n in self.b.listar('controle/'):
+            self.b.apagar(n)
+        with self.assertRaises(RegistroPerdido):
+            self.l.consultar('SELECT 1')
+
+    def test_sem_faturamento_nao_vira_zero(self):
+        self.usado(None)
+        with self.assertRaises(RegistroPerdido):
+            self.l.consultar('SELECT 1')
+
+    def test_virada_reserva_pendente_conta_no_novo_mes(self):
+        self.agora = AGORA.replace(day=31, hour=23, minute=59)
+        self.l._reservar('a', 20 * GIB)
+        self.l._reservar('b', 20 * GIB)
+        self.agora += datetime.timedelta(minutes=2)
+        with self.assertRaises(LimiteExcedido):
+            self.l._reservar('c', 20 * GIB)
+
+    def test_mudanca_de_dia_nao_libera_pendentes(self):
+        self.agora = AGORA.replace(hour=23, minute=59)
+        self.l._reservar('a', 20 * GIB)
+        self.l._reservar('b', 20 * GIB)
+        self.agora += datetime.timedelta(minutes=2)
+        with self.assertRaises(LimiteExcedido):
+            self.l._reservar('c', 20 * GIB)
 
     def test_execucoes_simultaneas_nao_furam_o_limite(self):
         self.m.previsto = 10 * GIB - MIB  # cinco consultas de 10 GiB cabem num dia
@@ -295,6 +338,12 @@ class PedidosAoBigQuery(unittest.TestCase):
     def test_simulacao(self):
         self.assertEqual(self.m.simular('SELECT 1', None), (7, 1))
         self.assertTrue(self.pedidos[0]['data']['configuration']['dryRun'])
+
+    def test_faturamento_ausente_nao_e_zero(self):
+        j = mock.Mock(job_type='query', parent_job_id=None, dry_run=False, job_id='x',
+                      created=AGORA, state='DONE', total_bytes_billed=None, maximum_bytes_billed=GIB)
+        with mock.patch.object(self.m.c, 'list_jobs', return_value=[j]):
+            self.assertIsNone(next(self.m.jobs_desde(AGORA))['faturado'])
 
     def test_execucao_leva_teto_etiqueta_e_identificador(self):
         self.m.executar('SELECT @versao', {'versao': C1}, 'alexandria-1', 123)
@@ -393,6 +442,21 @@ class PedidosAoAthena(unittest.TestCase):
         casos = [('SUCCEEDED', 0, 'DML', 10 * 10**6), ('SUCCEEDED', 25_000_000, 'DML', 25 * 10**6), ('CANCELLED', 3, 'DML', 10 * 10**6), ('FAILED', 0, 'DML', 0), ('SUCCEEDED', 0, 'DDL', 0)]
         for estado, lido, tipo, espera in casos: self.assertEqual(self.m._resumo(self.execucao(estado, lido, tipo=tipo))['faturado'], espera, (estado, tipo))
         andando = self.m._resumo(self.execucao('RUNNING')); self.assertEqual((andando['terminado'], andando['teto']), (False, GB))
+
+    def test_sem_estatistica_final_e_sem_comentario(self):
+        e = self.execucao('CANCELLED')
+        del e['Statistics']
+        with self.assertRaises(RegistroPerdido):
+            self.m._resumo(e)
+        job = 'alexandria-' + 'e' * 32
+        self.m.vinculos['e1'] = job
+        self.assertEqual(self.m._resumo(self.execucao('SUCCEEDED'))['id'], job)
+
+    def test_lote_incompleto_sem_lista_de_erros(self):
+        self.listar([self.execucao('SUCCEEDED')])
+        self.st.add_response('batch_get_query_execution', {'QueryExecutions': []})
+        with self.assertRaises(RuntimeError):
+            self.m.jobs_desde(self.CEDO)
 
     def test_definicoes_no_catalogo(self):
         from botocore.stub import Stubber
@@ -734,6 +798,52 @@ class RelogioDeTeste:
 
 
 RELOGIO = RelogioDeTeste
+
+
+class Fluxo(unittest.TestCase):
+    def setUp(self):
+        import yaml
+        self.fluxo = yaml.load((v.RAIZ / '.github/workflows/dados.yml').read_text(), Loader=yaml.BaseLoader)
+
+    def test_dois_merges_agenda_e_despacho(self):
+        import fnmatch
+        caminhos = self.fluxo['on']['push'].get('paths', ['*'])
+        fila = [sha for sha, arquivo in [(C1, 'dados/itens/x.json'), (C2, 'README.md')]
+                if any(fnmatch.fnmatch(arquivo, p) for p in caminhos)]
+        self.assertEqual([sha for sha in fila if sha == C2], [C2])
+        jobs = self.fluxo['jobs']
+        self.assertIn('20270801', jobs['pacote']['steps'][0].get('run', ''))
+        self.assertIn("github.event_name == 'schedule'", jobs['pacote']['if'])
+        self.assertIn("inputs.acao == 'reconciliar'", jobs['pacote']['if'])
+        self.assertNotIn("github.event_name == 'schedule'", jobs['nuvens']['if'])
+        self.assertIn('!cancelled()', jobs['nuvens']['if'])
+        self.assertIn("needs.pacote.result == 'success'", jobs['nuvens']['if'])
+
+    def test_reexecucao_e_validade_antes_da_identidade(self):
+        import subprocess
+        for nome in ('provas', 'nuvens'):
+            passos = self.fluxo['jobs'][nome]['steps']
+            i = next(i for i, p in enumerate(passos) if 'configure-aws' in p.get('uses', ''))
+            guarda = passos[i-1]['run']
+            self.assertIn('conferir_validade', guarda)
+            for head, tentativa, acao, ok in [(C1, '1', 'publicar', False), (C2, '2', 'ativar', False),
+                                               (C2, '1', 'ativar', True), (C2, '2', 'publicar', True)]:
+                script = 'gh(){ echo "$HEAD_ATUAL"; };\n' + guarda.replace('/tmp/venv/bin/python', sys.executable)
+                r = subprocess.run(['bash','-e','-c',script], env=dict(HEAD_ATUAL=head, GITHUB_SHA=C2,
+                    GITHUB_RUN_ATTEMPT=tentativa, ACAO=acao, GITHUB_REPOSITORY='local'), capture_output=True)
+                self.assertEqual(r.returncode == 0, ok, r.stderr)
+
+    def test_ambas_atrasadas_ou_divididas_seguem_main(self):
+        with mock.patch.object(nuvem, 'publicar') as publicar, mock.patch.object(nuvem, 'conferir_pacote', return_value={'commit': C2}):
+            for estados in [(C1,C1), (C2,C1)]:
+                lojas = [mock.Mock() for _ in estados]
+                for loja, sha in zip(lojas, estados): loja.ativa.return_value = (sha,None)
+                nuvem.sincronizar('pasta', C2, [], lojas)
+                publicar.assert_called_once_with('pasta', [], lojas, destino=C2)
+                publicar.reset_mock()
+            with self.assertRaises(nuvem.Divergencia):
+                nuvem.sincronizar('pasta', C1, [], lojas)
+            publicar.assert_not_called()
 
 
 class Validade(unittest.TestCase):

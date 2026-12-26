@@ -1,6 +1,7 @@
 """Leva o pacote de dados do GitHub à AWS e ao Google Cloud e confere cada cópia.
 
   nuvem.py publicar PASTA      reconcilia, envia, carrega, valida, ativa, consulta e limpa versões antigas
+  nuvem.py sincronizar PASTA SHA   usa a main como destino, inclusive na conferência diária
   nuvem.py ativar VERSAO       volta as duas nuvens a uma versão já guardada, depois de validá-la de novo
   nuvem.py reconciliar         confere se as duas nuvens estão na mesma versão e corrige, se uma execução foi interrompida
   nuvem.py provas              mostra que as duas identidades alcançam só o que é da Alexandria
@@ -12,7 +13,7 @@ elas, a seguinte percebe a diferença e a desfaz antes de qualquer outra coisa.
 import collections, datetime, hashlib, json, math, pathlib, re, sys, tempfile, time
 import duckdb
 import validar as v
-from limites import ATHENA, ETIQUETAS, Conflito, Limitador
+from limites import ATHENA, ETIQUETAS, Conflito, Limitador, RegistroPerdido
 from pacote import ESCRITA, ESQUEMA, normalizar, resumo_logico, sha256
 
 PROJETO, CONJUNTO, LOCAL = 'innate-gizmo-464917-m6', 'alexandria', 'US'
@@ -117,7 +118,7 @@ class MotorBigQuery:
     def jobs_desde(self, inicio):
         for j in self.c.list_jobs(min_creation_time=inicio):
             if j.job_type == 'query' and not j.parent_job_id and not j.dry_run:
-                yield {'id': j.job_id, 'criado': j.created, 'terminado': j.state == 'DONE', 'faturado': j.total_bytes_billed or 0, 'teto': j.maximum_bytes_billed}
+                yield {'id': j.job_id, 'criado': j.created, 'terminado': j.state == 'DONE', 'faturado': j.total_bytes_billed, 'teto': j.maximum_bytes_billed}
 
     def existe(self, job):
         from google.api_core.exceptions import NotFound
@@ -179,6 +180,7 @@ class MotorAthena:
 
     def __init__(self, athena, glue, balde=BALDE_AWS, espera=1.0, prazo=300):
         self.c, self.g, self.balde, self.espera, self.prazo, self.vistas = athena, glue, balde, espera, prazo, {}
+        self.vinculos = {}
 
     # Definições, no Glue Data Catalog
     def _tabela(self, nome):
@@ -216,14 +218,16 @@ class MotorAthena:
     def simular(self, sql, parametros):
         return ATHENA.por_consulta, None  # o Athena não prevê a leitura; o grupo de trabalho cancela o que passar disto
 
-    @staticmethod
-    def _resumo(e):
+    def _resumo(self, e):
         """O que conta para o limite. O mínimo cobrado é de 10 MB; o que falhou ou foi cancelado entra pelo que leu."""
         estado, tipo = e['Status']['State'], e.get('StatementType')
-        lido = e.get('Statistics', {}).get('DataScannedInBytes', 0)
+        lido = e.get('Statistics', {}).get('DataScannedInBytes')
+        if estado in self.FIM and tipo != 'DDL' and (lido is None or lido < 0):
+            raise RegistroPerdido('Athena não informou os bytes finais')
+        lido = lido or 0
         faturado = 0 if tipo == 'DDL' or (estado == 'FAILED' and not lido) else max(math.ceil(lido / 1e6), 10) * 10**6
-        achado = re.match(r'/\* (alexandria-[0-9a-f]{32}) \*/', e.get('Query', ''))
-        return {'id': achado[1] if achado else e['QueryExecutionId'], 'criado': e['Status']['SubmissionDateTime'],
+        i = e['QueryExecutionId']
+        return {'id': self.vinculos.get(i, i), 'criado': e['Status']['SubmissionDateTime'],
                 'terminado': estado in MotorAthena.FIM, 'faturado': faturado, 'teto': 0 if tipo == 'DDL' else ATHENA.por_consulta}
 
     def _rodar(self, sql, job, extra=None):
@@ -233,6 +237,10 @@ class MotorAthena:
         i = self.c.start_query_execution(QueryString=sql, WorkGroup=GRUPO, QueryExecutionContext={'Catalog': 'AwsDataCatalog', 'Database': CATALOGO}, **k)['QueryExecutionId']
         limite, e = time.monotonic() + self.prazo, None
         try:
+            if job:
+                self.vinculos[i] = job
+                if hasattr(self, 'registro'):
+                    self.registro.criar(f'controle/execucoes/{i}/{job}', b'1')
             while True:
                 e = self.c.get_query_execution(QueryExecutionId=i)['QueryExecution']
                 if e['Status']['State'] in self.FIM:
@@ -269,12 +277,17 @@ class MotorAthena:
         faltam = [i for i in ids if not self.vistas.get(i, {}).get('terminado')]
         for n in range(0, len(faltam), 50):
             r = self.c.batch_get_query_execution(QueryExecutionIds=faltam[n:n + 50])
-            if r.get('UnprocessedQueryExecutionIds'):
+            if r.get('UnprocessedQueryExecutionIds') or {e['QueryExecutionId'] for e in r['QueryExecutions']} != set(faltam[n:n + 50]):
                 raise RuntimeError('o Athena não informou todas as execuções; o consumo não pode ser conferido')
             self.vistas |= {e['QueryExecutionId']: self._resumo(e) for e in r['QueryExecutions']}
         return list(self.vistas.values())
 
     def jobs_desde(self, inicio):
+        if hasattr(self, 'registro'):
+            for chave in self.registro.listar('controle/execucoes/'):
+                _, _, i, job = chave.split('/')
+                if self.vinculos.setdefault(i, job) != job:
+                    raise RegistroPerdido('vínculos incompatíveis no Athena')
         return [e for e in self._execucoes() if e['criado'] >= inicio and (e['faturado'] or e['teto'])]
 
     def existe(self, job):
@@ -637,10 +650,24 @@ def trocar_todas(versao, gabarito, armazens):
         raise
 
 
-def publicar(pasta, baldes, armazens):
+def sincronizar(pasta, sha, baldes, armazens):
+    if conferir_pacote(pasta)['commit'] != sha:
+        raise Divergencia('o artefato não pertence à main esperada')
+    if all(a.ativa()[0] == sha for a in armazens):
+        # Validar contra o GitHub, não contra duas cópias possivelmente atrasadas.
+        gabarito = consultar_local(pasta, armazens[0].esquema)
+        for a in armazens:
+            a.conferir_consultas(gabarito)
+        return
+    publicar(pasta, baldes, armazens, destino=sha)
+
+
+def publicar(pasta, baldes, armazens, *, destino=None):
     m = conferir_pacote(pasta)
+    if destino is not None and m['commit'] != destino:
+        raise Divergencia('pacote trocado antes da publicação')
     gabarito = consultar_local(pasta, armazens[0].esquema)
-    if feito := reconciliar(baldes, armazens):
+    if destino is None and (feito := reconciliar(baldes, armazens)):
         print('Reconciliação:', feito)
     for b in baldes:
         enviar(pasta, m, b)
@@ -736,8 +763,11 @@ def main(acao, *resto):
         return provas(aws, AuthorizedSession(credencial), gcs, bq)
     esquema, google_, amazon = v.ler(ESQUEMA), MotorBigQuery(bq), MotorAthena(*aws[1:])
     baldes = (s3, gcs)
+    amazon.registro = s3
     armazens = (Armazem(google_, Limitador(gcs, google_), esquema), ArmazemAthena(amazon, Limitador(s3, amazon, limites=ATHENA), esquema, s3))
-    if acao == 'publicar':
+    if acao == 'sincronizar':
+        sincronizar(*resto, baldes, armazens)
+    elif acao == 'publicar':
         publicar(resto[0], baldes, armazens)
     elif acao == 'ativar':
         voltar(resto[0], baldes, armazens); print('Versão ativa nas duas nuvens:', resto[0])
@@ -746,6 +776,6 @@ def main(acao, *resto):
 
 
 if __name__ == '__main__':
-    if len(sys.argv) != {'publicar': 3, 'ativar': 3, 'reconciliar': 2, 'provas': 2}.get(sys.argv[1] if sys.argv[1:] else ''):
+    if len(sys.argv) != {'sincronizar': 4, 'publicar': 3, 'ativar': 3, 'reconciliar': 2, 'provas': 2}.get(sys.argv[1] if sys.argv[1:] else ''):
         sys.exit(__doc__)
     main(*sys.argv[1:])

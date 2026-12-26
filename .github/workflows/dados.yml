@@ -5,7 +5,6 @@ name: Levar os dados às duas nuvens
 on:
   push:
     branches: [main]
-    paths: [dados/**, banco/**, consultas/**, ferramentas/**, .github/workflows/dados.yml]
   schedule:
     - cron: '17 9 * * *'  # uma vez por dia: se uma publicação caiu no meio, as duas nuvens voltam à mesma versão
   workflow_dispatch:
@@ -34,6 +33,15 @@ jobs:
         run: |
           python3 -m venv /tmp/venv
           /tmp/venv/bin/pip install -q --require-hashes --only-binary :all: -r ferramentas/requisitos-nuvem.txt
+      - &vigencia
+        name: Recusar execução vencida, obsoleta ou reativação repetida
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ACAO: ${{ inputs.acao }}
+        run: |
+          PYTHONPATH=ferramentas /tmp/venv/bin/python -c 'import datetime as d, nuvem; nuvem.conferir_validade(d.datetime.now(d.timezone.utc).date())'
+          [ "$ACAO" != ativar ] || [ "$GITHUB_RUN_ATTEMPT" = 1 ] || exit 1
+          [ "$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq .sha)" = "$GITHUB_SHA" ] || exit 1
       - uses: aws-actions/configure-aws-credentials@789683517d297d8e6dae7a179e3ab5483a61a739 # v6
         with:
           role-to-assume: arn:aws:iam::000185047928:role/github-alexandria-dados
@@ -44,10 +52,12 @@ jobs:
           service_account: alexandria-dados@innate-gizmo-464917-m6.iam.gserviceaccount.com
       - run: /tmp/venv/bin/python ferramentas/nuvem.py provas
   pacote:
-    if: github.ref == 'refs/heads/main' && vars.ALEXANDRIA_NUVEM == 'sim' && (github.event_name == 'push' || inputs.acao == 'publicar')
+    if: github.ref == 'refs/heads/main' && vars.ALEXANDRIA_NUVEM == 'sim' && (github.event_name == 'push' || github.event_name == 'schedule' || inputs.acao == 'publicar' || inputs.acao == 'reconciliar')
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
+      - name: Parar antes de montar o pacote a partir de agosto de 2027 UTC
+        run: test "$(date -u +%Y%m%d)" -lt 20270801
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - run: bash testes/banco-docker.sh
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -58,10 +68,10 @@ jobs:
           retention-days: 7
   nuvens:
     needs: pacote
-    # Reativar e reconciliar usam os pacotes guardados nas nuvens; só a publicação precisa de um pacote novo
+    # Só a reativação explícita pode dispensar o pacote da main.
     if: >-
       !cancelled() && github.ref == 'refs/heads/main' && vars.ALEXANDRIA_NUVEM == 'sim' && inputs.acao != 'provas'
-      && (needs.pacote.result == 'success' || github.event_name == 'schedule' || inputs.acao == 'ativar' || inputs.acao == 'reconciliar')
+      && (needs.pacote.result == 'success' || (inputs.acao == 'ativar' && needs.pacote.result == 'skipped'))
     runs-on: ubuntu-latest
     timeout-minutes: 30
     concurrency:
@@ -81,6 +91,7 @@ jobs:
         run: |
           python3 -m venv /tmp/venv
           /tmp/venv/bin/pip install -q --require-hashes --only-binary :all: -r ferramentas/requisitos-nuvem.txt
+      - *vigencia
       - uses: aws-actions/configure-aws-credentials@789683517d297d8e6dae7a179e3ab5483a61a739 # v6
         with:
           role-to-assume: arn:aws:iam::000185047928:role/github-alexandria-dados
@@ -95,13 +106,10 @@ jobs:
           VERSAO: ${{ inputs.versao }}
           GH_TOKEN: ${{ github.token }}
         run: |
+          [ "$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq .sha)" = "$GITHUB_SHA" ] || exit 1
           case "$ACAO" in
-            publicar)
-              # Repetir uma execução antiga não pode trazer dados velhos de volta
-              ATUAL="$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq .sha)"
-              [ "$ATUAL" = "$GITHUB_SHA" ] || { echo "::notice::a main já avançou; o fluxo do commit mais novo cuida dos dados"; exit 0; }
-              /tmp/venv/bin/python ferramentas/nuvem.py publicar /tmp/pacote ;;
+            publicar|reconciliar) /tmp/venv/bin/python ferramentas/nuvem.py sincronizar /tmp/pacote "$GITHUB_SHA" ;;
             ativar) [[ "$VERSAO" =~ ^[0-9a-f]{40}$ ]] || { echo "Informe o commit completo"; exit 1; }
               /tmp/venv/bin/python ferramentas/nuvem.py ativar "$VERSAO" ;;
-            reconciliar) /tmp/venv/bin/python ferramentas/nuvem.py reconciliar ;;
+            *) exit 1 ;;
           esac

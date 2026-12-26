@@ -68,7 +68,7 @@ CONTEUDO = {
     'aws_s3_bucket_ownership_controls.dados': {'rule': [{'object_ownership': 'BucketOwnerEnforced'}]},
     'aws_s3_bucket_policy.dados': {'policy': politica(
         {'Sid': 'SomenteConexaoCifrada', 'Effect': 'Deny', 'Principal': '*', 'Action': 's3:*', 'Resource': [BUCKET, f'{BUCKET}/*'], 'Condition': {'Bool': {'aws:SecureTransport': 'false'}}},
-        {'Sid': 'RegistroDeConsumoSoCresce', 'Effect': 'Deny', 'Principal': '*', 'Action': 's3:PutObject', 'Resource': f'{BUCKET}/controle/*', 'Condition': {'Null': {'s3:if-none-match': 'true'}}})},
+        {'Sid': 'RegistroDeConsumoSoCresce', 'Effect': 'Deny', 'Principal': '*', 'Action': 's3:PutObject', 'Resource': [f'{BUCKET}/controle/*', f'{BUCKET}/selos/*'], 'Condition': {'Null': {'s3:if-none-match': 'true'}}})},
     'aws_glue_catalog_database.alexandria': {'target_database': [], 'federated_database': []},
     'aws_athena_workgroup.alexandria': {'state': 'ENABLED', 'configuration': [{
         'bytes_scanned_cutoff_per_query': 10**9, 'enforce_workgroup_configuration': True, 'publish_cloudwatch_metrics_enabled': False, 'requester_pays_enabled': False, 'execution_role': None,
@@ -79,10 +79,10 @@ CONTEUDO = {
         {'Sid': 'SomenteFluxoDeDadosNaMain', 'Effect': 'Allow', 'Principal': {'Federated': f'arn:aws:iam::000185047928:oidc-provider/{EMISSOR}'}, 'Action': 'sts:AssumeRoleWithWebIdentity',
          'Condition': {'StringEquals': {f'{EMISSOR}:aud': 'sts.amazonaws.com', f'{EMISSOR}:sub': ASSUNTO, f'{EMISSOR}:repository_id': '1509988711', f'{EMISSOR}:job_workflow_ref': FLUXO}}})},
     'aws_iam_role_policy.dados': {'policy': politica(
-        {'Sid': 'ListarSoAsPastasDoFluxo', 'Effect': 'Allow', 'Action': 's3:ListBucket', 'Resource': BUCKET, 'Condition': {'StringLike': {'s3:prefix': ['versoes/*', 'athena/*', 'controle/*']}}},
+        {'Sid': 'ListarSoAsPastasDoFluxo', 'Effect': 'Allow', 'Action': 's3:ListBucket', 'Resource': BUCKET, 'Condition': {'StringLike': {'s3:prefix': ['versoes/*', 'athena/*', 'controle/*', 'selos/*']}}},
         {'Sid': 'LocalizarOBucket', 'Effect': 'Allow', 'Action': 's3:GetBucketLocation', 'Resource': BUCKET},
         {'Sid': 'LerGravarELimparDados', 'Effect': 'Allow', 'Action': ['s3:DeleteObject', 's3:GetObject', 's3:PutObject'], 'Resource': [f'{BUCKET}/versoes/*', f'{BUCKET}/athena/dados/*']},
-        {'Sid': 'LerEGravarSemApagar', 'Effect': 'Allow', 'Action': ['s3:GetObject', 's3:PutObject'], 'Resource': [f'{BUCKET}/{p}/*' for p in ('athena/ativa', 'athena/resultados', 'controle')]},
+        {'Sid': 'LerEGravarSemApagar', 'Effect': 'Allow', 'Action': ['s3:GetObject', 's3:PutObject'], 'Resource': [f'{BUCKET}/{p}/*' for p in ('athena/ativa', 'athena/resultados', 'controle', 'selos')]},
         {'Sid': 'ConsultarSoNoProprioGrupo', 'Effect': 'Allow', 'Resource': 'arn:aws:athena:us-east-1:000185047928:workgroup/alexandria',
          'Action': [f'athena:{a}' for a in ('BatchGetQueryExecution', 'GetQueryExecution', 'GetQueryResults', 'GetWorkGroup', 'ListQueryExecutions', 'StartQueryExecution', 'StopQueryExecution')]},
         {'Sid': 'SoOCatalogoDaAlexandria', 'Effect': 'Allow', 'Action': [f'glue:{a}' for a in ('CreateTable', 'GetDatabase', 'GetTable', 'GetTables', 'UpdateTable')],
@@ -142,6 +142,8 @@ def conferir(plano, nuvem, modo='criar'):
             if valores is None:
                 continue
             exigidos = PERMITIDOS[nuvem][e] | (CONTEUDO.get(e, {}) if lado == 'after' else {})
+            if modo == 'destruir' and e == 'google_service_account_iam_member.github':
+                exigidos |= CONTEUDO[e]
             for campo, esperado in exigidos.items():
                 atual = valores.get(campo)
                 if lado == 'after' and (r['change'].get('after_unknown') or {}).get(campo) is True:

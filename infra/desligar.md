@@ -21,14 +21,16 @@ Roda no Cloud Shell, com as entradas nas duas nuvens, e **só com autorização 
 |---|---|---|
 | 1. Parar | retirar as duas variáveis do repositório | para o fluxo |
 | 2. Ver | `bash infra/desligar.sh mostrar <nuvem>` | não |
-| 3. Esvaziar | `bash infra/desligar.sh esvaziar <nuvem> APAGAR-DADOS-ALEXANDRIA` | **apaga sem volta** os dados e as versões |
-| 4. Planejar | `bash infra/desligar.sh planejar <nuvem>` | não; mostra a lista e o SHA-256 |
-| **Aprovação** | o fundador aprova o plano, pelo SHA-256 | |
-| 5. Remover | `bash infra/desligar.sh destruir <nuvem> <sha>` | remove os recursos |
-| 6. Estado | `bash infra/desligar.sh estado APAGAR-ESTADO-ALEXANDRIA` | apaga o último bucket, depois das duas nuvens |
+| 3. Planejar | `bash infra/desligar.sh planejar <nuvem>` | lista o plano e o inventário, sem apagar |
+| **Aprovação** | revisar plano, objetos, versões, tabelas, histórico e SHA-256 composto | não |
+| 4. Remover | `bash infra/desligar.sh destruir <nuvem> <sha>` | confere de novo, esvazia só a lista e aplica o plano |
+| 5. Planejar estado | `bash infra/desligar.sh planejar-estado` | exige os dois estados vazios; revisar e aprovar outro SHA-256 |
+| 6. Estado | `bash infra/desligar.sh estado <sha-do-estado>` | remove as gerações aprovadas e o bucket vazio |
+
+Antes de planejar, aguarde todos os jobs terminarem, suspenda outros escritores e mantenha a janela exclusiva até a conferência final. Abra também o plano legível em `~/.alexandria-5b/fim-<nuvem>/saida.txt`. O resumo vincula lista, commit e plano local. Mudança de inventário exige nova aprovação. O SHA não autentica a pessoa: a aprovação é externa. A operação não é transacional; em falha parcial, interrompa, confira o estado e solicite nova revisão, sem forçar remoções. Não reutilize o plano se o grupo já foi excluído.
 
 Se só o Google for desligado, o estado da AWS ainda mora lá. Nesse caso, **não** fazer o passo 6: o bucket de estado tem poucos KB. Mudar o estado de lugar pede um pull request próprio.
 
 Depois, rodar `bash infra/inventario.sh <pasta>` e comparar com o inventário anterior, para mostrar que as outras frentes continuam iguais. No mês seguinte, conferir que o gasto etiquetado é zero.
 
-O Google guarda por alguns dias o que se apaga e cobra por isso. O passo 3 desliga essa proteção antes de apagar, para nada continuar sendo cobrado.
+O passo de remoção desliga soft delete e espera 31 segundos antes das exclusões. Isso não libera objetos já retidos. Verifique a expiração dos anteriores, inclusive no bucket de estado (30 dias), e antecipe a janela se necessário. O inventário mede versões visíveis, não é fatura; os subconjuntos de resultados e versões antigas podem se sobrepor. Verifique separadamente uploads incompletos, retenções e faturamento.

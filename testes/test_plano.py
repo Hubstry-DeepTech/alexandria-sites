@@ -13,6 +13,16 @@ def rec(plano, endereco):
 
 
 class Plano(unittest.TestCase):
+    def test_destruicao_nao_remove_vinculo_de_outra_conta(self):
+        p = copy.deepcopy(BASE['gcp'])
+        for r in p['resource_changes']:
+            if r['mode'] == 'managed':
+                r['change'].update(actions=['delete'], before=r['change']['after'], after=None)
+        self.assertEqual(conferir(p, 'gcp', 'destruir'), [])
+        vinculo = rec(p, 'google_service_account_iam_member.github')['change']['before']
+        vinculo['service_account_id'] = 'projects/outro/serviceAccounts/outra'
+        self.assertTrue(conferir(p, 'gcp', 'destruir'))
+
     def reprova(self, nuvem, endereco, mudar, trecho, modo='criar'):
         p = copy.deepcopy(BASE[nuvem]); mudar(rec(p, endereco))
         self.assertRegex('\n'.join(conferir(p, nuvem, modo)), trecho)

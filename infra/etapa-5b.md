@@ -58,9 +58,9 @@ As provas e o envio de dados têm chaves separadas, em variáveis do repositóri
 
 | O que a execução encontra | O que faz |
 |---|---|
-| Nuvens em versões diferentes | Leva todas à que foi ativada por último |
-| A mais recente não passa na conferência | Volta todas à outra versão |
-| Mesma versão, mas resultado errado | Volta todas à anterior |
+| Diferentes ou ambas atrasadas | O Actions monta o pacote da main e valida antes de ativar; não escolhe por relógio |
+| As duas na main | Confere as consultas contra o pacote do GitHub; divergência interrompe e pede revisão |
+| Ativação manual | Temporária: a próxima sincronização volta para a main. Para reverter permanentemente, reverta a mudança por PR |
 | Falta de conexão ou limite estourado | Para e avisa, sem trocar nada |
 
 ## Limites de consumo
@@ -72,9 +72,10 @@ As provas e o envio de dados têm chaves separadas, em variáveis do repositóri
 | Por mês | 500 GiB | 50 GB |
 
 - **Consultas simultâneas:** cada uma reserva o valor máximo antes de começar.
-- **Canceladas ou interrompidas:** contam pelo que leram, com o mínimo cobrado. Se o fluxo cair, ele manda cancelar a consulta.
-- **Respostas do Athena:** apagadas depois de um dia, inclusive as parciais.
-- **Versões antigas:** ficam as cinco últimas, a ativa e a anterior. O que for apagado some de vez em 30 dias.
+- **Canceladas ou interrompidas:** o programa tenta cancelar se ainda estiver rodando. Usa faturamento do BigQuery ou estimativa conservadora no Athena. Ausência de métrica final ou reserva órfã há mais de uma hora bloqueia novas consultas. Conferir o histórico e restaurar versões ou vínculos antes de retomar. Não zerar por tempo decorrido.
+- **Integridade:** cada gravação de controle tem testemunha em selos/. O Athena associa o identificador devolvido à reserva em controle/execucoes/. Perda simultânea de ambos os prefixos e do histórico não é detectável pelo programa.
+- **Respostas do Athena:** elegíveis para expiração após um dia; versões não atuais e uploads incompletos têm regras próprias. Não é remoção instantânea.
+- **Versões antigas:** ficam as cinco últimas, a ativa e a anterior. Versões internas têm regras de expiração; soft delete pode prolongar o custo. O inventário de desligamento mede bytes separadamente das cotas de consulta.
 - **Tentativa de contorno:** o fluxo não pode mudar o teto, usar outro grupo de trabalho nem apagar ou trocar o registro de consumo.
 
 Quem administra as contas pode consultar por fora do fluxo. No BigQuery, isso não entra no registro.

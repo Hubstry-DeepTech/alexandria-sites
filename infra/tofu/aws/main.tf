@@ -127,7 +127,7 @@ data "aws_iam_policy_document" "bucket" {
     sid       = "RegistroDeConsumoSoCresce"
     effect    = "Deny"
     actions   = ["s3:PutObject"]
-    resources = ["${local.arn}/controle/*"]
+    resources = ["${local.arn}/controle/*", "${local.arn}/selos/*"]
     principals {
       type        = "*"
       identifiers = ["*"]
@@ -223,7 +223,7 @@ data "aws_iam_policy_document" "dados" {
     condition {
       test     = "StringLike"
       variable = "s3:prefix"
-      values   = ["versoes/*", "athena/*", "controle/*"]
+      values   = ["versoes/*", "athena/*", "controle/*", "selos/*"]
     }
   }
   statement {
@@ -239,7 +239,7 @@ data "aws_iam_policy_document" "dados" {
   statement {
     sid       = "LerEGravarSemApagar"
     actions   = ["s3:GetObject", "s3:PutObject"]
-    resources = ["${local.arn}/athena/ativa/*", "${local.arn}/athena/resultados/*", "${local.arn}/controle/*"]
+    resources = ["${local.arn}/athena/ativa/*", "${local.arn}/athena/resultados/*", "${local.arn}/controle/*", "${local.arn}/selos/*"]
   }
   statement {
     sid = "ConsultarSoNoProprioGrupo"
