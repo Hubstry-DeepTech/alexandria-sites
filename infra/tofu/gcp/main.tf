@@ -1,4 +1,5 @@
-# Recursos da Alexandria no projeto hubstry-app. Nada aqui altera cotas, orçamentos ou recursos das outras frentes.
+# Recursos da Alexandria no projeto innate-gizmo-464917-m6, que recebe os créditos de startup e abriga outras frentes.
+# Nada aqui altera cotas, orçamentos ou recursos delas.
 terraform {
   required_version = "~> 1.13.13"
   required_providers {
@@ -8,7 +9,7 @@ terraform {
     }
   }
   backend "gcs" {
-    bucket = "hubstry-app-alexandria-estado"
+    bucket = "innate-gizmo-464917-m6-alexandria-estado"
     prefix = "gcp"
   }
 }
@@ -22,7 +23,7 @@ provider "google" {
 }
 
 locals {
-  projeto     = "hubstry-app"
+  projeto     = "innate-gizmo-464917-m6"
   etiquetas   = { projeto = "alexandria" }
   repositorio = "Hubstry-DeepTech/alexandria-sites"
   assunto     = "repo:Hubstry-DeepTech@218288586/alexandria-sites@1509988711:ref:refs/heads/main"
@@ -35,7 +36,7 @@ variable "conta_de_faturamento" {
 }
 
 variable "numero_do_projeto" {
-  description = "Número do hubstry-app. Com ele, a trava lê no plano quem poderá entrar."
+  description = "Número do innate-gizmo-464917-m6. Com ele, a trava lê no plano quem poderá entrar."
   type        = string
   validation {
     condition     = can(regex("^[0-9]+$", var.numero_do_projeto))
@@ -45,7 +46,7 @@ variable "numero_do_projeto" {
 
 resource "google_storage_bucket" "dados" {
   project                     = local.projeto
-  name                        = "hubstry-app-alexandria-dados"
+  name                        = "innate-gizmo-464917-m6-alexandria-dados"
   location                    = "US-CENTRAL1"
   storage_class               = "STANDARD"
   uniform_bucket_level_access = true
@@ -130,7 +131,7 @@ resource "google_storage_bucket_iam_member" "limpar" {
   member = google_service_account.dados.member
   condition {
     title      = "somente versoes"
-    expression = "resource.name.startsWith(\"projects/_/buckets/hubstry-app-alexandria-dados/objects/versoes/\")"
+    expression = "resource.name.startsWith(\"projects/_/buckets/innate-gizmo-464917-m6-alexandria-dados/objects/versoes/\")"
   }
 }
 
@@ -141,11 +142,12 @@ resource "google_bigquery_dataset_iam_member" "dados" {
   member     = google_service_account.dados.member
 }
 
-# Criar jobs só pode ser concedido no projeto. O papel pronto bigquery.user também permitiria criar conjuntos de dados.
+# Criar jobs só pode ser concedido no projeto, e já permite listar os próprios. bigquery.jobs.list fica de fora: mostraria
+# metadados dos jobs das outras frentes. O papel pronto bigquery.user também permitiria criar conjuntos de dados.
 resource "google_project_iam_custom_role" "jobs" {
   role_id     = "alexandria_jobs"
-  title       = "Alexandria: executar e listar jobs do BigQuery"
-  permissions = ["bigquery.jobs.create", "bigquery.jobs.list"]
+  title       = "Alexandria: executar jobs do BigQuery"
+  permissions = ["bigquery.jobs.create"]
 }
 
 resource "google_project_iam_member" "jobs" {

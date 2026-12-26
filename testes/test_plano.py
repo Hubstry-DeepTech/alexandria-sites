@@ -13,6 +13,16 @@ def rec(plano, endereco):
 
 
 class Plano(unittest.TestCase):
+    def test_destruicao_nao_remove_vinculo_de_outra_conta(self):
+        p = copy.deepcopy(BASE['gcp'])
+        for r in p['resource_changes']:
+            if r['mode'] == 'managed':
+                r['change'].update(actions=['delete'], before=r['change']['after'], after=None)
+        self.assertEqual(conferir(p, 'gcp', 'destruir'), [])
+        vinculo = rec(p, 'google_service_account_iam_member.github')['change']['before']
+        vinculo['service_account_id'] = 'projects/outro/serviceAccounts/outra'
+        self.assertTrue(conferir(p, 'gcp', 'destruir'))
+
     def reprova(self, nuvem, endereco, mudar, trecho, modo='criar'):
         p = copy.deepcopy(BASE[nuvem]); mudar(rec(p, endereco))
         self.assertRegex('\n'.join(conferir(p, nuvem, modo)), trecho)
@@ -68,11 +78,30 @@ class Plano(unittest.TestCase):
             self.politica('aws_iam_role.dados', 'assume_role_policy', mudar)
 
     def test_acoes_e_recursos_na_aws(self):
-        for mudar in (lambda s: s[1]['Action'].append('s3:DeleteObjectVersion'), lambda s: s[1].update(Resource='arn:aws:s3:::alexandria-landing-2025/*'), lambda s: s[1].update(Resource='*'),
-                      lambda s: s[0].pop('Condition'), lambda s: s[1].update(NotAction='iam:*'), lambda s: s.append({'Effect': 'Allow', 'Action': 'iam:PassRole', 'Resource': '*'})):
+        def regra(s, sid): return next(r for r in s if r['Sid'] == sid)
+        for mudar in (lambda s: regra(s, 'LerGravarELimparDados')['Action'].append('s3:DeleteObjectVersion'), lambda s: regra(s, 'LerGravarELimparDados').update(Resource='arn:aws:s3:::alexandria-landing-2025/*'),
+                      lambda s: regra(s, 'LerGravarELimparDados').update(Resource='*'), lambda s: regra(s, 'ListarSoAsPastasDoFluxo').pop('Condition'), lambda s: regra(s, 'LerGravarELimparDados').update(NotAction='iam:*'),
+                      lambda s: regra(s, 'LerEGravarSemApagar')['Action'].append('s3:DeleteObject'), lambda s: s.append({'Effect': 'Allow', 'Action': 'iam:PassRole', 'Resource': '*'})):
             self.politica('aws_iam_role_policy.dados', 'policy', mudar)
+        # Outras frentes da mesma conta: grupo de trabalho, catálogo e mudança do próprio teto
+        for mudar in (lambda s: regra(s, 'ConsultarSoNoProprioGrupo').update(Resource='arn:aws:athena:us-east-1:000185047928:workgroup/*'), lambda s: regra(s, 'ConsultarSoNoProprioGrupo')['Action'].append('athena:UpdateWorkGroup'),
+                      lambda s: regra(s, 'SoOCatalogoDaAlexandria')['Resource'].append('arn:aws:glue:us-east-1:000185047928:database/*'), lambda s: regra(s, 'SoOCatalogoDaAlexandria')['Action'].append('glue:DeleteTable')):
+            self.politica('aws_iam_role_policy.dados', 'policy', mudar)
+        self.politica('aws_s3_bucket_policy.dados', 'policy', lambda s: s.remove(regra(s, 'RegistroDeConsumoSoCresce')))
         self.politica('aws_s3_bucket_policy.dados', 'policy', lambda s: s.append({'Effect': 'Allow', 'Principal': '*', 'Action': 's3:GetObject', 'Resource': '*'}))
         self.reprova('aws', 'aws_s3_bucket_public_access_block.dados', lambda r: r['change']['after'].update(block_public_policy=False), 'block_public_policy')
+
+    def test_teto_e_destino_do_athena(self):
+        e = 'aws_athena_workgroup.alexandria'
+        for campo, valor in (('bytes_scanned_cutoff_per_query', 10**12), ('bytes_scanned_cutoff_per_query', None), ('enforce_workgroup_configuration', False), ('execution_role', 'arn:aws:iam::1:role/x')):
+            self.reprova('aws', e, lambda r: r['change']['after']['configuration'][0].update({campo: valor}), campo)
+        self.reprova('aws', e, lambda r: r['change']['after']['configuration'][0]['result_configuration'][0].update(output_location='s3://alexandria-landing-2025/'), 'alexandria-landing-2025')
+        self.reprova('aws', 'aws_glue_catalog_database.alexandria', lambda r: r['change']['after'].update(name='default'), 'default')
+
+    def test_projeto_do_google_e_o_que_recebe_os_creditos(self):
+        for r in BASE['gcp']['resource_changes']:
+            if 'project' in (r['change']['after'] or {}): self.assertEqual(r['change']['after']['project'], 'innate-gizmo-464917-m6', r['address'])
+        self.reprova('gcp', 'google_project_iam_custom_role.jobs', lambda r: r['change']['after']['permissions'].append('bigquery.jobs.list'), 'permissions')
 
     def test_porta_lateral_no_papel_da_aws(self):
         p = copy.deepcopy(BASE['aws'])
@@ -87,7 +116,7 @@ class Plano(unittest.TestCase):
         e = 'google_service_account_iam_member.github'
         for membro in ('allUsers', 'principalSet://iam.googleapis.com/projects/1/locations/global/workloadIdentityPools/alexandria-github/*'):
             self.reprova('gcp', e, lambda r: r['change']['after'].update(member=membro), 'member')
-        self.reprova('gcp', e, lambda r: r['change']['after'].update(service_account_id='projects/hubstry-app/serviceAccounts/outra'), 'service_account_id')
+        self.reprova('gcp', e, lambda r: r['change']['after'].update(service_account_id='projects/innate-gizmo-464917-m6/serviceAccounts/outra'), 'service_account_id')
         self.reprova('gcp', e, lambda r: r['change']['after_unknown'].update(member=True), 'só seria conhecido')
 
     def test_registro_de_consumo_nao_pode_ser_apagado_pelo_fluxo(self):
