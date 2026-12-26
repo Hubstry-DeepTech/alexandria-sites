@@ -7,7 +7,7 @@
     "arquitetura-de-dados"
   ],
   "classificacao": "proposta",
-  "autoria": "W3C OWL Working Group",
+  "autoria": "W3C Web Ontology Working Group",
   "organizacao": "W3C",
   "proposito": "Ontologias web, representação de conhecimento, Linked Data, web semântica",
   "documentacao": "f-41eda32348",
@@ -35,13 +35,14 @@
     },
     {
       "alvo": "autoria",
-      "valor": "W3C OWL Working Group",
+      "valor": "W3C Web Ontology Working Group",
       "estado": "confirmada",
       "referencia_editorial": true,
-      "data_conferencia": "2026-12-24",
+      "data_conferencia": "2026-12-26",
       "evidencias": [
         {
-          "fonte_id": "f-6a5288df7c"
+          "fonte_id": "f-6a5288df7c",
+          "localizacao": "Status of this document"
         }
       ]
     }
@@ -81,7 +82,6 @@
       "subgrupo": "Documentos e conhecimento",
       "rotulos": {
         "memoria": "N/A",
-        "alvo_compilacao": "RDF/XML / Turtle / JSON-LD",
         "ambiente_execucao": "Triple Stores / Semantic reasoners"
       }
     }

@@ -1,6 +1,6 @@
 {
   "item_id": "google-cloud-functions",
-  "nome": "Google Cloud Functions",
+  "nome": "Cloud Run functions (antigo Google Cloud Functions)",
   "natureza": "servico_nuvem",
   "subtipo": "ambiente-de-execucao",
   "dominio": "computacao-sem-servidor",
@@ -32,6 +32,19 @@
       "valor": "Google Cloud Team",
       "estado": "a_confirmar",
       "referencia_editorial": true
+    },
+    {
+      "alvo": "nome",
+      "valor": "Cloud Run functions (antigo Google Cloud Functions)",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-26",
+      "evidencias": [
+        {
+          "fonte_id": "f-6e0a0b8f6f",
+          "localizacao": "Título e nota de 21/08/2024"
+        }
+      ]
     }
   ],
   "atributos": {},

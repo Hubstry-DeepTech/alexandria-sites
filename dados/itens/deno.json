@@ -9,7 +9,7 @@
   ],
   "classificacao": "proposta",
   "autoria": "Ryan Dahl",
-  "organizacao": "Deno Land Inc., em processo de integração à Cloudflare",
+  "organizacao": "Deno Land Inc., com a equipe em integração à Cloudflare; manutenção anunciada por um ano, a partir de outubro de 2026",
   "proposito": "Execução de JavaScript e TypeScript com permissões explícitas",
   "documentacao": "f-fd7f02cf7c",
   "eventos": [
@@ -39,6 +39,19 @@
       "valor": "Ryan Dahl",
       "estado": "a_confirmar",
       "referencia_editorial": true
+    },
+    {
+      "alvo": "organizacao",
+      "valor": "Deno Land Inc., com a equipe em integração à Cloudflare; manutenção anunciada por um ano, a partir de outubro de 2026",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-26",
+      "evidencias": [
+        {
+          "fonte_id": "f-212e9120a7",
+          "localizacao": "Texto do anúncio, sobre o ambiente Deno"
+        }
+      ]
     }
   ],
   "atributos": {},

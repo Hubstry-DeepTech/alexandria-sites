@@ -3,6 +3,7 @@
 Uso:
   python3 ferramentas/validar.py          confere tudo
   python3 ferramentas/validar.py gerar    confere dados/ e reescreve os arquivos dos sites
+  python3 ferramentas/validar.py baixar   retira de dados/pendencias.json o que já ganhou prova (nunca acrescenta)
 """
 import collections, datetime, hashlib, ipaddress, json, pathlib, re, sys
 from urllib.parse import urlsplit
@@ -42,6 +43,8 @@ def valor_do_alvo(item, alvo):
     if p[0] == 'eventos':
         achados = [e[p[2]] for e in item['eventos'] if e['evento_id'] == p[1]]
         return achados[0] if len(achados) == 1 else None
+    if p[0] == 'publicacao':
+        return item['publicacao'].get(p[1], {}).get('rotulos', {}).get(p[2])
     return item['atributos'].get(p[1]) if p[0] == 'atributos' else item.get(p[0])
 
 
@@ -190,6 +193,51 @@ def validar(b):
     return erros
 
 
+PROVA_COM_LOCALIZACAO = '2026-12-26'  # conferências a partir desta data precisam dizer onde a prova está
+AVISAM_AUTORIA = ('Linguagem', 'Dados e análise', 'IA e modelos')  # categorias em que a ficha mostra "autoria a confirmar"
+
+
+def campos_publicados(x):
+    """Cada campo factual que chega às fichas, com o nome usado nas afirmações."""
+    c = {k: x[k] for k in ('nome', 'autoria', 'organizacao', 'proposito')}
+    c |= {f'eventos/{e["evento_id"]}/data': e['data'] for e in x['eventos']}
+    c |= {f'atributos/{k}': z for k, z in x['atributos'].items()}
+    return c | {f'publicacao/{s}/{k}': z for s, p in x['publicacao'].items() for k, z in p['rotulos'].items()}
+
+
+def resumo(valor):
+    return hashlib.sha256(json.dumps(valor, ensure_ascii=False, sort_keys=True).encode()).hexdigest()[:12]
+
+
+def avisado(x, alvo):
+    """A própria ficha avisa o leitor de que falta confirmar."""
+    marcada = any(a['alvo'] == alvo and a['referencia_editorial'] and a['estado'] == 'a_confirmar' for a in x['afirmacoes'])
+    return marcada and (alvo.startswith('eventos/') or (alvo == 'autoria' and x['publicacao'].get('geral', {}).get('categoria', 'Linguagem') in AVISAM_AUTORIA))
+
+
+def sem_prova(b, pendencias):
+    """Recusa valor novo ou alterado sem evidência. O que já estava no ar sem prova fica listado em pendencias.json.
+
+    Confere que a evidência existe e diz onde está; se ela sustenta mesmo o valor é decisão de quem revisa.
+    """
+    erros, vistas = [], set()
+    for i, x in b['itens'].items():
+        provadas = {a['alvo'] for a in x['afirmacoes'] if a['referencia_editorial'] and a['estado'] in ('confirmada', 'divergente')}
+        for a in x['afirmacoes']:
+            if a.get('data_conferencia', '') >= PROVA_COM_LOCALIZACAO and any('localizacao' not in e for e in a.get('evidencias', [])):
+                erros.append(f'{i}: {a["alvo"]}: a evidência precisa dizer onde está a prova (localizacao)')
+        for alvo, valor in campos_publicados(x).items():
+            pendente = pendencias.get(i, {}).get(alvo)
+            if alvo in provadas or avisado(x, alvo):
+                continue
+            if pendente == resumo(valor):
+                vistas.add((i, alvo))
+            else:
+                erros.append(f'{i}: {alvo}: valor novo ou alterado sem comprovação')
+    erros += [f'{i}: {alvo}: pendência resolvida ou inexistente; rode "validar.py baixar"' for i, l in pendencias.items() for alvo in l if (i, alvo) not in vistas]
+    return erros
+
+
 def gerar(b, site):
     """Monta a lista de fichas de um site a partir do modelo canônico."""
     fontes = {f['fonte_id']: f['endereco'] for f in b['fontes']}
@@ -265,7 +313,12 @@ if __name__ == '__main__':
     if not problemas and sys.argv[1:] == ['gerar']:
         for s in ('geral', 'dev'):
             (RAIZ / f'sites/{s}/linguagens.json').write_text(texto(gerar(base, s)), encoding='utf-8')
-    problemas = problemas or comparar(base) or fora_da_forma(base)
+    pendencias = ler('dados/pendencias.json')
+    if not problemas and sys.argv[1:] == ['baixar']:
+        velhas = {tuple(e.split(': ')[:2]) for e in sem_prova(base, pendencias) if 'rode "validar.py baixar"' in e}
+        pendencias = {i: r for i, l in pendencias.items() if (r := {a: z for a, z in l.items() if (i, a) not in velhas})}
+        (RAIZ / 'dados/pendencias.json').write_text(texto(pendencias), encoding='utf-8')
+    problemas = problemas or sem_prova(base, pendencias) or comparar(base) or fora_da_forma(base)
     if problemas:
         sys.exit('\n'.join(problemas))
     af = collections.Counter((a['alvo'].split('/')[0], a['estado']) for x in base['itens'].values() for a in x['afirmacoes'])
@@ -274,4 +327,5 @@ if __name__ == '__main__':
     print('Afirmações:', {f'{k[0]} {k[1]}': v for k, v in sorted(af.items())})
     print('Natureza das fontes (tipo, revisão):', dict(collections.Counter(f'{f["tipo_fonte"]}, {f["classificacao"]}' if 'classificacao' in f else f['tipo_fonte'] for f in base['fontes'])))
     print('Verificação automática:', dict(collections.Counter(f['verificacao_automatica']['estado'] for f in base['fontes'])))
+    print('Campos publicados ainda sem fonte individual:', sum(map(len, pendencias.values())))
     print('Paridade: geral', len(gerar(base, 'geral')), 'e dev', len(gerar(base, 'dev')), 'fichas iguais às dos sites')

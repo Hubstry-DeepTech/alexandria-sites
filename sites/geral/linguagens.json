@@ -474,7 +474,7 @@
       "Exposed",
       "Kotlinx.coroutines"
     ],
-    "gerenciamento_memoria": "Garbage Collector da JVM",
+    "gerenciamento_memoria": "GC da JVM ou do Kotlin/Native, conforme o destino",
     "memoria_grupo": "GC",
     "alvo_compilacao": "JVM, JavaScript, WebAssembly e código nativo",
     "ambiente_execucao": "JVM, navegador ou sistema operacional",
@@ -586,7 +586,7 @@
       "Symfony",
       "Guzzle"
     ],
-    "gerenciamento_memoria": "contagem de referências automática",
+    "gerenciamento_memoria": "contagem de referências e GC",
     "memoria_grupo": "Contagem de referências",
     "alvo_compilacao": "bytecode interno Zend Engine",
     "ambiente_execucao": "servidor via Zend Engine",
@@ -646,13 +646,13 @@
   },
   {
     "nome": "Scala",
-    "ano_de_lançamento": 2003,
+    "ano_de_lançamento": 2004,
     "empresa": "EPFL",
     "autor": "Martin Odersky",
     "propósito": "JVM, big data, programação funcional",
     "documentacao_oficial": "https://docs.scala-lang.org/",
-    "marco_ano": "primeira versão pública",
-    "fonte_ano": "https://www.scala-lang.org/old/node/239",
+    "marco_ano": "primeira versão pública, segundo o criador; uma página antiga do site oficial indica 2003",
+    "fonte_ano": "https://www.scala-lang.org/blog/2014/01/22/10-years-of-scala.html",
     "fonte_autor": "https://www.scala-lang.org/old/node/239",
     "tipo_evento": "primeira_versao",
     "paradigma": [
@@ -1068,7 +1068,7 @@
       "LuaSocket",
       "Torch"
     ],
-    "gerenciamento_memoria": "coleta de lixo incremental",
+    "gerenciamento_memoria": "coleta de lixo incremental ou por gerações",
     "memoria_grupo": "GC",
     "alvo_compilacao": "bytecode para máquina virtual",
     "ambiente_execucao": "máquina virtual Lua (PUC-Rio)",
@@ -1592,12 +1592,13 @@
   {
     "nome": "Fastify",
     "ano_de_lançamento": 2016,
-    "empresa": "NearForm / comunidade",
-    "autor": "Matteo Collina",
+    "empresa": "OpenJS Foundation (projeto At-Large)",
+    "autor": "Matteo Collina e Tomas Della Vedova",
     "propósito": "APIs de alto desempenho em Node.js",
     "documentacao_oficial": "https://fastify.dev/docs/",
     "marco_ano": "primeira versão",
     "fonte_ano": "https://github.com/fastify/fastify/releases/tag/v0.1.0",
+    "fonte_autor": "https://github.com/fastify/fastify/blob/683453c4734ec0e15e11de66d1ce659a232a9776/package.json",
     "tipo_evento": "primeira_versao",
     "categoria": "Framework",
     "subgrupo": "Back-end"
@@ -1800,7 +1801,7 @@
   {
     "nome": "Deno",
     "ano_de_lançamento": 2018,
-    "empresa": "Deno Land Inc., em processo de integração à Cloudflare",
+    "empresa": "Deno Land Inc., com a equipe em integração à Cloudflare; manutenção anunciada por um ano, a partir de outubro de 2026",
     "autor": "Ryan Dahl",
     "propósito": "Execução de JavaScript e TypeScript com permissões explícitas",
     "documentacao_oficial": "https://docs.deno.com/runtime/",
@@ -1813,7 +1814,7 @@
   {
     "nome": "Bun",
     "ano_de_lançamento": 2023,
-    "empresa": "Oven (origem)",
+    "empresa": "Oven (origem); Anthropic (desde dezembro de 2025)",
     "autor": "Jarred Sumner",
     "propósito": "Execução, empacotamento e testes de JavaScript",
     "documentacao_oficial": "https://bun.sh/docs",
@@ -1902,7 +1903,7 @@
     "subgrupo": "Borda e serverless"
   },
   {
-    "nome": "Google Cloud Functions",
+    "nome": "Cloud Run functions (antigo Google Cloud Functions)",
     "ano_de_lançamento": 2016,
     "empresa": "Google Cloud",
     "autor": "Google Cloud Team",
@@ -2005,7 +2006,7 @@
   {
     "nome": "Jenkins",
     "ano_de_lançamento": 2011,
-    "empresa": "Jenkins Project (anteriormente Oracle)",
+    "empresa": "Projeto Jenkins, antes Hudson",
     "autor": "Kohsuke Kawaguchi",
     "propósito": "Servidor de automação para integração contínua",
     "documentacao_oficial": "https://www.jenkins.io/doc/",
@@ -2401,7 +2402,7 @@
     "ano_de_lançamento": 2018,
     "empresa": "PlanetScale",
     "autor": "Jiten Vaidya, Sugu Sougoumarane",
-    "propósito": "Banco MySQL gerenciado sobre Vitess",
+    "propósito": "Bancos gerenciados: MySQL, sobre Vitess, e PostgreSQL",
     "documentacao_oficial": "https://planetscale.com/docs",
     "marco_ano": "fundação da empresa",
     "fonte_ano": "https://planetscale.com/about",
@@ -2510,7 +2511,7 @@
     "bibliotecas_principais": [
       "Cirq Core",
       "Cirq Google",
-      "OpenFermion-Cirq"
+      "OpenFermion"
     ],
     "gerenciamento_memoria": "Gerenciado (Python)",
     "alvo_compilacao": "Google Sycamore / Simulador",
@@ -2706,7 +2707,7 @@
     "ides_principais": [
       "VS Code (Modern Fortran)",
       "gfortran",
-      "ifort (Intel)"
+      "ifx (Intel)"
     ],
     "bibliotecas_principais": [
       "BLAS",
@@ -3654,7 +3655,7 @@
   {
     "nome": "SageMath",
     "ano_de_lançamento": 2005,
-    "empresa": "University of Washington",
+    "empresa": "Universidade Harvard (primeira versão); University of Washington (desenvolvimento seguinte)",
     "autor": "William Stein",
     "propósito": "Matemática simbólica, teoria dos números, álgebra, geometria, criptografia",
     "documentacao_oficial": "https://www.sagemath.org/",
@@ -3708,7 +3709,7 @@
   {
     "nome": "Scilab",
     "ano_de_lançamento": 1994,
-    "empresa": "INRIA (origem)",
+    "empresa": "INRIA e ENPC (origem); Dassault Systèmes (mantenedora)",
     "autor": "Grupo Scilab, com pesquisadores do INRIA e da ENPC",
     "propósito": "Computação numérica, simulação de sistemas, controle, processamento de sinais",
     "documentacao_oficial": "https://www.scilab.org/",
@@ -3763,7 +3764,7 @@
     "nome": "OWL",
     "ano_de_lançamento": 2004,
     "empresa": "W3C",
-    "autor": "W3C OWL Working Group",
+    "autor": "W3C Web Ontology Working Group",
     "propósito": "Ontologias web, representação de conhecimento, Linked Data, web semântica",
     "documentacao_oficial": "https://www.w3.org/TR/owl2-overview/",
     "marco_ano": "recomendação do W3C",
@@ -3797,7 +3798,6 @@
       "Apache Jena"
     ],
     "gerenciamento_memoria": "N/A",
-    "alvo_compilacao": "RDF/XML / Turtle / JSON-LD",
     "ambiente_execucao": "Triple Stores / Semantic reasoners",
     "categoria": "Linguagem",
     "subgrupo": "Documentos e conhecimento"
@@ -3846,7 +3846,6 @@
       "rdflib"
     ],
     "gerenciamento_memoria": "Não se aplica",
-    "alvo_compilacao": "SPARQL endpoints / RDF stores",
     "ambiente_execucao": "Triple Stores (Virtuoso, GraphDB, Blazegraph)",
     "categoria": "Linguagem",
     "subgrupo": "Dados, consulta e configuração"
@@ -3952,7 +3951,7 @@
   {
     "nome": "Lean",
     "ano_de_lançamento": 2013,
-    "empresa": "Microsoft Research / Carnegie Mellon University",
+    "empresa": "Microsoft Research (origem); Lean FRO (apoio ao desenvolvimento)",
     "autor": "Leonardo de Moura",
     "propósito": "Verificação formal, prova de teoremas, matemática automatizada (Mathlib)",
     "documentacao_oficial": "https://lean-lang.org/",
@@ -4108,7 +4107,7 @@
   {
     "nome": "GraphQL",
     "ano_de_lançamento": 2015,
-    "empresa": "Meta (Facebook)",
+    "empresa": "Facebook (origem); GraphQL Foundation (governança)",
     "autor": "Lee Byron, Nick Schrock e equipe do Facebook",
     "propósito": "Consulta a APIs com escolha dos campos retornados",
     "documentacao_oficial": "https://graphql.org/",
@@ -4523,9 +4522,6 @@
     ],
     "gerenciamento_memoria": "Contagem de referências",
     "memoria_grupo": "Contagem de referências",
-    "plataformas": [
-      ".NET"
-    ],
     "categoria": "Linguagem",
     "subgrupo": "Propósito geral"
   },
@@ -5053,12 +5049,14 @@
     "marco_ano": "versão 1.0",
     "fonte_ano": "https://blog.jetbrains.com/clion/2015/04/clion-1-0-has-finally-arrived/",
     "tipo_evento": "versao_1_0",
-    "licenca": "Comercial",
+    "licenca": "Comercial; gratuita para uso não comercial",
     "sistemas": [
       "Windows",
       "macOS",
       "Linux"
     ],
+    "fonte_licenca": "https://blog.jetbrains.com/clion/2025/05/clion-is-now-free-for-non-commercial-use/",
+    "licenca_conferida": "2026-12-26",
     "categoria": "IDE",
     "subgrupo": "Ambientes completos",
     "linguagens_relacionadas": [
@@ -5076,12 +5074,14 @@
     "marco_ano": "versão 1.0",
     "fonte_ano": "https://blog.jetbrains.com/blog/2010/05/27/pr_270510/",
     "tipo_evento": "versao_1_0",
-    "licenca": "Comercial",
+    "licenca": "Comercial; gratuita para uso não comercial",
     "sistemas": [
       "Windows",
       "macOS",
       "Linux"
     ],
+    "fonte_licenca": "https://blog.jetbrains.com/blog/2024/10/24/webstorm-and-rider-are-now-free-for-non-commercial-use/",
+    "licenca_conferida": "2026-12-26",
     "categoria": "IDE",
     "subgrupo": "Ambientes completos",
     "linguagens_relacionadas": [
@@ -5451,9 +5451,9 @@
     "autor": "Adam Paszke, Soumith Chintala e equipe",
     "propósito": "Redes neurais e aprendizado profundo",
     "documentacao_oficial": "https://docs.pytorch.org/docs/stable/",
-    "marco_ano": "criação do repositório oficial",
-    "fonte_ano": "https://github.com/pytorch/pytorch",
-    "tipo_evento": "inicio_projeto",
+    "marco_ano": "criação do repositório oficial no GitHub",
+    "fonte_ano": "https://api.github.com/repos/pytorch/pytorch",
+    "tipo_evento": "outro",
     "licenca": "BSD",
     "categoria": "Biblioteca",
     "subgrupo": "Aprendizado de máquina",
@@ -6186,7 +6186,7 @@
   {
     "nome": "vLLM",
     "ano_de_lançamento": 2023,
-    "empresa": "UC Berkeley (origem); projeto vLLM",
+    "empresa": "UC Berkeley (origem); PyTorch Foundation (hospeda o projeto)",
     "autor": "Woosuk Kwon, Zhuohan Li e outros",
     "propósito": "Inferência e disponibilização de modelos de linguagem em servidores",
     "documentacao_oficial": "https://docs.vllm.ai/",
@@ -6217,7 +6217,7 @@
       "en": {
         "propósito": "Inference and serving of language models on servers",
         "autor": "Woosuk Kwon, Zhuohan Li and others",
-        "empresa": "UC Berkeley (origin); vLLM project",
+        "empresa": "UC Berkeley (origin); PyTorch Foundation (project host)",
         "licenca": "Apache 2.0",
         "marco_ano": "public announcement",
         "marcos": [
@@ -6228,7 +6228,7 @@
       "es": {
         "propósito": "Inferencia y puesta a disposición de modelos de lenguaje en servidores",
         "autor": "Woosuk Kwon, Zhuohan Li y otros",
-        "empresa": "UC Berkeley (origen); proyecto vLLM",
+        "empresa": "UC Berkeley (origen); PyTorch Foundation (aloja el proyecto)",
         "licenca": "Apache 2.0",
         "marco_ano": "anuncio público",
         "marcos": [
@@ -6243,7 +6243,7 @@
   {
     "nome": "Ray",
     "ano_de_lançamento": 2017,
-    "empresa": "UC Berkeley (origem); projeto Ray",
+    "empresa": "UC Berkeley (origem); PyTorch Foundation (hospeda o projeto)",
     "autor": "Philipp Moritz, Robert Nishihara e outros",
     "propósito": "Computação distribuída em Python, para dados e modelos",
     "documentacao_oficial": "https://docs.ray.io/",
@@ -6286,7 +6286,7 @@
       "en": {
         "propósito": "Distributed computing in Python, for data and models",
         "autor": "Philipp Moritz, Robert Nishihara and others",
-        "empresa": "UC Berkeley (origin); Ray project",
+        "empresa": "UC Berkeley (origin); PyTorch Foundation (project host)",
         "licenca": "Apache 2.0",
         "marco_ano": "oldest version on PyPI",
         "marcos": [
@@ -6299,7 +6299,7 @@
       "es": {
         "propósito": "Computación distribuida en Python, para datos y modelos",
         "autor": "Philipp Moritz, Robert Nishihara y otros",
-        "empresa": "UC Berkeley (origen); proyecto Ray",
+        "empresa": "UC Berkeley (origen); PyTorch Foundation (aloja el proyecto)",
         "licenca": "Apache 2.0",
         "marco_ano": "versión más antigua en PyPI",
         "marcos": [
@@ -6375,7 +6375,7 @@
     "ano_de_lançamento": 2026,
     "empresa": "Anthropic",
     "autor": "Equipe da Anthropic",
-    "propósito": "Programação de sistemas com verificação formal da representação intermediária (MIR) até o executável; prévia de pesquisa, não indicada para produção",
+    "propósito": "Programação de sistemas com verificação formal da representação intermediária (MIR) até o executável, sob as hipóteses de um modelo de x86 e Linux e só quando compilada com provas; a passagem do código-fonte à MIR é aceita sem prova. Prévia de pesquisa, sem manutenção, não indicada para produção",
     "documentacao_oficial": "https://github.com/anthropics/rattle/blob/main/rattle/docs/GUIDE.md",
     "marco_ano": "publicação do código, em prévia de pesquisa",
     "fonte_ano": "https://github.com/anthropics/rattle/commit/3237c1496bb7566637d2bacf51c67d8c984d4e56",

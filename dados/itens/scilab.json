@@ -9,7 +9,7 @@
   ],
   "classificacao": "proposta",
   "autoria": "Grupo Scilab, com pesquisadores do INRIA e da ENPC",
-  "organizacao": "INRIA (origem)",
+  "organizacao": "INRIA e ENPC (origem); Dassault Systèmes (mantenedora)",
   "proposito": "Computação numérica, simulação de sistemas, controle, processamento de sinais",
   "documentacao": "f-4d40e86534",
   "eventos": [
@@ -43,6 +43,19 @@
       "evidencias": [
         {
           "fonte_id": "f-2bebe8d9de"
+        }
+      ]
+    },
+    {
+      "alvo": "organizacao",
+      "valor": "INRIA e ENPC (origem); Dassault Systèmes (mantenedora)",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-26",
+      "evidencias": [
+        {
+          "fonte_id": "f-2bebe8d9de",
+          "localizacao": "Início dos anos 1990 e marco de 2022"
         }
       ]
     }

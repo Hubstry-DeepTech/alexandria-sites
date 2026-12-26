@@ -9,7 +9,7 @@
   ],
   "classificacao": "proposta",
   "autoria": "Jarred Sumner",
-  "organizacao": "Oven (origem)",
+  "organizacao": "Oven (origem); Anthropic (desde dezembro de 2025)",
   "proposito": "Execução, empacotamento e testes de JavaScript",
   "documentacao": "f-0e28dbc96a",
   "eventos": [
@@ -39,6 +39,23 @@
       "valor": "Jarred Sumner",
       "estado": "a_confirmar",
       "referencia_editorial": true
+    },
+    {
+      "alvo": "organizacao",
+      "valor": "Oven (origem); Anthropic (desde dezembro de 2025)",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-26",
+      "evidencias": [
+        {
+          "fonte_id": "f-fb3f51da05",
+          "localizacao": "Resumo de abertura"
+        },
+        {
+          "fonte_id": "f-af173630d9",
+          "localizacao": "Data e abertura do anúncio"
+        }
+      ]
     }
   ],
   "atributos": {},

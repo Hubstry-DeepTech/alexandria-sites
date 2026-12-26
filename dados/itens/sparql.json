@@ -87,7 +87,6 @@
       "subgrupo": "Dados, consulta e configuração",
       "rotulos": {
         "memoria": "Não se aplica",
-        "alvo_compilacao": "SPARQL endpoints / RDF stores",
         "ambiente_execucao": "Triple Stores (Virtuoso, GraphDB, Blazegraph)"
       }
     }

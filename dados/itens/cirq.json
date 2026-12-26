@@ -39,6 +39,27 @@
       "valor": "Google Quantum AI Team",
       "estado": "a_confirmar",
       "referencia_editorial": true
+    },
+    {
+      "alvo": "atributos/bibliotecas",
+      "valor": [
+        "Cirq Core",
+        "Cirq Google",
+        "OpenFermion"
+      ],
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-26",
+      "evidencias": [
+        {
+          "fonte_id": "f-3ddc7070b6",
+          "localizacao": "Pastas cirq-core e cirq-google; README, integrações para química"
+        },
+        {
+          "fonte_id": "f-38b9b38649",
+          "localizacao": "Aviso de descontinuação"
+        }
+      ]
     }
   ],
   "atributos": {
@@ -73,7 +94,7 @@
     "bibliotecas": [
       "Cirq Core",
       "Cirq Google",
-      "OpenFermion-Cirq"
+      "OpenFermion"
     ]
   },
   "relacoes": [

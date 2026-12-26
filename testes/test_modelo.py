@@ -1,5 +1,5 @@
 """Prova que a validação aceita os dados atuais e recusa cada tipo de erro."""
-import ast, copy, json, pathlib, subprocess, sys, unittest
+import ast, copy, json, pathlib, re, subprocess, sys, unittest
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent / 'ferramentas'))
 import validar as v
 
@@ -171,6 +171,102 @@ class Modelo(unittest.TestCase):
             for site in (g, d):
                 if nome in site:
                     self.assertRegex(site[nome]['empresa'], rf'\(origem\); {atual} \(mantenedora\)$')
+
+    def test_correcoes_da_segunda_auditoria(self):
+        g, d = ({f['nome']: f for f in v.ler(f'sites/{s}/linguagens.json')} for s in ('geral', 'dev'))
+        for f in (g['Scala'], d['Scala']):
+            self.assertEqual(f['ano_de_lançamento'], 2004); self.assertIn('2003', f['marco_ano']); self.assertIn('10-years-of-scala', f['fonte_ano'])
+        af = [a for a in self.b['itens']['scala']['afirmacoes'] if a['alvo'] == 'eventos/origem/data']
+        self.assertEqual({(a['valor'], a['estado'], a['referencia_editorial']) for a in af}, {('2004', 'divergente', True), ('2003', 'divergente', False)})
+        self.assertNotIn('plataformas', g['Visual Basic'])
+        for nome in ('OWL', 'SPARQL'):
+            self.assertNotIn('alvo_compilacao', g[nome])
+        for nome in ('Solidity', 'Vyper'):
+            self.assertEqual(g[nome]['gerenciamento_memoria'], d[nome]['gerenciamento_memoria'])
+
+
+class Provas(unittest.TestCase):
+    """Valor novo ou alterado só é publicado com evidência; o que já faltava continua listado."""
+    TETO = 1897  # campos sem fonte em 26/12/2026. Só pode diminuir
+
+    def setUp(self):
+        self.b, self.p = copy.deepcopy(BASE), v.ler('dados/pendencias.json')
+        self.x = self.b['itens']['zig']
+
+    def recusa(self, trecho):
+        erros = v.sem_prova(self.b, self.p)
+        self.assertTrue(any(trecho in e for e in erros), erros[:5])
+
+    def test_dados_atuais(self):
+        self.assertEqual(v.sem_prova(self.b, self.p), [])
+
+    def test_pendencias_so_diminuem(self):
+        self.assertLessEqual(sum(map(len, self.p.values())), self.TETO)
+
+    def test_valor_alterado_sem_prova(self):
+        for mudar in (lambda x: x.update(organizacao='Outra'), lambda x: x.update(nome='Outro'), lambda x: x['atributos'].update(paradigmas=['Lógica']),
+                      lambda x: x['publicacao']['dev']['rotulos'].update(memoria='GC'), lambda x: x['atributos'].update(licenca='MIT')):
+            self.b = copy.deepcopy(BASE); mudar(self.b['itens']['zig']); self.recusa('zig: ')
+            self.assertEqual(len([e for e in v.sem_prova(self.b, self.p) if 'sem comprovação' in e]), 1)
+
+    def test_item_novo_sem_prova(self):
+        self.b['itens']['novo'] = copy.deepcopy(self.x); self.recusa('novo: organizacao: valor novo')
+
+    def test_valor_alterado_com_prova(self):
+        self.x['organizacao'] = 'Outra'
+        a = {'alvo': 'organizacao', 'valor': 'Outra', 'estado': 'a_confirmar', 'referencia_editorial': True}
+        self.x['afirmacoes'].append(a); self.recusa('zig: organizacao: valor novo')  # a ficha não avisa o leitor neste campo
+        a |= {'estado': 'confirmada', 'data_conferencia': '2026-12-27', 'evidencias': [{'fonte_id': self.b['fontes'][0]['fonte_id']}]}
+        self.recusa('precisa dizer onde está a prova')
+        a['evidencias'][0]['localizacao'] = 'Seção 1'; del self.p['zig']['organizacao']
+        self.assertEqual(v.sem_prova(self.b, self.p), [])
+
+    def test_autoria_a_confirmar_passa_onde_a_ficha_avisa(self):
+        for i, aceita in (('kotlin', True), ('docker', False)):
+            self.b = copy.deepcopy(BASE); x = self.b['itens'][i]; x['autoria'] = 'Outra pessoa'
+            next(a for a in x['afirmacoes'] if a['alvo'] == 'autoria')['valor'] = 'Outra pessoa'
+            self.assertEqual(v.sem_prova(self.b, self.p) == [], aceita, i)
+
+    def test_pendencia_resolvida_sai_da_lista(self):
+        self.p['zig']['campo'] = 'x'; self.recusa('zig: campo: pendência resolvida')
+
+
+class EntreSites(unittest.TestCase):
+    """Memória e plataforma têm textos diferentes nos dois sites, mas precisam dizer a mesma coisa."""
+    # Contradições conhecidas, à espera da revisão da taxonomia (PR B). Cada uma precisa continuar existindo para ficar aqui
+    MEMORIA_PENDENTE = {'MATLAB'}
+    PLATAFORMA_PENDENTE = {'Nim'}
+    ALVOS = {'JVM': 'JVM', 'JavaScript': 'JavaScript', 'EVM': 'EVM', 'BEAM': 'BEAM', 'CLR': '.NET'}
+
+    def setUp(self):
+        g, d = ({f['nome']: f for f in v.ler(f'sites/{s}/linguagens.json')} for s in ('geral', 'dev'))
+        self.pares = {n: (g[n], d[n]) for n in d if n in g}
+
+    @staticmethod
+    def mecanismos(texto):
+        t = re.sub(r'sem (coletor|coleta) de lixo|sem gc', '', texto.lower())
+        regras = {'gc': r'\bgc\b|colet(a|or) de lixo|garbage', 'referencias': r'contagem .*refer', 'manual': r'\bmanual', 'posse': 'ownership', 'qubits': 'qubits', 'estatica': 'estática'}
+        return {k for k, r in regras.items() if re.search(r, t)}
+
+    def test_compara_todas_as_fichas_em_comum(self):
+        self.assertEqual(len(self.pares), 56)
+
+    def test_memoria(self):
+        diferem = {n for n, (g, d) in self.pares.items() if self.mecanismos(g['gerenciamento_memoria']) != self.mecanismos(d['gerenciamento_memoria'])}
+        self.assertEqual(diferem, self.MEMORIA_PENDENTE)
+
+    def test_plataforma(self):
+        diferem = set()
+        for n, (g, d) in self.pares.items():
+            alvo, plataformas = self.ALVOS.get(d.get('alvo_compilacao')), g.get('plataformas', [])
+            if (alvo and alvo not in plataformas) or (plataformas and not alvo):
+                diferem.add(n)
+        self.assertEqual(diferem, self.PLATAFORMA_PENDENTE)
+
+    def test_o_comparador_percebe_contradicao(self):
+        self.assertNotEqual(self.mecanismos('Manual'), self.mecanismos('Memória da EVM, sem coletor de lixo'))
+        self.assertNotEqual(self.mecanismos('contagem de referências automática'), self.mecanismos('Contagem de referências e GC'))
+        self.assertEqual(self.mecanismos('coleta de lixo por processo'), self.mecanismos('GC'))
 
 
 if __name__ == '__main__':

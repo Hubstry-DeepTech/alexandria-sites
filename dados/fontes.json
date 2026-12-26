@@ -87,6 +87,17 @@
     }
   },
   {
+    "fonte_id": "f-ff7ebb1bfb",
+    "endereco": "https://api.github.com/repos/pytorch/pytorch",
+    "tipo_fonte": "primaria",
+    "classificacao": "revisada",
+    "data_acesso": "2026-12-26",
+    "verificacao_automatica": {
+      "estado": "nao_verificada",
+      "data": "2026-12-26"
+    }
+  },
+  {
     "fonte_id": "f-13d25d3bcf",
     "endereco": "https://api.jquery.com/",
     "tipo_fonte": "nao_classificada",
@@ -331,6 +342,17 @@
     }
   },
   {
+    "fonte_id": "f-b3a957b47a",
+    "endereco": "https://blog.jetbrains.com/blog/2024/10/24/webstorm-and-rider-are-now-free-for-non-commercial-use/",
+    "tipo_fonte": "primaria",
+    "classificacao": "revisada",
+    "data_acesso": "2026-12-26",
+    "verificacao_automatica": {
+      "estado": "nao_verificada",
+      "data": "2026-12-26"
+    }
+  },
+  {
     "fonte_id": "f-9f988fc638",
     "endereco": "https://blog.jetbrains.com/clion/2015/04/clion-1-0-has-finally-arrived/",
     "tipo_fonte": "primaria",
@@ -339,6 +361,17 @@
     "verificacao_automatica": {
       "estado": "acessivel",
       "data": "2026-12-24"
+    }
+  },
+  {
+    "fonte_id": "f-8722043eff",
+    "endereco": "https://blog.jetbrains.com/clion/2025/05/clion-is-now-free-for-non-commercial-use/",
+    "tipo_fonte": "primaria",
+    "classificacao": "revisada",
+    "data_acesso": "2026-12-26",
+    "verificacao_automatica": {
+      "estado": "nao_verificada",
+      "data": "2026-12-26"
     }
   },
   {
@@ -372,6 +405,17 @@
     "verificacao_automatica": {
       "estado": "acessivel",
       "data": "2026-12-24"
+    }
+  },
+  {
+    "fonte_id": "f-fb3f51da05",
+    "endereco": "https://bun.sh/blog/bun-joins-anthropic",
+    "tipo_fonte": "primaria",
+    "classificacao": "revisada",
+    "data_acesso": "2026-12-26",
+    "verificacao_automatica": {
+      "estado": "nao_verificada",
+      "data": "2026-12-26"
     }
   },
   {
@@ -605,6 +649,17 @@
     "verificacao_automatica": {
       "estado": "acessivel",
       "data": "2026-12-24"
+    }
+  },
+  {
+    "fonte_id": "f-212e9120a7",
+    "endereco": "https://deno.com/blog/cloudflare",
+    "tipo_fonte": "primaria",
+    "classificacao": "revisada",
+    "data_acesso": "2026-12-26",
+    "verificacao_automatica": {
+      "estado": "nao_verificada",
+      "data": "2026-12-26"
     }
   },
   {
@@ -903,6 +958,17 @@
     "verificacao_automatica": {
       "estado": "acessivel",
       "data": "2026-12-24"
+    }
+  },
+  {
+    "fonte_id": "f-6e0a0b8f6f",
+    "endereco": "https://docs.cloud.google.com/functions/docs/release-notes",
+    "tipo_fonte": "primaria",
+    "classificacao": "revisada",
+    "data_acesso": "2026-12-26",
+    "verificacao_automatica": {
+      "estado": "nao_verificada",
+      "data": "2026-12-26"
     }
   },
   {
@@ -1516,6 +1582,17 @@
     }
   },
   {
+    "fonte_id": "f-877b3c4191",
+    "endereco": "https://foundation.graphql.org/",
+    "tipo_fonte": "primaria",
+    "classificacao": "revisada",
+    "data_acesso": "2026-12-26",
+    "verificacao_automatica": {
+      "estado": "nao_verificada",
+      "data": "2026-12-26"
+    }
+  },
+  {
     "fonte_id": "f-d75fdc669f",
     "endereco": "https://fsharp.org/history/",
     "tipo_fonte": "primaria",
@@ -1560,6 +1637,17 @@
     }
   },
   {
+    "fonte_id": "f-d3dd83cdfd",
+    "endereco": "https://github.com/JetBrains/kotlin-web-site/blob/1c0bacf795bdbe9f3f652bb071b6d2e36355c2ea/docs/topics/native/native-memory-manager.md",
+    "tipo_fonte": "primaria",
+    "classificacao": "revisada",
+    "data_acesso": "2026-12-26",
+    "verificacao_automatica": {
+      "estado": "nao_verificada",
+      "data": "2026-12-26"
+    }
+  },
+  {
     "fonte_id": "f-c2d6574135",
     "endereco": "https://github.com/ansible/ansible",
     "tipo_fonte": "primaria",
@@ -1568,6 +1656,28 @@
     "verificacao_automatica": {
       "estado": "acessivel",
       "data": "2026-12-24"
+    }
+  },
+  {
+    "fonte_id": "f-533365ffc7",
+    "endereco": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/README.md",
+    "tipo_fonte": "primaria",
+    "classificacao": "revisada",
+    "data_acesso": "2026-12-26",
+    "verificacao_automatica": {
+      "estado": "nao_verificada",
+      "data": "2026-12-26"
+    }
+  },
+  {
+    "fonte_id": "f-4c5cda718f",
+    "endereco": "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/docs/THREAT_MODEL.md",
+    "tipo_fonte": "primaria",
+    "classificacao": "revisada",
+    "data_acesso": "2026-12-26",
+    "verificacao_automatica": {
+      "estado": "nao_verificada",
+      "data": "2026-12-26"
     }
   },
   {
@@ -1717,6 +1827,17 @@
     }
   },
   {
+    "fonte_id": "f-01e5f1d719",
+    "endereco": "https://github.com/argotorg/solidity/blob/8827887b0501bd3dbc870a8d6cb8f7cae8c1dd63/docs/internals/layout_in_memory.rst",
+    "tipo_fonte": "primaria",
+    "classificacao": "revisada",
+    "data_acesso": "2026-12-26",
+    "verificacao_automatica": {
+      "estado": "nao_verificada",
+      "data": "2026-12-26"
+    }
+  },
+  {
     "fonte_id": "f-2ee818b837",
     "endereco": "https://github.com/blitz-js/blitz",
     "tipo_fonte": "primaria",
@@ -1813,6 +1934,28 @@
     }
   },
   {
+    "fonte_id": "f-6dd66ee966",
+    "endereco": "https://github.com/fastify/fastify/blob/683453c4734ec0e15e11de66d1ce659a232a9776/README.md",
+    "tipo_fonte": "primaria",
+    "classificacao": "revisada",
+    "data_acesso": "2026-12-26",
+    "verificacao_automatica": {
+      "estado": "nao_verificada",
+      "data": "2026-12-26"
+    }
+  },
+  {
+    "fonte_id": "f-11bc1c03e7",
+    "endereco": "https://github.com/fastify/fastify/blob/683453c4734ec0e15e11de66d1ce659a232a9776/package.json",
+    "tipo_fonte": "primaria",
+    "classificacao": "revisada",
+    "data_acesso": "2026-12-26",
+    "verificacao_automatica": {
+      "estado": "nao_verificada",
+      "data": "2026-12-26"
+    }
+  },
+  {
     "fonte_id": "f-79d65b5bf2",
     "endereco": "https://github.com/fastify/fastify/releases/tag/v0.1.0",
     "tipo_fonte": "primaria",
@@ -1846,6 +1989,28 @@
     }
   },
   {
+    "fonte_id": "f-bf679db2f8",
+    "endereco": "https://github.com/fortran-lang/vscode-fortran-support/blob/1c8b212318a7c9e000f2e937df18bab1953ff365/README.md",
+    "tipo_fonte": "primaria",
+    "classificacao": "revisada",
+    "data_acesso": "2026-12-26",
+    "verificacao_automatica": {
+      "estado": "nao_verificada",
+      "data": "2026-12-26"
+    }
+  },
+  {
+    "fonte_id": "f-623d582a01",
+    "endereco": "https://github.com/gcc-mirror/gcc/blob/4d735586eab798caced927d46421308ad8e99229/gcc/fortran/gfortran.texi",
+    "tipo_fonte": "primaria",
+    "classificacao": "revisada",
+    "data_acesso": "2026-12-26",
+    "verificacao_automatica": {
+      "estado": "nao_verificada",
+      "data": "2026-12-26"
+    }
+  },
+  {
     "fonte_id": "f-4e739d5634",
     "endereco": "https://github.com/gitlabhq/gitlab-ci",
     "tipo_fonte": "primaria",
@@ -1865,6 +2030,17 @@
     "verificacao_automatica": {
       "estado": "acessivel",
       "data": "2026-12-24"
+    }
+  },
+  {
+    "fonte_id": "f-82b410339a",
+    "endereco": "https://github.com/graphql/graphql-spec/blob/bfcc722b32f4a03fc1f418b23df4408cee97922f/LICENSE.md",
+    "tipo_fonte": "primaria",
+    "classificacao": "revisada",
+    "data_acesso": "2026-12-26",
+    "verificacao_automatica": {
+      "estado": "nao_verificada",
+      "data": "2026-12-26"
     }
   },
   {
@@ -1935,6 +2111,28 @@
     "verificacao_automatica": {
       "estado": "acessivel",
       "data": "2026-12-24"
+    }
+  },
+  {
+    "fonte_id": "f-4e7595d939",
+    "endereco": "https://github.com/leanprover/theorem_proving_in_lean4/blob/4d0b254baf648ec35faaf90aacaf67778848da01/book/TPiL/Intro.lean",
+    "tipo_fonte": "primaria",
+    "classificacao": "revisada",
+    "data_acesso": "2026-12-26",
+    "verificacao_automatica": {
+      "estado": "nao_verificada",
+      "data": "2026-12-26"
+    }
+  },
+  {
+    "fonte_id": "f-fe70d63ffb",
+    "endereco": "https://github.com/lua/lua/blob/febad3d2559631411aaa9916597617ed5a76a185/manual/manual.of",
+    "tipo_fonte": "primaria",
+    "classificacao": "revisada",
+    "data_acesso": "2026-12-26",
+    "verificacao_automatica": {
+      "estado": "nao_verificada",
+      "data": "2026-12-26"
     }
   },
   {
@@ -2069,6 +2267,17 @@
     }
   },
   {
+    "fonte_id": "f-cee948014c",
+    "endereco": "https://github.com/php/doc-en/blob/c8403d67ba596023829ee03ec03bd0178518377d/features/gc.xml",
+    "tipo_fonte": "primaria",
+    "classificacao": "revisada",
+    "data_acesso": "2026-12-26",
+    "verificacao_automatica": {
+      "estado": "nao_verificada",
+      "data": "2026-12-26"
+    }
+  },
+  {
     "fonte_id": "f-719fe03111",
     "endereco": "https://github.com/purescript/purescript",
     "tipo_fonte": "primaria",
@@ -2080,14 +2289,25 @@
     }
   },
   {
-    "fonte_id": "f-6ee2c2a308",
-    "endereco": "https://github.com/pytorch/pytorch",
+    "fonte_id": "f-3ddc7070b6",
+    "endereco": "https://github.com/quantumlib/Cirq/tree/c4962083ae3bf0a360de4c30ccbbd12499da8d21",
     "tipo_fonte": "primaria",
-    "classificacao": "inferida",
-    "data_acesso": "2026-12-24",
+    "classificacao": "revisada",
+    "data_acesso": "2026-12-26",
     "verificacao_automatica": {
-      "estado": "acessivel",
-      "data": "2026-12-24"
+      "estado": "nao_verificada",
+      "data": "2026-12-26"
+    }
+  },
+  {
+    "fonte_id": "f-38b9b38649",
+    "endereco": "https://github.com/quantumlib/OpenFermion-Cirq/blob/655b00fee21c94cc96c343c63f7c52ea1aa329dc/README.rst",
+    "tipo_fonte": "primaria",
+    "classificacao": "revisada",
+    "data_acesso": "2026-12-26",
+    "verificacao_automatica": {
+      "estado": "nao_verificada",
+      "data": "2026-12-26"
     }
   },
   {
@@ -2228,6 +2448,17 @@
     "verificacao_automatica": {
       "estado": "acessivel",
       "data": "2026-12-24"
+    }
+  },
+  {
+    "fonte_id": "f-aa8437221e",
+    "endereco": "https://github.com/vyperlang/vyper/blob/5d7f8fe6dbb95997cd393294dfd333b4654eb935/vyper/codegen_legacy/memory_allocator.py",
+    "tipo_fonte": "primaria",
+    "classificacao": "revisada",
+    "data_acesso": "2026-12-26",
+    "verificacao_automatica": {
+      "estado": "nao_verificada",
+      "data": "2026-12-26"
     }
   },
   {
@@ -2506,6 +2737,17 @@
     "verificacao_automatica": {
       "estado": "acessivel",
       "data": "2026-12-24"
+    }
+  },
+  {
+    "fonte_id": "f-39263974c7",
+    "endereco": "https://lean-lang.org/fro/",
+    "tipo_fonte": "primaria",
+    "classificacao": "revisada",
+    "data_acesso": "2026-12-26",
+    "verificacao_automatica": {
+      "estado": "nao_verificada",
+      "data": "2026-12-26"
     }
   },
   {
@@ -3027,7 +3269,9 @@
   {
     "fonte_id": "f-c7f5478749",
     "endereco": "https://planetscale.com/docs",
-    "tipo_fonte": "nao_classificada",
+    "tipo_fonte": "primaria",
+    "classificacao": "revisada",
+    "data_acesso": "2026-12-26",
     "verificacao_automatica": {
       "estado": "acessivel",
       "data": "2026-12-24"
@@ -3236,6 +3480,17 @@
     "verificacao_automatica": {
       "estado": "acessivel",
       "data": "2026-12-24"
+    }
+  },
+  {
+    "fonte_id": "f-57721d0461",
+    "endereco": "https://pytorch.org/blog/pytorch-foundation-welcomes-vllm/",
+    "tipo_fonte": "primaria",
+    "classificacao": "revisada",
+    "data_acesso": "2026-12-26",
+    "verificacao_automatica": {
+      "estado": "nao_verificada",
+      "data": "2026-12-26"
     }
   },
   {
@@ -3632,6 +3887,17 @@
     }
   },
   {
+    "fonte_id": "f-a2349be820",
+    "endereco": "https://thenewstack.io/ray-comes-to-the-pytorch-foundation/",
+    "tipo_fonte": "secundaria",
+    "classificacao": "revisada",
+    "data_acesso": "2026-12-26",
+    "verificacao_automatica": {
+      "estado": "nao_verificada",
+      "data": "2026-12-26"
+    }
+  },
+  {
     "fonte_id": "f-c87ade3b21",
     "endereco": "https://tiswww.case.edu/php/chet/bash/FAQ",
     "tipo_fonte": "primaria",
@@ -3746,6 +4012,17 @@
     }
   },
   {
+    "fonte_id": "f-84dc2a3bc0",
+    "endereco": "https://williamstein.org/talks/2017-02-09-wing-sage/slides.pdf",
+    "tipo_fonte": "primaria",
+    "classificacao": "revisada",
+    "data_acesso": "2026-12-26",
+    "verificacao_automatica": {
+      "estado": "nao_verificada",
+      "data": "2026-12-26"
+    }
+  },
+  {
     "fonte_id": "f-ebde5a1f5e",
     "endereco": "https://worrydream.com/EarlyHistoryOfSmalltalk/",
     "tipo_fonte": "primaria",
@@ -3799,6 +4076,17 @@
     }
   },
   {
+    "fonte_id": "f-af173630d9",
+    "endereco": "https://www.anthropic.com/news/anthropic-acquires-bun-as-claude-code-reaches-usd1b-milestone",
+    "tipo_fonte": "primaria",
+    "classificacao": "revisada",
+    "data_acesso": "2026-12-26",
+    "verificacao_automatica": {
+      "estado": "nao_verificada",
+      "data": "2026-12-26"
+    }
+  },
+  {
     "fonte_id": "f-597bc71857",
     "endereco": "https://www.apple.com/newsroom/2003/06/23Apple-Introduces-Xcode-the-Fastest-Way-to-Create-Mac-OS-X-Applications/",
     "tipo_fonte": "primaria",
@@ -3824,8 +4112,8 @@
     "fonte_id": "f-2d2d4e214c",
     "endereco": "https://www.automation.com/article/national-instruments-celebrates-30th-company-anniv",
     "tipo_fonte": "secundaria",
-    "classificacao": "inferida",
-    "data_acesso": "2026-12-24",
+    "classificacao": "revisada",
+    "data_acesso": "2026-12-26",
     "verificacao_automatica": {
       "estado": "nao_verificada",
       "data": "2026-12-24",
@@ -4193,6 +4481,17 @@
     }
   },
   {
+    "fonte_id": "f-5b2d30cc0d",
+    "endereco": "https://www.intel.com/content/www/us/en/docs/fortran-compiler/developer-guide-reference/2025-2/overview.html",
+    "tipo_fonte": "primaria",
+    "classificacao": "revisada",
+    "data_acesso": "2026-12-26",
+    "verificacao_automatica": {
+      "estado": "nao_verificada",
+      "data": "2026-12-26"
+    }
+  },
+  {
     "fonte_id": "f-997fd94cd4",
     "endereco": "https://www.iso.org/standard/76583.html",
     "tipo_fonte": "nao_classificada",
@@ -4215,8 +4514,8 @@
     "fonte_id": "f-9f6e39acd7",
     "endereco": "https://www.jenkins.io/blog/2011/01/11/hudsons-future/",
     "tipo_fonte": "primaria",
-    "classificacao": "inferida",
-    "data_acesso": "2026-12-24",
+    "classificacao": "revisada",
+    "data_acesso": "2026-12-26",
     "verificacao_automatica": {
       "estado": "acessivel",
       "data": "2026-12-24"
@@ -4316,6 +4615,17 @@
     "verificacao_automatica": {
       "estado": "acessivel",
       "data": "2026-12-24"
+    }
+  },
+  {
+    "fonte_id": "f-f898e4a09f",
+    "endereco": "https://www.linuxfoundation.org/press/pytorch-foundation-welcomes-ray-to-deliver-a-unified-open-source-ai-compute-stack",
+    "tipo_fonte": "primaria",
+    "classificacao": "revisada",
+    "data_acesso": "2026-12-26",
+    "verificacao_automatica": {
+      "estado": "nao_verificada",
+      "data": "2026-12-26"
     }
   },
   {
@@ -4685,6 +4995,17 @@
     }
   },
   {
+    "fonte_id": "f-18e1d44ee6",
+    "endereco": "https://www.scala-lang.org/blog/2014/01/22/10-years-of-scala.html",
+    "tipo_fonte": "primaria",
+    "classificacao": "revisada",
+    "data_acesso": "2026-12-26",
+    "verificacao_automatica": {
+      "estado": "nao_verificada",
+      "data": "2026-12-26"
+    }
+  },
+  {
     "fonte_id": "f-85408c069f",
     "endereco": "https://www.scala-lang.org/old/node/239",
     "tipo_fonte": "primaria",
@@ -4708,8 +5029,8 @@
     "fonte_id": "f-2bebe8d9de",
     "endereco": "https://www.scilab.org/about/company/history",
     "tipo_fonte": "primaria",
-    "classificacao": "inferida",
-    "data_acesso": "2026-12-24",
+    "classificacao": "revisada",
+    "data_acesso": "2026-12-26",
     "verificacao_automatica": {
       "estado": "acessivel",
       "data": "2026-12-24"
@@ -4908,8 +5229,8 @@
     "fonte_id": "f-6a5288df7c",
     "endereco": "https://www.w3.org/TR/2004/REC-owl-features-20040210/",
     "tipo_fonte": "primaria",
-    "classificacao": "inferida",
-    "data_acesso": "2026-12-24",
+    "classificacao": "revisada",
+    "data_acesso": "2026-12-26",
     "verificacao_automatica": {
       "estado": "nao_verificada",
       "data": "2026-12-24",

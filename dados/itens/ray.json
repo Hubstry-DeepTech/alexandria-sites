@@ -10,7 +10,7 @@
   ],
   "classificacao": "proposta",
   "autoria": "Philipp Moritz, Robert Nishihara e outros",
-  "organizacao": "UC Berkeley (origem); projeto Ray",
+  "organizacao": "UC Berkeley (origem); PyTorch Foundation (hospeda o projeto)",
   "proposito": "Computação distribuída em Python, para dados e modelos",
   "documentacao": "f-8a81dffe3c",
   "eventos": [
@@ -121,6 +121,23 @@
           "localizacao": "Título do arquivo"
         }
       ]
+    },
+    {
+      "alvo": "organizacao",
+      "valor": "UC Berkeley (origem); PyTorch Foundation (hospeda o projeto)",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-26",
+      "evidencias": [
+        {
+          "fonte_id": "f-f898e4a09f",
+          "localizacao": "Título e abertura"
+        },
+        {
+          "fonte_id": "f-a2349be820",
+          "localizacao": "Origem no RISELab, da UC Berkeley"
+        }
+      ]
     }
   ],
   "atributos": {
@@ -131,7 +148,7 @@
     "en": {
       "proposito": "Distributed computing in Python, for data and models",
       "autoria": "Philipp Moritz, Robert Nishihara and others",
-      "organizacao": "UC Berkeley (origin); Ray project",
+      "organizacao": "UC Berkeley (origin); PyTorch Foundation (project host)",
       "licenca": "Apache 2.0",
       "eventos": {
         "origem": "oldest version on PyPI",
@@ -143,7 +160,7 @@
     "es": {
       "proposito": "Computación distribuida en Python, para datos y modelos",
       "autoria": "Philipp Moritz, Robert Nishihara y otros",
-      "organizacao": "UC Berkeley (origen); proyecto Ray",
+      "organizacao": "UC Berkeley (origen); PyTorch Foundation (aloja el proyecto)",
       "licenca": "Apache 2.0",
       "eventos": {
         "origem": "versión más antigua en PyPI",

@@ -47,13 +47,13 @@
   },
   {
     "nome": "Scala",
-    "ano_de_lançamento": 2003,
+    "ano_de_lançamento": 2004,
     "empresa": "EPFL",
     "autor": "Martin Odersky",
     "propósito": "JVM, big data, programação funcional",
     "documentacao_oficial": "https://docs.scala-lang.org/",
-    "marco_ano": "primeira versão pública",
-    "fonte_ano": "https://www.scala-lang.org/old/node/239",
+    "marco_ano": "primeira versão pública, segundo o criador; uma página antiga do site oficial indica 2003",
+    "fonte_ano": "https://www.scala-lang.org/blog/2014/01/22/10-years-of-scala.html",
     "fonte_autor": "https://www.scala-lang.org/old/node/239",
     "paradigma": [
       "Orientado a Objetos",
@@ -462,7 +462,7 @@
     "bibliotecas_principais": [
       "OpenZeppelin Contracts"
     ],
-    "gerenciamento_memoria": "Manual",
+    "gerenciamento_memoria": "Memória da EVM, sem coletor de lixo",
     "alvo_compilacao": "EVM"
   },
   {
@@ -506,7 +506,7 @@
     "bibliotecas_principais": [
       "Snekmate"
     ],
-    "gerenciamento_memoria": "Manual",
+    "gerenciamento_memoria": "Memória da EVM, sem coletor de lixo",
     "alvo_compilacao": "EVM"
   },
   {
@@ -1249,7 +1249,7 @@
     "ides_principais": [
       "VS Code (Modern Fortran)",
       "gfortran",
-      "ifort (Intel)"
+      "ifx (Intel)"
     ],
     "bibliotecas_principais": [
       "BLAS",
@@ -2097,7 +2097,7 @@
     "autor": "Jeff Kodosky e equipe",
     "propósito": "Instrumentação, automação industrial",
     "documentacao_oficial": "https://www.ni.com/en/shop/labview.html",
-    "marco_ano": "criação",
+    "marco_ano": "primeiro lançamento",
     "fonte_ano": "https://www.automation.com/article/national-instruments-celebrates-30th-company-anniv",
     "fonte_autor": "https://www.automation.com/article/national-instruments-celebrates-30th-company-anniv",
     "paradigma": [
@@ -2829,7 +2829,7 @@
     "ano_de_lançamento": 2026,
     "empresa": "Anthropic",
     "autor": "Equipe da Anthropic",
-    "propósito": "Programação de sistemas com verificação formal da representação intermediária (MIR) até o executável; prévia de pesquisa, não indicada para produção",
+    "propósito": "Programação de sistemas com verificação formal da representação intermediária (MIR) até o executável, sob as hipóteses de um modelo de x86 e Linux e só quando compilada com provas; a passagem do código-fonte à MIR é aceita sem prova. Prévia de pesquisa, sem manutenção, não indicada para produção",
     "documentacao_oficial": "https://github.com/anthropics/rattle/blob/main/rattle/docs/GUIDE.md",
     "marco_ano": "publicação do código, em prévia de pesquisa",
     "fonte_ano": "https://github.com/anthropics/rattle/commit/3237c1496bb7566637d2bacf51c67d8c984d4e56",

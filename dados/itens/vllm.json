@@ -9,7 +9,7 @@
   ],
   "classificacao": "proposta",
   "autoria": "Woosuk Kwon, Zhuohan Li e outros",
-  "organizacao": "UC Berkeley (origem); projeto vLLM",
+  "organizacao": "UC Berkeley (origem); PyTorch Foundation (hospeda o projeto)",
   "proposito": "Inferência e disponibilização de modelos de linguagem em servidores",
   "documentacao": "f-b9174393a7",
   "eventos": [
@@ -80,6 +80,19 @@
           "localizacao": "Título do arquivo"
         }
       ]
+    },
+    {
+      "alvo": "organizacao",
+      "valor": "UC Berkeley (origem); PyTorch Foundation (hospeda o projeto)",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-26",
+      "evidencias": [
+        {
+          "fonte_id": "f-57721d0461",
+          "localizacao": "Primeiro parágrafo"
+        }
+      ]
     }
   ],
   "atributos": {
@@ -90,7 +103,7 @@
     "en": {
       "proposito": "Inference and serving of language models on servers",
       "autoria": "Woosuk Kwon, Zhuohan Li and others",
-      "organizacao": "UC Berkeley (origin); vLLM project",
+      "organizacao": "UC Berkeley (origin); PyTorch Foundation (project host)",
       "licenca": "Apache 2.0",
       "eventos": {
         "origem": "public announcement",
@@ -100,7 +113,7 @@
     "es": {
       "proposito": "Inferencia y puesta a disposición de modelos de lenguaje en servidores",
       "autoria": "Woosuk Kwon, Zhuohan Li y otros",
-      "organizacao": "UC Berkeley (origen); proyecto vLLM",
+      "organizacao": "UC Berkeley (origen); PyTorch Foundation (aloja el proyecto)",
       "licenca": "Apache 2.0",
       "eventos": {
         "origem": "anuncio público",

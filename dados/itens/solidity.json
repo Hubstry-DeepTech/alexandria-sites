@@ -51,6 +51,32 @@
           "localizacao": "Origem e governança"
         }
       ]
+    },
+    {
+      "alvo": "publicacao/geral/memoria",
+      "valor": "Memória da EVM, sem coletor de lixo",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-26",
+      "evidencias": [
+        {
+          "fonte_id": "f-01e5f1d719",
+          "localizacao": "Trecho sobre o ponteiro de memória livre: a memória nunca é liberada"
+        }
+      ]
+    },
+    {
+      "alvo": "publicacao/dev/memoria",
+      "valor": "Memória da EVM, sem coletor de lixo",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-26",
+      "evidencias": [
+        {
+          "fonte_id": "f-01e5f1d719",
+          "localizacao": "Trecho sobre o ponteiro de memória livre: a memória nunca é liberada"
+        }
+      ]
     }
   ],
   "atributos": {
@@ -106,7 +132,7 @@
     "dev": {
       "posicao": 10,
       "rotulos": {
-        "memoria": "Manual",
+        "memoria": "Memória da EVM, sem coletor de lixo",
         "alvo_compilacao": "EVM"
       }
     }

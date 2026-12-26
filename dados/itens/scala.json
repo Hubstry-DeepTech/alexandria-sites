@@ -15,21 +15,36 @@
     {
       "evento_id": "origem",
       "tipo_evento": "primeira_versao",
-      "data": "2003",
+      "data": "2004",
       "precisao_temporal": "ano",
-      "descricao": "primeira versão pública"
+      "descricao": "primeira versão pública, segundo o criador; uma página antiga do site oficial indica 2003"
     }
   ],
   "afirmacoes": [
     {
       "alvo": "eventos/origem/data",
-      "valor": "2003",
-      "estado": "confirmada",
+      "valor": "2004",
+      "estado": "divergente",
       "referencia_editorial": true,
-      "data_conferencia": "2026-12-24",
+      "motivo": "Relato do criador da linguagem, com dia e mês; a outra fonte traz só o ano",
+      "data_conferencia": "2026-12-26",
       "evidencias": [
         {
-          "fonte_id": "f-85408c069f"
+          "fonte_id": "f-18e1d44ee6",
+          "localizacao": "Primeiro parágrafo: lançamento em 20 de janeiro, dez anos antes do texto de 2014"
+        }
+      ]
+    },
+    {
+      "alvo": "eventos/origem/data",
+      "valor": "2003",
+      "estado": "divergente",
+      "referencia_editorial": false,
+      "data_conferencia": "2026-12-26",
+      "evidencias": [
+        {
+          "fonte_id": "f-85408c069f",
+          "localizacao": "Histórico: primeira versão pública em 2003"
         }
       ]
     },

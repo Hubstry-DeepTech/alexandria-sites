@@ -9,7 +9,7 @@
   ],
   "classificacao": "proposta",
   "autoria": "William Stein",
-  "organizacao": "University of Washington",
+  "organizacao": "Universidade Harvard (primeira versão); University of Washington (desenvolvimento seguinte)",
   "proposito": "Matemática simbólica, teoria dos números, álgebra, geometria, criptografia",
   "documentacao": "f-8295f988e9",
   "eventos": [
@@ -43,6 +43,19 @@
       "evidencias": [
         {
           "fonte_id": "f-00cfa87c1e"
+        }
+      ]
+    },
+    {
+      "alvo": "organizacao",
+      "valor": "Universidade Harvard (primeira versão); University of Washington (desenvolvimento seguinte)",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-26",
+      "evidencias": [
+        {
+          "fonte_id": "f-84dc2a3bc0",
+          "localizacao": "Páginas 12 e 18"
         }
       ]
     }
