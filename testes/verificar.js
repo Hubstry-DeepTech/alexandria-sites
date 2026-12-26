@@ -34,7 +34,7 @@ for (const [site, lista] of Object.entries(sites)) {
 const nomes = new Set(sites.geral.filter(x => x.categoria === 'Linguagem').map(x => x.nome));
 for (const x of sites.geral) for (const l of x.linguagens_relacionadas || []) if (!nomes.has(l)) erros.push(`geral/${x.nome}: linguagem sem ficha: ${l}`);
 // Perda acidental de fichas: atualize os números ao incluir ou retirar itens
-const ESPERADO = { geral: 197, dev: 63 };
+const ESPERADO = { geral: 198, dev: 64 };
 for (const [k, n] of Object.entries(ESPERADO)) if (sites[k].length !== n) erros.push(`${k}: ${sites[k].length} fichas, esperado ${n}`);
 // A mesma linguagem precisa ter os mesmos dados nos dois sites. Memória e plataforma ficam de fora: o dev usa rótulos curtos para os filtros
 const COMUNS = ['ano_de_lançamento', 'marco_ano', 'fonte_ano', 'empresa', 'autor', 'fonte_autor', 'propósito', 'paradigma', 'hello_world', 'estrutura_condicional', 'estrutura_loop', 'operadores_matemáticos', 'operadores_lógicos', 'formas_sintáticas_principais', 'ides_principais', 'bibliotecas_principais', 'documentacao_oficial'];

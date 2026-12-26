@@ -1,0 +1,121 @@
+{
+  "item_id": "rattle",
+  "nome": "Rattle",
+  "natureza": "linguagem",
+  "dominio": "sistemas-e-baixo-nivel",
+  "areas_atlas": [
+    "arquitetura-e-desenvolvimento"
+  ],
+  "classificacao": "proposta",
+  "autoria": "Equipe da Anthropic",
+  "organizacao": "Anthropic",
+  "proposito": "Programação de sistemas com prova formal do código até o executável; prévia de pesquisa, não indicada para produção",
+  "documentacao": "f-855549c9d3",
+  "eventos": [
+    {
+      "evento_id": "origem",
+      "tipo_evento": "abertura_codigo",
+      "data": "2026-12-17",
+      "precisao_temporal": "dia",
+      "descricao": "publicação do código, em prévia de pesquisa"
+    }
+  ],
+  "afirmacoes": [
+    {
+      "alvo": "eventos/origem/data",
+      "valor": "2026-12-17",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-26",
+      "evidencias": [
+        {
+          "fonte_id": "f-dd175e181b",
+          "localizacao": "Data do commit \"Initial release\""
+        }
+      ]
+    },
+    {
+      "alvo": "autoria",
+      "valor": "Equipe da Anthropic",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-26",
+      "evidencias": [
+        {
+          "fonte_id": "f-778518f139",
+          "localizacao": "Seções iniciais e License"
+        }
+      ]
+    },
+    {
+      "alvo": "proposito",
+      "valor": "Programação de sistemas com prova formal do código até o executável; prévia de pesquisa, não indicada para produção",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-26",
+      "evidencias": [
+        {
+          "fonte_id": "f-778518f139",
+          "localizacao": "Abertura e Security considerations"
+        }
+      ]
+    }
+  ],
+  "atributos": {
+    "paradigmas": [
+      "Imperativa",
+      "Concorrente",
+      "Tipos dependentes"
+    ],
+    "exemplo": "#[total]\npub fn max(x: u8, y: u8) -> u8\n    ensures { result ≡ specs.larger x y }\n{\n    if x < y { y } else { x }\n}",
+    "recursos": [
+      "Contratos (requires e ensures)",
+      "Provas em AnTT",
+      "Ownership",
+      "Tipos lineares"
+    ],
+    "condicional": "if x < y { y } else { x }",
+    "repeticao": "for &x in readings { ... }",
+    "operadores_matematicos": [
+      "+",
+      "-",
+      "*",
+      "/",
+      "%"
+    ],
+    "operadores_logicos": [
+      "&&",
+      "||",
+      "!"
+    ],
+    "ferramentas": [
+      "Compilador rattle",
+      "Bazel"
+    ],
+    "bibliotecas": [
+      "core",
+      "alloc",
+      "std"
+    ]
+  },
+  "publicacao": {
+    "geral": {
+      "posicao": 198,
+      "categoria": "Linguagem",
+      "subgrupo": "Sistemas e baixo nível",
+      "rotulos": {
+        "memoria": "ownership e tipos lineares",
+        "memoria_grupo": "Posse ou tipos lineares",
+        "alvo_compilacao": "código de máquina x86-64",
+        "ambiente_execucao": "Linux x86-64"
+      }
+    },
+    "dev": {
+      "posicao": 64,
+      "rotulos": {
+        "memoria": "Ownership e tipos lineares",
+        "ambiente_execucao": "Linux x86-64"
+      }
+    }
+  }
+}

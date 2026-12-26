@@ -6369,5 +6369,58 @@
     },
     "categoria": "IA e modelos",
     "subgrupo": "Formatos de modelo"
+  },
+  {
+    "nome": "Rattle",
+    "ano_de_lançamento": 2026,
+    "empresa": "Anthropic",
+    "autor": "Equipe da Anthropic",
+    "propósito": "Programação de sistemas com prova formal do código até o executável; prévia de pesquisa, não indicada para produção",
+    "documentacao_oficial": "https://github.com/anthropics/rattle/blob/main/rattle/docs/GUIDE.md",
+    "marco_ano": "publicação do código, em prévia de pesquisa",
+    "fonte_ano": "https://github.com/anthropics/rattle/commit/3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "fonte_autor": "https://github.com/anthropics/rattle/blob/main/README.md",
+    "tipo_evento": "abertura_codigo",
+    "paradigma": [
+      "Imperativa",
+      "Concorrente",
+      "Tipos dependentes"
+    ],
+    "hello_world": "#[total]\npub fn max(x: u8, y: u8) -> u8\n    ensures { result ≡ specs.larger x y }\n{\n    if x < y { y } else { x }\n}",
+    "formas_sintáticas_principais": [
+      "Contratos (requires e ensures)",
+      "Provas em AnTT",
+      "Ownership",
+      "Tipos lineares"
+    ],
+    "estrutura_condicional": "if x < y { y } else { x }",
+    "estrutura_loop": "for &x in readings { ... }",
+    "operadores_matemáticos": [
+      "+",
+      "-",
+      "*",
+      "/",
+      "%"
+    ],
+    "operadores_lógicos": [
+      "&&",
+      "||",
+      "!"
+    ],
+    "ides_principais": [
+      "Compilador rattle",
+      "Bazel"
+    ],
+    "bibliotecas_principais": [
+      "core",
+      "alloc",
+      "std"
+    ],
+    "gerenciamento_memoria": "ownership e tipos lineares",
+    "memoria_grupo": "Posse ou tipos lineares",
+    "alvo_compilacao": "código de máquina x86-64",
+    "ambiente_execucao": "Linux x86-64",
+    "categoria": "Linguagem",
+    "subgrupo": "Sistemas e baixo nível"
   }
 ]
