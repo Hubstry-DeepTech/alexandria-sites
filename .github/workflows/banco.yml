@@ -40,17 +40,18 @@ jobs:
           path: /tmp/pacote
       - name: Instalar as ferramentas de teste, com versão e SHA-256 fixos
         run: bash testes/instalar.sh tofu fake-gcs-server
+      - name: Rodar o SQL do Athena num Trino de verdade, o motor em que ele se baseia
+        run: |
+          python3 -m venv /tmp/venv
+          /tmp/venv/bin/pip install -q --require-hashes --only-binary :all: -r ferramentas/requisitos-teste.txt
+          bash testes/trino.sh /tmp/pacote /tmp/venv/bin/python
       - name: Testar envio, carga, limites e recuperação com nuvens simuladas
         env:
           STORAGE_EMULATOR_HOST: http://127.0.0.1:4443
         run: |
-          python3 -m venv /tmp/venv
-          /tmp/venv/bin/pip install -q --require-hashes --only-binary :all: -r ferramentas/requisitos-teste.txt
           TZ=UTC fake-gcs-server -backend memory -scheme http -port 4443 -public-host 127.0.0.1:4443 > /tmp/gcs.log 2>&1 &
           for i in $(seq 20); do curl -fsS -o /dev/null http://127.0.0.1:4443/storage/v1/b?project=teste && break; sleep 1; done
           /tmp/venv/bin/python testes/test_nuvem.py /tmp/pacote
-      - name: Rodar o SQL do Athena num Trino de verdade, o motor em que ele se baseia
-        run: bash testes/trino.sh /tmp/pacote /tmp/venv/bin/python
       - name: Conferir a infraestrutura com planos simulados
         run: |
           tofu fmt -check -recursive infra/tofu
