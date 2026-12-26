@@ -53,6 +53,21 @@ for (const site of ['geral', 'dev']) {
     if (p.window.recomendarPorTarget && p.$('recomendTarget')) { p.digitar('recomendTarget', mal); p.window.recomendarPorTarget(); limpo(); }
   });
 }
+test('os contadores dizem o que contam', async () => {
+  for (const site of ['geral', 'dev']) {
+    const p = await abrir(site);
+    assert.match(p.window.document.body.textContent, /Anos com fonte indicada/);
+    assert.doesNotMatch(p.window.document.body.textContent + JSON.stringify([...p.window.document.querySelectorAll('[data-pt]')].map(e => ({ ...e.dataset }))), /conferidos em fonte primária|checked in a primary source|verificados en fuente primaria/);
+  }
+  const p = await abrir('dev'), esperado = p.dados.filter(x => /\bGC\b/.test(x.gerenciamento_memoria || '')).map(x => x.nome);
+  assert.ok(esperado.includes('Python') && esperado.includes('PHP')); assert.equal(p.$('statGC').textContent, String(esperado.length));
+});
+test('dev: Esc fecha a ficha e o foco volta', async () => {
+  const p = await abrir('dev'), d = p.window.document, botao = d.querySelector('#cards .detalhes-btn');
+  botao.focus(); p.window.mostrarDetalhes('Assembly'); assert.equal(d.activeElement.className, 'fechar');
+  d.dispatchEvent(new p.window.KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+  assert.equal(p.$('modal').style.display, 'none'); assert.equal(d.activeElement, botao);
+});
 test('geral: categorias, subgrupos e idiomas', async () => {
   const p = await abrir('geral');
   for (const c of new Set(p.dados.map(x => x.categoria))) { p.window.filtrarPorCategoria(c); assert.equal(p.cartoes(), p.dados.filter(x => x.categoria === c).length); }

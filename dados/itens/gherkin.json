@@ -81,7 +81,7 @@
       "subgrupo": "Dados, consulta e configuração",
       "rotulos": {
         "memoria": "N/A (DSL de especificação)",
-        "alvo_compilacao": "Step definitions (linguagem host)",
+        "alvo_compilacao": "Pickles (formato que o Cucumber executa)",
         "ambiente_execucao": "Cucumber test runner / CI/CD"
       }
     }

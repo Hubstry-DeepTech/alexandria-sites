@@ -188,7 +188,7 @@
   {
     "nome": "Clojure",
     "ano_de_lançamento": 2007,
-    "empresa": "Rich Hickey (origem); Cognitect (mantenedora)",
+    "empresa": "Rich Hickey (origem); Nubank (mantenedora)",
     "autor": "Rich Hickey",
     "propósito": "JVM, web e ciência de dados",
     "documentacao_oficial": "https://clojure.org/guides/getting_started",
@@ -422,7 +422,7 @@
   {
     "nome": "Solidity",
     "ano_de_lançamento": 2015,
-    "empresa": "Ethereum Foundation",
+    "empresa": "Ethereum Foundation (origem); Argot Collective (mantenedora)",
     "autor": "Gavin Wood, Christian Reitwiessner e outros",
     "propósito": "Contratos inteligentes na Ethereum",
     "documentacao_oficial": "https://docs.soliditylang.org/",
@@ -671,7 +671,7 @@
       "Dynamic typing",
       "List comprehensions"
     ],
-    "estrutura_condicional": "if cond: ... elif cond2: ... else: ...",
+    "estrutura_condicional": "if cond:\n    ...\nelif cond2:\n    ...\nelse:\n    ...",
     "estrutura_loop": "for item in items: ...",
     "operadores_matemáticos": [
       "+",
@@ -1951,8 +1951,8 @@
       "Redirecionamento",
       "Funções"
     ],
-    "estrutura_condicional": "if [ $cond ]; then ... else ... fi",
-    "estrutura_loop": "for i in $(seq 1 $n); do ... done",
+    "estrutura_condicional": "if [ -n \"$cond\" ]; then ...; else ...; fi",
+    "estrutura_loop": "for i in $(seq 1 \"$n\"); do ...; done",
     "operadores_matemáticos": [
       "+",
       "-",
@@ -2290,7 +2290,7 @@
       "VS Code (QDK)",
       "Jupyter"
     ],
-    "gerenciamento_memoria": "N/A (Quântico)"
+    "gerenciamento_memoria": "Qubits liberados no fim do escopo"
   },
   {
     "nome": "COBOL",

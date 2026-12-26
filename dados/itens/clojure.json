@@ -8,7 +8,7 @@
   ],
   "classificacao": "proposta",
   "autoria": "Rich Hickey",
-  "organizacao": "Rich Hickey (origem); Cognitect (mantenedora)",
+  "organizacao": "Rich Hickey (origem); Nubank (mantenedora)",
   "proposito": "JVM, web e ciência de dados",
   "documentacao": "f-9e0f80bb5d",
   "eventos": [
@@ -42,6 +42,19 @@
       "evidencias": [
         {
           "fonte_id": "f-2aee64f2f7"
+        }
+      ]
+    },
+    {
+      "alvo": "organizacao",
+      "valor": "Rich Hickey (origem); Nubank (mantenedora)",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-26",
+      "evidencias": [
+        {
+          "fonte_id": "f-2aee64f2f7",
+          "localizacao": "Equipe de desenvolvimento"
         }
       ]
     }

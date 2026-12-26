@@ -1,7 +1,7 @@
-// Abre o site geral num Chrome de verdade e confere larguras de celular, idiomas e teclado. Uso: node testes/larguras.js [PASTA_DAS_IMAGENS]
+// Abre os sites num Chrome de verdade. No geral, confere larguras de celular, idiomas e teclado; nos dois, abre todas as fichas em seis telas. Uso: node testes/larguras.js [PASTA_DAS_IMAGENS]
 const { spawn, execFileSync } = require('child_process'), http = require('http'), fs = require('fs'), os = require('os'), path = require('path'), assert = require('assert');
 const chrome = process.env.CHROME || ['google-chrome', 'chromium', 'chromium-browser'].find(c => { try { execFileSync('which', [c]); return true; } catch { return false; } });
-const pasta = path.join(__dirname, '..', 'sites', 'geral'), imagens = process.argv[2];
+let pasta = path.join(__dirname, '..', 'sites', 'geral'); const imagens = process.argv[2];
 const servidor = http.createServer((q, r) => {
   const f = path.join(pasta, path.basename(new URL(q.url, 'http://x').pathname) || 'index.html');
   if (!fs.existsSync(f)) { r.writeHead(404); return r.end(); }
@@ -52,7 +52,43 @@ const servidor = http.createServer((q, r) => {
       await js(`infoNome.value = 'orquestrador'; infoNome.focus()`); await tecla('Enter');
       assert.match(await js('cards.textContent'), /Apache Airflow/);
     }
+    let abertas = 0;
+    for (const site of ['geral', 'dev']) {
+      pasta = path.join(__dirname, '..', 'sites', site);
+      for (const [largura, altura] of [[320, 740], [360, 740], [390, 740], [568, 320], [768, 1024], [1366, 768]]) {
+        await cdp('Emulation.setDeviceMetricsOverride', { width: largura, height: altura, deviceScaleFactor: 1, mobile: largura < 800 });
+        await cdp('Page.navigate', { url: `http://127.0.0.1:${servidor.address().port}/?${site}-${largura}` });
+        for (let i = 0; i < 50 && !(await js(`location.search === '?${site}-${largura}' && document.readyState === 'complete' && document.querySelectorAll('#cards .card').length > 0`)); i++) await new Promise(r => setTimeout(r, 100));
+        const r = await js(`(() => {
+          const d = document.documentElement, c = document.querySelector('#modal .conteudo'), b = document.querySelector('#modal .fechar'), ruins = [];
+          const visivel = () => { const q = b.getBoundingClientRect(); return q.top >= 0 && q.left >= 0 && q.bottom <= ${altura} && q.right <= d.clientWidth + 1; };
+          const pagina = d.scrollWidth - d.clientWidth;
+          for (const l of linguagens) {
+            mostrarDetalhes(l.nome); const q = c.getBoundingClientRect();
+            if (!visivel()) ruins.push(l.nome + ': botão de fechar fora da tela');
+            if (q.top < 0 || q.bottom > ${altura}) ruins.push(l.nome + ': ficha maior que a tela');
+            if (c.scrollWidth > c.clientWidth + 1) ruins.push(l.nome + ': rolagem lateral na ficha');
+            c.scrollTop = c.scrollHeight;
+            if (c.scrollTop + c.clientHeight < c.scrollHeight - 1) ruins.push(l.nome + ': o fim da ficha não é alcançável');
+            ${site === 'dev' ? "if (!visivel()) ruins.push(l.nome + ': botão some ao rolar');" : ''}
+            fecharModal();
+          }
+          return { n: linguagens.length, pagina, ruins };
+        })()`);
+        abertas += r.n;
+        if (r.pagina > 0) problemas.push(`${site} ${largura}x${altura}: página ${r.pagina}px mais larga que a tela`);
+        problemas.push(...r.ruins.slice(0, 5).map(x => `${site} ${largura}x${altura} ${x} (${r.ruins.length} casos)`));
+      }
+      // Teclado: abre pelo botão, circula na ficha, fecha com Esc e devolve o foco
+      await js(`document.querySelector('#cards .detalhes-btn').focus()`); await tecla('Enter');
+      assert.equal(await js(`modal.style.display + document.activeElement.className`), 'flexfechar', site);
+      for (let i = 0; i < 12; i++) await tecla('Tab');
+      assert.ok(await js('modal.contains(document.activeElement)'), `${site}: o foco saiu da ficha`);
+      await tecla('Escape');
+      assert.equal(await js(`modal.style.display + document.activeElement.className`), 'nonedetalhes-btn', site);
+    }
     assert.deepEqual(problemas, []);
+    console.log(`OK: ${abertas} aberturas de ficha, em seis telas de 320 a 1366 px, com botão de fechar visível e sem rolagem lateral`);
     console.log('OK: 320, 360 e 390 px, em português, inglês e espanhol, sem corte lateral; navegação completa por teclado');
     codigo = 0;
   } catch (e) { console.error(e); } finally { p.kill(); servidor.close(); process.exit(codigo); }

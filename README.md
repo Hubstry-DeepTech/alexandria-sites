@@ -11,7 +11,7 @@ Os dados de cada site ficam em `linguagens.json`.
 
 ## Dados e fontes
 
-- `ano_de_lançamento` vem com `marco_ano`, que diz a que fato o ano se refere, e `fonte_ano`, o link da fonte primária.
+- `ano_de_lançamento` vem com `marco_ano`, que diz a que fato o ano se refere, e `fonte_ano`, o link da fonte, de preferência primária.
 - Sem `fonte_ano`, o site mostra "a confirmar em fonte primária". Não preencha a fonte sem abrir a página e encontrar o ano nela.
 - `fonte_autor` traz o link que sustenta a autoria das linguagens: a página diz quem criou ou é o texto em que o criador apresenta a linguagem. Sem ela, o site mostra "autoria a confirmar". Nas demais categorias, a autoria ainda não foi conferida.
 - A mesma linguagem precisa ter os mesmos dados nos dois sites. O teste confere isso.

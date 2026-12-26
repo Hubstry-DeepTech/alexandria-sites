@@ -1123,6 +1123,17 @@
     }
   },
   {
+    "fonte_id": "f-7efe65c3e6",
+    "endereco": "https://docs.python.org/3/reference/compound_stmts.html",
+    "tipo_fonte": "primaria",
+    "classificacao": "revisada",
+    "data_acesso": "2026-12-26",
+    "verificacao_automatica": {
+      "estado": "acessivel",
+      "data": "2026-12-26"
+    }
+  },
+  {
     "fonte_id": "f-41ddd9c132",
     "endereco": "https://docs.pytorch.org/docs/stable/",
     "tipo_fonte": "nao_classificada",
@@ -1158,6 +1169,17 @@
     "verificacao_automatica": {
       "estado": "acessivel",
       "data": "2026-12-24"
+    }
+  },
+  {
+    "fonte_id": "f-eae2118c77",
+    "endereco": "https://docs.saltproject.io/en/latest/topics/about_salt_project.html",
+    "tipo_fonte": "primaria",
+    "classificacao": "revisada",
+    "data_acesso": "2026-12-26",
+    "verificacao_automatica": {
+      "estado": "acessivel",
+      "data": "2026-12-26"
     }
   },
   {
@@ -4018,6 +4040,28 @@
     "verificacao_automatica": {
       "estado": "acessivel",
       "data": "2026-12-24"
+    }
+  },
+  {
+    "fonte_id": "f-8ee40ed4f9",
+    "endereco": "https://www.gnu.org/software/bash/manual/html_node/Conditional-Constructs.html",
+    "tipo_fonte": "primaria",
+    "classificacao": "revisada",
+    "data_acesso": "2026-12-26",
+    "verificacao_automatica": {
+      "estado": "acessivel",
+      "data": "2026-12-26"
+    }
+  },
+  {
+    "fonte_id": "f-798700bbd8",
+    "endereco": "https://www.gnu.org/software/bash/manual/html_node/Looping-Constructs.html",
+    "tipo_fonte": "primaria",
+    "classificacao": "revisada",
+    "data_acesso": "2026-12-26",
+    "verificacao_automatica": {
+      "estado": "acessivel",
+      "data": "2026-12-26"
     }
   },
   {

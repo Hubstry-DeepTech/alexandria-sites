@@ -58,7 +58,7 @@
     }
     h1 {
       font-family: 'Orbitron', monospace;
-      font-size: 3.2rem;
+      font-size: min(3.2rem, 13vw);
       margin: 0.2em 0;
       letter-spacing: 2px;
       color: var(--amarelo);
@@ -215,7 +215,7 @@
       gap: 1.2em;
       margin: 0 auto 2.5em auto;
       padding: 0 1.5em;
-      max-width: 1400px;
+      max-width: min(1400px, calc(100% - 3em));
     }
     .card {
       background: var(--azul-card);
@@ -310,15 +310,22 @@
       padding: 2.1em 1.4em 1.2em 1.5em;
       max-width: 540px;
       min-width: 260px;
+      /* desconta o espaçamento interno, que soma por fora */
+      max-height: calc(94vh - 3.3em);
+      max-height: calc(94dvh - 3.3em);
+      overflow-y: auto;
+      overflow-wrap: anywhere;
       position: relative;
       text-align: left;
       font-size: 1.05em;
     }
     #modal .fechar {
-      position: absolute;
-      right: 16px; top: 8px;
+      position: sticky;
+      top: 0;
+      float: right;
+      z-index: 1;
       color: var(--amarelo);
-      background: none;
+      background: var(--branco);
       border: none;
       font-size: 1.4em;
       cursor: pointer;
@@ -333,12 +340,12 @@
       margin: 0.6em 0 0.9em 0;
     }
     @media (max-width: 900px) {
-      .top-links { position: static; margin-bottom: 1em; justify-content: center;}
+      .top-links { position: static; flex-wrap: wrap; margin-bottom: 1em; justify-content: center;}
       header { padding-top: 2.5em; }
       .painel-cmd { flex-direction: column; gap: 12px; }
     }
     @media (max-width: 700px) {
-      #cards, #resultados { grid-template-columns: 1fr; padding: 0 0.2em;}
+      #cards, #resultados { grid-template-columns: 1fr; padding: 0 0.2em; max-width: calc(100% - 0.4em);}
       #modal .conteudo { padding: 1.3em 0.7em 0.7em 0.7em; max-width: 97vw;}
       .painel-cmd { padding: 1.3em 0.7em 1.3em 0.7em;}
     }
@@ -415,6 +422,7 @@
       cursor: pointer;
       padding: 1em 1.6em;
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 0.8em;
@@ -620,8 +628,8 @@
       <span class="arrow">&#9654;</span>
       Sobre o acervo e as fontes
     </button>
-    <div class="whitepaper-content"><p>O Alexandria é um acervo de consulta para comparar linguagens de programação. Cada ficha descreve uma linguagem com os mesmos campos, para permitir a leitura lado a lado.<br><br><b>Como ler o ano.</b> A origem de uma tecnologia raramente é um único dia. Por isso, a ficha diz a que fato o ano se refere, como anúncio, primeira versão ou versão 1.0, e traz o link da fonte. Quando o ano ainda não foi confirmado em fonte primária, a ficha avisa.<br><br><b>Fontes.</b> A preferência é por documentação oficial, anúncios dos criadores, artigos originais, normas e repositórios oficiais.<br><br><b>Limites.</b> A conferência com fonte cobre o ano de cada ficha e a autoria das linguagens. Quando a autoria ainda não tem fonte, a ficha avisa. Os demais campos foram revisados, mas ainda não têm fonte individual. As ferramentas e bibliotecas citadas são exemplos, não recomendações. O acervo não mede desempenho nem popularidade. O acervo com as demais categorias está em <a href="https://alexandria.hubstry.dev" style="color:inherit">alexandria.hubstry.dev</a>.</p>
-      <p><b>Anos conferidos em fonte primária:</b> <span id="conferencia">—</span><br><b>Autorias conferidas em fonte:</b> <span id="conferencia-autor">—</span></p></div>
+    <div class="whitepaper-content"><p>O Alexandria é um acervo de consulta para comparar linguagens de programação. Cada ficha descreve uma linguagem com os mesmos campos, para permitir a leitura lado a lado.<br><br><b>Como ler o ano.</b> A origem de uma tecnologia raramente é um único dia. Por isso, a ficha diz a que fato o ano se refere, como anúncio, primeira versão ou versão 1.0, e traz o link da fonte. Quando o ano ainda não tem fonte, a ficha avisa.<br><br><b>Fontes.</b> A preferência é por documentação oficial, anúncios dos criadores, artigos originais, normas e repositórios oficiais.<br><br><b>Limites.</b> A conferência com fonte cobre o ano de cada ficha e a autoria das linguagens. Quando a autoria ainda não tem fonte, a ficha avisa. Os demais campos foram revisados, mas ainda não têm fonte individual. As ferramentas e bibliotecas citadas são exemplos, não recomendações. O acervo não mede desempenho nem popularidade. O acervo com as demais categorias está em <a href="https://alexandria.hubstry.dev" style="color:inherit">alexandria.hubstry.dev</a>.</p>
+      <p><b>Anos com fonte indicada:</b> <span id="conferencia">—</span><br><b>Autorias conferidas em fonte:</b> <span id="conferencia-autor">—</span></p></div>
   </div>
 </header>
 
@@ -742,9 +750,9 @@
 <main id="cards"></main>
 
 <!-- Modal detalhado -->
-<div id="modal">
+<div id="modal" role="dialog" aria-modal="true" aria-label="Ficha">
   <div class="conteudo">
-    <button class="fechar" onclick="fecharModal()">&times;</button>
+    <button class="fechar" aria-label="Fechar" onclick="fecharModal()">&times;</button>
     <div id="detalheConteudo"></div>
   </div>
 </div>

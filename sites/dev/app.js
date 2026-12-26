@@ -144,11 +144,26 @@ window.mostrarDetalhes = function(nome) {
     ${corpoFicha(lang)}
   `;
   detalheConteudo.innerHTML = html;
+  if (modal.style.display !== "flex") focoAnterior = document.activeElement;
   modal.style.display = "flex";
+  modal.querySelector('.conteudo').scrollTop = 0;
+  modal.querySelector('.fechar').focus();
 };
+let focoAnterior = null;
+
+// Teclado: Esc fecha a ficha e Tab fica dentro dela
+document.addEventListener('keydown', e => {
+  if (modal.style.display !== "flex") return;
+  if (e.key === 'Escape') return fecharModal();
+  if (e.key !== 'Tab') return;
+  const alvos = [...modal.querySelectorAll('button, a[href]')], primeiro = alvos[0], ultimo = alvos[alvos.length - 1];
+  if (e.shiftKey && document.activeElement === primeiro) { e.preventDefault(); ultimo.focus(); }
+  else if (!e.shiftKey && document.activeElement === ultimo) { e.preventDefault(); primeiro.focus(); }
+});
 
 window.fecharModal = function() {
   modal.style.display = "none";
+  focoAnterior?.focus?.();
 };
 
 window.onclick = function(event) {
@@ -502,7 +517,7 @@ function buildStatsDashboard() {
   let gcCount = 0, manualCount = 0;
   linguagens.forEach(l => {
     const m = (l.gerenciamento_memoria || '').toLowerCase();
-    if (m === 'gc') gcCount++;
+    if (/\bgc\b/.test(m)) gcCount++;  // inclui quem combina GC com contagem de referências
     else if (m === 'manual') manualCount++;
   });
   document.getElementById('statGC').textContent = gcCount;
