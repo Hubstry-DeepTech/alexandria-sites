@@ -1571,6 +1571,39 @@
     }
   },
   {
+    "fonte_id": "f-778518f139",
+    "endereco": "https://github.com/anthropics/rattle/blob/main/README.md",
+    "tipo_fonte": "primaria",
+    "classificacao": "revisada",
+    "data_acesso": "2026-12-26",
+    "verificacao_automatica": {
+      "estado": "acessivel",
+      "data": "2026-12-26"
+    }
+  },
+  {
+    "fonte_id": "f-855549c9d3",
+    "endereco": "https://github.com/anthropics/rattle/blob/main/rattle/docs/GUIDE.md",
+    "tipo_fonte": "primaria",
+    "classificacao": "revisada",
+    "data_acesso": "2026-12-26",
+    "verificacao_automatica": {
+      "estado": "acessivel",
+      "data": "2026-12-26"
+    }
+  },
+  {
+    "fonte_id": "f-dd175e181b",
+    "endereco": "https://github.com/anthropics/rattle/commit/3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "tipo_fonte": "primaria",
+    "classificacao": "revisada",
+    "data_acesso": "2026-12-26",
+    "verificacao_automatica": {
+      "estado": "acessivel",
+      "data": "2026-12-26"
+    }
+  },
+  {
     "fonte_id": "f-fb587ea4c8",
     "endereco": "https://github.com/apache/airflow/blob/HEAD/LICENSE",
     "titulo": "LICENSE",
