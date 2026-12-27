@@ -6,7 +6,7 @@ Uso:
   python3 ferramentas/validar.py contra REF   confere também contra outro commit, como origin/main
   python3 ferramentas/validar.py baixar   retira de dados/pendencias.json o que já ganhou prova (nunca acrescenta)
 """
-import collections, datetime, hashlib, ipaddress, json, pathlib, re, subprocess, sys
+import collections, datetime, hashlib, ipaddress, json, pathlib, re, subprocess, sys, unicodedata
 from urllib.parse import urlsplit
 from jsonschema import Draft202012Validator
 
@@ -211,6 +211,18 @@ def resumo(valor):
     return hashlib.sha256(canonico(valor).encode()).hexdigest()[:12]
 
 
+def sem_formatacao(texto):
+    """Só letras e números, para comparar textos sem contar espaços, acentos, maiúsculas, pontuação e caracteres invisíveis."""
+    t = unicodedata.normalize('NFKD', texto)
+    t = unicodedata.normalize('NFKD', ''.join(c for c in t if unicodedata.category(c) not in ('Mn', 'Cf')).casefold())
+    return ' '.join(re.findall(r'[^\W_]+', t))
+
+
+def identidade(prova):
+    """A mesma prova continua a mesma quando só a formatação muda. O texto gravado não é alterado."""
+    return prova['fonte_id'], sem_formatacao(prova.get('localizacao', ''))
+
+
 def provadas(x):
     return {a['alvo'] for a in x['afirmacoes'] if a['referencia_editorial'] and a['estado'] in COMPROVA}
 
@@ -246,13 +258,13 @@ def contra_base(b, pendencias, base):
         antes = campos_publicados(x0) if x0 else {}
         com_prova, com_prova_antes = provadas(x), provadas(x0) if x0 else set()
         conhecidas = {canonico(a) for a in x0['afirmacoes']} if x0 else set()
-        provas_antes = {(a['alvo'], canonico(p)): a['valor'] for a in (x0['afirmacoes'] if x0 else []) for p in a.get('evidencias', [])}
+        provas_antes = {(a['alvo'], identidade(p)): a['valor'] for a in (x0['afirmacoes'] if x0 else []) for p in a.get('evidencias', [])}
         for a in x['afirmacoes']:
             if canonico(a) in conhecidas:
                 continue
-            if a['estado'] in COMPROVA and not all(p.get('localizacao', '').strip() for p in a.get('evidencias', [{}])):
+            if a['estado'] in COMPROVA and not all(sem_formatacao(p.get('localizacao', '')) for p in a.get('evidencias', [{}])):
                 e(f'{a["alvo"]}: afirmação nova ou alterada sem a localização da prova')
-            if a['estado'] in COMPROVA and all(provas_antes.get((a['alvo'], canonico(p)), a['valor']) != a['valor'] for p in a.get('evidencias', [])):
+            if a['estado'] in COMPROVA and all(provas_antes.get((a['alvo'], identidade(p)), a['valor']) != a['valor'] for p in a.get('evidencias', [])):
                 e(f'{a["alvo"]}: o valor mudou, mas a prova é a mesma do valor anterior')
             if a['estado'] == 'a_confirmar' and 'evidencias' in a:
                 e(f'{a["alvo"]}: afirmação a confirmar não pode levar a fonte como se fosse prova')

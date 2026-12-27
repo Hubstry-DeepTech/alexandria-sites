@@ -1,5 +1,5 @@
 """Prova que a validação aceita os dados atuais e recusa cada tipo de erro."""
-import ast, copy, json, pathlib, re, subprocess, sys, unittest
+import ast, copy, json, pathlib, re, subprocess, sys, unicodedata, unittest
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent / 'ferramentas'))
 import validar as v
 
@@ -222,7 +222,7 @@ class Provas(unittest.TestCase):
     def test_caso_2_afirmacao_nova_sem_localizacao_e_com_data_antiga(self):
         self.x['organizacao'] = 'Outra'
         a = self.provar('zig', 'organizacao', 'Outra', data_conferencia='2020-01-01')
-        for local in (None, '', '  '):
+        for local in (None, '', '  ', '\u00a0', '\u200b', ' . '):
             if local is not None:
                 a['evidencias'][0]['localizacao'] = local
             self.recusa('zig: organizacao: afirmação nova ou alterada sem a localização')
@@ -254,6 +254,28 @@ class Provas(unittest.TestCase):
             self.recusa(f'solidity: publicacao/{site}/memoria: o valor mudou, mas a prova é a mesma')
 
     # Outras tentativas de contornar a regra
+    def test_prova_antiga_com_outra_formatacao_continua_antiga(self):
+        original = self.afirmacao('fastify', 'organizacao')['evidencias']
+        formatos = {
+            'igual': lambda t: t, 'espaço no início': lambda t: '  ' + t, 'espaço no fim': lambda t: t + ' ', 'espaços repetidos': lambda t: t.replace(' ', '   '),
+            'tabulação e quebra de linha': lambda t: '\t' + t.replace(' ', '\n'), 'espaço inseparável': lambda t: t.replace(' ', '\u00a0'), 'caractere invisível': lambda t: t[:2] + '\u200b' + t[2:] + '\ufeff',
+            'Unicode decomposto': lambda t: unicodedata.normalize('NFD', t), 'letras de largura dupla': lambda t: ''.join(chr(ord(c) + 0xfee0) if '!' <= c <= '~' else c for c in t),
+            'maiúsculas': str.upper, 'pontuação': lambda t: '"' + t.replace(' ', ' - ') + '."'}
+        base = copy.deepcopy(BASE['itens'])
+        # Localização com acento, para que a forma decomposta seja mesmo diferente
+        for x in (base['fastify'], self.b['itens']['fastify']):
+            next(a for a in x['afirmacoes'] if a['alvo'] == 'organizacao')['evidencias'] = [dict(p, localizacao='Seção 1, organização atual') for p in original]
+        for nome, mudar in formatos.items():
+            with self.subTest(nome):
+                self.b['itens']['fastify']['organizacao'] = 'Fundação Inventada'
+                a = self.afirmacao('fastify', 'organizacao'); texto = mudar('Seção 1, organização atual')
+                a |= {'valor': 'Fundação Inventada', 'evidencias': [dict(p, localizacao=texto) for p in original]}
+                erros = v.contra_base(self.b, self.p, base)
+                self.assertIn('fastify: organizacao: o valor mudou, mas a prova é a mesma do valor anterior', erros)
+                self.assertEqual(a['evidencias'][0]['localizacao'], texto)  # o conteúdo gravado não é tocado
+        a['evidencias'] = [dict(p, localizacao='Seção 2, organização atual') for p in original]
+        self.assertEqual(v.contra_base(self.b, self.p, base), [])  # outro trecho da mesma fonte é outra prova
+
     def test_pendencia_nao_pode_ser_acrescentada_nem_trocada(self):
         self.p['zig']['autoria'] = v.resumo(self.x['autoria']); self.recusa('zig: autoria: pendência')
         self.p = v.ler('dados/pendencias.json'); self.p['zig']['organizacao'] = '0' * 12; self.recusa('zig: organizacao: pendência que não corresponde')
