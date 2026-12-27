@@ -41,7 +41,7 @@
     },
     {
       "alvo": "publicacao/geral/memoria",
-      "valor": "GC da JVM ou do Kotlin/Native, conforme o destino",
+      "valor": "GC da JVM, do WebAssembly (WasmGC) ou do Kotlin/Native, conforme o destino; no JavaScript, a confirmar",
       "estado": "confirmada",
       "referencia_editorial": true,
       "data_conferencia": "2026-12-26",
@@ -49,6 +49,10 @@
         {
           "fonte_id": "f-d3dd83cdfd",
           "localizacao": "Abertura e seção Garbage collector"
+        },
+        {
+          "fonte_id": "f-3f9f0a2c43",
+          "localizacao": "Seção Kotlin/Wasm use cases, sobre WasmGC"
         }
       ]
     }
@@ -94,7 +98,7 @@
       "categoria": "Linguagem",
       "subgrupo": "Propósito geral",
       "rotulos": {
-        "memoria": "GC da JVM ou do Kotlin/Native, conforme o destino",
+        "memoria": "GC da JVM, do WebAssembly (WasmGC) ou do Kotlin/Native, conforme o destino; no JavaScript, a confirmar",
         "memoria_grupo": "GC",
         "alvo_compilacao": "JVM, JavaScript, WebAssembly e código nativo",
         "ambiente_execucao": "JVM, navegador ou sistema operacional",

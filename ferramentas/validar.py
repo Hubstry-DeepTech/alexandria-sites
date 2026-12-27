@@ -3,15 +3,17 @@
 Uso:
   python3 ferramentas/validar.py          confere tudo
   python3 ferramentas/validar.py gerar    confere dados/ e reescreve os arquivos dos sites
+  python3 ferramentas/validar.py contra REF   confere também contra outro commit, como origin/main
   python3 ferramentas/validar.py baixar   retira de dados/pendencias.json o que já ganhou prova (nunca acrescenta)
 """
-import collections, datetime, hashlib, ipaddress, json, pathlib, re, sys
+import collections, datetime, hashlib, ipaddress, json, pathlib, re, subprocess, sys
 from urllib.parse import urlsplit
 from jsonschema import Draft202012Validator
 
 RAIZ = pathlib.Path(__file__).resolve().parent.parent
 ler = lambda p: json.loads((RAIZ / p).read_text(encoding='utf-8'))
 PRECISAO = {4: 'ano', 7: 'mes', 10: 'dia'}
+COMPROVA = ('confirmada', 'divergente')  # estados que exigem evidência
 AUSENTE = object()  # campo que não existe, diferente de campo nulo
 
 # Campos do modelo e seus nomes nos arquivos dos sites
@@ -41,7 +43,7 @@ def valor_do_alvo(item, alvo):
     """Valor estrutural a que uma afirmação se refere; None se o alvo não existir."""
     p = alvo.split('/')
     if p[0] == 'eventos':
-        achados = [e[p[2]] for e in item['eventos'] if e['evento_id'] == p[1]]
+        achados = [e.get(p[2]) for e in item['eventos'] if e['evento_id'] == p[1]]
         return achados[0] if len(achados) == 1 else None
     if p[0] == 'publicacao':
         return item['publicacao'].get(p[1], {}).get('rotulos', {}).get(p[2])
@@ -193,49 +195,92 @@ def validar(b):
     return erros
 
 
-PROVA_COM_LOCALIZACAO = '2026-12-26'  # conferências a partir desta data precisam dizer onde a prova está
-AVISAM_AUTORIA = ('Linguagem', 'Dados e análise', 'IA e modelos')  # categorias em que a ficha mostra "autoria a confirmar"
-
-
 def campos_publicados(x):
     """Cada campo factual que chega às fichas, com o nome usado nas afirmações."""
     c = {k: x[k] for k in ('nome', 'autoria', 'organizacao', 'proposito')}
-    c |= {f'eventos/{e["evento_id"]}/data': e['data'] for e in x['eventos']}
+    c |= {f'eventos/{e["evento_id"]}/{k}': e[k] for e in x['eventos'] for k in ('data', 'tipo_evento', 'descricao') if k in e}
     c |= {f'atributos/{k}': z for k, z in x['atributos'].items()}
     return c | {f'publicacao/{s}/{k}': z for s, p in x['publicacao'].items() for k, z in p['rotulos'].items()}
 
 
+def canonico(valor):
+    return json.dumps(valor, ensure_ascii=False, sort_keys=True)
+
+
 def resumo(valor):
-    return hashlib.sha256(json.dumps(valor, ensure_ascii=False, sort_keys=True).encode()).hexdigest()[:12]
+    return hashlib.sha256(canonico(valor).encode()).hexdigest()[:12]
+
+
+def provadas(x):
+    return {a['alvo'] for a in x['afirmacoes'] if a['referencia_editorial'] and a['estado'] in COMPROVA}
 
 
 def avisado(x, alvo):
-    """A própria ficha avisa o leitor de que falta confirmar."""
-    marcada = any(a['alvo'] == alvo and a['referencia_editorial'] and a['estado'] == 'a_confirmar' for a in x['afirmacoes'])
-    return marcada and (alvo.startswith('eventos/') or (alvo == 'autoria' and x['publicacao'].get('geral', {}).get('categoria', 'Linguagem') in AVISAM_AUTORIA))
+    """A própria ficha avisa o leitor de que falta confirmar: só acontece no ano e na autoria."""
+    return (alvo == 'autoria' or re.fullmatch('eventos/[^/]+/data', alvo)) and any(a['alvo'] == alvo and a['referencia_editorial'] and a['estado'] == 'a_confirmar' for a in x['afirmacoes'])
 
 
 def sem_prova(b, pendencias):
-    """Recusa valor novo ou alterado sem evidência. O que já estava no ar sem prova fica listado em pendencias.json.
-
-    Confere que a evidência existe e diz onde está; se ela sustenta mesmo o valor é decisão de quem revisa.
-    """
+    """Todo campo publicado tem prova, aviso na ficha ou registro em pendencias.json com o mesmo valor."""
     erros, vistas = [], set()
     for i, x in b['itens'].items():
-        provadas = {a['alvo'] for a in x['afirmacoes'] if a['referencia_editorial'] and a['estado'] in ('confirmada', 'divergente')}
-        for a in x['afirmacoes']:
-            if a.get('data_conferencia', '') >= PROVA_COM_LOCALIZACAO and any('localizacao' not in e for e in a.get('evidencias', [])):
-                erros.append(f'{i}: {a["alvo"]}: a evidência precisa dizer onde está a prova (localizacao)')
+        com_prova = provadas(x)
         for alvo, valor in campos_publicados(x).items():
-            pendente = pendencias.get(i, {}).get(alvo)
-            if alvo in provadas or avisado(x, alvo):
+            if alvo in com_prova or avisado(x, alvo):
                 continue
-            if pendente == resumo(valor):
+            if pendencias.get(i, {}).get(alvo) == resumo(valor):
                 vistas.add((i, alvo))
             else:
                 erros.append(f'{i}: {alvo}: valor novo ou alterado sem comprovação')
-    erros += [f'{i}: {alvo}: pendência resolvida ou inexistente; rode "validar.py baixar"' for i, l in pendencias.items() for alvo in l if (i, alvo) not in vistas]
+    return erros + [f'{i}: {alvo}: pendência resolvida ou inexistente; rode "validar.py baixar"' for i, l in pendencias.items() for alvo in l if (i, alvo) not in vistas]
+
+
+def contra_base(b, pendencias, base):
+    """Compara com os itens da main. A comparação é do conteúdo: datas declaradas no arquivo não dispensam nada.
+
+    Confere que a prova existe e diz onde está; se ela sustenta mesmo o valor é decisão de quem revisa.
+    """
+    erros = []
+    for i, x in b['itens'].items():
+        e, x0 = lambda m: erros.append(f'{i}: {m}'), base.get(i)
+        antes = campos_publicados(x0) if x0 else {}
+        com_prova, com_prova_antes = provadas(x), provadas(x0) if x0 else set()
+        conhecidas = {canonico(a) for a in x0['afirmacoes']} if x0 else set()
+        provas_antes = {(a['alvo'], canonico(p)): a['valor'] for a in (x0['afirmacoes'] if x0 else []) for p in a.get('evidencias', [])}
+        for a in x['afirmacoes']:
+            if canonico(a) in conhecidas:
+                continue
+            if a['estado'] in COMPROVA and not all(p.get('localizacao', '').strip() for p in a.get('evidencias', [{}])):
+                e(f'{a["alvo"]}: afirmação nova ou alterada sem a localização da prova')
+            if a['estado'] in COMPROVA and all(provas_antes.get((a['alvo'], canonico(p)), a['valor']) != a['valor'] for p in a.get('evidencias', [])):
+                e(f'{a["alvo"]}: o valor mudou, mas a prova é a mesma do valor anterior')
+            if a['estado'] == 'a_confirmar' and 'evidencias' in a:
+                e(f'{a["alvo"]}: afirmação a confirmar não pode levar a fonte como se fosse prova')
+        for alvo, valor in campos_publicados(x).items():
+            if alvo in com_prova:
+                continue
+            if alvo in com_prova_antes:
+                e(f'{alvo}: perdeu a comprovação que tinha na main')
+            elif alvo in antes and canonico(antes[alvo]) == canonico(valor):
+                continue
+            elif x0 or not avisado(x, alvo):  # só item novo pode entrar com ano ou autoria a confirmar
+                e(f'{alvo}: valor novo ou alterado sem comprovação')
+    for i, l in pendencias.items():
+        antes = campos_publicados(base[i]) if i in base else {}
+        for alvo, h in l.items():
+            if alvo not in antes or resumo(antes[alvo]) != h or alvo in provadas(base[i]):
+                erros.append(f'{i}: {alvo}: pendência que não corresponde a um valor sem prova da main')
     return erros
+
+
+def itens_do_git(ref):
+    """Itens como estavam em outro commit. Sem acesso ao commit, para: não há comparação pela metade."""
+    git = lambda *a: subprocess.run(['git', *a], cwd=RAIZ, capture_output=True, check=True).stdout
+    nomes = git('ls-tree', '--name-only', '-z', ref, 'dados/itens/').decode().split('\0')
+    itens = {pathlib.PurePath(n).stem: json.loads(git('show', f'{ref}:{n}')) for n in nomes if n.endswith('.json')}
+    if not itens:
+        raise SystemExit(f'{ref}: nenhum item encontrado')
+    return itens
 
 
 def gerar(b, site):
@@ -249,17 +294,22 @@ def gerar(b, site):
                  'autor': x['autoria'], 'propósito': x['proposito'], 'documentacao_oficial': fontes[x['documentacao']]}
         if 'descricao' in origem:
             ficha['marco_ano'] = origem['descricao']
-        for alvo, campo in ((f'eventos/{origem["evento_id"]}/data', 'fonte_ano'), ('autoria', 'fonte_autor')):
-            if ref[alvo].get('evidencias'):
-                ficha[campo] = fontes[ref[alvo]['evidencias'][0]['fonte_id']]
+        for alvo, campo in ((f'eventos/{origem["evento_id"]}/data', 'ano'), ('autoria', 'autor')):
+            ficha[f'estado_{campo}'] = ref[alvo]['estado']
+            if ref[alvo]['estado'] in COMPROVA:
+                ficha[f'fonte_{campo}'] = fontes[ref[alvo]['evidencias'][0]['fonte_id']]
+            outras = [a for a in x['afirmacoes'] if a['alvo'] == alvo and not a['referencia_editorial'] and a['estado'] == 'divergente']
+            if outras:
+                ficha[f'divergencia_{campo}'] = [{'valor': a['valor'], 'fonte': fontes[a['evidencias'][0]['fonte_id']]} for a in outras]
         if site == 'geral' and origem['tipo_evento'] != 'nao_determinado':
             ficha['tipo_evento'] = origem['tipo_evento']
         em_ordem = sorted(x['eventos'], key=lambda ev: (ev['data'], ev['evento_id']))
         if len(x['eventos']) > 1:  # linha do tempo: separa início, anúncio, versão pública e versão 1.0
             ficha['marcos'] = []
             for ev in em_ordem:
-                provas = ref[f'eventos/{ev["evento_id"]}/data'].get('evidencias')
-                ficha['marcos'].append({'data': ev['data'], 'tipo': ev['tipo_evento'], 'marco': ev['descricao']} | ({'fonte': fontes[provas[0]['fonte_id']]} if provas else {}))
+                af = ref[f'eventos/{ev["evento_id"]}/data']
+                provas = af['evidencias'] if af['estado'] in COMPROVA else None
+                ficha['marcos'].append({'data': ev['data'], 'tipo': ev['tipo_evento'], 'marco': ev['descricao'], 'estado': af['estado']} | ({'fonte': fontes[provas[0]['fonte_id']]} if provas else {}))
         if x.get('subtipo') in TIPOS:
             ficha['tipo'] = TIPOS[x['subtipo']]
         ficha.update({ATRIBUTOS[k]: v for k, v in x['atributos'].items()})
@@ -318,7 +368,10 @@ if __name__ == '__main__':
         velhas = {tuple(e.split(': ')[:2]) for e in sem_prova(base, pendencias) if 'rode "validar.py baixar"' in e}
         pendencias = {i: r for i, l in pendencias.items() if (r := {a: z for a, z in l.items() if (i, a) not in velhas})}
         (RAIZ / 'dados/pendencias.json').write_text(texto(pendencias), encoding='utf-8')
-    problemas = problemas or sem_prova(base, pendencias) or comparar(base) or fora_da_forma(base)
+    problemas = problemas or sem_prova(base, pendencias)
+    if not problemas and sys.argv[1:2] == ['contra']:
+        problemas = contra_base(base, pendencias, itens_do_git(sys.argv[2]))
+    problemas = problemas or comparar(base) or fora_da_forma(base)
     if problemas:
         sys.exit('\n'.join(problemas))
     af = collections.Counter((a['alvo'].split('/')[0], a['estado']) for x in base['itens'].values() for a in x['afirmacoes'])

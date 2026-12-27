@@ -3,6 +3,8 @@
     "nome": "cbc0fefb2123",
     "organizacao": "bd19cc9e2c7b",
     "proposito": "1bb69e37dc0d",
+    "eventos/origem/tipo_evento": "f678c72ad7fb",
+    "eventos/origem/descricao": "465eabf63403",
     "atributos/paradigmas": "93a171200bf1",
     "atributos/exemplo": "2b56860ea1f0",
     "atributos/recursos": "e0aa3c1e3121",
@@ -20,6 +22,8 @@
     "nome": "a39afeed7d33",
     "organizacao": "e933fd092ada",
     "proposito": "83d4d6ee975f",
+    "eventos/origem/tipo_evento": "e1a3896b01ef",
+    "eventos/origem/descricao": "db3a5958fe97",
     "atributos/paradigmas": "7a217703c26b",
     "atributos/exemplo": "ac37814fb234",
     "atributos/recursos": "17a43ca57369",
@@ -37,14 +41,17 @@
   },
   "adonisjs": {
     "nome": "6f243de62519",
-    "autoria": "45fb5dc2b27d",
     "organizacao": "fba8c5e78688",
-    "proposito": "082560a5e861"
+    "proposito": "082560a5e861",
+    "eventos/origem/tipo_evento": "f678c72ad7fb",
+    "eventos/origem/descricao": "e238d4e6e52f"
   },
   "agda": {
     "nome": "89c4f24e20c7",
     "organizacao": "022a718f0ac1",
     "proposito": "36a195e03a27",
+    "eventos/origem/tipo_evento": "a8ed44873c15",
+    "eventos/origem/descricao": "accd499d21b7",
     "atributos/paradigmas": "0961e8c41016",
     "atributos/exemplo": "a4a7d25662ec",
     "atributos/recursos": "308fba1f5913",
@@ -63,6 +70,8 @@
     "nome": "7c09b5e1c724",
     "organizacao": "0e63e6dc84ec",
     "proposito": "66e037f3da8d",
+    "eventos/origem/tipo_evento": "e1a3896b01ef",
+    "eventos/origem/descricao": "c654c1fd0592",
     "atributos/paradigmas": "46f6888bcea6",
     "atributos/exemplo": "b9ddffe11390",
     "atributos/recursos": "84580faa8e28",
@@ -77,52 +86,83 @@
   },
   "android-studio": {
     "nome": "153cd92d6f87",
-    "autoria": "c8f7463a61de",
     "organizacao": "a4f2cf81a927",
     "proposito": "8390be6e19c4",
+    "eventos/origem/tipo_evento": "07c72bd1a3cf",
+    "eventos/origem/descricao": "e0e8e83f99df",
     "atributos/licenca": "d163ddf8280f",
     "atributos/sistemas": "fa0b30b67870"
   },
   "angular": {
     "nome": "73811000fdb0",
-    "autoria": "6fd25d93efb7",
     "organizacao": "a4f2cf81a927",
-    "proposito": "6911a34a1857"
+    "proposito": "6911a34a1857",
+    "eventos/origem/tipo_evento": "c24109312c6f",
+    "eventos/origem/descricao": "8cba3249dc47"
   },
   "ansible": {
     "nome": "c517e4330999",
-    "autoria": "47e035529130",
     "organizacao": "60c0e809db79",
-    "proposito": "2f6c2f6b1430"
+    "proposito": "2f6c2f6b1430",
+    "eventos/origem/tipo_evento": "bb8d2842ab64",
+    "eventos/origem/descricao": "142dd9c7702c"
   },
   "apache-airflow": {
     "nome": "af8c12e04645",
     "organizacao": "ffd32e35fbd9",
     "proposito": "c5dc7c2596b6",
+    "eventos/origem/tipo_evento": "07c72bd1a3cf",
+    "eventos/origem/descricao": "e0e8e83f99df",
+    "eventos/inicio/tipo_evento": "f678c72ad7fb",
+    "eventos/inicio/descricao": "e2748fc57c12",
+    "eventos/incubadora/tipo_evento": "837c66b52d48",
+    "eventos/incubadora/descricao": "cf1ba5afe2d9",
+    "eventos/principal/tipo_evento": "837c66b52d48",
+    "eventos/principal/descricao": "75c17aa276f3",
     "atributos/regime": "b23a5d9cce43"
   },
   "apache-iceberg": {
     "nome": "66df8b7b584a",
     "organizacao": "5a71a1683d43",
     "proposito": "8f0e389b2d58",
+    "eventos/origem/tipo_evento": "59e3391d0bc6",
+    "eventos/origem/descricao": "77b0717e92d1",
+    "eventos/incubadora/tipo_evento": "837c66b52d48",
+    "eventos/incubadora/descricao": "cf1ba5afe2d9",
+    "eventos/principal/tipo_evento": "837c66b52d48",
+    "eventos/principal/descricao": "75c17aa276f3",
     "atributos/regime": "12dcf7d3dc2f"
   },
   "apache-parquet": {
     "nome": "3052fd302444",
     "organizacao": "1a73a08d894d",
     "proposito": "9a7a2966e47d",
+    "eventos/origem/tipo_evento": "07c72bd1a3cf",
+    "eventos/origem/descricao": "e0e8e83f99df",
+    "eventos/inicio/tipo_evento": "bb8d2842ab64",
+    "eventos/inicio/descricao": "0be3da3722cb",
+    "eventos/versao-1-0/tipo_evento": "4a92497af407",
+    "eventos/versao-1-0/descricao": "ce4c71b5e214",
     "atributos/regime": "12dcf7d3dc2f"
   },
   "apache-spark": {
     "nome": "49b12e30c911",
     "organizacao": "e25dfa27c40a",
     "proposito": "1b004f1b5093",
+    "eventos/origem/tipo_evento": "59e3391d0bc6",
+    "eventos/origem/descricao": "1eb1774d3754",
+    "eventos/inicio/tipo_evento": "f678c72ad7fb",
+    "eventos/inicio/descricao": "1db5d2006dea",
+    "eventos/apache/tipo_evento": "837c66b52d48",
+    "eventos/apache/descricao": "bd53389cb353",
     "atributos/regime": "b23a5d9cce43"
   },
   "apex": {
     "nome": "5552dd32314e",
     "organizacao": "0e0574953307",
     "proposito": "876ecdc41cb4",
+    "eventos/origem/tipo_evento": "07c72bd1a3cf",
+    "eventos/origem/descricao": "e0e8e83f99df",
     "atributos/paradigmas": "ce42e8c48e26",
     "atributos/exemplo": "d6dc9741538c",
     "atributos/recursos": "d8e36ec45bd3",
@@ -135,20 +175,23 @@
   },
   "appdynamics": {
     "nome": "01807370c4b4",
-    "autoria": "68e26a781eae",
     "organizacao": "4e70f5fd2e99",
-    "proposito": "b07f991a4c1f"
+    "proposito": "b07f991a4c1f",
+    "eventos/origem/tipo_evento": "059cc42f69d3"
   },
   "argocd": {
     "nome": "c9dce92b3d23",
-    "autoria": "f6821b3cb7c6",
     "organizacao": "23ac8e9b3325",
-    "proposito": "63459f22c252"
+    "proposito": "63459f22c252",
+    "eventos/origem/tipo_evento": "c24109312c6f",
+    "eventos/origem/descricao": "6efe47327f21"
   },
   "assembly": {
     "nome": "67d2ec01cdce",
     "organizacao": "3c8fe5c9b0b5",
     "proposito": "5ab611fc4b1c",
+    "eventos/origem/tipo_evento": "837c66b52d48",
+    "eventos/origem/descricao": "6d25c5ab5efa",
     "atributos/paradigmas": "c2564e733724",
     "atributos/exemplo": "742ca96ebbcb",
     "atributos/recursos": "f54b3e0f4408",
@@ -165,50 +208,58 @@
   },
   "astro": {
     "nome": "3d76c47a365b",
-    "autoria": "5466d6d53f76",
     "organizacao": "3b73e9a773d4",
-    "proposito": "e0d48334d2c6"
+    "proposito": "e0d48334d2c6",
+    "eventos/origem/tipo_evento": "07c72bd1a3cf",
+    "eventos/origem/descricao": "e0e8e83f99df"
   },
   "aws-codepipeline": {
     "nome": "310f02f6202f",
-    "autoria": "26d10a93e66a",
     "organizacao": "72f59cb2a182",
-    "proposito": "c175e4212622"
+    "proposito": "c175e4212622",
+    "eventos/origem/tipo_evento": "fc141623946a",
+    "eventos/origem/descricao": "4903b9bf18e4"
   },
   "aws-lambda": {
     "nome": "c672b6f07738",
-    "autoria": "4438ceca1003",
     "organizacao": "72f59cb2a182",
-    "proposito": "55a378cfabda"
+    "proposito": "55a378cfabda",
+    "eventos/origem/tipo_evento": "07c72bd1a3cf",
+    "eventos/origem/descricao": "e0e8e83f99df"
   },
   "azure-devops": {
     "nome": "9835b336fb11",
-    "autoria": "c6fd137803a6",
     "organizacao": "9a638d930e8e",
-    "proposito": "bfd0b5716e16"
+    "proposito": "bfd0b5716e16",
+    "eventos/origem/tipo_evento": "07c72bd1a3cf",
+    "eventos/origem/descricao": "e0e8e83f99df"
   },
   "azure-functions": {
     "nome": "9a20914f6cd1",
-    "autoria": "c6fd137803a6",
     "organizacao": "9a638d930e8e",
-    "proposito": "f6565a86e6db"
+    "proposito": "f6565a86e6db",
+    "eventos/origem/tipo_evento": "07c72bd1a3cf",
+    "eventos/origem/descricao": "e0e8e83f99df"
   },
   "backbone": {
     "nome": "6cd7ba347ad1",
-    "autoria": "4093b62574d5",
     "organizacao": "4093b62574d5",
-    "proposito": "41700c52ba81"
+    "proposito": "41700c52ba81",
+    "eventos/origem/tipo_evento": "c24109312c6f",
+    "eventos/origem/descricao": "1566b6606fb3"
   },
   "bamboo": {
     "nome": "bd9f360000ae",
-    "autoria": "2faec451f9a1",
     "organizacao": "763f1e02a7cb",
-    "proposito": "bae5ba4369d3"
+    "proposito": "bae5ba4369d3",
+    "eventos/origem/tipo_evento": "059cc42f69d3"
   },
   "bash": {
     "nome": "6dab78873536",
     "organizacao": "c32cf9a9252d",
     "proposito": "1e31ba3f2a0a",
+    "eventos/origem/tipo_evento": "c24109312c6f",
+    "eventos/origem/descricao": "301e47f3c3b5",
     "atributos/paradigmas": "ac5e1ba91f63",
     "atributos/exemplo": "b0a548a7c194",
     "atributos/recursos": "0193def74bf8",
@@ -224,6 +275,8 @@
     "nome": "d3f877cd7cc8",
     "organizacao": "8798de84e6d9",
     "proposito": "a73dd39dc825",
+    "eventos/origem/tipo_evento": "c24109312c6f",
+    "eventos/origem/descricao": "84813d048daf",
     "atributos/paradigmas": "5c5870e73a80",
     "atributos/exemplo": "2bc13132112c",
     "atributos/recursos": "9cebb06a63a7",
@@ -241,30 +294,39 @@
     "nome": "e9c37b1d8e4c",
     "organizacao": "f40c4aa7d50b",
     "proposito": "0870de45136b",
+    "eventos/origem/tipo_evento": "07c72bd1a3cf",
+    "eventos/origem/descricao": "84a14e2e8148",
+    "eventos/abertura/tipo_evento": "fc141623946a",
+    "eventos/abertura/descricao": "89fdea7bb325",
     "atributos/regime": "0bd3c4c57403"
   },
   "blitz": {
     "nome": "94301d76568c",
-    "autoria": "6f60b9abc556",
     "organizacao": "8a9c6ac72230",
-    "proposito": "ef579fe25049"
+    "proposito": "ef579fe25049",
+    "eventos/origem/tipo_evento": "bb8d2842ab64",
+    "eventos/origem/descricao": "142dd9c7702c"
   },
   "boost": {
     "nome": "3c8057345b36",
-    "autoria": "1b70caf22cee",
     "organizacao": "ebaa019a7573",
     "proposito": "7d4161aff11c",
+    "eventos/origem/tipo_evento": "c24109312c6f",
+    "eventos/origem/descricao": "dc52c2d20b30",
     "atributos/licenca": "80f806102883"
   },
   "bun": {
     "nome": "103cf18a806c",
-    "autoria": "5f94d0432683",
-    "proposito": "e7b98f67a534"
+    "proposito": "e7b98f67a534",
+    "eventos/origem/tipo_evento": "4a92497af407",
+    "eventos/origem/descricao": "3cc99145a6bc"
   },
   "c": {
     "nome": "c2e8c0cc2e73",
     "organizacao": "f60255637709",
     "proposito": "d0b4641bad60",
+    "eventos/origem/tipo_evento": "f678c72ad7fb",
+    "eventos/origem/descricao": "514d7bf840ed",
     "atributos/paradigmas": "5c5870e73a80",
     "atributos/exemplo": "881e2fbf4504",
     "atributos/recursos": "3d8a72e6b540",
@@ -280,27 +342,31 @@
   },
   "cassandra": {
     "nome": "014e03598d70",
-    "autoria": "d864376a5cb5",
     "organizacao": "9bc31c9ecf5f",
-    "proposito": "a85fcb85afda"
+    "proposito": "a85fcb85afda",
+    "eventos/origem/tipo_evento": "07c72bd1a3cf",
+    "eventos/origem/descricao": "e0e8e83f99df"
   },
   "chef": {
     "nome": "9593928fa0ad",
-    "autoria": "ae292c26cf79",
     "organizacao": "e5535e79819c",
-    "proposito": "2e049a3c8d81"
+    "proposito": "2e049a3c8d81",
+    "eventos/origem/tipo_evento": "07c72bd1a3cf",
+    "eventos/origem/descricao": "e0e8e83f99df"
   },
   "circleci": {
     "nome": "879d0a15dbb2",
-    "autoria": "0852679721f7",
     "organizacao": "879d0a15dbb2",
-    "proposito": "32e88d7c8b5f"
+    "proposito": "32e88d7c8b5f",
+    "eventos/origem/tipo_evento": "7c93edd91f8d",
+    "eventos/origem/descricao": "29ae270a372b"
   },
   "cirq": {
     "nome": "3f266cdc6ad7",
-    "autoria": "f7d36805ff0d",
     "organizacao": "a4f2cf81a927",
     "proposito": "d524ca8fdbf1",
+    "eventos/origem/tipo_evento": "07c72bd1a3cf",
+    "eventos/origem/descricao": "e0e8e83f99df",
     "atributos/paradigmas": "ca1323cc862a",
     "atributos/exemplo": "614ad6f5df95",
     "atributos/recursos": "5ad0d779d1e1",
@@ -315,14 +381,17 @@
   },
   "clion": {
     "nome": "33bbb2328800",
-    "autoria": "4f4b2779b4ee",
     "organizacao": "8c57bf239e21",
     "proposito": "881e3ed2f1eb",
+    "eventos/origem/tipo_evento": "4a92497af407",
+    "eventos/origem/descricao": "3cc99145a6bc",
     "atributos/sistemas": "fa0b30b67870"
   },
   "clojure": {
     "nome": "8047aa461373",
     "proposito": "04b0aceb0982",
+    "eventos/origem/tipo_evento": "c24109312c6f",
+    "eventos/origem/descricao": "e4cd7029c5b4",
     "atributos/paradigmas": "de2a026e2774",
     "atributos/exemplo": "8dafbfe7fc51",
     "atributos/recursos": "90997f93461f",
@@ -342,14 +411,17 @@
   },
   "cloudflare-workers": {
     "nome": "db162fc8a6b2",
-    "autoria": "974b114cbdcb",
     "organizacao": "2131eb68de76",
-    "proposito": "94ca2e0a0e2f"
+    "proposito": "94ca2e0a0e2f",
+    "eventos/origem/tipo_evento": "07c72bd1a3cf",
+    "eventos/origem/descricao": "e0e8e83f99df"
   },
   "cobol": {
     "nome": "c19b79052a28",
     "organizacao": "2e97b07fe280",
     "proposito": "4da1638c34f1",
+    "eventos/origem/tipo_evento": "837c66b52d48",
+    "eventos/origem/descricao": "acf33c35a9b7",
     "atributos/paradigmas": "9979499cc8d1",
     "atributos/exemplo": "c34501abc044",
     "atributos/recursos": "0dc2903faa91",
@@ -369,6 +441,8 @@
     "nome": "f3c665f0e8eb",
     "organizacao": "1a5bbe0060b6",
     "proposito": "887263497795",
+    "eventos/origem/tipo_evento": "c24109312c6f",
+    "eventos/origem/descricao": "78bf1b47b77b",
     "atributos/paradigmas": "7111856702dd",
     "atributos/exemplo": "feb06a048d40",
     "atributos/recursos": "681cbf7116bc",
@@ -388,6 +462,8 @@
     "nome": "987f03fa8a65",
     "organizacao": "93cdc7a579e5",
     "proposito": "b41166b1f66a",
+    "eventos/origem/tipo_evento": "c24109312c6f",
+    "eventos/origem/descricao": "681f95667e6d",
     "atributos/paradigmas": "ca1323cc862a",
     "atributos/exemplo": "c0adb5247a1a",
     "atributos/recursos": "d1d9e48a8e4b",
@@ -407,6 +483,8 @@
     "nome": "58a165be9356",
     "organizacao": "9a638d930e8e",
     "proposito": "ff00ab08789a",
+    "eventos/origem/tipo_evento": "c24109312c6f",
+    "eventos/origem/descricao": "0620bfa8a7ab",
     "atributos/paradigmas": "7689223d4123",
     "atributos/exemplo": "99f021f14e57",
     "atributos/recursos": "f555a686dc6d",
@@ -428,6 +506,8 @@
     "nome": "8f097023401b",
     "organizacao": "6b0e91c6940d",
     "proposito": "569fa3c4f4ce",
+    "eventos/origem/tipo_evento": "c24109312c6f",
+    "eventos/origem/descricao": "0a13e516f456",
     "atributos/paradigmas": "0bbbcaf4a8a3",
     "atributos/exemplo": "607a24741a44",
     "atributos/recursos": "030bb1740711",
@@ -441,15 +521,18 @@
   },
   "d3-js": {
     "nome": "e47a92b03357",
-    "autoria": "3e6ba0752738",
     "organizacao": "e24ce3284278",
     "proposito": "a7c5d8834789",
+    "eventos/origem/tipo_evento": "f678c72ad7fb",
+    "eventos/origem/descricao": "465eabf63403",
     "atributos/licenca": "b8b8a150f954"
   },
   "dart": {
     "nome": "fa7243fc1dab",
     "organizacao": "a4f2cf81a927",
     "proposito": "207eea412d42",
+    "eventos/origem/tipo_evento": "07c72bd1a3cf",
+    "eventos/origem/descricao": "e0e8e83f99df",
     "atributos/paradigmas": "ce42e8c48e26",
     "atributos/exemplo": "acc82ee9ac37",
     "atributos/recursos": "675686621198",
@@ -469,14 +552,16 @@
   },
   "datadog": {
     "nome": "471e58a95f12",
-    "autoria": "2d7884980f4c",
     "organizacao": "471e58a95f12",
-    "proposito": "7d0bde1e455d"
+    "proposito": "7d0bde1e455d",
+    "eventos/origem/tipo_evento": "7c93edd91f8d",
+    "eventos/origem/descricao": "29ae270a372b"
   },
   "datalog": {
     "nome": "171fbf9c7a35",
     "organizacao": "f09984da139c",
     "proposito": "2b939288d385",
+    "eventos/origem/tipo_evento": "059cc42f69d3",
     "atributos/paradigmas": "eb62c1b49339",
     "atributos/exemplo": "750c1f66b78b",
     "atributos/recursos": "72f453a2fd49",
@@ -493,12 +578,18 @@
     "nome": "b60a16306a8b",
     "organizacao": "88fe35a40fa5",
     "proposito": "4e49db833de9",
+    "eventos/origem/tipo_evento": "bb8d2842ab64",
+    "eventos/origem/descricao": "142dd9c7702c",
+    "eventos/versao-1-0/tipo_evento": "4a92497af407",
+    "eventos/versao-1-0/descricao": "2b9832f69cd5",
     "atributos/regime": "b23a5d9cce43"
   },
   "delphi": {
     "nome": "8f08bce7f90d",
     "organizacao": "31843f7b2d48",
     "proposito": "340c3fd15b91",
+    "eventos/origem/tipo_evento": "c24109312c6f",
+    "eventos/origem/descricao": "fd75c4582004",
     "atributos/paradigmas": "4a2ebfa003dd",
     "atributos/exemplo": "7f531e69df93",
     "atributos/recursos": "3c392d2bc952",
@@ -516,32 +607,42 @@
   },
   "deno": {
     "nome": "de1f3eda95a6",
-    "autoria": "28d2f1cab829",
-    "proposito": "aea85b7607d0"
+    "proposito": "aea85b7607d0",
+    "eventos/origem/tipo_evento": "c24109312c6f",
+    "eventos/origem/descricao": "6efe47327f21"
   },
   "docker": {
     "nome": "bee7e9871124",
-    "autoria": "22be6f20aa3f",
     "organizacao": "5500bf7aa4b1",
-    "proposito": "145f05fe67ce"
+    "proposito": "145f05fe67ce",
+    "eventos/origem/tipo_evento": "07c72bd1a3cf",
+    "eventos/origem/descricao": "91644c0c9ebb"
   },
   "duckdb": {
     "nome": "06f9ca497c72",
     "organizacao": "027e95f7c61b",
     "proposito": "5d263407a351",
+    "eventos/origem/tipo_evento": "c24109312c6f",
+    "eventos/origem/descricao": "7ab4587dfecb",
+    "eventos/inicio/tipo_evento": "bb8d2842ab64",
+    "eventos/inicio/descricao": "142dd9c7702c",
+    "eventos/versao-1-0/tipo_evento": "4a92497af407",
+    "eventos/versao-1-0/descricao": "3cc99145a6bc",
     "atributos/regime": "b23a5d9cce43"
   },
   "dynamodb": {
     "nome": "6b0baaacbfdd",
-    "autoria": "26d10a93e66a",
     "organizacao": "72f59cb2a182",
-    "proposito": "c2a6873915f8"
+    "proposito": "c2a6873915f8",
+    "eventos/origem/tipo_evento": "c24109312c6f",
+    "eventos/origem/descricao": "fd75c4582004"
   },
   "eclipse": {
     "nome": "2c2bf26a9517",
-    "autoria": "1dab59f3f14b",
     "organizacao": "5d674820ef08",
     "proposito": "887f0989c167",
+    "eventos/origem/tipo_evento": "f678c72ad7fb",
+    "eventos/origem/descricao": "f6f53e35aceb",
     "atributos/licenca": "fb1e9752ac44",
     "atributos/sistemas": "fa0b30b67870"
   },
@@ -549,6 +650,8 @@
     "nome": "35b1fa0c7931",
     "organizacao": "5448acc968d3",
     "proposito": "c1eb30b0f040",
+    "eventos/origem/tipo_evento": "bb8d2842ab64",
+    "eventos/origem/descricao": "142dd9c7702c",
     "atributos/paradigmas": "6c2e8d5008c6",
     "atributos/exemplo": "3250b89c256d",
     "atributos/recursos": "cf70c86aae55",
@@ -568,14 +671,17 @@
   },
   "elk-stack": {
     "nome": "a8c6e32448fe",
-    "autoria": "16034ad91d15",
     "organizacao": "70cbe0a7f9b4",
-    "proposito": "33427d378db9"
+    "proposito": "33427d378db9",
+    "eventos/origem/tipo_evento": "7c93edd91f8d",
+    "eventos/origem/descricao": "151832c643e3"
   },
   "elm": {
     "nome": "697be743c212",
     "organizacao": "5b083d1e3fed",
     "proposito": "d17e6e2b328a",
+    "eventos/origem/tipo_evento": "a8ed44873c15",
+    "eventos/origem/descricao": "766c2233537d",
     "atributos/paradigmas": "de2a026e2774",
     "atributos/exemplo": "8063c6504639",
     "atributos/recursos": "c015208c46a2",
@@ -595,14 +701,17 @@
   },
   "ember": {
     "nome": "a19cab6d41df",
-    "autoria": "e6860217b1bc",
     "organizacao": "a8c2030be92b",
-    "proposito": "9d47a6237195"
+    "proposito": "9d47a6237195",
+    "eventos/origem/tipo_evento": "bb8d2842ab64",
+    "eventos/origem/descricao": "24a8cc1d66d2"
   },
   "erlang": {
     "nome": "798043abe3fa",
     "organizacao": "8a52ee17aaec",
     "proposito": "a07b07397331",
+    "eventos/origem/tipo_evento": "f678c72ad7fb",
+    "eventos/origem/descricao": "1733df0a9ffd",
     "atributos/paradigmas": "6c2e8d5008c6",
     "atributos/exemplo": "ebed9a0ac0bc",
     "atributos/recursos": "ca657120d1d2",
@@ -622,36 +731,44 @@
   },
   "express-js": {
     "nome": "1ab3577d6b69",
-    "autoria": "d76de13d904e",
     "organizacao": "505a1893f8b4",
-    "proposito": "432130a931fc"
+    "proposito": "432130a931fc",
+    "eventos/origem/tipo_evento": "4a92497af407",
+    "eventos/origem/descricao": "3cc99145a6bc"
   },
   "fastify": {
     "nome": "32ef56cab16d",
-    "proposito": "75c4cbbb88db"
+    "proposito": "75c4cbbb88db",
+    "eventos/origem/tipo_evento": "c24109312c6f",
+    "eventos/origem/descricao": "6efe47327f21"
   },
   "firebase": {
     "nome": "c9db2ab8d5b2",
-    "autoria": "4d80f0447bd8",
     "organizacao": "963f21155d96",
-    "proposito": "f6d2147b6762"
+    "proposito": "f6d2147b6762",
+    "eventos/origem/tipo_evento": "7c93edd91f8d",
+    "eventos/origem/descricao": "09b5053889c7"
   },
   "flutter": {
     "nome": "fb6159a69480",
-    "autoria": "74d2fb228b23",
     "organizacao": "a4f2cf81a927",
-    "proposito": "18ebb25f57e5"
+    "proposito": "18ebb25f57e5",
+    "eventos/origem/tipo_evento": "c24109312c6f",
+    "eventos/origem/descricao": "1f05872ce434"
   },
   "flux": {
     "nome": "d18c55130928",
-    "autoria": "412b4e73f89d",
     "organizacao": "197641862ef5",
-    "proposito": "fa5387ecdd72"
+    "proposito": "fa5387ecdd72",
+    "eventos/origem/tipo_evento": "bb8d2842ab64",
+    "eventos/origem/descricao": "027ed2770234"
   },
   "forth": {
     "nome": "c0b0eaaa061e",
     "organizacao": "0277b3016d55",
     "proposito": "1feb3d71b189",
+    "eventos/origem/tipo_evento": "a8ed44873c15",
+    "eventos/origem/descricao": "ff9e82f83c00",
     "atributos/paradigmas": "b061ebadc00a",
     "atributos/exemplo": "fe60b154efd0",
     "atributos/recursos": "11e6c5c211bb",
@@ -670,6 +787,8 @@
     "nome": "06b5cfcf2373",
     "organizacao": "7ea667b65865",
     "proposito": "27c0d2bb1db6",
+    "eventos/origem/tipo_evento": "c24109312c6f",
+    "eventos/origem/descricao": "20aacba5eb0a",
     "atributos/paradigmas": "9979499cc8d1",
     "atributos/exemplo": "be2650941760",
     "atributos/recursos": "5e06bbced939",
@@ -686,14 +805,17 @@
   },
   "fresh": {
     "nome": "f04321b95415",
-    "autoria": "30466171e902",
     "organizacao": "da670d944ab0",
-    "proposito": "d62c623fde43"
+    "proposito": "d62c623fde43",
+    "eventos/origem/tipo_evento": "4a92497af407",
+    "eventos/origem/descricao": "3cc99145a6bc"
   },
   "fsharp": {
     "nome": "592843edeecb",
     "organizacao": "ac531e174827",
     "proposito": "b4bd0221add2",
+    "eventos/origem/tipo_evento": "f678c72ad7fb",
+    "eventos/origem/descricao": "e238d4e6e52f",
     "atributos/paradigmas": "1f43abff61eb",
     "atributos/exemplo": "a38cf4630d1e",
     "atributos/recursos": "37a83bce1093",
@@ -713,14 +835,17 @@
   },
   "gatsby": {
     "nome": "450dc99de9b3",
-    "autoria": "c904a18e7aef",
     "organizacao": "cab16579f9d4",
-    "proposito": "f5f2b4346cb9"
+    "proposito": "f5f2b4346cb9",
+    "eventos/origem/tipo_evento": "f678c72ad7fb",
+    "eventos/origem/descricao": "e238d4e6e52f"
   },
   "gherkin": {
     "nome": "c459a6dfb663",
     "organizacao": "dde5d2372073",
     "proposito": "ee2cbd930c57",
+    "eventos/origem/tipo_evento": "c24109312c6f",
+    "eventos/origem/descricao": "55005212da30",
     "atributos/paradigmas": "dd87314dc2b8",
     "atributos/exemplo": "52e3a0ecc819",
     "atributos/recursos": "a169cb40f7f4",
@@ -736,21 +861,24 @@
   },
   "github-actions": {
     "nome": "6e1a29c67c91",
-    "autoria": "40fe68a0388d",
     "organizacao": "39e9afd22929",
-    "proposito": "a7eabb8b7f5c"
+    "proposito": "a7eabb8b7f5c",
+    "eventos/origem/tipo_evento": "fc141623946a",
+    "eventos/origem/descricao": "4903b9bf18e4"
   },
   "gitlab-ci": {
     "nome": "ac94ee6a6f4e",
-    "autoria": "4df9558390d8",
     "organizacao": "a69549203c1b",
-    "proposito": "69f38d81035f"
+    "proposito": "69f38d81035f",
+    "eventos/origem/tipo_evento": "bb8d2842ab64",
+    "eventos/origem/descricao": "027ed2770234"
   },
   "gnu-emacs": {
     "nome": "a4cc38f3369f",
-    "autoria": "da0e87fda9ae",
     "organizacao": "f1245448decb",
     "proposito": "2698844c23b3",
+    "eventos/origem/tipo_evento": "c24109312c6f",
+    "eventos/origem/descricao": "0a13e516f456",
     "atributos/licenca": "34d9e93002d8",
     "atributos/sistemas": "fa0b30b67870"
   },
@@ -758,6 +886,8 @@
     "nome": "2c67c45995f6",
     "organizacao": "f1245448decb",
     "proposito": "c7da0814a943",
+    "eventos/origem/tipo_evento": "f678c72ad7fb",
+    "eventos/origem/descricao": "5759c76e4178",
     "atributos/paradigmas": "535e234bbf5d",
     "atributos/exemplo": "4e24b9ac9116",
     "atributos/recursos": "a771d41909fc",
@@ -775,6 +905,8 @@
     "nome": "0eb2e8c39630",
     "organizacao": "a4f2cf81a927",
     "proposito": "3cd89c112c55",
+    "eventos/origem/tipo_evento": "59e3391d0bc6",
+    "eventos/origem/descricao": "1eb1774d3754",
     "atributos/paradigmas": "faccb7a944d8",
     "atributos/exemplo": "9782e980acf2",
     "atributos/recursos": "1f0727bed939",
@@ -793,24 +925,28 @@
   },
   "google-cloud-build": {
     "nome": "849786984ea5",
-    "autoria": "3a484970411d",
     "organizacao": "f40c4aa7d50b",
-    "proposito": "507b50447799"
+    "proposito": "507b50447799",
+    "eventos/origem/tipo_evento": "92dbcac12989",
+    "eventos/origem/descricao": "06788c8f2e64"
   },
   "google-cloud-functions": {
-    "autoria": "3a484970411d",
     "organizacao": "f40c4aa7d50b",
-    "proposito": "3685ae702bf6"
+    "proposito": "3685ae702bf6",
+    "eventos/origem/tipo_evento": "059cc42f69d3"
   },
   "grafana": {
     "nome": "ba2ccfb5cddd",
-    "autoria": "853fd6da6189",
     "organizacao": "5d2b7229940f",
-    "proposito": "4febcd376be7"
+    "proposito": "4febcd376be7",
+    "eventos/origem/tipo_evento": "4a92497af407",
+    "eventos/origem/descricao": "3cc99145a6bc"
   },
   "graphql": {
     "nome": "448a9057010f",
     "proposito": "2b26bf53aed0",
+    "eventos/origem/tipo_evento": "e1a3896b01ef",
+    "eventos/origem/descricao": "a6b3c7a8bd5b",
     "atributos/paradigmas": "dd87314dc2b8",
     "atributos/exemplo": "00a1e2ba52d9",
     "atributos/recursos": "ec75709e0042",
@@ -825,6 +961,8 @@
     "nome": "5f1621f942a0",
     "organizacao": "3110a9062515",
     "proposito": "77619f052849",
+    "eventos/origem/tipo_evento": "bb8d2842ab64",
+    "eventos/origem/descricao": "142dd9c7702c",
     "atributos/paradigmas": "faf5e815378b",
     "atributos/exemplo": "be79b0ae1037",
     "atributos/recursos": "26ed75f7ac33",
@@ -846,6 +984,8 @@
     "nome": "d4ea2559a04e",
     "organizacao": "344306b5c351",
     "proposito": "e60c3ebd3acc",
+    "eventos/origem/tipo_evento": "07c72bd1a3cf",
+    "eventos/origem/descricao": "e0e8e83f99df",
     "atributos/paradigmas": "dc7c7827dd17",
     "atributos/exemplo": "19f50fa5f074",
     "atributos/recursos": "b8d05215ea8d",
@@ -860,14 +1000,17 @@
   },
   "hapi": {
     "nome": "ae1b03f984c6",
-    "autoria": "21da86860397",
     "organizacao": "3da0fbf4854c",
-    "proposito": "71087e3ec652"
+    "proposito": "71087e3ec652",
+    "eventos/origem/tipo_evento": "c24109312c6f",
+    "eventos/origem/descricao": "ccb72b0cf8e8"
   },
   "haskell": {
     "nome": "8d90d8494e83",
     "organizacao": "2a501dcf505a",
     "proposito": "054204be1838",
+    "eventos/origem/tipo_evento": "e1a3896b01ef",
+    "eventos/origem/descricao": "cfc7c39053fc",
     "atributos/paradigmas": "ba4496110d55",
     "atributos/exemplo": "2d0c6abefc89",
     "atributos/recursos": "843eb6a293e8",
@@ -887,6 +1030,8 @@
     "nome": "85fd053252c8",
     "organizacao": "d8e941d6b396",
     "proposito": "81b4ae80123b",
+    "eventos/origem/tipo_evento": "bb8d2842ab64",
+    "eventos/origem/descricao": "142dd9c7702c",
     "atributos/paradigmas": "dd87314dc2b8",
     "atributos/exemplo": "654050fcea46",
     "atributos/recursos": "2c36b25cc72a",
@@ -901,22 +1046,26 @@
   },
   "intellij-idea": {
     "nome": "51cad165d696",
-    "autoria": "4f4b2779b4ee",
     "organizacao": "8c57bf239e21",
     "proposito": "5f9a2d28cab3",
+    "eventos/origem/tipo_evento": "c24109312c6f",
+    "eventos/origem/descricao": "6efe47327f21",
     "atributos/licenca": "5ad25a0fac9b",
     "atributos/sistemas": "fa0b30b67870"
   },
   "jaeger": {
     "nome": "28e4d3c660ef",
-    "autoria": "f35982e28fcd",
     "organizacao": "3b5de7c8b9b9",
-    "proposito": "55755646304c"
+    "proposito": "55755646304c",
+    "eventos/origem/tipo_evento": "f678c72ad7fb",
+    "eventos/origem/descricao": "3fa113829d1b"
   },
   "java": {
     "nome": "dbc9eae3cb78",
     "organizacao": "adc12d36f42e",
     "proposito": "33065bf2d9d7",
+    "eventos/origem/tipo_evento": "c24109312c6f",
+    "eventos/origem/descricao": "df7f09d70326",
     "atributos/paradigmas": "ce42e8c48e26",
     "atributos/exemplo": "764fd50e969f",
     "atributos/recursos": "2e48931252f8",
@@ -938,6 +1087,8 @@
     "nome": "ecdfde4ca4a5",
     "organizacao": "7b5351eb764d",
     "proposito": "bda065114489",
+    "eventos/origem/tipo_evento": "07c72bd1a3cf",
+    "eventos/origem/descricao": "e0e8e83f99df",
     "atributos/paradigmas": "dc7c7827dd17",
     "atributos/exemplo": "ed115948ed7c",
     "atributos/recursos": "119800744886",
@@ -956,20 +1107,24 @@
   },
   "jenkins": {
     "nome": "584c2f9cd437",
-    "autoria": "80a9407411a9",
-    "proposito": "593569c69d1e"
+    "proposito": "593569c69d1e",
+    "eventos/origem/tipo_evento": "92dbcac12989",
+    "eventos/origem/descricao": "fb25b585500a"
   },
   "jquery": {
     "nome": "d2942eaf2f1e",
-    "autoria": "e19bac6993e3",
     "organizacao": "2411035988b1",
     "proposito": "fad4a03f85db",
+    "eventos/origem/tipo_evento": "4a92497af407",
+    "eventos/origem/descricao": "3cc99145a6bc",
     "atributos/licenca": "529fc91e3f97"
   },
   "julia": {
     "nome": "92a906d7af29",
     "organizacao": "0f8d32ed6387",
     "proposito": "4a61ed66ceaf",
+    "eventos/origem/tipo_evento": "07c72bd1a3cf",
+    "eventos/origem/descricao": "e0e8e83f99df",
     "atributos/paradigmas": "5cc02f67af0c",
     "atributos/exemplo": "db16d3a66421",
     "atributos/recursos": "3c354b4a1fe0",
@@ -987,9 +1142,10 @@
   },
   "jupyter": {
     "nome": "942020c3a03a",
-    "autoria": "c7f99c8f96ce",
     "organizacao": "44e9f2a09a30",
     "proposito": "7da38bdad059",
+    "eventos/origem/tipo_evento": "837c66b52d48",
+    "eventos/origem/descricao": "b4a66753883f",
     "atributos/licenca": "bfdf36915918",
     "atributos/sistemas": "c693539480c6"
   },
@@ -997,6 +1153,8 @@
     "nome": "4cb693f55e24",
     "organizacao": "b5bacffcaaf3",
     "proposito": "69e5d6e44e59",
+    "eventos/origem/tipo_evento": "f678c72ad7fb",
+    "eventos/origem/descricao": "8b54ae08cfa4",
     "atributos/paradigmas": "8b7f3f4c08f3",
     "atributos/exemplo": "448575867a53",
     "atributos/recursos": "d19c65a15357",
@@ -1012,20 +1170,24 @@
   },
   "keystonejs": {
     "nome": "61d8b20cb8e1",
-    "autoria": "e3c37400d067",
     "organizacao": "bf2daf7ea6c1",
-    "proposito": "af5641deb24f"
+    "proposito": "af5641deb24f",
+    "eventos/origem/tipo_evento": "c24109312c6f",
+    "eventos/origem/descricao": "ccb72b0cf8e8"
   },
   "koa": {
     "nome": "a555835a5148",
-    "autoria": "d76de13d904e",
     "organizacao": "73b67177e245",
-    "proposito": "01f93100ca6a"
+    "proposito": "01f93100ca6a",
+    "eventos/origem/tipo_evento": "c24109312c6f",
+    "eventos/origem/descricao": "ccb72b0cf8e8"
   },
   "kotlin": {
     "nome": "15b2f87730b3",
     "organizacao": "8c57bf239e21",
     "proposito": "fcebe498e2b6",
+    "eventos/origem/tipo_evento": "07c72bd1a3cf",
+    "eventos/origem/descricao": "e0e8e83f99df",
     "atributos/paradigmas": "ca1323cc862a",
     "atributos/exemplo": "3df16a7d9fa3",
     "atributos/recursos": "eed5d9140aff",
@@ -1044,9 +1206,10 @@
   },
   "kubernetes": {
     "nome": "98ae306929c7",
-    "autoria": "d7938b14b34f",
     "organizacao": "dcb229c03f86",
-    "proposito": "09d8295333a9"
+    "proposito": "09d8295333a9",
+    "eventos/origem/tipo_evento": "59e3391d0bc6",
+    "eventos/origem/descricao": "1eb1774d3754"
   },
   "labview": {
     "nome": "27ea7d0dcf29",
@@ -1066,6 +1229,8 @@
     "nome": "6d916c4665ff",
     "organizacao": "f557de263aef",
     "proposito": "ef9e39ad3bf5",
+    "eventos/origem/tipo_evento": "f678c72ad7fb",
+    "eventos/origem/descricao": "028f194b91da",
     "atributos/paradigmas": "a058af045796",
     "atributos/exemplo": "bad272a068a5",
     "atributos/recursos": "060c4d1510c7",
@@ -1080,6 +1245,8 @@
   "lean": {
     "nome": "64aa384d0c4a",
     "proposito": "8e4f9a29effe",
+    "eventos/origem/tipo_evento": "bb8d2842ab64",
+    "eventos/origem/descricao": "142dd9c7702c",
     "atributos/paradigmas": "6c81ddee8c80",
     "atributos/exemplo": "48468516ee35",
     "atributos/recursos": "b9e82038a8c4",
@@ -1098,6 +1265,8 @@
     "nome": "a3b38f532a31",
     "organizacao": "529fc91e3f97",
     "proposito": "734bb4c1af52",
+    "eventos/origem/tipo_evento": "f678c72ad7fb",
+    "eventos/origem/descricao": "ee176b94f7ea",
     "atributos/paradigmas": "d5a66d17601b",
     "atributos/exemplo": "3fdd6f060127",
     "atributos/recursos": "461625826624",
@@ -1113,15 +1282,18 @@
   },
   "lodash": {
     "nome": "8b6d3a3a9672",
-    "autoria": "3919d5587a26",
     "organizacao": "ebaa019a7573",
     "proposito": "bfef6ff8439c",
+    "eventos/origem/tipo_evento": "c24109312c6f",
+    "eventos/origem/descricao": "ccb72b0cf8e8",
     "atributos/licenca": "529fc91e3f97"
   },
   "logo": {
     "nome": "b24bf546391d",
     "organizacao": "193270117911",
     "proposito": "62d697c47fe0",
+    "eventos/origem/tipo_evento": "c24109312c6f",
+    "eventos/origem/descricao": "6efe47327f21",
     "atributos/paradigmas": "f0844e986711",
     "atributos/exemplo": "c28900f7c1e2",
     "atributos/recursos": "39082c6b3115",
@@ -1136,6 +1308,8 @@
     "nome": "8083dc00ae18",
     "organizacao": "7a2a35794050",
     "proposito": "46fad5d09d17",
+    "eventos/origem/tipo_evento": "f678c72ad7fb",
+    "eventos/origem/descricao": "465eabf63403",
     "atributos/paradigmas": "dcb0f15a6871",
     "atributos/exemplo": "d8a0a16e0416",
     "atributos/recursos": "a8709f08ec0c",
@@ -1154,6 +1328,8 @@
     "nome": "fd20259ec8bf",
     "organizacao": "51441fb8cb6d",
     "proposito": "bb503cd871aa",
+    "eventos/origem/tipo_evento": "c24109312c6f",
+    "eventos/origem/descricao": "12a2ce6cf02e",
     "atributos/paradigmas": "4dd09a335cbc",
     "atributos/exemplo": "d7ff8aca6c72",
     "atributos/recursos": "f827d515838c",
@@ -1171,27 +1347,35 @@
   },
   "matplotlib": {
     "nome": "fd1efe815bb1",
-    "autoria": "ce32aebcae79",
     "organizacao": "041f133db692",
     "proposito": "174c17bca8a9",
+    "eventos/origem/tipo_evento": "f678c72ad7fb",
+    "eventos/origem/descricao": "e238d4e6e52f",
     "atributos/licenca": "c5c9754c8cea"
   },
   "mlflow": {
     "nome": "57a48ae4ea78",
     "organizacao": "afb95153c21f",
     "proposito": "279dbfdceb39",
+    "eventos/origem/tipo_evento": "07c72bd1a3cf",
+    "eventos/origem/descricao": "25017f1e2b7c",
+    "eventos/versao-1-0/tipo_evento": "4a92497af407",
+    "eventos/versao-1-0/descricao": "3cc99145a6bc",
     "atributos/regime": "b23a5d9cce43"
   },
   "mongodb": {
     "nome": "3f252c33cdc7",
-    "autoria": "fbc7de2b1e1d",
     "organizacao": "7248bdc4c4f5",
-    "proposito": "380a6b57541a"
+    "proposito": "380a6b57541a",
+    "eventos/origem/tipo_evento": "c24109312c6f",
+    "eventos/origem/descricao": "6efe47327f21"
   },
   "move": {
     "nome": "bd02c614454f",
     "organizacao": "514fda371b5f",
     "proposito": "f24032b221d4",
+    "eventos/origem/tipo_evento": "07c72bd1a3cf",
+    "eventos/origem/descricao": "e0e8e83f99df",
     "atributos/paradigmas": "1ad75bfdb9a3",
     "atributos/exemplo": "1e89ba0e75e8",
     "atributos/recursos": "8060b33acfce",
@@ -1208,52 +1392,60 @@
   },
   "mysql": {
     "nome": "3def64d9536a",
-    "autoria": "50a923b23f08",
     "organizacao": "e0069a728fa6",
-    "proposito": "512dbb3266e9"
+    "proposito": "512dbb3266e9",
+    "eventos/origem/tipo_evento": "c24109312c6f",
+    "eventos/origem/descricao": "273cb01f8459"
   },
   "neon": {
     "nome": "7c39df5af3cd",
-    "autoria": "886cbc52497f",
     "organizacao": "a9751e218977",
-    "proposito": "7f09a2687e82"
+    "proposito": "7f09a2687e82",
+    "eventos/origem/tipo_evento": "bb8d2842ab64",
+    "eventos/origem/descricao": "24a8cc1d66d2"
   },
   "nestjs": {
     "nome": "e354420de07b",
-    "autoria": "77fdfd5f9c7b",
     "organizacao": "4d3a08e000c5",
-    "proposito": "00659bfe9d3f"
+    "proposito": "00659bfe9d3f",
+    "eventos/origem/tipo_evento": "c24109312c6f",
+    "eventos/origem/descricao": "ccb72b0cf8e8"
   },
   "netbeans": {
     "nome": "ce38aeb7087b",
-    "autoria": "9381b7a69587",
     "organizacao": "b5a162de5711",
     "proposito": "83d86f2c0d0f",
+    "eventos/origem/tipo_evento": "f678c72ad7fb",
+    "eventos/origem/descricao": "842dd8fc0fdc",
     "atributos/licenca": "1b399ecd4418",
     "atributos/sistemas": "fa0b30b67870"
   },
   "netlify-functions": {
     "nome": "6cc069e420c4",
-    "autoria": "c39c6408f450",
     "organizacao": "7843f2c9e501",
-    "proposito": "ffb86bc74aa5"
+    "proposito": "ffb86bc74aa5",
+    "eventos/origem/tipo_evento": "07c72bd1a3cf",
+    "eventos/origem/descricao": "e0e8e83f99df"
   },
   "new-relic": {
     "nome": "d7ce570a5128",
-    "autoria": "4b26a2f94673",
     "organizacao": "d7ce570a5128",
-    "proposito": "b07f991a4c1f"
+    "proposito": "b07f991a4c1f",
+    "eventos/origem/tipo_evento": "059cc42f69d3"
   },
   "next-js": {
     "nome": "86846564cfe6",
-    "autoria": "4b4426774cb5",
     "organizacao": "581a308f6244",
-    "proposito": "53f478439ee5"
+    "proposito": "53f478439ee5",
+    "eventos/origem/tipo_evento": "59e3391d0bc6",
+    "eventos/origem/descricao": "1eb1774d3754"
   },
   "nim": {
     "nome": "ebfcb6096619",
     "organizacao": "ebaa019a7573",
     "proposito": "a0d4937666f0",
+    "eventos/origem/tipo_evento": "bb8d2842ab64",
+    "eventos/origem/descricao": "142dd9c7702c",
     "atributos/paradigmas": "84d1efb2343c",
     "atributos/exemplo": "c29b75430e3d",
     "atributos/recursos": "e709230bddd3",
@@ -1272,27 +1464,31 @@
   },
   "node-js": {
     "nome": "6759411a99c0",
-    "autoria": "28d2f1cab829",
     "organizacao": "5decf7bc34a6",
-    "proposito": "4b3d28e2b963"
+    "proposito": "4b3d28e2b963",
+    "eventos/origem/tipo_evento": "bb8d2842ab64",
+    "eventos/origem/descricao": "142dd9c7702c"
   },
   "numpy": {
     "nome": "2bfa351a0fba",
-    "autoria": "f4182735c72c",
     "organizacao": "041f133db692",
     "proposito": "c434c6596fd8",
+    "eventos/origem/tipo_evento": "f678c72ad7fb",
+    "eventos/origem/descricao": "465eabf63403",
     "atributos/licenca": "ffb6a28e7054"
   },
   "nuxt-js": {
     "nome": "eb617ae198d1",
-    "autoria": "f29a8adfe7c7",
     "organizacao": "2d3add49d7f2",
-    "proposito": "e14b5f1a73fc"
+    "proposito": "e14b5f1a73fc",
+    "eventos/origem/tipo_evento": "c24109312c6f",
+    "eventos/origem/descricao": "1566b6606fb3"
   },
   "objective-c": {
     "nome": "aac2354c2c96",
     "organizacao": "ca008fcb6c47",
     "proposito": "a5e9f0d1bd3a",
+    "eventos/origem/tipo_evento": "059cc42f69d3",
     "atributos/paradigmas": "ce42e8c48e26",
     "atributos/exemplo": "291018745e5f",
     "atributos/recursos": "02f103793fee",
@@ -1310,6 +1506,8 @@
     "nome": "abfd122ecda5",
     "organizacao": "07bdcc2288fe",
     "proposito": "66acb791163f",
+    "eventos/origem/tipo_evento": "f678c72ad7fb",
+    "eventos/origem/descricao": "bd1a965f4825",
     "atributos/paradigmas": "ed0fef593086",
     "atributos/exemplo": "66774c28afa4",
     "atributos/recursos": "ad9c7cc30d61",
@@ -1329,31 +1527,41 @@
     "nome": "a66ff1bbc41d",
     "organizacao": "a66ff1bbc41d",
     "proposito": "4846d103c012",
+    "eventos/origem/tipo_evento": "bb8d2842ab64",
+    "eventos/origem/descricao": "142dd9c7702c",
     "atributos/regime": "b23a5d9cce43"
   },
   "onnx": {
     "nome": "202834eefd75",
     "organizacao": "a554c9fa7267",
     "proposito": "9c41a49c5201",
+    "eventos/origem/tipo_evento": "07c72bd1a3cf",
+    "eventos/origem/descricao": "e0e8e83f99df",
+    "eventos/versao-1-0/tipo_evento": "4a92497af407",
+    "eventos/versao-1-0/descricao": "b368b6de4a1e",
     "atributos/regime": "12dcf7d3dc2f"
   },
   "openssl": {
     "nome": "40bc663d4d1a",
-    "autoria": "c8d83bfccba2",
     "organizacao": "ebf5219264c2",
     "proposito": "d64129be7fa4",
+    "eventos/origem/tipo_evento": "bb8d2842ab64",
+    "eventos/origem/descricao": "142dd9c7702c",
     "atributos/licenca": "735ddf6a2ccc"
   },
   "opentelemetry": {
     "nome": "4a146ff75fe6",
-    "autoria": "bc04ce701938",
     "organizacao": "0407ff05413b",
-    "proposito": "bcf0b61701f7"
+    "proposito": "bcf0b61701f7",
+    "eventos/origem/tipo_evento": "837c66b52d48",
+    "eventos/origem/descricao": "cd1f3eb896c5"
   },
   "owl": {
     "nome": "bbcd2b478141",
     "organizacao": "f0d447bcf59d",
     "proposito": "7e112d314e67",
+    "eventos/origem/tipo_evento": "e1a3896b01ef",
+    "eventos/origem/descricao": "a76329100106",
     "atributos/paradigmas": "dd87314dc2b8",
     "atributos/exemplo": "d0d7b1a98160",
     "atributos/recursos": "1ce4fc755c3d",
@@ -1368,15 +1576,18 @@
   },
   "pandas": {
     "nome": "49fb0a98585f",
-    "autoria": "771b86150c78",
     "organizacao": "041f133db692",
     "proposito": "31ed01063790",
+    "eventos/origem/tipo_evento": "f678c72ad7fb",
+    "eventos/origem/descricao": "c89cd7296ada",
     "atributos/licenca": "ffb6a28e7054"
   },
   "pascal": {
     "nome": "f67f34749969",
     "organizacao": "8070401dbf12",
     "proposito": "15061a65562c",
+    "eventos/origem/tipo_evento": "e1a3896b01ef",
+    "eventos/origem/descricao": "09030d2aad52",
     "atributos/paradigmas": "117582892fb7",
     "atributos/exemplo": "f3cf1c348e1e",
     "atributos/recursos": "c4464ae63a99",
@@ -1394,9 +1605,10 @@
   },
   "pennylane": {
     "nome": "64a1b053aa88",
-    "autoria": "ae4665f2c561",
     "organizacao": "7cb073e64e2d",
     "proposito": "d93afe4ee406",
+    "eventos/origem/tipo_evento": "a8ed44873c15",
+    "eventos/origem/descricao": "caced9113d0a",
     "atributos/paradigmas": "de2a026e2774",
     "atributos/exemplo": "9e07c57abcd4",
     "atributos/recursos": "b86145179e65",
@@ -1414,6 +1626,8 @@
     "nome": "fdf4fdf520e5",
     "organizacao": "cecc611b9d81",
     "proposito": "49a6c9169fab",
+    "eventos/origem/tipo_evento": "4a92497af407",
+    "eventos/origem/descricao": "3cc99145a6bc",
     "atributos/paradigmas": "067097ef3ce6",
     "atributos/exemplo": "2870f3ebaa87",
     "atributos/recursos": "c23c5710dfba",
@@ -1433,6 +1647,8 @@
     "nome": "f8d45684ad22",
     "organizacao": "869464c85fa8",
     "proposito": "22f11d98cc04",
+    "eventos/origem/tipo_evento": "59e3391d0bc6",
+    "eventos/origem/descricao": "a6112e703e7f",
     "atributos/paradigmas": "af9a36381b7c",
     "atributos/exemplo": "fd6ae6501036",
     "atributos/recursos": "fc63e7b36a3c",
@@ -1451,6 +1667,7 @@
     "nome": "17d41205a4ec",
     "organizacao": "f1bea9e96d7a",
     "proposito": "9141bf21cc5d",
+    "eventos/origem/tipo_evento": "059cc42f69d3",
     "atributos/paradigmas": "77c8ec9e072e",
     "atributos/exemplo": "a0bea6f39841",
     "atributos/recursos": "65d8be24f288",
@@ -1464,19 +1681,23 @@
   },
   "planetscale": {
     "nome": "a0b6240b7dc4",
-    "autoria": "9852afc0de46",
-    "organizacao": "a0b6240b7dc4"
+    "organizacao": "a0b6240b7dc4",
+    "eventos/origem/tipo_evento": "7c93edd91f8d",
+    "eventos/origem/descricao": "29ae270a372b"
   },
   "postgresql": {
     "nome": "c24b839d02d3",
-    "autoria": "bf437fe0fc01",
     "organizacao": "c7a9b6efc745",
-    "proposito": "a916da8b2dfb"
+    "proposito": "a916da8b2dfb",
+    "eventos/origem/tipo_evento": "92dbcac12989",
+    "eventos/origem/descricao": "b7a03e57abe8"
   },
   "powershell": {
     "nome": "b4abfbc9338f",
     "organizacao": "9a638d930e8e",
     "proposito": "58a6e1633856",
+    "eventos/origem/tipo_evento": "4a92497af407",
+    "eventos/origem/descricao": "3cc99145a6bc",
     "atributos/paradigmas": "cea80084ba6c",
     "atributos/exemplo": "0245699fef13",
     "atributos/recursos": "5a5bfc8a7d7a",
@@ -1499,6 +1720,8 @@
     "nome": "cd08a31645d0",
     "organizacao": "67dee2d0744d",
     "proposito": "d75c6ecac083",
+    "eventos/origem/tipo_evento": "f678c72ad7fb",
+    "eventos/origem/descricao": "465eabf63403",
     "atributos/paradigmas": "eb62c1b49339",
     "atributos/exemplo": "204553a050de",
     "atributos/recursos": "4bedc2d8379a",
@@ -1517,20 +1740,24 @@
   },
   "prometheus": {
     "nome": "1da8a9ef4bc2",
-    "autoria": "53418203e8de",
     "organizacao": "0cfd69d13d44",
-    "proposito": "49b411a1780e"
+    "proposito": "49b411a1780e",
+    "eventos/origem/tipo_evento": "f678c72ad7fb",
+    "eventos/origem/descricao": "e238d4e6e52f"
   },
   "puppet": {
     "nome": "8d4b7cb7a9c9",
-    "autoria": "2cbeebfb8ac1",
     "organizacao": "5a2ed65e9014",
-    "proposito": "bdb1e7e57ea8"
+    "proposito": "bdb1e7e57ea8",
+    "eventos/origem/tipo_evento": "f678c72ad7fb",
+    "eventos/origem/descricao": "465eabf63403"
   },
   "purescript": {
     "nome": "8c22d4eb7135",
     "organizacao": "8e74de5c4780",
     "proposito": "d17e6e2b328a",
+    "eventos/origem/tipo_evento": "bb8d2842ab64",
+    "eventos/origem/descricao": "142dd9c7702c",
     "atributos/paradigmas": "de2a026e2774",
     "atributos/exemplo": "00e7e0758213",
     "atributos/recursos": "21172cf54141",
@@ -1548,9 +1775,10 @@
   },
   "pycharm": {
     "nome": "a88761b4f79c",
-    "autoria": "4f4b2779b4ee",
     "organizacao": "8c57bf239e21",
     "proposito": "179885b4f7be",
+    "eventos/origem/tipo_evento": "4a92497af407",
+    "eventos/origem/descricao": "3cc99145a6bc",
     "atributos/licenca": "236967d9b67a",
     "atributos/sistemas": "fa0b30b67870"
   },
@@ -1558,6 +1786,8 @@
     "nome": "45f13bf50ac1",
     "organizacao": "6333d8b12951",
     "proposito": "c567812e4bc4",
+    "eventos/origem/tipo_evento": "c24109312c6f",
+    "eventos/origem/descricao": "9067f057956e",
     "atributos/paradigmas": "faf5e815378b",
     "atributos/exemplo": "33cf6d38980d",
     "atributos/recursos": "caf1b869f334",
@@ -1574,16 +1804,16 @@
   },
   "pytorch": {
     "nome": "0463e109cfe4",
-    "autoria": "1ed0f5d4acaf",
     "organizacao": "03fde4ecaf8f",
     "proposito": "36e03505e7ec",
     "atributos/licenca": "ffb6a28e7054"
   },
   "qiskit": {
     "nome": "dfcf6a493729",
-    "autoria": "1c587d39c004",
     "organizacao": "7ea667b65865",
     "proposito": "703761081d3d",
+    "eventos/origem/tipo_evento": "c24109312c6f",
+    "eventos/origem/descricao": "7ab4587dfecb",
     "atributos/paradigmas": "ca1323cc862a",
     "atributos/exemplo": "49cc6aa809fc",
     "atributos/recursos": "cc264319e9b1",
@@ -1601,6 +1831,8 @@
     "nome": "f8432fd49f12",
     "organizacao": "9a638d930e8e",
     "proposito": "4cdacd59b52d",
+    "eventos/origem/tipo_evento": "07c72bd1a3cf",
+    "eventos/origem/descricao": "e0e8e83f99df",
     "atributos/paradigmas": "04543d538f35",
     "atributos/exemplo": "f5c0f7264afa",
     "atributos/recursos": "08b74761e1f5",
@@ -1616,14 +1848,17 @@
   },
   "qwik": {
     "nome": "7c9ba7c1a6d4",
-    "autoria": "55a588af4239",
     "organizacao": "4252aa42108f",
-    "proposito": "254cb1e67fea"
+    "proposito": "254cb1e67fea",
+    "eventos/origem/tipo_evento": "c24109312c6f",
+    "eventos/origem/descricao": "ccb72b0cf8e8"
   },
   "r": {
     "nome": "d7425aeca069",
     "organizacao": "15b3ce0d0cd7",
     "proposito": "d7de4f82bb7b",
+    "eventos/origem/tipo_evento": "07c72bd1a3cf",
+    "eventos/origem/descricao": "ab47737e80f7",
     "atributos/paradigmas": "244603b01aea",
     "atributos/exemplo": "d8a0a16e0416",
     "atributos/recursos": "e2c02135ce30",
@@ -1642,6 +1877,8 @@
   "rattle": {
     "nome": "7346239c0f78",
     "organizacao": "210a0ae96a2b",
+    "eventos/origem/tipo_evento": "59e3391d0bc6",
+    "eventos/origem/descricao": "8009d8468fe1",
     "atributos/paradigmas": "689b18a8d266",
     "atributos/exemplo": "b1bc7157bfd1",
     "atributos/recursos": "c66cde8a36e9",
@@ -1661,25 +1898,37 @@
   "ray": {
     "nome": "4d8407af9a52",
     "proposito": "f727e051dbc4",
+    "eventos/origem/tipo_evento": "c24109312c6f",
+    "eventos/origem/descricao": "ecc6333cf967",
+    "eventos/inicio/tipo_evento": "bb8d2842ab64",
+    "eventos/inicio/descricao": "142dd9c7702c",
+    "eventos/artigo/tipo_evento": "a8ed44873c15",
+    "eventos/artigo/descricao": "caced9113d0a",
+    "eventos/versao-1-0/tipo_evento": "4a92497af407",
+    "eventos/versao-1-0/descricao": "3cc99145a6bc",
     "atributos/regime": "b23a5d9cce43"
   },
   "react-native": {
     "nome": "9d1c55bb58ef",
-    "autoria": "66c03245b685",
     "organizacao": "7238b093624c",
-    "proposito": "25a6d77c9413"
+    "proposito": "25a6d77c9413",
+    "eventos/origem/tipo_evento": "59e3391d0bc6",
+    "eventos/origem/descricao": "1eb1774d3754"
   },
   "react": {
     "nome": "8547fea176be",
-    "autoria": "65285b89cc72",
     "organizacao": "7238b093624c",
     "proposito": "2a10fe1e7fee",
+    "eventos/origem/tipo_evento": "59e3391d0bc6",
+    "eventos/origem/descricao": "1eb1774d3754",
     "atributos/licenca": "529fc91e3f97"
   },
   "reasonml": {
     "nome": "61185928d804",
     "organizacao": "344306b5c351",
     "proposito": "0597ac766bf8",
+    "eventos/origem/tipo_evento": "c24109312c6f",
+    "eventos/origem/descricao": "604ea4945b8d",
     "atributos/paradigmas": "ed0fef593086",
     "atributos/exemplo": "be79db0ccc33",
     "atributos/recursos": "12d2051f8eee",
@@ -1697,33 +1946,39 @@
   },
   "redis": {
     "nome": "511435c703fd",
-    "autoria": "0d52d0dcba21",
     "organizacao": "a8b5a8de92ee",
-    "proposito": "eeecc7ab1628"
+    "proposito": "eeecc7ab1628",
+    "eventos/origem/tipo_evento": "bb8d2842ab64",
+    "eventos/origem/descricao": "142dd9c7702c"
   },
   "redwoodjs": {
     "nome": "f055a5ffa498",
-    "autoria": "d8b0595ac1d0",
     "organizacao": "9e38da1bbaf3",
-    "proposito": "4b0bf02733e8"
+    "proposito": "4b0bf02733e8",
+    "eventos/origem/tipo_evento": "c24109312c6f",
+    "eventos/origem/descricao": "ded4a4485e7e"
   },
   "remix": {
     "nome": "6aaa61b16320",
-    "autoria": "b574f115bee0",
     "organizacao": "e9cefefa1d1b",
-    "proposito": "fec6a3dbe903"
+    "proposito": "fec6a3dbe903",
+    "eventos/origem/tipo_evento": "4a92497af407",
+    "eventos/origem/descricao": "3cc99145a6bc"
   },
   "requests": {
     "nome": "ad5608e95cb0",
-    "autoria": "704d7f355e05",
     "organizacao": "9b6558e985ed",
     "proposito": "c8a8ea949440",
+    "eventos/origem/tipo_evento": "c24109312c6f",
+    "eventos/origem/descricao": "7ab4587dfecb",
     "atributos/licenca": "735ddf6a2ccc"
   },
   "rocq": {
     "nome": "3ce341edc40b",
     "organizacao": "07bdcc2288fe",
     "proposito": "0a78db690798",
+    "eventos/origem/tipo_evento": "c24109312c6f",
+    "eventos/origem/descricao": "6566b84efc8f",
     "atributos/paradigmas": "bb5eb97eab14",
     "atributos/exemplo": "865e189353ca",
     "atributos/recursos": "b347c4eac75e",
@@ -1740,9 +1995,10 @@
   },
   "rstudio": {
     "nome": "09b422b84386",
-    "autoria": "7445c9cc1445",
     "organizacao": "d16bcd69bd5a",
     "proposito": "a6c1222217ac",
+    "eventos/origem/tipo_evento": "07c72bd1a3cf",
+    "eventos/origem/descricao": "e0e8e83f99df",
     "atributos/licenca": "4601756174a1",
     "atributos/sistemas": "fa0b30b67870"
   },
@@ -1750,6 +2006,8 @@
     "nome": "770da4c5283f",
     "organizacao": "ec6c6a28f173",
     "proposito": "dd96b327d384",
+    "eventos/origem/tipo_evento": "c24109312c6f",
+    "eventos/origem/descricao": "c6d3f03b499d",
     "atributos/paradigmas": "ce42e8c48e26",
     "atributos/exemplo": "eb842b5daa0b",
     "atributos/recursos": "f164e8687f13",
@@ -1769,6 +2027,8 @@
     "nome": "f8782c5a7e3e",
     "organizacao": "62b89c8d1c88",
     "proposito": "92cacc547b46",
+    "eventos/origem/tipo_evento": "4a92497af407",
+    "eventos/origem/descricao": "3cc99145a6bc",
     "atributos/paradigmas": "7a26d89eb775",
     "atributos/exemplo": "835419e30f37",
     "atributos/recursos": "277d018c5183",
@@ -1788,6 +2048,8 @@
   "sagemath": {
     "nome": "aeb0eb51cbfb",
     "proposito": "891ffeee75e9",
+    "eventos/origem/tipo_evento": "c24109312c6f",
+    "eventos/origem/descricao": "6efe47327f21",
     "atributos/paradigmas": "b1bdf53d64c5",
     "atributos/exemplo": "beac8a7b148f",
     "atributos/recursos": "2c093b9e11cc",
@@ -1803,13 +2065,16 @@
   },
   "salt": {
     "nome": "bc36bdd8e454",
-    "autoria": "b03a4d32a4d5",
-    "proposito": "57cff84604cb"
+    "proposito": "57cff84604cb",
+    "eventos/origem/tipo_evento": "bb8d2842ab64",
+    "eventos/origem/descricao": "142dd9c7702c"
   },
   "scala": {
     "nome": "0e2a50fe2d94",
     "organizacao": "1f6a22fbe496",
     "proposito": "e7256b17e29d",
+    "eventos/origem/tipo_evento": "c24109312c6f",
+    "eventos/origem/descricao": "9b1d4157bf89",
     "atributos/paradigmas": "ca1323cc862a",
     "atributos/exemplo": "3ffc0b270eeb",
     "atributos/recursos": "ef9ed51ab45d",
@@ -1831,6 +2096,8 @@
     "nome": "2b3bb43c9059",
     "organizacao": "529fc91e3f97",
     "proposito": "f4facf7db37f",
+    "eventos/origem/tipo_evento": "a8ed44873c15",
+    "eventos/origem/descricao": "caced9113d0a",
     "atributos/paradigmas": "de2a026e2774",
     "atributos/exemplo": "ddfdd5ba0327",
     "atributos/recursos": "eba68b369a42",
@@ -1848,14 +2115,17 @@
   },
   "scikit-learn": {
     "nome": "31732b0d655a",
-    "autoria": "b9be9c3f5a10",
     "organizacao": "ebaa019a7573",
     "proposito": "0699899c38cf",
+    "eventos/origem/tipo_evento": "f678c72ad7fb",
+    "eventos/origem/descricao": "e238d4e6e52f",
     "atributos/licenca": "ffb6a28e7054"
   },
   "scilab": {
     "nome": "c382d8c310d1",
     "proposito": "583051dc5498",
+    "eventos/origem/tipo_evento": "c24109312c6f",
+    "eventos/origem/descricao": "9b1d4157bf89",
     "atributos/paradigmas": "535e234bbf5d",
     "atributos/exemplo": "4e24b9ac9116",
     "atributos/recursos": "4b0bdbc7d9db",
@@ -1873,6 +2143,8 @@
     "nome": "52e8062df708",
     "organizacao": "dd9a4c496d57",
     "proposito": "37ffe1360788",
+    "eventos/origem/tipo_evento": "c24109312c6f",
+    "eventos/origem/descricao": "fd75c4582004",
     "atributos/paradigmas": "be895289a58c",
     "atributos/exemplo": "09892469d55d",
     "atributos/recursos": "d90bb203161c",
@@ -1887,6 +2159,8 @@
     "nome": "53cf2235a28c",
     "organizacao": "8070401dbf12",
     "proposito": "518b13027cd9",
+    "eventos/origem/tipo_evento": "07c72bd1a3cf",
+    "eventos/origem/descricao": "e0e8e83f99df",
     "atributos/paradigmas": "8b7f3f4c08f3",
     "atributos/exemplo": "c882adb28715",
     "atributos/recursos": "3a8b13d5b456",
@@ -1903,6 +2177,8 @@
     "nome": "da234e56588a",
     "organizacao": "6d3fa00fa4a6",
     "proposito": "296653184c00",
+    "eventos/origem/tipo_evento": "e1a3896b01ef",
+    "eventos/origem/descricao": "eaf8130d8abd",
     "atributos/paradigmas": "721fadd753e2",
     "atributos/exemplo": "0bffd68b81ea",
     "atributos/recursos": "6f0cdea7fe40",
@@ -1921,6 +2197,8 @@
     "nome": "9f947710a496",
     "organizacao": "e3dd167997bc",
     "proposito": "3a898c1293dd",
+    "eventos/origem/tipo_evento": "c24109312c6f",
+    "eventos/origem/descricao": "6efe47327f21",
     "atributos/paradigmas": "ce42e8c48e26",
     "atributos/exemplo": "6d154e39f11b",
     "atributos/recursos": "78ff308a4e2c",
@@ -1936,13 +2214,16 @@
   },
   "solid": {
     "nome": "ef3e765e692f",
-    "autoria": "995782e95cb3",
     "organizacao": "eb5830ad6bb3",
-    "proposito": "7c2994ea6fd2"
+    "proposito": "7c2994ea6fd2",
+    "eventos/origem/tipo_evento": "4a92497af407",
+    "eventos/origem/descricao": "3cc99145a6bc"
   },
   "solidity": {
     "nome": "145fedd9fc33",
     "proposito": "c16ef2ad9354",
+    "eventos/origem/tipo_evento": "c24109312c6f",
+    "eventos/origem/descricao": "62f39263344a",
     "atributos/paradigmas": "31454c50aec8",
     "atributos/exemplo": "909af9092b19",
     "atributos/recursos": "04be10ce2aab",
@@ -1959,14 +2240,17 @@
   },
   "solidstart": {
     "nome": "54b45e823912",
-    "autoria": "995782e95cb3",
     "organizacao": "15ef385eb8bd",
-    "proposito": "0eff0ed4fd7a"
+    "proposito": "0eff0ed4fd7a",
+    "eventos/origem/tipo_evento": "07c72bd1a3cf",
+    "eventos/origem/descricao": "e0e8e83f99df"
   },
   "sparql": {
     "nome": "2cc1a639fa81",
     "organizacao": "f0d447bcf59d",
     "proposito": "0043799374c8",
+    "eventos/origem/tipo_evento": "e1a3896b01ef",
+    "eventos/origem/descricao": "a76329100106",
     "atributos/paradigmas": "dd87314dc2b8",
     "atributos/exemplo": "82a7a98d2e03",
     "atributos/recursos": "b007f7f78e7c",
@@ -1981,20 +2265,24 @@
   },
   "spinnaker": {
     "nome": "14635662fc48",
-    "autoria": "90252e7da114",
     "organizacao": "7ef7a2b21265",
-    "proposito": "18467295b1a3"
+    "proposito": "18467295b1a3",
+    "eventos/origem/tipo_evento": "59e3391d0bc6",
+    "eventos/origem/descricao": "1eb1774d3754"
   },
   "splunk": {
     "nome": "a931c8565f16",
-    "autoria": "97e4bf540a16",
     "organizacao": "624db12482a8",
-    "proposito": "fc96fe644b54"
+    "proposito": "fc96fe644b54",
+    "eventos/origem/tipo_evento": "7c93edd91f8d",
+    "eventos/origem/descricao": "7d36cde7cd6e"
   },
   "sql": {
     "nome": "5b7e398d6637",
     "organizacao": "7ea667b65865",
     "proposito": "0c01906fb52c",
+    "eventos/origem/tipo_evento": "a8ed44873c15",
+    "eventos/origem/descricao": "2ff1c63e3e04",
     "atributos/paradigmas": "dd87314dc2b8",
     "atributos/exemplo": "e41d655b7941",
     "atributos/recursos": "96972a11d698",
@@ -2011,47 +2299,55 @@
   },
   "sqlalchemy": {
     "nome": "008763cf4333",
-    "autoria": "6ae1c9fcccd0",
     "organizacao": "ebaa019a7573",
     "proposito": "71531f2cb012",
+    "eventos/origem/tipo_evento": "c24109312c6f",
+    "eventos/origem/descricao": "32d8df01055b",
     "atributos/licenca": "529fc91e3f97"
   },
   "strapi": {
     "nome": "49e4bb665d29",
-    "autoria": "b0b8dc864a14",
     "organizacao": "767bc009a935",
-    "proposito": "ce1bb7dd144b"
+    "proposito": "ce1bb7dd144b",
+    "eventos/origem/tipo_evento": "4a92497af407",
+    "eventos/origem/descricao": "3cc99145a6bc"
   },
   "sublime-text": {
     "nome": "16f4d61913c2",
-    "autoria": "77d48241a967",
     "organizacao": "9e6663c118b6",
     "proposito": "b1237393749a",
+    "eventos/origem/tipo_evento": "4a92497af407",
+    "eventos/origem/descricao": "3cc99145a6bc",
     "atributos/licenca": "ea24f75800bd",
     "atributos/sistemas": "fa0b30b67870"
   },
   "supabase": {
     "nome": "71423e0ab464",
-    "autoria": "5c80ab272b5a",
     "organizacao": "078271ba543a",
-    "proposito": "8cc894dfd503"
+    "proposito": "8cc894dfd503",
+    "eventos/origem/tipo_evento": "c24109312c6f",
+    "eventos/origem/descricao": "e80fb660a803"
   },
   "svelte": {
     "nome": "f317963bcc39",
-    "autoria": "9f1911c9c7e2",
     "organizacao": "1fd53248ad37",
-    "proposito": "7cf25d10f1c1"
+    "proposito": "7cf25d10f1c1",
+    "eventos/origem/tipo_evento": "07c72bd1a3cf",
+    "eventos/origem/descricao": "e0e8e83f99df"
   },
   "sveltekit": {
     "nome": "6823289e81bd",
-    "autoria": "9f1911c9c7e2",
     "organizacao": "52bfa824b3a4",
-    "proposito": "3c2ac7f328d2"
+    "proposito": "3c2ac7f328d2",
+    "eventos/origem/tipo_evento": "c24109312c6f",
+    "eventos/origem/descricao": "d9e3d7683fe3"
   },
   "swift": {
     "nome": "dd34b9b9d5ea",
     "organizacao": "5cf1bb9c8e87",
     "proposito": "b8671b0dc789",
+    "eventos/origem/tipo_evento": "07c72bd1a3cf",
+    "eventos/origem/descricao": "e0e8e83f99df",
     "atributos/paradigmas": "e23503334a58",
     "atributos/exemplo": "33cf6d38980d",
     "atributos/recursos": "4102cb7754a6",
@@ -2070,46 +2366,61 @@
   },
   "teamcity": {
     "nome": "c57258488292",
-    "autoria": "ed0fbcbca615",
     "organizacao": "8c57bf239e21",
-    "proposito": "852b35cd8c3e"
+    "proposito": "852b35cd8c3e",
+    "eventos/origem/tipo_evento": "fc141623946a",
+    "eventos/origem/descricao": "4903b9bf18e4"
   },
   "tensorflow": {
     "nome": "f42ca4e3c77e",
-    "autoria": "8ac94ee547e3",
     "organizacao": "a4f2cf81a927",
     "proposito": "36e03505e7ec",
+    "eventos/origem/tipo_evento": "59e3391d0bc6",
+    "eventos/origem/descricao": "1eb1774d3754",
     "atributos/licenca": "735ddf6a2ccc"
   },
   "terraform": {
     "nome": "0472abda23a0",
-    "autoria": "14e5447f51d9",
     "organizacao": "d8e941d6b396",
-    "proposito": "fe59da8e4b1b"
+    "proposito": "fe59da8e4b1b",
+    "eventos/origem/tipo_evento": "07c72bd1a3cf",
+    "eventos/origem/descricao": "e0e8e83f99df"
   },
   "tokio": {
     "nome": "243e2571923f",
-    "autoria": "d93398d13cec",
     "organizacao": "ebaa019a7573",
     "proposito": "95992ac3d12a",
+    "eventos/origem/tipo_evento": "bb8d2842ab64",
+    "eventos/origem/descricao": "142dd9c7702c",
     "atributos/licenca": "529fc91e3f97"
   },
   "transformers": {
     "nome": "68647905e42e",
     "organizacao": "70cfabfd512f",
     "proposito": "a220db07b7ce",
+    "eventos/origem/tipo_evento": "c24109312c6f",
+    "eventos/origem/descricao": "455120646fad",
+    "eventos/inicio/tipo_evento": "bb8d2842ab64",
+    "eventos/inicio/descricao": "142dd9c7702c",
+    "eventos/nome-atual/tipo_evento": "92dbcac12989",
+    "eventos/nome-atual/descricao": "335a9112fc5f",
+    "eventos/artigo/tipo_evento": "a8ed44873c15",
+    "eventos/artigo/descricao": "caced9113d0a",
     "atributos/regime": "b23a5d9cce43"
   },
   "travis-ci": {
     "nome": "5981baff9830",
-    "autoria": "83643fd28621",
     "organizacao": "2cbe7c97d208",
-    "proposito": "4f486ed68e46"
+    "proposito": "4f486ed68e46",
+    "eventos/origem/tipo_evento": "7c93edd91f8d",
+    "eventos/origem/descricao": "9b9276bcfe7f"
   },
   "typescript": {
     "nome": "57b41938142e",
     "organizacao": "9a638d930e8e",
     "proposito": "9a58df0ec71b",
+    "eventos/origem/tipo_evento": "07c72bd1a3cf",
+    "eventos/origem/descricao": "e0e8e83f99df",
     "atributos/paradigmas": "ca1323cc862a",
     "atributos/exemplo": "ed115948ed7c",
     "atributos/recursos": "7b5df936fb2d",
@@ -2131,6 +2442,8 @@
     "nome": "c0cf4e9090e7",
     "organizacao": "ebaa019a7573",
     "proposito": "7b788f75dab1",
+    "eventos/origem/tipo_evento": "c24109312c6f",
+    "eventos/origem/descricao": "604ea4945b8d",
     "atributos/paradigmas": "c2564e733724",
     "atributos/exemplo": "705152d8725a",
     "atributos/recursos": "72824faf4b17",
@@ -2144,14 +2457,17 @@
   },
   "vercel-edge": {
     "nome": "a4647444f465",
-    "autoria": "e0053021e5a7",
     "organizacao": "581a308f6244",
-    "proposito": "9c242d98690e"
+    "proposito": "9c242d98690e",
+    "eventos/origem/tipo_evento": "fc141623946a",
+    "eventos/origem/descricao": "b60a16f5adac"
   },
   "verilog": {
     "nome": "336c6439a699",
     "organizacao": "d4aabe844f77",
     "proposito": "e41b007176c4",
+    "eventos/origem/tipo_evento": "f678c72ad7fb",
+    "eventos/origem/descricao": "06958d8102d9",
     "atributos/paradigmas": "faccb7a944d8",
     "atributos/exemplo": "be64e3435f96",
     "atributos/recursos": "a1e57f53db7c",
@@ -2168,6 +2484,8 @@
     "nome": "5dd66018d467",
     "organizacao": "badc4efff61c",
     "proposito": "dea325eaf2fa",
+    "eventos/origem/tipo_evento": "e1a3896b01ef",
+    "eventos/origem/descricao": "1dc8c86490e4",
     "atributos/paradigmas": "23652c514d97",
     "atributos/exemplo": "b9c87cddffeb",
     "atributos/recursos": "7b28d68eac44",
@@ -2183,9 +2501,10 @@
   },
   "vim": {
     "nome": "ffc8429ee8c6",
-    "autoria": "22ef47cae7b1",
     "organizacao": "ebaa019a7573",
     "proposito": "081edeb88299",
+    "eventos/origem/tipo_evento": "c24109312c6f",
+    "eventos/origem/descricao": "9b1d4157bf89",
     "atributos/licenca": "3e0dc730740e",
     "atributos/sistemas": "fa0b30b67870"
   },
@@ -2193,6 +2512,8 @@
     "nome": "35f7ad1eb17d",
     "organizacao": "9a638d930e8e",
     "proposito": "9149954521e6",
+    "eventos/origem/tipo_evento": "4a92497af407",
+    "eventos/origem/descricao": "42ef44371310",
     "atributos/paradigmas": "f480782d48c5",
     "atributos/exemplo": "3536aeefe02c",
     "atributos/recursos": "139dc553667e",
@@ -2208,35 +2529,44 @@
   },
   "visual-studio": {
     "nome": "a57adb400b6b",
-    "autoria": "a8b121c28e6d",
     "organizacao": "9a638d930e8e",
     "proposito": "857257cd05a4",
+    "eventos/origem/tipo_evento": "07c72bd1a3cf",
+    "eventos/origem/descricao": "e0e8e83f99df",
     "atributos/licenca": "200da0f5d4f0",
     "atributos/sistemas": "580df8acf46d"
   },
   "vllm": {
     "nome": "ddd84bd98690",
     "proposito": "25d6893e1c9e",
+    "eventos/origem/tipo_evento": "07c72bd1a3cf",
+    "eventos/origem/descricao": "e0e8e83f99df",
+    "eventos/inicio/tipo_evento": "bb8d2842ab64",
+    "eventos/inicio/descricao": "142dd9c7702c",
     "atributos/regime": "b23a5d9cce43"
   },
   "vs-code": {
     "nome": "771018d1a804",
-    "autoria": "a8b121c28e6d",
     "organizacao": "9a638d930e8e",
     "proposito": "d101069d6b75",
+    "eventos/origem/tipo_evento": "07c72bd1a3cf",
+    "eventos/origem/descricao": "523718bb69a3",
     "atributos/licenca": "0eaebeb5d842",
     "atributos/sistemas": "fa0b30b67870"
   },
   "vue-js": {
     "nome": "2b346a8d30c1",
-    "autoria": "d3d721067788",
     "organizacao": "ebc976abc532",
-    "proposito": "4a363213f993"
+    "proposito": "4a363213f993",
+    "eventos/origem/tipo_evento": "c24109312c6f",
+    "eventos/origem/descricao": "c6d3f03b499d"
   },
   "vyper": {
     "nome": "3d24f20b73a0",
     "organizacao": "b531eec794ee",
     "proposito": "096f138e19a6",
+    "eventos/origem/tipo_evento": "bb8d2842ab64",
+    "eventos/origem/descricao": "142dd9c7702c",
     "atributos/paradigmas": "13de65f7d0f3",
     "atributos/exemplo": "8e457df2d92a",
     "atributos/recursos": "b9a997d264a6",
@@ -2254,15 +2584,18 @@
   },
   "webstorm": {
     "nome": "3429f16cf1a4",
-    "autoria": "4f4b2779b4ee",
     "organizacao": "8c57bf239e21",
     "proposito": "e2fe51fdfeeb",
+    "eventos/origem/tipo_evento": "4a92497af407",
+    "eventos/origem/descricao": "3cc99145a6bc",
     "atributos/sistemas": "fa0b30b67870"
   },
   "wolfram-language": {
     "nome": "7d161f0bc7e1",
     "organizacao": "c70607dd8b5f",
     "proposito": "d7de74557f6b",
+    "eventos/origem/tipo_evento": "c24109312c6f",
+    "eventos/origem/descricao": "1815adab0f3a",
     "atributos/paradigmas": "6f8a1088ab86",
     "atributos/exemplo": "60f7338b3e92",
     "atributos/recursos": "dc678af4b7b6",
@@ -2277,9 +2610,10 @@
   },
   "xcode": {
     "nome": "9f3c7f45e41c",
-    "autoria": "bb5d616e21d1",
     "organizacao": "5cf1bb9c8e87",
     "proposito": "ff07b97d6795",
+    "eventos/origem/tipo_evento": "07c72bd1a3cf",
+    "eventos/origem/descricao": "e0e8e83f99df",
     "atributos/licenca": "f8c24e2bd43e",
     "atributos/sistemas": "6168c2895518"
   },
@@ -2287,6 +2621,8 @@
     "nome": "664a6a565609",
     "organizacao": "8fe5dfc590e6",
     "proposito": "a6f1c4f49300",
+    "eventos/origem/tipo_evento": "07c72bd1a3cf",
+    "eventos/origem/descricao": "e0e8e83f99df",
     "atributos/paradigmas": "5c5870e73a80",
     "atributos/exemplo": "b165e1df781f",
     "atributos/recursos": "902b6874b6c6",
@@ -2304,8 +2640,9 @@
   },
   "zipkin": {
     "nome": "bd9cb1eb92f4",
-    "autoria": "c78be4990dcf",
     "organizacao": "ba4d59fa8bac",
-    "proposito": "55755646304c"
+    "proposito": "55755646304c",
+    "eventos/origem/tipo_evento": "59e3391d0bc6",
+    "eventos/origem/descricao": "1eb1774d3754"
   }
 }

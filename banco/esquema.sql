@@ -99,7 +99,7 @@ CREATE TABLE afirmacao (
   referencia_editorial boolean NOT NULL, motivo texto, data_conferencia date,
   PRIMARY KEY (item_id, ordem),
   FOREIGN KEY (item_id, evento_id) REFERENCES evento (item_id, evento_id),
-  CHECK (alvo ~ '^(nome|autoria|organizacao|proposito|eventos/[a-z0-9-]+/data|atributos/[a-z_]+|publicacao/(geral|dev)/(memoria|memoria_grupo|alvo_compilacao|ambiente_execucao|plataformas))$'),
+  CHECK (alvo ~ '^(nome|autoria|organizacao|proposito|eventos/[a-z0-9-]+/(data|tipo_evento|descricao)|atributos/[a-z_]+|publicacao/(geral|dev)/(memoria|memoria_grupo|alvo_compilacao|ambiente_execucao|plataformas))$'),
   CHECK (estado NOT IN ('confirmada', 'divergente') OR data_conferencia IS NOT NULL)
 );
 CREATE UNIQUE INDEX uma_referencia_por_alvo ON afirmacao (item_id, alvo) WHERE referencia_editorial;
@@ -126,7 +126,9 @@ BEGIN
     RAISE EXCEPTION '%: % sem evidência', NEW.item_id, NEW.alvo USING ERRCODE = 'check_violation';
   END IF;
   IF NEW.referencia_editorial AND (NEW.evento_id IS NOT NULL OR NEW.alvo IN ('nome', 'autoria', 'organizacao', 'proposito')) THEN
-    IF NEW.evento_id IS NOT NULL THEN
+    IF NEW.evento_id IS NOT NULL AND NEW.alvo NOT LIKE '%/data' THEN
+      SELECT to_jsonb(v) -> split_part(NEW.alvo, '/', 3) INTO atual FROM evento v WHERE item_id = NEW.item_id AND evento_id = NEW.evento_id;
+    ELSIF NEW.evento_id IS NOT NULL THEN
       SELECT to_jsonb(left(data::text, CASE precisao WHEN 'ano' THEN 4 WHEN 'mes' THEN 7 ELSE 10 END)) INTO atual FROM evento WHERE item_id = NEW.item_id AND evento_id = NEW.evento_id;
     ELSE
       SELECT to_jsonb(i) -> NEW.alvo INTO atual FROM item i WHERE i.item_id = NEW.item_id;

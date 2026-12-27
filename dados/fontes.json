@@ -397,6 +397,17 @@
     }
   },
   {
+    "fonte_id": "f-81cb5e193b",
+    "endereco": "https://blog.platformatic.dev/a-tale-of-community-how-the-quest-for-better-performance-led-to-fastify-and-grew-into-platformatic",
+    "tipo_fonte": "primaria",
+    "classificacao": "revisada",
+    "data_acesso": "2026-12-26",
+    "verificacao_automatica": {
+      "estado": "nao_verificada",
+      "data": "2026-12-26"
+    }
+  },
+  {
     "fonte_id": "f-ddb1dfba24",
     "endereco": "https://blog.rust-lang.org/2015/05/15/Rust-1.0/",
     "tipo_fonte": "primaria",
@@ -1633,6 +1644,17 @@
     "data_acesso": "2026-12-26",
     "verificacao_automatica": {
       "estado": "acessivel",
+      "data": "2026-12-26"
+    }
+  },
+  {
+    "fonte_id": "f-3f9f0a2c43",
+    "endereco": "https://github.com/JetBrains/kotlin-web-site/blob/1c0bacf795bdbe9f3f652bb071b6d2e36355c2ea/docs/topics/web-overview.md",
+    "tipo_fonte": "primaria",
+    "classificacao": "revisada",
+    "data_acesso": "2026-12-26",
+    "verificacao_automatica": {
+      "estado": "nao_verificada",
       "data": "2026-12-26"
     }
   },

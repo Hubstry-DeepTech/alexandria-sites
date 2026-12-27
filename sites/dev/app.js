@@ -29,11 +29,11 @@ async function carregarLinguagens() {
     initV2Features();
     renderCards(linguagens);
     const conf = document.getElementById('conferencia');
-    if (conf) conf.textContent = `${linguagens.filter(l => l.fonte_ano).length} de ${linguagens.length}`;
+    if (conf) conf.textContent = `${linguagens.filter(l => comprovado(l.estado_ano)).length} de ${linguagens.length}`;
     const alvoAutor = document.getElementById('conferencia-autor');
     if (alvoAutor) {
       const base = linguagens;
-      alvoAutor.textContent = `${base.filter(l => l.fonte_autor).length} de ${base.length}`;
+      alvoAutor.textContent = `${base.filter(l => comprovado(l.estado_autor)).length} de ${base.length}`;
     }
     resultados.innerHTML = "";
   } catch (e) {
@@ -96,14 +96,19 @@ function campo(label, valor) {
 // Ano com o fato a que se refere e a fonte primária; sem fonte, avisa
 function anoComFonte(lang) {
   const ano = lang.ano_de_lançamento;
-  if (!lang.fonte_ano) return `<div><b>Ano:</b> ${esc(ano)} <span class="sem-fonte">a confirmar em fonte primária</span></div>`;
-  return `<div><b>Ano:</b> ${esc(ano)} (${esc(lang.marco_ano)}) · <a href="${esc(lang.fonte_ano)}" target="_blank" rel="noopener" style="color:inherit">fonte</a></div>`;
+  if (!comprovado(lang.estado_ano)) return `<div><b>Ano:</b> ${esc(ano)} <span class="sem-fonte">a confirmar em fonte primária</span></div>`;
+  return `<div><b>Ano:</b> ${esc(ano)} (${esc(lang.marco_ano)}) · <a href="${esc(lang.fonte_ano)}" target="_blank" rel="noopener" style="color:inherit">fonte</a>${divergencia(lang.divergencia_ano)}</div>`;
 }
+
+// O aviso depende do estado da afirmação, e não da existência de um link
+const comprovado = estado => estado === 'confirmada' || estado === 'divergente';
+// Fontes que discordam do valor mostrado
+const divergencia = outras => (outras || []).map(d => ` · outra fonte indica ${esc(d.valor)} · <a href="${esc(d.fonte)}" target="_blank" rel="noopener" style="color:inherit">fonte</a>`).join('');
 
 // Criação com o link da fonte da autoria
 function autorComFonte(lang) {
   const base = `<b>Criação:</b> ${esc(lang.autor)}`;
-  if (lang.fonte_autor) return `<div>${base} · <a href="${esc(lang.fonte_autor)}" target="_blank" rel="noopener" style="color:inherit">fonte</a></div>`;
+  if (comprovado(lang.estado_autor)) return `<div>${base} · <a href="${esc(lang.fonte_autor)}" target="_blank" rel="noopener" style="color:inherit">fonte</a>${divergencia(lang.divergencia_autor)}</div>`;
   return `<div>${base} <span class="sem-fonte">autoria a confirmar</span></div>`;
 }
 

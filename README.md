@@ -12,8 +12,9 @@ Os dados de cada site ficam em `linguagens.json`.
 ## Dados e fontes
 
 - `ano_de_lançamento` vem com `marco_ano`, que diz a que fato o ano se refere, e `fonte_ano`, o link da fonte, de preferência primária.
-- Sem `fonte_ano`, o site mostra "a confirmar em fonte primária". Não preencha a fonte sem abrir a página e encontrar o ano nela.
-- `fonte_autor` traz o link que sustenta a autoria das linguagens: a página diz quem criou ou é o texto em que o criador apresenta a linguagem. Sem ela, o site mostra "autoria a confirmar". Nas demais categorias, a autoria ainda não foi conferida.
+- Enquanto a afirmação do ano está `a_confirmar`, o site mostra "a confirmar em fonte primária". Não preencha a fonte sem abrir a página e encontrar o ano nela.
+- `fonte_autor` traz o link que sustenta a autoria das linguagens: a página diz quem criou ou é o texto em que o criador apresenta a linguagem. Enquanto ela está `a_confirmar`, o site mostra "autoria a confirmar", em todas as categorias.
+- `estado_ano` e `estado_autor` comandam os avisos; a existência de um link não basta. `divergencia_ano` traz o valor da fonte que discorda, e a ficha mostra os dois.
 - A mesma linguagem precisa ter os mesmos dados nos dois sites. O teste confere isso.
 
 ## Modelo canônico (pasta `dados/`)
@@ -25,7 +26,8 @@ Cada item tem um arquivo em `dados/itens/`, com identificador fixo (`item_id`). 
 - **Eventos.** Cada data traz `tipo_evento` e `precisao_temporal`. O primeiro da lista é o ano mostrado na ficha. Se houver mais de um, a ficha ganha uma linha do tempo.
 - **Licença.** Nas categorias de dados e IA, `regime` separa software aberto, especificação aberta e serviço proprietário. A licença tem fonte e data de conferência.
 - **Afirmações.** Dizem a que campo se referem, o valor, o estado e as evidências. O valor publicado precisa ser igual ao da afirmação com `referencia_editorial`. Fontes que discordam ficam registradas como `divergente`, com o motivo da escolha.
-- **Prova obrigatória.** Valor novo ou alterado precisa de afirmação com evidência e com a localização da prova. Autoria e ano podem entrar como `a_confirmar`, porque a ficha avisa. O que já estava no ar sem fonte individual está em `dados/pendencias.json`; `validar.py baixar` retira o que ganhou prova e nunca acrescenta. O teste confere que a evidência existe; se ela sustenta o valor é decisão de quem revisa.
+- **Prova obrigatória.** `validar.py contra origin/main` compara cada item com a versão da main, pelo conteúdo e sem olhar a data declarada. Valor novo ou alterado, inclusive o tipo e a descrição de um evento, precisa de afirmação com evidência e com a localização da prova, que não pode ser a mesma do valor anterior. `a_confirmar` só vale para ano e autoria de item novo. A CI faz essa comparação em toda mudança.
+- **Pendências.** `dados/pendencias.json` lista o que já estava no ar sem fonte individual, com o resumo do valor da main. Nada pode ser acrescentado nem trocado: `validar.py baixar` só retira o que ganhou prova. A regra confere que a evidência existe; se ela sustenta o valor é decisão de quem revisa. As traduções e o link da documentação ainda não entram nela.
 - **Traduções.** `traducoes` guarda só os textos em inglês e espanhol. Datas, fontes e classificação têm um registro único.
 - **Fontes.** `tipo_fonte` separa primária (criador, organização responsável, documento original, norma), secundária (relato de outra instituição ou retrospectivo) e terciária. `classificacao: inferida` avisa que o tipo veio de regra automática, sem revisão. Links só de documentação ficam como `nao_classificada`.
 - **Links.** `verificacao_automatica` registra `acessivel`, `nao_verificada` (o site bloqueou o robô), `quebrada` ou `recusada` (endereço barrado por segurança).

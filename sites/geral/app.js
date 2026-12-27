@@ -33,7 +33,7 @@ const DIC = {
   'Nome ou assunto (ex.: Python)': ['Name or topic (e.g. Python)', 'Nombre o tema (ej.: Python)'], 'Nome ou assunto': ['Name or topic', 'Nombre o tema'], 'Primeiro item': ['First item', 'Primer elemento'], 'Segundo item': ['Second item', 'Segundo elemento'],
   'Paradigma (ex: funcional)': ['Paradigm (e.g. funcional)', 'Paradigma (ej.: funcional)'], 'Ficha': ['Entry', 'Ficha'], 'Fechar': ['Close', 'Cerrar'],
   'Linguagem': ['Language', 'Lenguaje'], 'IDE': ['IDE', 'IDE'], 'Biblioteca': ['Library', 'Biblioteca'], 'Framework': ['Framework', 'Framework'], 'Banco de Dados': ['Database', 'Base de datos'],
-  'Ano': ['Year', 'Año'], 'fonte': ['source', 'fuente'], 'a confirmar em fonte primária': ['to be confirmed in a primary source', 'por confirmar en fuente primaria'], 'autoria a confirmar': ['authorship to be confirmed', 'autoría por confirmar'],
+  'Ano': ['Year', 'Año'], 'fonte': ['source', 'fuente'], 'a confirmar em fonte primária': ['to be confirmed in a primary source', 'por confirmar en fuente primaria'], 'outra fonte indica': ['another source says', 'otra fuente indica'], 'autoria a confirmar': ['authorship to be confirmed', 'autoría por confirmar'],
   'Criação': ['Created by', 'Creación'], 'Organização': ['Organization', 'Organización'], 'Tipo': ['Type', 'Tipo'], 'Uso': ['Use', 'Uso'], 'Paradigmas': ['Paradigms', 'Paradigmas'], 'Memória': ['Memory', 'Memoria'], 'Compila para': ['Compiles to', 'Compila a'],
   'Recursos da linguagem': ['Language features', 'Recursos del lenguaje'], 'Exemplo': ['Example', 'Ejemplo'], 'Condicional': ['Conditional', 'Condicional'], 'Repetição': ['Loop', 'Repetición'], 'Operadores matemáticos': ['Arithmetic operators', 'Operadores matemáticos'],
   'Operadores lógicos': ['Logical operators', 'Operadores lógicos'], 'Ferramentas (exemplos)': ['Tools (examples)', 'Herramientas (ejemplos)'], 'Bibliotecas (exemplos)': ['Libraries (examples)', 'Bibliotecas (ejemplos)'],
@@ -81,7 +81,7 @@ const GRUPOS = {
   'Operar': ['Execução', 'DevOps', 'Observabilidade']
 };
 const corGrupo = { bg: '#232d4d', border: '#ffd600', text: '#ffd600' };
-// Categorias em que a autoria é conferida com fonte
+// Categorias do contador de autoria conferida
 const COM_AUTORIA = ['Linguagem', 'Dados e análise', 'IA e modelos'];
 let subgrupoAtivo = '';
 
@@ -103,11 +103,11 @@ carregarLinguagens();
 // Mostra quantas fichas têm fonte para o ano, primária ou secundária
 function mostrarConferencia() {
   const alvo = document.getElementById('conferencia');
-  if (alvo) alvo.textContent = `${linguagens.filter(l => l.fonte_ano).length} / ${linguagens.length}`;
+  if (alvo) alvo.textContent = `${linguagens.filter(l => comprovado(l.estado_ano)).length} / ${linguagens.length}`;
   const alvoAutor = document.getElementById('conferencia-autor');
   if (alvoAutor) {
     const base = linguagens.filter(l => COM_AUTORIA.includes(l.categoria));
-    alvoAutor.textContent = `${base.filter(l => l.fonte_autor).length} / ${base.length}`;
+    alvoAutor.textContent = `${base.filter(l => comprovado(l.estado_autor)).length} / ${base.length}`;
   }
 }
 
@@ -137,9 +137,14 @@ function campoArr(label, arr) {
 // Ano com o fato a que se refere e a fonte primária; sem fonte, avisa
 function anoComFonte(lang) {
   const ano = `<b>${t("Ano")}:</b> ${esc(lang.ano_de_lançamento)}`;
-  if (!lang.fonte_ano) return `<div>${ano} <span class="sem-fonte">${t("a confirmar em fonte primária")}</span></div>`;
-  return `<div>${ano} (${esc(eventoTexto(lang.tipo_evento, lang.marco_ano, traduzido(lang, 'marco_ano')))}) · <a href="${esc(lang.fonte_ano)}" target="_blank" rel="noopener" style="color:var(--amarelo)">${t("fonte")}</a></div>`;
+  if (!comprovado(lang.estado_ano)) return `<div>${ano} <span class="sem-fonte">${t("a confirmar em fonte primária")}</span></div>`;
+  return `<div>${ano} (${esc(eventoTexto(lang.tipo_evento, lang.marco_ano, traduzido(lang, 'marco_ano')))}) · <a href="${esc(lang.fonte_ano)}" target="_blank" rel="noopener" style="color:var(--amarelo)">${t("fonte")}</a>${divergencia(lang.divergencia_ano)}</div>`;
 }
+
+// O aviso depende do estado da afirmação, e não da existência de um link
+const comprovado = estado => estado === 'confirmada' || estado === 'divergente';
+// Fontes que discordam do valor mostrado
+const divergencia = outras => (outras || []).map(d => ` · ${t('outra fonte indica')} ${esc(d.valor)}${linkFonte(d.fonte)}`).join('');
 
 // Texto da ficha no idioma da página, quando há tradução
 const idioma = () => document.documentElement.lang.slice(0, 2);
@@ -162,11 +167,11 @@ function dataTexto(d) {
   return [dia && Number(dia), mes && ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][mes - 1], ano].filter(Boolean).join(' ');
 }
 
-// Criação com o link da fonte da autoria (conferida nas categorias de COM_AUTORIA)
+// Criação com o link da fonte da autoria
 function autorComFonte(lang) {
   const base = `<b>${t('Criação')}:</b> ${esc(texto(lang, 'autor'))}`;
-  if (lang.fonte_autor) return `<div>${base} · <a href="${esc(lang.fonte_autor)}" target="_blank" rel="noopener" style="color:var(--amarelo)">${t("fonte")}</a></div>`;
-  return `<div>${base}${COM_AUTORIA.includes(lang.categoria) ? ` <span class="sem-fonte">${t("autoria a confirmar")}</span>` : ''}</div>`;
+  if (comprovado(lang.estado_autor)) return `<div>${base} · <a href="${esc(lang.fonte_autor)}" target="_blank" rel="noopener" style="color:var(--amarelo)">${t("fonte")}</a>${divergencia(lang.divergencia_autor)}</div>`;
+  return `<div>${base} <span class="sem-fonte">${t("autoria a confirmar")}</span></div>`;
 }
 
 const linkFonte = u => u ? ` · <a href="${esc(u)}" target="_blank" rel="noopener" style="color:var(--amarelo)">${t('fonte')}</a>` : '';
@@ -174,7 +179,7 @@ const linkFonte = u => u ? ` · <a href="${esc(u)}" target="_blank" rel="noopene
 // Datas com sentidos diferentes, cada uma com a sua fonte
 function linhaDoTempo(lang) {
   if (!lang.marcos) return '';
-  return `<div><b>${t('Linha do tempo')}:</b><ul class="marcos">${lang.marcos.map((m, i) => `<li>${esc(dataTexto(m.data))}: ${esc(eventoTexto(m.tipo, m.marco, traduzido(lang, 'marcos')?.[i]))}${linkFonte(m.fonte)}</li>`).join('')}</ul></div>`;
+  return `<div><b>${t('Linha do tempo')}:</b><ul class="marcos">${lang.marcos.map((m, i) => `<li>${esc(dataTexto(m.data))}: ${esc(eventoTexto(m.tipo, m.marco, traduzido(lang, 'marcos')?.[i]))}${comprovado(m.estado) ? linkFonte(m.fonte) : ` <span class="sem-fonte">${t('a confirmar em fonte primária')}</span>`}</li>`).join('')}</ul></div>`;
 }
 
 // Licença com regime, data da conferência e fonte

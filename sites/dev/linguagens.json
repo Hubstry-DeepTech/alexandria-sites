@@ -7,7 +7,9 @@
     "propósito": "Web, sistemas empresariais e Android",
     "documentacao_oficial": "https://docs.oracle.com/javase/",
     "marco_ano": "lançamento original",
+    "estado_ano": "confirmada",
     "fonte_ano": "https://dev.java/",
+    "estado_autor": "confirmada",
     "fonte_autor": "https://docs.oracle.com/javase/specs/jls/se6/html/j.preface.html",
     "paradigma": [
       "Orientado a Objetos"
@@ -52,8 +54,16 @@
     "autor": "Martin Odersky",
     "propósito": "JVM, big data, programação funcional",
     "documentacao_oficial": "https://docs.scala-lang.org/",
-    "marco_ano": "primeira versão pública, segundo o criador; uma página antiga do site oficial indica 2003",
+    "marco_ano": "primeira versão pública",
+    "estado_ano": "divergente",
     "fonte_ano": "https://www.scala-lang.org/blog/2014/01/22/10-years-of-scala.html",
+    "divergencia_ano": [
+      {
+        "valor": "2003",
+        "fonte": "https://www.scala-lang.org/old/node/239"
+      }
+    ],
+    "estado_autor": "confirmada",
     "fonte_autor": "https://www.scala-lang.org/old/node/239",
     "paradigma": [
       "Orientado a Objetos",
@@ -99,7 +109,9 @@
     "propósito": "Android, JVM, multiplataforma",
     "documentacao_oficial": "https://kotlinlang.org/docs/",
     "marco_ano": "anúncio público",
+    "estado_ano": "confirmada",
     "fonte_ano": "https://blog.jetbrains.com/kotlin/2011/07/hello-world-2/",
+    "estado_autor": "a_confirmar",
     "paradigma": [
       "Orientado a Objetos",
       "Funcional"
@@ -144,7 +156,9 @@
     "propósito": "Scripts na JVM, automação e compilação com Gradle",
     "documentacao_oficial": "https://groovy-lang.org/",
     "marco_ano": "primeiro commit no repositório oficial",
+    "estado_ano": "confirmada",
     "fonte_ano": "https://github.com/apache/groovy",
+    "estado_autor": "confirmada",
     "fonte_autor": "https://github.com/jstrachan",
     "paradigma": [
       "Multiparadigma",
@@ -193,7 +207,9 @@
     "propósito": "JVM, web e ciência de dados",
     "documentacao_oficial": "https://clojure.org/guides/getting_started",
     "marco_ano": "primeiras versões publicadas",
+    "estado_ano": "confirmada",
     "fonte_ano": "https://sourceforge.net/projects/clojure/files/clojure/",
+    "estado_autor": "confirmada",
     "fonte_autor": "https://clojure.org/dev/dev",
     "paradigma": [
       "Funcional"
@@ -241,7 +257,9 @@
     "propósito": "Desenvolvimento web, aplicações JavaScript tipadas",
     "documentacao_oficial": "https://www.typescriptlang.org/docs/",
     "marco_ano": "anúncio público",
+    "estado_ano": "confirmada",
     "fonte_ano": "https://devblogs.microsoft.com/typescript/ten-years-of-typescript/",
+    "estado_autor": "confirmada",
     "fonte_autor": "https://github.blog/developer-skills/programming-languages-and-frameworks/typescripts-rise-in-the-ai-era-insights-from-lead-architect-anders-hejlsberg/",
     "paradigma": [
       "Orientado a Objetos",
@@ -288,7 +306,9 @@
     "propósito": "Interfaces web com tipagem estática",
     "documentacao_oficial": "https://guide.elm-lang.org/",
     "marco_ano": "trabalho de apresentação",
+    "estado_ano": "confirmada",
     "fonte_ano": "https://elm-lang.org/assets/papers/concurrent-frp.pdf",
+    "estado_autor": "confirmada",
     "fonte_autor": "https://elm-lang.org/assets/papers/concurrent-frp.pdf",
     "paradigma": [
       "Funcional"
@@ -333,7 +353,9 @@
     "propósito": "Flutter, aplicações web/mobile",
     "documentacao_oficial": "https://dart.dev/guides",
     "marco_ano": "anúncio público",
+    "estado_ano": "confirmada",
     "fonte_ano": "https://googlecode.blogspot.com/2011/10/dart-language-for-structured-web.html",
+    "estado_autor": "a_confirmar",
     "paradigma": [
       "Orientado a Objetos"
     ],
@@ -378,7 +400,9 @@
     "propósito": "Interfaces web, servidores com Node.js e aplicativos móveis",
     "documentacao_oficial": "https://developer.mozilla.org/en-US/docs/Web/JavaScript",
     "marco_ano": "anúncio público",
+    "estado_ano": "confirmada",
     "fonte_ano": "https://web.archive.org/web/20070916144913/https://wp.netscape.com/newsref/pr/newsrelease67.html",
+    "estado_autor": "confirmada",
     "fonte_autor": "https://tc39.es/ecma262/multipage/",
     "paradigma": [
       "Orientado a Objetos",
@@ -427,7 +451,9 @@
     "propósito": "Contratos inteligentes na Ethereum",
     "documentacao_oficial": "https://docs.soliditylang.org/",
     "marco_ano": "primeira versão numerada",
+    "estado_ano": "confirmada",
     "fonte_ano": "https://www.soliditylang.org/about/",
+    "estado_autor": "a_confirmar",
     "paradigma": [
       "Imperativa",
       "Orientado a Objetos",
@@ -473,7 +499,9 @@
     "propósito": "Contratos inteligentes na Ethereum, com foco em auditoria",
     "documentacao_oficial": "https://docs.vyperlang.org/en/stable/",
     "marco_ano": "primeiro commit no repositório oficial",
+    "estado_ano": "confirmada",
     "fonte_ano": "https://github.com/vyperlang/vyper",
+    "estado_autor": "a_confirmar",
     "paradigma": [
       "Imperativa",
       "Orientado a contratos"
@@ -517,7 +545,9 @@
     "propósito": "Web, sistemas distribuídos (BEAM/OTP)",
     "documentacao_oficial": "https://elixir-lang.org/docs.html",
     "marco_ano": "primeiro commit no repositório oficial",
+    "estado_ano": "confirmada",
     "fonte_ano": "https://github.com/elixir-lang/elixir",
+    "estado_autor": "confirmada",
     "fonte_autor": "https://elixir-lang.org/blog/2013/08/08/elixir-design-goals/",
     "paradigma": [
       "Funcional",
@@ -562,7 +592,9 @@
     "propósito": "Telecom, sistemas tolerantes a falhas, BEAM",
     "documentacao_oficial": "https://www.erlang.org/docs",
     "marco_ano": "primeiros experimentos",
+    "estado_ano": "confirmada",
     "fonte_ano": "https://www.erlang.org/course/history.html",
+    "estado_autor": "confirmada",
     "fonte_autor": "https://www.erlang.org/faq/academic.html",
     "paradigma": [
       "Funcional",
@@ -610,7 +642,9 @@
     "propósito": "Desenvolvimento web e scripts no servidor",
     "documentacao_oficial": "https://www.php.net/docs.php",
     "marco_ano": "publicação do código",
+    "estado_ano": "confirmada",
     "fonte_ano": "https://www.php.net/manual/en/history.php.php",
+    "estado_autor": "confirmada",
     "fonte_autor": "https://www.php.net/manual/en/history.php.php",
     "paradigma": [
       "Imperativa",
@@ -658,7 +692,9 @@
     "propósito": "Web, ciência de dados, inteligência artificial, automação e scripts",
     "documentacao_oficial": "https://docs.python.org/",
     "marco_ano": "primeira publicação",
+    "estado_ano": "confirmada",
     "fonte_ano": "https://docs.python.org/3/faq/general.html",
+    "estado_autor": "confirmada",
     "fonte_autor": "https://docs.python.org/3/license.html",
     "paradigma": [
       "Multiparadigma",
@@ -707,7 +743,9 @@
     "propósito": "Sistemas operacionais, embarcados",
     "documentacao_oficial": "https://en.cppreference.com/w/c",
     "marco_ano": "período principal de criação",
+    "estado_ano": "confirmada",
     "fonte_ano": "https://9p.io/who/dmr/chist.html",
+    "estado_autor": "confirmada",
     "fonte_autor": "https://9p.io/who/dmr/chist.html",
     "paradigma": [
       "Imperativa",
@@ -753,7 +791,9 @@
     "propósito": "Sistemas, jogos, aplicações de alto desempenho",
     "documentacao_oficial": "https://isocpp.org/",
     "marco_ano": "primeira versão comercial",
+    "estado_ano": "confirmada",
     "fonte_ano": "https://www.stroustrup.com/bs_faq.html",
+    "estado_autor": "confirmada",
     "fonte_autor": "https://www.stroustrup.com/",
     "paradigma": [
       "Multiparadigma",
@@ -803,7 +843,9 @@
     "propósito": "Windows, .NET, Unity, aplicações empresariais",
     "documentacao_oficial": "https://learn.microsoft.com/en-us/dotnet/csharp/",
     "marco_ano": "primeira implementação distribuída",
+    "estado_ano": "confirmada",
     "fonte_ano": "https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/language-specification/introduction",
+    "estado_autor": "confirmada",
     "fonte_autor": "https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/language-specification/introduction",
     "paradigma": [
       "Orientado a Objetos",
@@ -853,7 +895,9 @@
     "propósito": "Serviços web, nuvem e sistemas distribuídos",
     "documentacao_oficial": "https://go.dev/doc/",
     "marco_ano": "abertura do código",
+    "estado_ano": "confirmada",
     "fonte_ano": "https://go.dev/doc/faq",
+    "estado_autor": "confirmada",
     "fonte_autor": "https://go.dev/doc/faq",
     "paradigma": [
       "Concorrente",
@@ -899,7 +943,9 @@
     "propósito": "Web, scripts, automação, prototipagem",
     "documentacao_oficial": "https://ruby-doc.org/",
     "marco_ano": "lançamento público",
+    "estado_ano": "confirmada",
     "fonte_ano": "https://www.ruby-lang.org/en/about/",
+    "estado_autor": "confirmada",
     "fonte_autor": "https://www.ruby-lang.org/en/about/",
     "paradigma": [
       "Orientado a Objetos"
@@ -944,7 +990,9 @@
     "propósito": "Scripts, processamento de texto, automação",
     "documentacao_oficial": "https://perldoc.perl.org/",
     "marco_ano": "versão 1.0",
+    "estado_ano": "confirmada",
     "fonte_ano": "https://perldoc.perl.org/perlhist",
+    "estado_autor": "confirmada",
     "fonte_autor": "https://perldoc.perl.org/perlfaq1",
     "paradigma": [
       "Procedural",
@@ -991,7 +1039,9 @@
     "propósito": "Estatística, ciência de dados e gráficos",
     "documentacao_oficial": "https://cran.r-project.org/manuals.html",
     "marco_ano": "primeiro anúncio público",
+    "estado_ano": "confirmada",
     "fonte_ano": "https://cran.r-project.org/doc/html/interface98-paper/paper_2.html",
+    "estado_autor": "confirmada",
     "fonte_autor": "https://www.r-project.org/contributors.html",
     "paradigma": [
       "Funcional",
@@ -1040,7 +1090,9 @@
     "propósito": "Engenharia, matemática, simulação",
     "documentacao_oficial": "https://www.mathworks.com/help/matlab/",
     "marco_ano": "primeira versão comercial (PC-MATLAB)",
+    "estado_ano": "confirmada",
     "fonte_ano": "https://www.mathworks.com/company/technical-articles/a-brief-history-of-matlab.html",
+    "estado_autor": "confirmada",
     "fonte_autor": "https://www.mathworks.com/company/technical-articles/a-brief-history-of-matlab.html",
     "paradigma": [
       "Vetorial",
@@ -1085,6 +1137,8 @@
     "autor": "Brad Cox e Tom Love",
     "propósito": "macOS, iOS (legado)",
     "documentacao_oficial": "https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/ProgrammingWithObjectiveC/",
+    "estado_ano": "a_confirmar",
+    "estado_autor": "confirmada",
     "fonte_autor": "https://hopl4.sigplan.org/details/hopl-4-papers/18/The-Origins-of-Objective-C-at-PPI-Stepstone-and-its-Evolution-at-NeXT",
     "paradigma": [
       "Orientado a Objetos"
@@ -1126,7 +1180,9 @@
     "propósito": "Pesquisa, ensino, linguagens de domínio",
     "documentacao_oficial": "https://www.haskell.org/documentation/",
     "marco_ano": "relatório da versão 1.0",
+    "estado_ano": "confirmada",
     "fonte_ano": "https://mail.haskell.org/pipermail/haskell/2005-November/016904.html",
+    "estado_autor": "confirmada",
     "fonte_autor": "https://www.haskell.org/onlinereport/haskell2010/haskellli2.html",
     "paradigma": [
       "Funcional",
@@ -1173,7 +1229,9 @@
     "propósito": "Jogos, sistemas embarcados e scripts em outros programas",
     "documentacao_oficial": "https://www.lua.org/manual/",
     "marco_ano": "criação",
+    "estado_ano": "confirmada",
     "fonte_ano": "https://www.lua.org/about.html",
+    "estado_autor": "confirmada",
     "fonte_autor": "https://www.lua.org/authors.html",
     "paradigma": [
       "Imperativa",
@@ -1220,7 +1278,9 @@
     "propósito": "Computação científica e simulação numérica",
     "documentacao_oficial": "https://fortran-lang.org/",
     "marco_ano": "lançamento comercial",
+    "estado_ano": "confirmada",
     "fonte_ano": "https://www.ibm.com/history/fortran",
+    "estado_autor": "confirmada",
     "fonte_autor": "https://www.ibm.com/history/fortran",
     "paradigma": [
       "Procedural",
@@ -1266,7 +1326,9 @@
     "propósito": "Ciência de dados, alta performance",
     "documentacao_oficial": "https://docs.julialang.org/",
     "marco_ano": "anúncio público",
+    "estado_ano": "confirmada",
     "fonte_ano": "https://julialang.org/blog/2012/02/why-we-created-julia/",
+    "estado_autor": "confirmada",
     "fonte_autor": "https://julialang.org/blog/2012/02/why-we-created-julia/",
     "paradigma": [
       "Multiparadigma",
@@ -1313,7 +1375,9 @@
     "propósito": "Ensino de programação, aplicações desktop, sistemas embarcados",
     "documentacao_oficial": "https://www.freepascal.org/",
     "marco_ano": "relatório da linguagem",
+    "estado_ano": "confirmada",
     "fonte_ano": "https://doi.org/10.3929/ethz-a-004150844",
+    "estado_autor": "confirmada",
     "fonte_autor": "https://doi.org/10.3929/ethz-a-004150844",
     "paradigma": [
       "Procedural",
@@ -1360,7 +1424,9 @@
     "propósito": "Sistemas críticos, aviação, defesa, ferroviário, espacial",
     "documentacao_oficial": "https://www.adaic.org/",
     "marco_ano": "padrão Ada 83",
+    "estado_ano": "confirmada",
     "fonte_ano": "http://archive.adaic.com/standards/83lrm/html/ada_lrm.html",
+    "estado_autor": "confirmada",
     "fonte_autor": "https://www.adaic.org/advantages/ada-overview/",
     "paradigma": [
       "Orientado a Objetos",
@@ -1409,7 +1475,9 @@
     "propósito": "Pesquisa, educação, interfaces gráficas",
     "documentacao_oficial": "https://pharo.org/documentation",
     "marco_ano": "primeira versão",
+    "estado_ano": "confirmada",
     "fonte_ano": "https://worrydream.com/EarlyHistoryOfSmalltalk/",
+    "estado_autor": "confirmada",
     "fonte_autor": "https://worrydream.com/EarlyHistoryOfSmalltalk/",
     "paradigma": [
       "Orientado a Objetos"
@@ -1451,7 +1519,9 @@
     "propósito": "IA, pesquisa, DSLs",
     "documentacao_oficial": "https://www.lispworks.com/documentation/HyperSpec/Front/",
     "marco_ano": "início da implementação",
+    "estado_ano": "confirmada",
     "fonte_ano": "https://www-formal.stanford.edu/jmc/history/lisp/lisp.html",
+    "estado_autor": "confirmada",
     "fonte_autor": "https://www-formal.stanford.edu/jmc/history/lisp/lisp.html",
     "paradigma": [
       "Funcional",
@@ -1494,7 +1564,9 @@
     "propósito": "Ensino de ciência da computação, pesquisa em linguagens, scripts",
     "documentacao_oficial": "https://standards.scheme.org/",
     "marco_ano": "artigo de apresentação",
+    "estado_ano": "confirmada",
     "fonte_ano": "https://standards.scheme.org/",
+    "estado_autor": "confirmada",
     "fonte_autor": "https://dspace.mit.edu/handle/1721.1/5794",
     "paradigma": [
       "Funcional"
@@ -1538,7 +1610,9 @@
     "propósito": ".NET, ciência de dados e web",
     "documentacao_oficial": "https://learn.microsoft.com/en-us/dotnet/fsharp/",
     "marco_ano": "início do projeto",
+    "estado_ano": "confirmada",
     "fonte_ano": "https://fsharp.org/history/hopl-final/hopl-fsharp.pdf",
+    "estado_autor": "confirmada",
     "fonte_autor": "https://fsharp.org/history/",
     "paradigma": [
       "Funcional",
@@ -1585,7 +1659,9 @@
     "propósito": "Compiladores, pesquisa, bancos",
     "documentacao_oficial": "https://ocaml.org/docs/",
     "marco_ano": "surgimento da linguagem atual",
+    "estado_ano": "confirmada",
     "fonte_ano": "https://ocaml.org/about",
+    "estado_autor": "confirmada",
     "fonte_autor": "https://ocaml.org/about",
     "paradigma": [
       "Funcional",
@@ -1630,7 +1706,9 @@
     "propósito": "Aplicações de alto desempenho com sintaxe similar a Ruby",
     "documentacao_oficial": "https://crystal-lang.org/",
     "marco_ano": "versão 0.1.0",
+    "estado_ano": "confirmada",
     "fonte_ano": "https://crystal-lang.org/2014/06/19/crystal-0.1.0-released/",
+    "estado_autor": "confirmada",
     "fonte_autor": "https://crystal-lang.org/team/",
     "paradigma": [
       "Orientado a Objetos",
@@ -1676,7 +1754,9 @@
     "propósito": "Sistemas, web, scripts e sistemas embarcados",
     "documentacao_oficial": "https://nim-lang.org/",
     "marco_ano": "primeiro commit no repositório oficial",
+    "estado_ano": "confirmada",
     "fonte_ano": "https://github.com/nim-lang/Nim",
+    "estado_autor": "confirmada",
     "fonte_autor": "https://nim-lang.org/docs/manual.html",
     "paradigma": [
       "Multiparadigma",
@@ -1725,7 +1805,9 @@
     "propósito": "Sistemas, aplicações de alta performance",
     "documentacao_oficial": "https://dlang.org/documentation.html",
     "marco_ano": "primeiras versões registradas",
+    "estado_ano": "confirmada",
     "fonte_ano": "https://digitalmars.com/d/1.0/changelog1.html",
+    "estado_autor": "confirmada",
     "fonte_autor": "https://dlang.org/foundation/about.html",
     "paradigma": [
       "Multiparadigma"
@@ -1769,7 +1851,9 @@
     "propósito": "Compilação rápida, C-like",
     "documentacao_oficial": "https://docs.vlang.io/",
     "marco_ano": "primeira versão no GitHub",
+    "estado_ano": "confirmada",
     "fonte_ano": "https://github.com/vlang/v/releases/tag/v0.1.3",
+    "estado_autor": "confirmada",
     "fonte_autor": "https://github.com/medvednikov",
     "paradigma": [
       "Imperativa"
@@ -1810,7 +1894,9 @@
     "propósito": "Sistemas de baixo nível, alternativa ao C, desempenho crítico",
     "documentacao_oficial": "https://ziglang.org/",
     "marco_ano": "anúncio público",
+    "estado_ano": "confirmada",
     "fonte_ano": "https://andrewkelley.me/post/intro-to-zig.html",
+    "estado_autor": "confirmada",
     "fonte_autor": "https://andrewkelley.me/post/intro-to-zig.html",
     "paradigma": [
       "Imperativa",
@@ -1853,7 +1939,9 @@
     "propósito": "Back-end Facebook, web apps",
     "documentacao_oficial": "https://docs.hhvm.com/",
     "marco_ano": "anúncio público",
+    "estado_ano": "confirmada",
     "fonte_ano": "https://engineering.fb.com/2014/03/20/developer-tools/hack-a-new-programming-language-for-hhvm/",
+    "estado_autor": "confirmada",
     "fonte_autor": "https://engineering.fb.com/2014/03/20/developer-tools/hack-a-new-programming-language-for-hhvm/",
     "paradigma": [
       "Orientado a Objetos",
@@ -1896,7 +1984,9 @@
     "propósito": "Programação de baixo nível, drivers, sistemas operacionais, desempenho crítico",
     "documentacao_oficial": "https://www.nasm.us/",
     "marco_ano": "primeiro programa no computador EDSAC",
+    "estado_ano": "confirmada",
     "fonte_ano": "https://www.cl.cam.ac.uk/events/EDSAC99/history.html",
+    "estado_autor": "a_confirmar",
     "paradigma": [
       "Imperativa"
     ],
@@ -1939,7 +2029,9 @@
     "propósito": "Automação, shell, scripts Linux",
     "documentacao_oficial": "https://www.gnu.org/software/bash/manual/",
     "marco_ano": "versão beta",
+    "estado_ano": "confirmada",
     "fonte_ano": "https://www.gnu.org/bulletins/bull7.html",
+    "estado_autor": "confirmada",
     "fonte_autor": "https://tiswww.case.edu/php/chet/bash/FAQ",
     "paradigma": [
       "Imperativa",
@@ -1981,7 +2073,9 @@
     "propósito": "Desktop, automação, macros do Office (versão clássica; a versão .NET usa coletor de lixo)",
     "documentacao_oficial": "https://learn.microsoft.com/dotnet/visual-basic/",
     "marco_ano": "apresentação da versão 1.0",
+    "estado_ano": "confirmada",
     "fonte_ano": "https://learn.microsoft.com/en-us/archive/blogs/amb/happy-birthday-visual-basic",
+    "estado_autor": "confirmada",
     "fonte_autor": "https://computerhistory.org/profile/alan-cooper/",
     "paradigma": [
       "Orientado a Objetos",
@@ -2022,7 +2116,9 @@
     "propósito": "Ensino, gráficos vetoriais",
     "documentacao_oficial": "https://el.media.mit.edu/logo-foundation/",
     "marco_ano": "primeira versão",
+    "estado_ano": "confirmada",
     "fonte_ano": "https://el.media.mit.edu/logo-foundation/what_is_logo/history.html",
+    "estado_autor": "confirmada",
     "fonte_autor": "https://el.media.mit.edu/logo-foundation/what_is_logo/history.html",
     "paradigma": [
       "Procedural",
@@ -2061,7 +2157,9 @@
     "propósito": "Ensino, programação visual para crianças",
     "documentacao_oficial": "https://www.scratchfoundation.org/home",
     "marco_ano": "lançamento",
+    "estado_ano": "confirmada",
     "fonte_ano": "https://www.scratchfoundation.org/home",
+    "estado_autor": "confirmada",
     "fonte_autor": "https://www.scratchfoundation.org/home",
     "paradigma": [
       "Visual"
@@ -2098,7 +2196,9 @@
     "propósito": "Instrumentação, automação industrial",
     "documentacao_oficial": "https://www.ni.com/en/shop/labview.html",
     "marco_ano": "primeiro lançamento",
+    "estado_ano": "confirmada",
     "fonte_ano": "https://www.automation.com/article/national-instruments-celebrates-30th-company-anniv",
+    "estado_autor": "confirmada",
     "fonte_autor": "https://www.automation.com/article/national-instruments-celebrates-30th-company-anniv",
     "paradigma": [
       "Visual",
@@ -2138,7 +2238,9 @@
     "propósito": "ERP, SAP",
     "documentacao_oficial": "https://help.sap.com/doc/abapdocu_latest_index_htm/latest/en-US/index.htm",
     "marco_ano": "criação",
+    "estado_ano": "confirmada",
     "fonte_ano": "https://news.sap.com/2023/10/celebrating-abap-programming-language-turns-40/",
+    "estado_autor": "confirmada",
     "fonte_autor": "https://news.sap.com/2023/10/celebrating-abap-programming-language-turns-40/",
     "paradigma": [
       "Procedural",
@@ -2180,7 +2282,9 @@
     "propósito": "Salesforce, automação de CRM",
     "documentacao_oficial": "https://developer.salesforce.com/docs/atlas.en-us.apexcode.meta/apexcode/",
     "marco_ano": "anúncio público",
+    "estado_ano": "confirmada",
     "fonte_ano": "https://news.thomasnet.com/fullstory/salesforce-com-announces-apex-the-world-s-first-on-demand-programming-language-and-platform-496068/",
+    "estado_autor": "confirmada",
     "fonte_autor": "https://news.thomasnet.com/fullstory/salesforce-com-announces-apex-the-world-s-first-on-demand-programming-language-and-platform-496068/",
     "paradigma": [
       "Orientado a Objetos"
@@ -2217,6 +2321,8 @@
     "autor": "Equipe da Oracle",
     "propósito": "Procedures, triggers, Oracle DB",
     "documentacao_oficial": "https://docs.oracle.com/en/database/oracle/oracle-database/19/lnpls/",
+    "estado_ano": "a_confirmar",
+    "estado_autor": "a_confirmar",
     "paradigma": [
       "Procedural"
     ],
@@ -2258,7 +2364,9 @@
     "propósito": "Computação quântica, algoritmos quânticos, simulação de sistemas quânticos",
     "documentacao_oficial": "https://learn.microsoft.com/en-us/azure/quantum/",
     "marco_ano": "anúncio público",
+    "estado_ano": "confirmada",
     "fonte_ano": "https://azure.microsoft.com/en-us/blog/quantum/2017/12/11/announcing-microsoft-quantum-development-kit/",
+    "estado_autor": "confirmada",
     "fonte_autor": "https://azure.microsoft.com/en-us/blog/quantum/2017/12/11/announcing-microsoft-quantum-development-kit/",
     "paradigma": [
       "Quântico",
@@ -2300,7 +2408,9 @@
     "propósito": "Sistemas bancários, seguros e governo",
     "documentacao_oficial": "https://www.ibm.com/docs/en/cobol-zos",
     "marco_ano": "formação do comitê CODASYL",
+    "estado_ano": "confirmada",
     "fonte_ano": "https://www.ibm.com/think/topics/cobol",
+    "estado_autor": "confirmada",
     "fonte_autor": "https://www.ibm.com/think/topics/cobol",
     "paradigma": [
       "Procedural",
@@ -2347,7 +2457,9 @@
     "propósito": "Consulta e manipulação de dados em bancos de dados relacionais",
     "documentacao_oficial": "https://www.iso.org/standard/76583.html",
     "marco_ano": "artigo de apresentação (SEQUEL)",
+    "estado_ano": "confirmada",
     "fonte_ano": "https://doi.org/10.1145/800296.811515",
+    "estado_autor": "confirmada",
     "fonte_autor": "https://www.ibm.com/history/relational-database",
     "paradigma": [
       "Declarativa"
@@ -2393,7 +2505,9 @@
     "propósito": "Inteligência artificial, processamento de linguagem natural, sistemas especialistas",
     "documentacao_oficial": "https://www.swi-prolog.org/",
     "marco_ano": "criação",
+    "estado_ano": "confirmada",
     "fonte_ano": "https://softwarepreservation.computerhistory.org/prolog/",
+    "estado_autor": "confirmada",
     "fonte_autor": "https://softwarepreservation.computerhistory.org/prolog/",
     "paradigma": [
       "Lógica",
@@ -2439,7 +2553,9 @@
     "propósito": "Sistemas, WebAssembly, ferramentas de linha de comando, serviços de alto desempenho",
     "documentacao_oficial": "https://doc.rust-lang.org/",
     "marco_ano": "versão 1.0",
+    "estado_ano": "confirmada",
     "fonte_ano": "https://blog.rust-lang.org/2015/05/15/Rust-1.0/",
+    "estado_autor": "confirmada",
     "fonte_autor": "https://github.com/graydon/rust-prehistory",
     "paradigma": [
       "Imperativa",
@@ -2486,7 +2602,9 @@
     "propósito": "Aplicativos para iOS e macOS, servidores",
     "documentacao_oficial": "https://docs.swift.org/",
     "marco_ano": "anúncio público",
+    "estado_ano": "confirmada",
     "fonte_ano": "https://www.apple.com/newsroom/2014/06/02Apple-Releases-iOS-8-SDK-With-Over-4-000-New-APIs/",
+    "estado_autor": "confirmada",
     "fonte_autor": "https://www.nondot.org/sabre/",
     "paradigma": [
       "Orientado a Objetos",
@@ -2533,7 +2651,9 @@
     "propósito": "Administração de sistemas, automação",
     "documentacao_oficial": "https://learn.microsoft.com/en-us/powershell/",
     "marco_ano": "versão 1.0",
+    "estado_ano": "confirmada",
     "fonte_ano": "https://devblogs.microsoft.com/powershell/its-a-wrap-windows-powershell-1-0-released/",
+    "estado_autor": "confirmada",
     "fonte_autor": "https://learn.microsoft.com/en-us/powershell/scripting/overview",
     "paradigma": [
       "Imperativa",
@@ -2581,7 +2701,9 @@
     "propósito": "Ensino de programação, primeiros microcomputadores",
     "documentacao_oficial": "https://www.dartmouth.edu/basicfifty/",
     "marco_ano": "primeira execução",
+    "estado_ano": "confirmada",
     "fonte_ano": "https://www.dartmouth.edu/basicfifty/basic.html",
+    "estado_autor": "confirmada",
     "fonte_autor": "https://www.dartmouth.edu/basicfifty/basic.html",
     "paradigma": [
       "Imperativa",
@@ -2622,7 +2744,9 @@
     "propósito": "Aplicações desktop, sistemas comerciais, acesso a bancos de dados",
     "documentacao_oficial": "https://docwiki.embarcadero.com/",
     "marco_ano": "lançamento",
+    "estado_ano": "confirmada",
     "fonte_ano": "https://delphi.embarcadero.com/",
+    "estado_autor": "confirmada",
     "fonte_autor": "https://delphi.embarcadero.com/",
     "paradigma": [
       "Orientado a Objetos",
@@ -2670,7 +2794,9 @@
     "propósito": "Programação quântica embutida em Python; projeto brasileiro",
     "documentacao_oficial": "https://quantumket.org/",
     "marco_ano": "criação do repositório oficial",
+    "estado_ano": "confirmada",
     "fonte_ano": "https://gitlab.com/quantum-ket/ket",
+    "estado_autor": "confirmada",
     "fonte_autor": "https://arxiv.org/abs/2006.00131",
     "paradigma": [
       "Quântico",
@@ -2711,7 +2837,9 @@
     "propósito": "Descrição de algoritmos; referência histórica da estrutura de blocos",
     "documentacao_oficial": "https://www.masswerk.at/algol60/report.htm",
     "marco_ano": "conferência que definiu a linguagem",
+    "estado_ano": "confirmada",
     "fonte_ano": "https://www.masswerk.at/algol60/report.htm",
+    "estado_autor": "confirmada",
     "fonte_autor": "https://www.masswerk.at/algol60/report.htm",
     "paradigma": [
       "Imperativa",
@@ -2750,7 +2878,9 @@
     "propósito": "Simulação de sistemas; origem de classes e objetos",
     "documentacao_oficial": "https://portablesimula.github.io/github.io/",
     "marco_ano": "definição da Simula 67",
+    "estado_ano": "confirmada",
     "fonte_ano": "https://www.mn.uio.no/english/services/it/simula/versions/simula-1967/",
+    "estado_autor": "confirmada",
     "fonte_autor": "https://www.uio.no/om/aktuelt/rektorbloggen/2017/50-years-anniversary-of-simula-the-first-object-or.html",
     "paradigma": [
       "Orientado a Objetos",
@@ -2791,7 +2921,9 @@
     "propósito": "Sistemas embarcados, firmware, controle de instrumentos",
     "documentacao_oficial": "https://forth-standard.org/",
     "marco_ano": "primeiro artigo",
+    "estado_ano": "confirmada",
     "fonte_ano": "https://www.forth.com/resources/forth-programming-language/",
+    "estado_autor": "confirmada",
     "fonte_autor": "https://www.forth.com/resources/forth-programming-language/",
     "paradigma": [
       "Imperativa",
@@ -2832,7 +2964,9 @@
     "propósito": "Programação de sistemas com verificação formal da representação intermediária (MIR) até o executável, sob as hipóteses de um modelo de x86 e Linux e só quando compilada com provas; a passagem do código-fonte à MIR é aceita sem prova. Prévia de pesquisa, sem manutenção, não indicada para produção",
     "documentacao_oficial": "https://github.com/anthropics/rattle/blob/main/rattle/docs/GUIDE.md",
     "marco_ano": "publicação do código, em prévia de pesquisa",
+    "estado_ano": "confirmada",
     "fonte_ano": "https://github.com/anthropics/rattle/commit/3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "estado_autor": "confirmada",
     "fonte_autor": "https://github.com/anthropics/rattle/blob/main/README.md",
     "paradigma": [
       "Imperativa",
