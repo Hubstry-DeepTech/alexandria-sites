@@ -4208,6 +4208,17 @@
     }
   },
   {
+    "fonte_id": "f-676d6a129b",
+    "endereco": "https://siliconangle.com/2012/04/19/the-origins-of-splunk/",
+    "tipo_fonte": "secundaria",
+    "classificacao": "revisada",
+    "data_acesso": "2026-12-27",
+    "verificacao_automatica": {
+      "estado": "nao_verificada",
+      "data": "2026-12-27"
+    }
+  },
+  {
     "fonte_id": "f-b381f7519d",
     "endereco": "https://silq.ethz.ch/",
     "tipo_fonte": "nao_classificada",
@@ -4303,17 +4314,6 @@
     "verificacao_automatica": {
       "estado": "acessivel",
       "data": "2026-12-24"
-    }
-  },
-  {
-    "fonte_id": "f-3c86d89a47",
-    "endereco": "https://splunk.com/en_us/newsroom/press-releases/2013/splunk-co-founder-and-cto-to-discuss-big-data-and-the-internet-of-things-at-the-economists-ideas-economy-event.html",
-    "tipo_fonte": "primaria",
-    "classificacao": "revisada",
-    "data_acesso": "2026-12-27",
-    "verificacao_automatica": {
-      "estado": "nao_verificada",
-      "data": "2026-12-27"
     }
   },
   {
