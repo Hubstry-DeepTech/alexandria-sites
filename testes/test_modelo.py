@@ -386,7 +386,10 @@ class EntreSites(unittest.TestCase):
 
     def test_marcos_e_divergencias(self):
         self.assertEqual({n: (f['ano_de_lançamento'], f['divergencia_ano'][0]['valor']) for n, f in self.g.items() if 'divergencia_ano' in f and f['categoria'] == 'Linguagem'},
-                         {'Scala': (2004, '2003'), 'Elixir': (2011, '2012'), 'Erlang': (1987, '1986')})
+                         {'Scala': (2004, '2003')})  # duas fontes para o mesmo fato
+        fatos = {'Elixir': [('2011', 'primeiro_commit'), ('2012', 'inicio_projeto')], 'Erlang': [('1986', 'primeira_versao'), ('1987', 'inicio_projeto')]}
+        self.assertEqual({n: [(m['data'], m['tipo']) for m in self.g[n]['marcos']] for n in fatos}, fatos)  # fatos diferentes, sem divergência
+        self.assertEqual(self.g['Splunk']['estado_autor'], 'a_confirmar')  # fundar a empresa não comprova a autoria
         for s in (self.g, self.d):  # versão 1.0 e anúncio são fatos diferentes, e os dois aparecem
             self.assertIn(('2003-11', 'versao_1_0'), [(m['data'], m['tipo']) for m in s['Scala']['marcos']])
         for n, f in (self.g | self.d).items():

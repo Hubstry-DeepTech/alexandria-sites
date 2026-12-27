@@ -779,17 +779,27 @@
     "propósito": "Web, sistemas distribuídos (BEAM/OTP)",
     "documentacao_oficial": "https://elixir-lang.org/docs.html",
     "marco_ano": "primeiro commit no repositório oficial",
-    "estado_ano": "divergente",
+    "estado_ano": "confirmada",
     "fonte_ano": "https://github.com/elixir-lang/elixir/commit/337c3f2d569a42ebd5fcab6fef18c5e012f9be5b",
-    "divergencia_ano": [
-      {
-        "valor": "2012",
-        "fonte": "https://github.com/elixir-lang/elixir-lang.github.com/blob/35240aad8cff5f3f487ea0d4710c08c4d510525b/src/content/standalone-pages/development.md"
-      }
-    ],
     "estado_autor": "confirmada",
     "fonte_autor": "https://elixir-lang.org/blog/2013/08/08/elixir-design-goals/",
     "tipo_evento": "primeiro_commit",
+    "marcos": [
+      {
+        "data": "2011",
+        "tipo": "primeiro_commit",
+        "marco": "primeiro commit no repositório oficial",
+        "estado": "confirmada",
+        "fonte": "https://github.com/elixir-lang/elixir/commit/337c3f2d569a42ebd5fcab6fef18c5e012f9be5b"
+      },
+      {
+        "data": "2012",
+        "tipo": "inicio_projeto",
+        "marco": "criação como projeto da Plataformatec, segundo o site oficial, embora o repositório já existisse em 2011",
+        "estado": "confirmada",
+        "fonte": "https://github.com/elixir-lang/elixir-lang.github.com/blob/35240aad8cff5f3f487ea0d4710c08c4d510525b/src/content/standalone-pages/development.md"
+      }
+    ],
     "paradigma": [
       "Funcional",
       "Concorrente"
@@ -822,6 +832,28 @@
       "Ecto",
       "Nerves"
     ],
+    "traducoes": {
+      "en": {
+        "propósito": "Web, distributed systems (BEAM/OTP)",
+        "autor": "José Valim",
+        "empresa": "Plataformatec (origin); community",
+        "marco_ano": "first commit in the official repository",
+        "marcos": [
+          "first commit in the official repository",
+          "creation as a Plataformatec project, according to the official site, although the repository already existed in 2011"
+        ]
+      },
+      "es": {
+        "propósito": "Web, sistemas distribuidos (BEAM/OTP)",
+        "autor": "José Valim",
+        "empresa": "Plataformatec (origen); comunidad",
+        "marco_ano": "primer commit en el repositorio oficial",
+        "marcos": [
+          "primer commit en el repositorio oficial",
+          "creación como proyecto de Plataformatec, según el sitio oficial, aunque el repositorio ya existía en 2011"
+        ]
+      }
+    },
     "gerenciamento_memoria": "coleta de lixo por processo",
     "memoria_grupo": "GC",
     "alvo_compilacao": "bytecode BEAM",
@@ -1062,18 +1094,28 @@
     "autor": "Joe Armstrong, Robert Virding e Mike Williams",
     "propósito": "Telecom, sistemas tolerantes a falhas, BEAM",
     "documentacao_oficial": "https://www.erlang.org/docs",
-    "marco_ano": "primeiros experimentos",
-    "estado_ano": "divergente",
+    "marco_ano": "primeiros experimentos, segundo a cronologia oficial",
+    "estado_ano": "confirmada",
     "fonte_ano": "https://www.erlang.org/course/history.html",
-    "divergencia_ano": [
-      {
-        "valor": "1986",
-        "fonte": "https://github.com/erlang/erlang-org/blob/5b0b8c66cd0add415ffeb5a4e3fb6f94f14caabc/_posts/2018-6-18-beam-compiler-history.md"
-      }
-    ],
     "estado_autor": "confirmada",
     "fonte_autor": "https://www.erlang.org/faq/academic.html",
     "tipo_evento": "inicio_projeto",
+    "marcos": [
+      {
+        "data": "1986",
+        "tipo": "primeira_versao",
+        "marco": "primeira implementação, em Prolog, segundo o blog oficial; a cronologia oficial só cita a linguagem a partir de 1987",
+        "estado": "confirmada",
+        "fonte": "https://github.com/erlang/erlang-org/blob/5b0b8c66cd0add415ffeb5a4e3fb6f94f14caabc/_posts/2018-6-18-beam-compiler-history.md"
+      },
+      {
+        "data": "1987",
+        "tipo": "inicio_projeto",
+        "marco": "primeiros experimentos, segundo a cronologia oficial",
+        "estado": "confirmada",
+        "fonte": "https://www.erlang.org/course/history.html"
+      }
+    ],
     "paradigma": [
       "Funcional",
       "Concorrente"
@@ -1109,6 +1151,28 @@
       "OTP",
       "Cowboy"
     ],
+    "traducoes": {
+      "en": {
+        "propósito": "Telecom, fault-tolerant systems, BEAM",
+        "autor": "Joe Armstrong, Robert Virding and Mike Williams",
+        "empresa": "Ericsson",
+        "marco_ano": "first experiments, according to the official timeline",
+        "marcos": [
+          "first implementation, in Prolog, according to the official blog; the official timeline only mentions the language from 1987",
+          "first experiments, according to the official timeline"
+        ]
+      },
+      "es": {
+        "propósito": "Telecomunicaciones, sistemas tolerantes a fallos, BEAM",
+        "autor": "Joe Armstrong, Robert Virding y Mike Williams",
+        "empresa": "Ericsson",
+        "marco_ano": "primeros experimentos, según la cronología oficial",
+        "marcos": [
+          "primera implementación, en Prolog, según el blog oficial; la cronología oficial solo cita el lenguaje a partir de 1987",
+          "primeros experimentos, según la cronología oficial"
+        ]
+      }
+    },
     "gerenciamento_memoria": "coleta de lixo por processo",
     "memoria_grupo": "GC",
     "alvo_compilacao": "bytecode BEAM",
@@ -2494,14 +2558,13 @@
     "nome": "Splunk",
     "ano_de_lançamento": 2003,
     "empresa": "Splunk (Cisco)",
-    "autor": "Michael Baum, Rob Das e Erik Swan (fundadores da empresa)",
+    "autor": "Splunk Team (Michael Baum, Rob Das)",
     "propósito": "Análise de logs e segurança",
     "documentacao_oficial": "https://help.splunk.com/en",
-    "marco_ano": "início das atividades",
+    "marco_ano": "fundação da empresa por Michael Baum, Rob Das e Erik Swan",
     "estado_ano": "confirmada",
     "fonte_ano": "https://www.splunk.com/en_us/about-splunk.html",
-    "estado_autor": "confirmada",
-    "fonte_autor": "https://www.splunk.com/en_us/blog/learn/what-splunk-does.html",
+    "estado_autor": "a_confirmar",
     "tipo_evento": "fundacao_organizacao",
     "categoria": "Observabilidade",
     "subgrupo": "Logs"

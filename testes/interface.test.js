@@ -140,7 +140,7 @@ test('geral: busca em todas as categorias, linha do tempo, licença e comparaç�
   assert.match(comparar('Apache Parquet', 'DuckDB').textContent, /formatos com formatos/); assert.equal(comparar('Apache Parquet', 'Apache Iceberg').querySelectorAll('h2').length, 2);
 });
 test('geral: fichas traduzidas mostram o texto do idioma, sem repetir o português', async () => {
-  const p = await abrir('geral'), novas = p.dados.filter(x => x.traducoes); assert.ok(novas.length === 14);
+  const p = await abrir('geral'), novas = p.dados.filter(x => x.traducoes); assert.ok(novas.length === 16);
   for (const l of ['en', 'es']) { p.window.changeLanguage(l); for (const x of novas) {
     p.window.mostrarDetalhes(x.nome); const t = p.$('detalheConteudo').textContent, v = x.traducoes[l];
     for (const k of ['propósito', 'autor', 'empresa', 'licenca', 'nota_licenca', 'marco_ano']) if (v[k]) assert.ok(t.includes(v[k]), `${l} ${x.nome} ${k}`);

@@ -702,7 +702,6 @@
     "organizacao": "8a52ee17aaec",
     "proposito": "a07b07397331",
     "eventos/origem/tipo_evento": "f678c72ad7fb",
-    "eventos/origem/descricao": "1733df0a9ffd",
     "atributos/paradigmas": "6c2e8d5008c6",
     "atributos/exemplo": "ebed9a0ac0bc",
     "atributos/recursos": "ca657120d1d2",
@@ -2230,9 +2229,7 @@
   "splunk": {
     "nome": "a931c8565f16",
     "organizacao": "624db12482a8",
-    "proposito": "fc96fe644b54",
-    "eventos/origem/tipo_evento": "7c93edd91f8d",
-    "eventos/origem/descricao": "7d36cde7cd6e"
+    "proposito": "fc96fe644b54"
   },
   "sql": {
     "nome": "5b7e398d6637",

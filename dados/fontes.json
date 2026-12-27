@@ -5699,6 +5699,17 @@
     }
   },
   {
+    "fonte_id": "f-fc594c2e1e",
+    "endereco": "https://www.splunk.com/view/SP-CAAAJBC",
+    "tipo_fonte": "primaria",
+    "classificacao": "revisada",
+    "data_acesso": "2026-12-27",
+    "verificacao_automatica": {
+      "estado": "nao_verificada",
+      "data": "2026-12-27"
+    }
+  },
+  {
     "fonte_id": "f-070689609f",
     "endereco": "https://www.sri.inf.ethz.ch/publications/bichsel2020silq",
     "tipo_fonte": "primaria",
