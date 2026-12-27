@@ -73,27 +73,27 @@
     },
     {
       "alvo": "publicacao/geral/memoria",
-      "valor": "Manual, com liberação automática de arrays locais",
+      "valor": "Alocação explícita e liberação automática de arrays locais alocáveis ao sair do escopo",
       "estado": "confirmada",
       "referencia_editorial": true,
       "data_conferencia": "2026-12-27",
       "evidencias": [
         {
           "fonte_id": "f-6431c78b4c",
-          "localizacao": "Trecho sobre allocate, deallocate e liberação de arrays locais"
+          "localizacao": "Seção \"Allocatable (dynamic) arrays\": exemplo com allocate e deallocate, e nota \"Allocatable local arrays\""
         }
       ]
     },
     {
       "alvo": "publicacao/dev/memoria",
-      "valor": "Manual, com liberação automática de arrays locais",
+      "valor": "Alocação explícita e liberação automática de arrays locais alocáveis ao sair do escopo",
       "estado": "confirmada",
       "referencia_editorial": true,
       "data_conferencia": "2026-12-27",
       "evidencias": [
         {
           "fonte_id": "f-6431c78b4c",
-          "localizacao": "Trecho sobre allocate, deallocate e liberação de arrays locais"
+          "localizacao": "Seção \"Allocatable (dynamic) arrays\": exemplo com allocate e deallocate, e nota \"Allocatable local arrays\""
         }
       ]
     },
@@ -106,7 +106,7 @@
       "evidencias": [
         {
           "fonte_id": "f-6431c78b4c",
-          "localizacao": "Trecho sobre allocate, deallocate e liberação de arrays locais"
+          "localizacao": "Seção \"Allocatable (dynamic) arrays\": exemplo com allocate e deallocate, e nota \"Allocatable local arrays\""
         }
       ]
     }
@@ -153,7 +153,7 @@
       "categoria": "Linguagem",
       "subgrupo": "Científicas e matemáticas",
       "rotulos": {
-        "memoria": "Manual, com liberação automática de arrays locais",
+        "memoria": "Alocação explícita e liberação automática de arrays locais alocáveis ao sair do escopo",
         "memoria_grupo": "Manual",
         "alvo_compilacao": "Código nativo",
         "ambiente_execucao": "Clusters de alto desempenho ou máquina local"
@@ -162,7 +162,7 @@
     "dev": {
       "posicao": 27,
       "rotulos": {
-        "memoria": "Manual, com liberação automática de arrays locais"
+        "memoria": "Alocação explícita e liberação automática de arrays locais alocáveis ao sair do escopo"
       }
     }
   }

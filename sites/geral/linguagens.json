@@ -724,7 +724,7 @@
     "gerenciamento_memoria": "coleta de lixo automática",
     "memoria_grupo": "GC",
     "alvo_compilacao": "JVM, JavaScript e código nativo",
-    "ambiente_execucao": "Java Virtual Machine",
+    "ambiente_execucao": "JVM, ambientes JavaScript ou execução nativa, conforme o destino",
     "plataformas": [
       "JVM",
       "JavaScript"
@@ -2939,7 +2939,7 @@
       "LAPACK",
       "FFTW"
     ],
-    "gerenciamento_memoria": "Manual, com liberação automática de arrays locais",
+    "gerenciamento_memoria": "Alocação explícita e liberação automática de arrays locais alocáveis ao sair do escopo",
     "memoria_grupo": "Manual",
     "alvo_compilacao": "Código nativo",
     "ambiente_execucao": "Clusters de alto desempenho ou máquina local",

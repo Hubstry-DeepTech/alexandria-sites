@@ -323,7 +323,7 @@ class EntreSites(unittest.TestCase):
                'GC da JVM, do WebAssembly (WasmGC) ou do Kotlin/Native, conforme o destino; no JavaScript, a confirmar'],
         'referencias': ['Contagem de referências', 'contagem automática de referências', 'contagem de referências automática'],
         'referencias e gc': ['Contagem de referências e GC', 'contagem de referências e GC', 'Contagem de referências e coletor de ciclos (ORC); outros modos opcionais'],
-        'manual': ['Manual', 'Manual (allocators explícitos)', 'Manual (pointers, new/dispose)', 'Manual, com liberação automática de arrays locais', 'manual pelo programador'],
+        'manual': ['Manual', 'Manual (allocators explícitos)', 'Manual (pointers, new/dispose)', 'Alocação explícita e liberação automática de arrays locais alocáveis ao sair do escopo', 'manual pelo programador'],
         'posse e emprestimo': ['Ownership e borrowing', 'ownership e borrow checker'],
         'posse e tipos lineares': ['Ownership e tipos lineares', 'ownership e tipos lineares'],
         'evm': ['Memória da EVM, sem coletor de lixo'],

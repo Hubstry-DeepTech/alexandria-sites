@@ -1380,7 +1380,7 @@
       "LAPACK",
       "FFTW"
     ],
-    "gerenciamento_memoria": "Manual, com liberação automática de arrays locais",
+    "gerenciamento_memoria": "Alocação explícita e liberação automática de arrays locais alocáveis ao sair do escopo",
     "memoria_grupo": "Manual"
   },
   {
