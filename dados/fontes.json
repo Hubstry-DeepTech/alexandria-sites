@@ -4306,6 +4306,17 @@
     }
   },
   {
+    "fonte_id": "f-3c86d89a47",
+    "endereco": "https://splunk.com/en_us/newsroom/press-releases/2013/splunk-co-founder-and-cto-to-discuss-big-data-and-the-internet-of-things-at-the-economists-ideas-economy-event.html",
+    "tipo_fonte": "primaria",
+    "classificacao": "revisada",
+    "data_acesso": "2026-12-27",
+    "verificacao_automatica": {
+      "estado": "nao_verificada",
+      "data": "2026-12-27"
+    }
+  },
+  {
     "fonte_id": "f-cc44602cf8",
     "endereco": "https://standards.ieee.org/ieee/1076/1609/",
     "tipo_fonte": "primaria",
@@ -5690,17 +5701,6 @@
   {
     "fonte_id": "f-adae3c5fb3",
     "endereco": "https://www.splunk.com/en_us/blog/learn/what-splunk-does.html",
-    "tipo_fonte": "primaria",
-    "classificacao": "revisada",
-    "data_acesso": "2026-12-27",
-    "verificacao_automatica": {
-      "estado": "nao_verificada",
-      "data": "2026-12-27"
-    }
-  },
-  {
-    "fonte_id": "f-fc594c2e1e",
-    "endereco": "https://www.splunk.com/view/SP-CAAAJBC",
     "tipo_fonte": "primaria",
     "classificacao": "revisada",
     "data_acesso": "2026-12-27",
