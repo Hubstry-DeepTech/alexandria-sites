@@ -163,7 +163,7 @@
     ],
     "gerenciamento_memoria": "coleta de lixo automática",
     "memoria_grupo": "GC",
-    "alvo_compilacao": "código de máquina JIT",
+    "alvo_compilacao": "Depende do motor; no V8, bytecode e código de máquina",
     "ambiente_execucao": "navegador ou Node.js",
     "categoria": "Linguagem",
     "subgrupo": "Propósito geral"
@@ -278,8 +278,8 @@
     ],
     "gerenciamento_memoria": "coletor de lixo automático",
     "memoria_grupo": "GC",
-    "alvo_compilacao": "bytecode CIL intermediário",
-    "ambiente_execucao": "CLR runtime .NET",
+    "alvo_compilacao": "bytecode CIL ou código nativo (Native AOT)",
+    "ambiente_execucao": "CLR do .NET ou execução nativa, conforme a publicação",
     "plataformas": [
       ".NET"
     ],
@@ -352,6 +352,29 @@
     "estado_autor": "confirmada",
     "fonte_autor": "https://github.com/graydon/rust-prehistory",
     "tipo_evento": "versao_1_0",
+    "marcos": [
+      {
+        "data": "2006",
+        "tipo": "inicio_projeto",
+        "marco": "projeto pessoal de Graydon Hoare",
+        "estado": "confirmada",
+        "fonte": "https://github.com/rust-lang/prev.rust-lang.org/blob/3c8d24f62264c5dd1bd8cb4acc29c2fa2bbc678e/en-US/faq.md"
+      },
+      {
+        "data": "2010-06-16",
+        "tipo": "primeiro_commit",
+        "marco": "primeiro commit no repositório oficial",
+        "estado": "confirmada",
+        "fonte": "https://github.com/rust-lang/rust/commit/c01efc669f09508b55eced32d3c88702578a7c3e"
+      },
+      {
+        "data": "2015",
+        "tipo": "versao_1_0",
+        "marco": "versão 1.0",
+        "estado": "confirmada",
+        "fonte": "https://blog.rust-lang.org/2015/05/15/Rust-1.0/"
+      }
+    ],
     "paradigma": [
       "Imperativa",
       "Funcional",
@@ -688,6 +711,22 @@
     "estado_autor": "confirmada",
     "fonte_autor": "https://www.scala-lang.org/old/node/239",
     "tipo_evento": "primeira_versao",
+    "marcos": [
+      {
+        "data": "2003-11",
+        "tipo": "versao_1_0",
+        "marco": "versão 1.0",
+        "estado": "confirmada",
+        "fonte": "https://scala-lang.org/files/archive/spec/2.11/"
+      },
+      {
+        "data": "2004",
+        "tipo": "primeira_versao",
+        "marco": "primeira versão pública",
+        "estado": "divergente",
+        "fonte": "https://www.scala-lang.org/blog/2014/01/22/10-years-of-scala.html"
+      }
+    ],
     "paradigma": [
       "Orientado a Objetos",
       "Funcional"
@@ -741,10 +780,26 @@
     "documentacao_oficial": "https://elixir-lang.org/docs.html",
     "marco_ano": "primeiro commit no repositório oficial",
     "estado_ano": "confirmada",
-    "fonte_ano": "https://github.com/elixir-lang/elixir",
+    "fonte_ano": "https://github.com/elixir-lang/elixir/commit/337c3f2d569a42ebd5fcab6fef18c5e012f9be5b",
     "estado_autor": "confirmada",
     "fonte_autor": "https://elixir-lang.org/blog/2013/08/08/elixir-design-goals/",
     "tipo_evento": "primeiro_commit",
+    "marcos": [
+      {
+        "data": "2011",
+        "tipo": "primeiro_commit",
+        "marco": "primeiro commit no repositório oficial",
+        "estado": "confirmada",
+        "fonte": "https://github.com/elixir-lang/elixir/commit/337c3f2d569a42ebd5fcab6fef18c5e012f9be5b"
+      },
+      {
+        "data": "2012",
+        "tipo": "inicio_projeto",
+        "marco": "criação como projeto da Plataformatec, segundo o site oficial, embora o repositório já existisse em 2011",
+        "estado": "confirmada",
+        "fonte": "https://github.com/elixir-lang/elixir-lang.github.com/blob/35240aad8cff5f3f487ea0d4710c08c4d510525b/src/content/standalone-pages/development.md"
+      }
+    ],
     "paradigma": [
       "Funcional",
       "Concorrente"
@@ -777,6 +832,28 @@
       "Ecto",
       "Nerves"
     ],
+    "traducoes": {
+      "en": {
+        "propósito": "Web, distributed systems (BEAM/OTP)",
+        "autor": "José Valim",
+        "empresa": "Plataformatec (origin); community",
+        "marco_ano": "first commit in the official repository",
+        "marcos": [
+          "first commit in the official repository",
+          "creation as a Plataformatec project, according to the official site, although the repository already existed in 2011"
+        ]
+      },
+      "es": {
+        "propósito": "Web, sistemas distribuidos (BEAM/OTP)",
+        "autor": "José Valim",
+        "empresa": "Plataformatec (origen); comunidad",
+        "marco_ano": "primer commit en el repositorio oficial",
+        "marcos": [
+          "primer commit en el repositorio oficial",
+          "creación como proyecto de Plataformatec, según el sitio oficial, aunque el repositorio ya existía en 2011"
+        ]
+      }
+    },
     "gerenciamento_memoria": "coleta de lixo por processo",
     "memoria_grupo": "GC",
     "alvo_compilacao": "bytecode BEAM",
@@ -1017,12 +1094,28 @@
     "autor": "Joe Armstrong, Robert Virding e Mike Williams",
     "propósito": "Telecom, sistemas tolerantes a falhas, BEAM",
     "documentacao_oficial": "https://www.erlang.org/docs",
-    "marco_ano": "primeiros experimentos",
+    "marco_ano": "primeiros experimentos, segundo a cronologia oficial",
     "estado_ano": "confirmada",
     "fonte_ano": "https://www.erlang.org/course/history.html",
     "estado_autor": "confirmada",
     "fonte_autor": "https://www.erlang.org/faq/academic.html",
     "tipo_evento": "inicio_projeto",
+    "marcos": [
+      {
+        "data": "1986",
+        "tipo": "primeira_versao",
+        "marco": "primeira implementação, em Prolog, segundo o blog oficial; a cronologia oficial só cita a linguagem a partir de 1987",
+        "estado": "confirmada",
+        "fonte": "https://github.com/erlang/erlang-org/blob/5b0b8c66cd0add415ffeb5a4e3fb6f94f14caabc/_posts/2018-6-18-beam-compiler-history.md"
+      },
+      {
+        "data": "1987",
+        "tipo": "inicio_projeto",
+        "marco": "primeiros experimentos, segundo a cronologia oficial",
+        "estado": "confirmada",
+        "fonte": "https://www.erlang.org/course/history.html"
+      }
+    ],
     "paradigma": [
       "Funcional",
       "Concorrente"
@@ -1058,6 +1151,28 @@
       "OTP",
       "Cowboy"
     ],
+    "traducoes": {
+      "en": {
+        "propósito": "Telecom, fault-tolerant systems, BEAM",
+        "autor": "Joe Armstrong, Robert Virding and Mike Williams",
+        "empresa": "Ericsson",
+        "marco_ano": "first experiments, according to the official timeline",
+        "marcos": [
+          "first implementation, in Prolog, according to the official blog; the official timeline only mentions the language from 1987",
+          "first experiments, according to the official timeline"
+        ]
+      },
+      "es": {
+        "propósito": "Telecomunicaciones, sistemas tolerantes a fallos, BEAM",
+        "autor": "Joe Armstrong, Robert Virding y Mike Williams",
+        "empresa": "Ericsson",
+        "marco_ano": "primeros experimentos, según la cronología oficial",
+        "marcos": [
+          "primera implementación, en Prolog, según el blog oficial; la cronología oficial solo cita el lenguaje a partir de 1987",
+          "primeros experimentos, según la cronología oficial"
+        ]
+      }
+    },
     "gerenciamento_memoria": "coleta de lixo por processo",
     "memoria_grupo": "GC",
     "alvo_compilacao": "bytecode BEAM",
@@ -1114,7 +1229,7 @@
     "bibliotecas_principais": [
       "LÖVE",
       "LuaSocket",
-      "Torch"
+      "Torch (sem desenvolvimento ativo)"
     ],
     "gerenciamento_memoria": "coleta de lixo incremental ou por gerações",
     "memoria_grupo": "GC",
@@ -1267,7 +1382,7 @@
     ],
     "ides_principais": [
       "VS Code",
-      "Windows PowerShell ISE"
+      "Windows PowerShell ISE (legado, até o PowerShell 5.1)"
     ],
     "bibliotecas_principais": [
       "Pester",
@@ -1497,7 +1612,7 @@
     "gerenciamento_memoria": "coleta de lixo automática",
     "memoria_grupo": "GC",
     "alvo_compilacao": "código nativo, JavaScript ou WebAssembly",
-    "ambiente_execucao": "Dart VM ou navegador",
+    "ambiente_execucao": "Dart VM, navegador ou execução nativa, conforme o destino",
     "plataformas": [
       "JavaScript"
     ],
@@ -1612,14 +1727,15 @@
   {
     "nome": "Backbone",
     "ano_de_lançamento": 2010,
-    "empresa": "Jeremy Ashkenas",
+    "empresa": "DocumentCloud (origem); Jeremy Ashkenas e comunidade",
     "autor": "Jeremy Ashkenas",
     "propósito": "Biblioteca leve de modelos e visões para a web",
     "documentacao_oficial": "https://backbonejs.org/",
     "marco_ano": "primeiras versões",
     "estado_ano": "confirmada",
     "fonte_ano": "https://backbonejs.org/",
-    "estado_autor": "a_confirmar",
+    "estado_autor": "confirmada",
+    "fonte_autor": "https://github.com/jashkenas/backbone/blob/79ce81ea7c55ab440fc201c964fe44706e5c57ac/LICENSE",
     "tipo_evento": "primeira_versao",
     "categoria": "Biblioteca",
     "subgrupo": "Interface e web",
@@ -1646,13 +1762,14 @@
     "nome": "Koa",
     "ano_de_lançamento": 2013,
     "empresa": "TJ Holowaychuk (comunidade)",
-    "autor": "TJ Holowaychuk",
+    "autor": "TJ Holowaychuk e equipe do Express",
     "propósito": "Servidores web em Node.js com async/await",
     "documentacao_oficial": "https://koajs.com/",
     "marco_ano": "primeira versão no npm",
     "estado_ano": "confirmada",
     "fonte_ano": "https://www.npmjs.com/package/koa?activeTab=versions",
-    "estado_autor": "a_confirmar",
+    "estado_autor": "confirmada",
+    "fonte_autor": "https://koajs.com/",
     "tipo_evento": "primeira_versao",
     "categoria": "Framework",
     "subgrupo": "Back-end"
@@ -1752,13 +1869,14 @@
     "nome": "RedwoodJS",
     "ano_de_lançamento": 2019,
     "empresa": "Projeto RedwoodJS",
-    "autor": "Tom Preston-Werner",
+    "autor": "Tom Preston-Werner, Peter Pistorius, Rob Cameron, David Price e colaboradores",
     "propósito": "Aplicações full stack com React e GraphQL",
     "documentacao_oficial": "https://docs.redwoodjs.com/",
     "marco_ano": "primeira versão prévia no GitHub",
     "estado_ano": "confirmada",
     "fonte_ano": "https://github.com/redwoodjs/graphql/releases/tag/v0.0.0.alpha.4",
-    "estado_autor": "a_confirmar",
+    "estado_autor": "confirmada",
+    "fonte_autor": "https://github.com/redwoodjs/graphql/blob/a7852fb92d0e4ac2bcce1d9a755717ba6cf53ffd/README.md",
     "tipo_evento": "primeira_versao",
     "categoria": "Framework",
     "subgrupo": "Full stack e sites"
@@ -1782,13 +1900,14 @@
     "nome": "Next.js",
     "ano_de_lançamento": 2016,
     "empresa": "Vercel",
-    "autor": "Guillermo Rauch",
+    "autor": "Guillermo Rauch, Naoyuki Kanezawa e Tony Kovanen",
     "propósito": "Aplicações React com renderização no servidor",
     "documentacao_oficial": "https://nextjs.org/docs",
     "marco_ano": "abertura do código",
     "estado_ano": "confirmada",
     "fonte_ano": "https://vercel.com/blog/next",
-    "estado_autor": "a_confirmar",
+    "estado_autor": "confirmada",
+    "fonte_autor": "https://vercel.com/blog/next",
     "tipo_evento": "abertura_codigo",
     "categoria": "Framework",
     "subgrupo": "Full stack e sites"
@@ -1796,7 +1915,7 @@
   {
     "nome": "Nuxt.js",
     "ano_de_lançamento": 2016,
-    "empresa": "NuxtLabs (origem); comunidade",
+    "empresa": "NuxtLabs (origem), parte da Vercel desde 2025; projeto aberto e independente",
     "autor": "Sébastien Chopin, Alexandre Chopin",
     "propósito": "Aplicações Vue com renderização no servidor",
     "documentacao_oficial": "https://nuxt.com/docs",
@@ -2169,13 +2288,14 @@
     "nome": "GitLab CI",
     "ano_de_lançamento": 2012,
     "empresa": "GitLab",
-    "autor": "Dmitriy Zaporozhets, Valery Sizov",
+    "autor": "Dmitriy Zaporozhets",
     "propósito": "Integração e entrega contínuas no GitLab",
     "documentacao_oficial": "https://docs.gitlab.com/ee/ci/",
     "marco_ano": "primeiro commit no repositório original",
     "estado_ano": "confirmada",
     "fonte_ano": "https://github.com/gitlabhq/gitlab-ci",
-    "estado_autor": "a_confirmar",
+    "estado_autor": "confirmada",
+    "fonte_autor": "https://about.gitlab.com/blog/origin-of-devsecops-platform-category/",
     "tipo_evento": "primeiro_commit",
     "categoria": "DevOps",
     "subgrupo": "Integração e entrega contínuas"
@@ -2331,13 +2451,14 @@
     "nome": "Flux",
     "ano_de_lançamento": 2016,
     "empresa": "Weaveworks (origem); CNCF",
-    "autor": "Peter Bourgon e equipe da Weaveworks",
+    "autor": "Peter Bourgon, Michael Bridgen e equipe da Weaveworks",
     "propósito": "Sincronização por GitOps em Kubernetes",
     "documentacao_oficial": "https://fluxcd.io/docs/",
     "marco_ano": "primeiro commit no repositório original",
     "estado_ano": "confirmada",
     "fonte_ano": "https://github.com/fluxcd/flux",
-    "estado_autor": "a_confirmar",
+    "estado_autor": "confirmada",
+    "fonte_autor": "https://github.com/fluxcd/website/blob/1c796be7d7722b003e3f951037a57c0ccb82f189/content/en/blog/2026-07-07-flux-turns-10/index.md",
     "tipo_evento": "primeiro_commit",
     "categoria": "DevOps",
     "subgrupo": "Integração e entrega contínuas"
@@ -2391,13 +2512,14 @@
     "nome": "Zipkin",
     "ano_de_lançamento": 2012,
     "empresa": "Twitter (origem); OpenZipkin (comunidade)",
-    "autor": "Equipe do Twitter",
+    "autor": "Johan Oskarsson e Franklin Hu, no Twitter",
     "propósito": "Rastreamento distribuído",
     "documentacao_oficial": "https://zipkin.io/pages/quickstart.html",
     "marco_ano": "abertura do código",
     "estado_ano": "confirmada",
     "fonte_ano": "https://github.com/openzipkin/zipkin",
-    "estado_autor": "a_confirmar",
+    "estado_autor": "confirmada",
+    "fonte_autor": "https://blog.twitter.com/2012/distributed-systems-tracing-zipkin",
     "tipo_evento": "abertura_codigo",
     "categoria": "Observabilidade",
     "subgrupo": "Rastreamento"
@@ -2439,7 +2561,7 @@
     "autor": "Splunk Team (Michael Baum, Rob Das)",
     "propósito": "Análise de logs e segurança",
     "documentacao_oficial": "https://help.splunk.com/en",
-    "marco_ano": "início das atividades",
+    "marco_ano": "fundação da empresa por Michael Baum, Rob Das e Erik Swan",
     "estado_ano": "confirmada",
     "fonte_ano": "https://www.splunk.com/en_us/about-splunk.html",
     "estado_autor": "a_confirmar",
@@ -2469,8 +2591,27 @@
     "autor": "Lew Cirne",
     "propósito": "Monitoramento de desempenho de aplicações",
     "documentacao_oficial": "https://docs.newrelic.com/",
-    "estado_ano": "a_confirmar",
+    "marco_ano": "primeiro produto, para Ruby",
+    "estado_ano": "confirmada",
+    "fonte_ano": "https://www.sec.gov/Archives/edgar/data/1448056/000119312514406260/d709327ds1.htm",
     "estado_autor": "a_confirmar",
+    "tipo_evento": "primeira_versao",
+    "marcos": [
+      {
+        "data": "2007",
+        "tipo": "fundacao_organizacao",
+        "marco": "formação da empresa",
+        "estado": "confirmada",
+        "fonte": "https://www.sec.gov/Archives/edgar/data/1448056/000119312514406260/d709327ds1.htm"
+      },
+      {
+        "data": "2008",
+        "tipo": "primeira_versao",
+        "marco": "primeiro produto, para Ruby",
+        "estado": "confirmada",
+        "fonte": "https://www.sec.gov/Archives/edgar/data/1448056/000119312514406260/d709327ds1.htm"
+      }
+    ],
     "categoria": "Observabilidade",
     "subgrupo": "Plataformas completas"
   },
@@ -2790,18 +2931,19 @@
     "nome": "PennyLane",
     "ano_de_lançamento": 2018,
     "empresa": "Xanadu",
-    "autor": "Nathan Killoran",
+    "autor": "Equipe da Xanadu e colaboradores",
     "propósito": "Aprendizado de máquina quântico, diferenciação automática de circuitos quânticos",
     "documentacao_oficial": "https://pennylane.ai/",
     "marco_ano": "artigo de apresentação",
     "estado_ano": "confirmada",
     "fonte_ano": "https://arxiv.org/abs/1811.04968",
-    "estado_autor": "a_confirmar",
+    "estado_autor": "confirmada",
+    "fonte_autor": "https://github.com/PennyLaneAI/pennylane/blob/5f61ce25df3cc28a1ac785d20e47d70761202ed2/README.md",
     "tipo_evento": "primeiro_artigo",
     "paradigma": [
       "Funcional"
     ],
-    "hello_world": "import pennylane as qml\ndev = qml.device('default.qubit', wires=1)\n@qml.qnode(dev)\ndef circuit():\n    qml.PauliX(wires=0)\n    return qml.expval(qml.PauliZ(0))",
+    "hello_world": "import pennylane as qml\ndev = qml.device('default.qubit', wires=1)\n@qml.qnode(dev)\ndef circuit():\n    qml.PauliX(wires=0)\n    return qml.expval(qml.PauliZ(0))\n\nprint(circuit())",
     "formas_sintáticas_principais": [
       "QNodes",
       "Operations",
@@ -3058,14 +3200,31 @@
     "nome": "Assembly",
     "ano_de_lançamento": 1949,
     "empresa": "Varia por arquitetura",
-    "autor": "Maurice Wilkes, David Wheeler, Kathleen Booth e outros",
+    "autor": "Kathleen Booth (ARC); David Wheeler, na equipe de Maurice Wilkes (EDSAC)",
     "propósito": "Programação de baixo nível, drivers, sistemas operacionais, desempenho crítico",
     "documentacao_oficial": "https://www.nasm.us/",
     "marco_ano": "primeiro programa no computador EDSAC",
     "estado_ano": "confirmada",
     "fonte_ano": "https://www.cl.cam.ac.uk/events/EDSAC99/history.html",
-    "estado_autor": "a_confirmar",
+    "estado_autor": "confirmada",
+    "fonte_autor": "https://mathshistory.st-andrews.ac.uk/Biographies/Booth_Kathleen/",
     "tipo_evento": "outro",
+    "marcos": [
+      {
+        "data": "1947",
+        "tipo": "primeiro_artigo",
+        "marco": "relatório Coding for the A.R.C., de Kathleen Britten (Booth) e Andrew Booth",
+        "estado": "confirmada",
+        "fonte": "https://mathshistory.st-andrews.ac.uk/Biographies/Booth_Kathleen/"
+      },
+      {
+        "data": "1949",
+        "tipo": "outro",
+        "marco": "primeiro programa no computador EDSAC",
+        "estado": "confirmada",
+        "fonte": "https://www.cl.cam.ac.uk/events/EDSAC99/history.html"
+      }
+    ],
     "paradigma": [
       "Imperativa"
     ],
@@ -3291,6 +3450,22 @@
     "estado_autor": "confirmada",
     "fonte_autor": "https://andrewkelley.me/post/intro-to-zig.html",
     "tipo_evento": "anuncio",
+    "marcos": [
+      {
+        "data": "2015-08-05",
+        "tipo": "primeiro_commit",
+        "marco": "primeiro commit no repositório oficial",
+        "estado": "confirmada",
+        "fonte": "https://github.com/ziglang/zig/commit/8e08cf4bec80b87a7a22a18086a3db5c2c0f1772"
+      },
+      {
+        "data": "2016",
+        "tipo": "anuncio",
+        "marco": "anúncio público",
+        "estado": "confirmada",
+        "fonte": "https://andrewkelley.me/post/intro-to-zig.html"
+      }
+    ],
     "paradigma": [
       "Imperativa",
       "Procedural"
@@ -3353,7 +3528,7 @@
       "Consultas"
     ],
     "estrutura_condicional": "(Cond1 -> Action1 ; Cond2 -> Action2)",
-    "estrutura_loop": "repeat, ..., fail.",
+    "estrutura_loop": "between(1, N, I), ..., fail.",
     "operadores_matemáticos": [
       "is",
       "+",
@@ -3394,6 +3569,22 @@
     "fonte_ano": "https://www.soliditylang.org/about/",
     "estado_autor": "a_confirmar",
     "tipo_evento": "primeira_versao",
+    "marcos": [
+      {
+        "data": "2014-10-06",
+        "tipo": "primeiro_commit",
+        "marco": "primeiro código da linguagem no repositório",
+        "estado": "confirmada",
+        "fonte": "https://github.com/argotorg/solidity/commit/ef59373871528ac72c447e5f014aa18a1f3776e5"
+      },
+      {
+        "data": "2015",
+        "tipo": "primeira_versao",
+        "marco": "primeira versão numerada",
+        "estado": "confirmada",
+        "fonte": "https://www.soliditylang.org/about/"
+      }
+    ],
     "paradigma": [
       "Imperativa",
       "Orientado a Objetos",
@@ -3440,14 +3631,15 @@
   {
     "nome": "Vyper",
     "ano_de_lançamento": 2016,
-    "empresa": "Ethereum Foundation",
+    "empresa": "Ethereum Foundation (origem); projeto vyperlang",
     "autor": "Vitalik Buterin e comunidade",
     "propósito": "Contratos inteligentes na Ethereum, com foco em auditoria",
     "documentacao_oficial": "https://docs.vyperlang.org/en/stable/",
     "marco_ano": "primeiro commit no repositório oficial",
     "estado_ano": "confirmada",
     "fonte_ano": "https://github.com/vyperlang/vyper",
-    "estado_autor": "a_confirmar",
+    "estado_autor": "confirmada",
+    "fonte_autor": "https://github.com/vyperlang/vyper/blob/5d7f8fe6dbb95997cd393294dfd333b4654eb935/docs/conf.py",
     "tipo_evento": "primeiro_commit",
     "paradigma": [
       "Imperativa",
@@ -3503,6 +3695,22 @@
     "estado_autor": "confirmada",
     "fonte_autor": "https://www.adaic.org/advantages/ada-overview/",
     "tipo_evento": "especificacao",
+    "marcos": [
+      {
+        "data": "1980-12-10",
+        "tipo": "especificacao",
+        "marco": "padrão militar MIL-STD-1815",
+        "estado": "confirmada",
+        "fonte": "https://archive.org/download/mil-std-ada/Image072917172043.merged_text.pdf"
+      },
+      {
+        "data": "1983",
+        "tipo": "especificacao",
+        "marco": "padrão Ada 83",
+        "estado": "confirmada",
+        "fonte": "http://archive.adaic.com/standards/83lrm/html/ada_lrm.html"
+      }
+    ],
     "paradigma": [
       "Orientado a Objetos",
       "Procedural",
@@ -4003,6 +4211,22 @@
     "estado_autor": "confirmada",
     "fonte_autor": "https://www.scilab.org/about/company/history",
     "tipo_evento": "primeira_versao",
+    "marcos": [
+      {
+        "data": "1990",
+        "tipo": "inicio_projeto",
+        "marco": "início do desenvolvimento por pesquisadores do INRIA e da ENPC",
+        "estado": "confirmada",
+        "fonte": "https://sources.debian.org/src/scilab/4.0-12/demos/loop_demo/Scilab.htm"
+      },
+      {
+        "data": "1994",
+        "tipo": "primeira_versao",
+        "marco": "primeira versão pública",
+        "estado": "confirmada",
+        "fonte": "https://www.scilab.org/about/company/history"
+      }
+    ],
     "paradigma": [
       "Procedural",
       "Vetorial"
@@ -4417,6 +4641,22 @@
     "estado_autor": "confirmada",
     "fonte_autor": "https://www.linuxfoundation.org/press/press-release/intent_to_form_graphql",
     "tipo_evento": "especificacao",
+    "marcos": [
+      {
+        "data": "2012",
+        "tipo": "inicio_projeto",
+        "marco": "criação interna no Facebook",
+        "estado": "confirmada",
+        "fonte": "https://github.com/graphql/graphql.github.io/blob/2a0a762f8820d150238fc1512154e2d87d4b7a8b/src/content/blog/2015-09-14-graphql.mdx"
+      },
+      {
+        "data": "2015",
+        "tipo": "especificacao",
+        "marco": "publicação da especificação",
+        "estado": "confirmada",
+        "fonte": "https://graphql.org/blog/2015-09-14-graphql/"
+      }
+    ],
     "paradigma": [
       "Declarativa"
     ],
@@ -4500,6 +4740,22 @@
     "fonte_ano": "https://standards.ieee.org/ieee/1076/1609/",
     "estado_autor": "a_confirmar",
     "tipo_evento": "especificacao",
+    "marcos": [
+      {
+        "data": "1983-07",
+        "tipo": "inicio_projeto",
+        "marco": "contrato para desenvolver a linguagem",
+        "estado": "confirmada",
+        "fonte": "https://rti.etf.bg.ac.rs/rti/ri5rvl/tutorial/TUTORIAL/MOD1/SEC2/HTML/SLIDE4.HTM"
+      },
+      {
+        "data": "1987",
+        "tipo": "especificacao",
+        "marco": "padrão IEEE 1076-1987",
+        "estado": "confirmada",
+        "fonte": "https://standards.ieee.org/ieee/1076/1609/"
+      }
+    ],
     "paradigma": [
       "Concorrente",
       "Declarativa"
@@ -4764,7 +5020,7 @@
       "Funcional",
       "Metaprogramação"
     ],
-    "hello_world": "(print \"Hello, world!\")",
+    "hello_world": "(write-line \"Hello, world!\")",
     "formas_sintáticas_principais": [
       "S-expressions",
       "Macros",
@@ -4819,7 +5075,7 @@
       "Formulários",
       "Procedures"
     ],
-    "estrutura_condicional": "If cond Then ... Else ... End If",
+    "estrutura_condicional": "If cond Then\n  ...\nElse\n  ...\nEnd If",
     "estrutura_loop": "For i = 1 To n\n  ...\nNext",
     "operadores_matemáticos": [
       "+",
@@ -5187,6 +5443,22 @@
     "estado_autor": "confirmada",
     "fonte_autor": "https://www.uio.no/om/aktuelt/rektorbloggen/2017/50-years-anniversary-of-simula-the-first-object-or.html",
     "tipo_evento": "especificacao",
+    "marcos": [
+      {
+        "data": "1965",
+        "tipo": "primeira_versao",
+        "marco": "primeira versão da linguagem, a Simula 1",
+        "estado": "confirmada",
+        "fonte": "https://www.ub.uio.no/fag/naturvitenskap-teknologi/informatikk/formidling/utstillinger/simula-50/simula_exhibition-9.pdf"
+      },
+      {
+        "data": "1967",
+        "tipo": "especificacao",
+        "marco": "definição da Simula 67",
+        "estado": "confirmada",
+        "fonte": "https://www.mn.uio.no/english/services/it/simula/versions/simula-1967/"
+      }
+    ],
     "paradigma": [
       "Orientado a Objetos",
       "Procedural"
@@ -5871,13 +6143,14 @@
     "nome": "Boost",
     "ano_de_lançamento": 1999,
     "empresa": "Comunidade",
-    "autor": "Beman Dawes e outros",
+    "autor": "Robert Klarer e Beman Dawes, com Dave Abrahams e outros",
     "propósito": "Conjunto de bibliotecas revisadas para C++",
     "documentacao_oficial": "https://www.boost.org/doc/",
     "marco_ano": "primeira versão oficial",
     "estado_ano": "confirmada",
     "fonte_ano": "https://www.boost.io/doc/user-guide/boost-history.html",
-    "estado_autor": "a_confirmar",
+    "estado_autor": "confirmada",
+    "fonte_autor": "https://docs.cppalliance.org/user-guide/boost-history.html",
     "tipo_evento": "primeira_versao",
     "licenca": "Boost Software License",
     "categoria": "Biblioteca",

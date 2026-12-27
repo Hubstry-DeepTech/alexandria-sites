@@ -69,6 +69,22 @@
     ],
     "estado_autor": "confirmada",
     "fonte_autor": "https://www.scala-lang.org/old/node/239",
+    "marcos": [
+      {
+        "data": "2003-11",
+        "tipo": "versao_1_0",
+        "marco": "versão 1.0",
+        "estado": "confirmada",
+        "fonte": "https://scala-lang.org/files/archive/spec/2.11/"
+      },
+      {
+        "data": "2004",
+        "tipo": "primeira_versao",
+        "marco": "primeira versão pública",
+        "estado": "divergente",
+        "fonte": "https://www.scala-lang.org/blog/2014/01/22/10-years-of-scala.html"
+      }
+    ],
     "paradigma": [
       "Orientado a Objetos",
       "Funcional"
@@ -489,6 +505,22 @@
     "estado_ano": "confirmada",
     "fonte_ano": "https://www.soliditylang.org/about/",
     "estado_autor": "a_confirmar",
+    "marcos": [
+      {
+        "data": "2014-10-06",
+        "tipo": "primeiro_commit",
+        "marco": "primeiro código da linguagem no repositório",
+        "estado": "confirmada",
+        "fonte": "https://github.com/argotorg/solidity/commit/ef59373871528ac72c447e5f014aa18a1f3776e5"
+      },
+      {
+        "data": "2015",
+        "tipo": "primeira_versao",
+        "marco": "primeira versão numerada",
+        "estado": "confirmada",
+        "fonte": "https://www.soliditylang.org/about/"
+      }
+    ],
     "paradigma": [
       "Imperativa",
       "Orientado a Objetos",
@@ -532,14 +564,15 @@
   {
     "nome": "Vyper",
     "ano_de_lançamento": 2016,
-    "empresa": "Ethereum Foundation",
+    "empresa": "Ethereum Foundation (origem); projeto vyperlang",
     "autor": "Vitalik Buterin e comunidade",
     "propósito": "Contratos inteligentes na Ethereum, com foco em auditoria",
     "documentacao_oficial": "https://docs.vyperlang.org/en/stable/",
     "marco_ano": "primeiro commit no repositório oficial",
     "estado_ano": "confirmada",
     "fonte_ano": "https://github.com/vyperlang/vyper",
-    "estado_autor": "a_confirmar",
+    "estado_autor": "confirmada",
+    "fonte_autor": "https://github.com/vyperlang/vyper/blob/5d7f8fe6dbb95997cd393294dfd333b4654eb935/docs/conf.py",
     "paradigma": [
       "Imperativa",
       "Orientado a contratos"
@@ -587,9 +620,25 @@
     "documentacao_oficial": "https://elixir-lang.org/docs.html",
     "marco_ano": "primeiro commit no repositório oficial",
     "estado_ano": "confirmada",
-    "fonte_ano": "https://github.com/elixir-lang/elixir",
+    "fonte_ano": "https://github.com/elixir-lang/elixir/commit/337c3f2d569a42ebd5fcab6fef18c5e012f9be5b",
     "estado_autor": "confirmada",
     "fonte_autor": "https://elixir-lang.org/blog/2013/08/08/elixir-design-goals/",
+    "marcos": [
+      {
+        "data": "2011",
+        "tipo": "primeiro_commit",
+        "marco": "primeiro commit no repositório oficial",
+        "estado": "confirmada",
+        "fonte": "https://github.com/elixir-lang/elixir/commit/337c3f2d569a42ebd5fcab6fef18c5e012f9be5b"
+      },
+      {
+        "data": "2012",
+        "tipo": "inicio_projeto",
+        "marco": "criação como projeto da Plataformatec, segundo o site oficial, embora o repositório já existisse em 2011",
+        "estado": "confirmada",
+        "fonte": "https://github.com/elixir-lang/elixir-lang.github.com/blob/35240aad8cff5f3f487ea0d4710c08c4d510525b/src/content/standalone-pages/development.md"
+      }
+    ],
     "paradigma": [
       "Funcional",
       "Concorrente"
@@ -622,6 +671,28 @@
       "Ecto",
       "Nerves"
     ],
+    "traducoes": {
+      "en": {
+        "propósito": "Web, distributed systems (BEAM/OTP)",
+        "autor": "José Valim",
+        "empresa": "Plataformatec (origin); community",
+        "marco_ano": "first commit in the official repository",
+        "marcos": [
+          "first commit in the official repository",
+          "creation as a Plataformatec project, according to the official site, although the repository already existed in 2011"
+        ]
+      },
+      "es": {
+        "propósito": "Web, sistemas distribuidos (BEAM/OTP)",
+        "autor": "José Valim",
+        "empresa": "Plataformatec (origen); comunidad",
+        "marco_ano": "primer commit en el repositorio oficial",
+        "marcos": [
+          "primer commit en el repositorio oficial",
+          "creación como proyecto de Plataformatec, según el sitio oficial, aunque el repositorio ya existía en 2011"
+        ]
+      }
+    },
     "gerenciamento_memoria": "GC",
     "alvo_compilacao": "BEAM",
     "memoria_grupo": "GC",
@@ -636,11 +707,27 @@
     "autor": "Joe Armstrong, Robert Virding e Mike Williams",
     "propósito": "Telecom, sistemas tolerantes a falhas, BEAM",
     "documentacao_oficial": "https://www.erlang.org/docs",
-    "marco_ano": "primeiros experimentos",
+    "marco_ano": "primeiros experimentos, segundo a cronologia oficial",
     "estado_ano": "confirmada",
     "fonte_ano": "https://www.erlang.org/course/history.html",
     "estado_autor": "confirmada",
     "fonte_autor": "https://www.erlang.org/faq/academic.html",
+    "marcos": [
+      {
+        "data": "1986",
+        "tipo": "primeira_versao",
+        "marco": "primeira implementação, em Prolog, segundo o blog oficial; a cronologia oficial só cita a linguagem a partir de 1987",
+        "estado": "confirmada",
+        "fonte": "https://github.com/erlang/erlang-org/blob/5b0b8c66cd0add415ffeb5a4e3fb6f94f14caabc/_posts/2018-6-18-beam-compiler-history.md"
+      },
+      {
+        "data": "1987",
+        "tipo": "inicio_projeto",
+        "marco": "primeiros experimentos, segundo a cronologia oficial",
+        "estado": "confirmada",
+        "fonte": "https://www.erlang.org/course/history.html"
+      }
+    ],
     "paradigma": [
       "Funcional",
       "Concorrente"
@@ -676,6 +763,28 @@
       "OTP",
       "Cowboy"
     ],
+    "traducoes": {
+      "en": {
+        "propósito": "Telecom, fault-tolerant systems, BEAM",
+        "autor": "Joe Armstrong, Robert Virding and Mike Williams",
+        "empresa": "Ericsson",
+        "marco_ano": "first experiments, according to the official timeline",
+        "marcos": [
+          "first implementation, in Prolog, according to the official blog; the official timeline only mentions the language from 1987",
+          "first experiments, according to the official timeline"
+        ]
+      },
+      "es": {
+        "propósito": "Telecomunicaciones, sistemas tolerantes a fallos, BEAM",
+        "autor": "Joe Armstrong, Robert Virding y Mike Williams",
+        "empresa": "Ericsson",
+        "marco_ano": "primeros experimentos, según la cronología oficial",
+        "marcos": [
+          "primera implementación, en Prolog, según el blog oficial; la cronología oficial solo cita el lenguaje a partir de 1987",
+          "primeros experimentos, según la cronología oficial"
+        ]
+      }
+    },
     "gerenciamento_memoria": "GC",
     "alvo_compilacao": "BEAM",
     "memoria_grupo": "GC",
@@ -938,7 +1047,7 @@
       "Blazor"
     ],
     "gerenciamento_memoria": "GC",
-    "alvo_compilacao": "CLR",
+    "alvo_compilacao": "bytecode CIL ou código nativo (Native AOT)",
     "memoria_grupo": "GC",
     "plataformas": [
       ".NET"
@@ -1329,7 +1438,7 @@
     "bibliotecas_principais": [
       "LÖVE",
       "LuaSocket",
-      "Torch"
+      "Torch (sem desenvolvimento ativo)"
     ],
     "gerenciamento_memoria": "GC",
     "memoria_grupo": "GC"
@@ -1495,6 +1604,22 @@
     "fonte_ano": "http://archive.adaic.com/standards/83lrm/html/ada_lrm.html",
     "estado_autor": "confirmada",
     "fonte_autor": "https://www.adaic.org/advantages/ada-overview/",
+    "marcos": [
+      {
+        "data": "1980-12-10",
+        "tipo": "especificacao",
+        "marco": "padrão militar MIL-STD-1815",
+        "estado": "confirmada",
+        "fonte": "https://archive.org/download/mil-std-ada/Image072917172043.merged_text.pdf"
+      },
+      {
+        "data": "1983",
+        "tipo": "especificacao",
+        "marco": "padrão Ada 83",
+        "estado": "confirmada",
+        "fonte": "http://archive.adaic.com/standards/83lrm/html/ada_lrm.html"
+      }
+    ],
     "paradigma": [
       "Orientado a Objetos",
       "Procedural",
@@ -1596,7 +1721,7 @@
       "Funcional",
       "Metaprogramação"
     ],
-    "hello_world": "(print \"Hello, world!\")",
+    "hello_world": "(write-line \"Hello, world!\")",
     "formas_sintáticas_principais": [
       "S-expressions",
       "Macros",
@@ -1916,8 +2041,8 @@
       "!"
     ],
     "ides_principais": [
-      "Mono-D",
-      "Visual D"
+      "Visual D",
+      "Mono-D (sem commits desde 2020)"
     ],
     "bibliotecas_principais": [
       "Phobos",
@@ -1982,6 +2107,22 @@
     "fonte_ano": "https://andrewkelley.me/post/intro-to-zig.html",
     "estado_autor": "confirmada",
     "fonte_autor": "https://andrewkelley.me/post/intro-to-zig.html",
+    "marcos": [
+      {
+        "data": "2015-08-05",
+        "tipo": "primeiro_commit",
+        "marco": "primeiro commit no repositório oficial",
+        "estado": "confirmada",
+        "fonte": "https://github.com/ziglang/zig/commit/8e08cf4bec80b87a7a22a18086a3db5c2c0f1772"
+      },
+      {
+        "data": "2016",
+        "tipo": "anuncio",
+        "marco": "anúncio público",
+        "estado": "confirmada",
+        "fonte": "https://andrewkelley.me/post/intro-to-zig.html"
+      }
+    ],
     "paradigma": [
       "Imperativa",
       "Procedural"
@@ -2069,13 +2210,30 @@
     "nome": "Assembly",
     "ano_de_lançamento": 1949,
     "empresa": "Varia por arquitetura",
-    "autor": "Maurice Wilkes, David Wheeler, Kathleen Booth e outros",
+    "autor": "Kathleen Booth (ARC); David Wheeler, na equipe de Maurice Wilkes (EDSAC)",
     "propósito": "Programação de baixo nível, drivers, sistemas operacionais, desempenho crítico",
     "documentacao_oficial": "https://www.nasm.us/",
     "marco_ano": "primeiro programa no computador EDSAC",
     "estado_ano": "confirmada",
     "fonte_ano": "https://www.cl.cam.ac.uk/events/EDSAC99/history.html",
-    "estado_autor": "a_confirmar",
+    "estado_autor": "confirmada",
+    "fonte_autor": "https://mathshistory.st-andrews.ac.uk/Biographies/Booth_Kathleen/",
+    "marcos": [
+      {
+        "data": "1947",
+        "tipo": "primeiro_artigo",
+        "marco": "relatório Coding for the A.R.C., de Kathleen Britten (Booth) e Andrew Booth",
+        "estado": "confirmada",
+        "fonte": "https://mathshistory.st-andrews.ac.uk/Biographies/Booth_Kathleen/"
+      },
+      {
+        "data": "1949",
+        "tipo": "outro",
+        "marco": "primeiro programa no computador EDSAC",
+        "estado": "confirmada",
+        "fonte": "https://www.cl.cam.ac.uk/events/EDSAC99/history.html"
+      }
+    ],
     "paradigma": [
       "Imperativa"
     ],
@@ -2177,7 +2335,7 @@
       "Formulários",
       "Procedures"
     ],
-    "estrutura_condicional": "If cond Then ... Else ... End If",
+    "estrutura_condicional": "If cond Then\n  ...\nElse\n  ...\nEnd If",
     "estrutura_loop": "For i = 1 To n\n  ...\nNext",
     "operadores_matemáticos": [
       "+",
@@ -2253,6 +2411,22 @@
     "fonte_ano": "https://www.scratchfoundation.org/home",
     "estado_autor": "confirmada",
     "fonte_autor": "https://www.scratchfoundation.org/home",
+    "marcos": [
+      {
+        "data": "2002",
+        "tipo": "inicio_projeto",
+        "marco": "início do desenvolvimento no MIT Media Lab",
+        "estado": "confirmada",
+        "fonte": "https://openlearning.mit.edu/news/10-sparks-lit-flame-scratch"
+      },
+      {
+        "data": "2007",
+        "tipo": "primeira_versao",
+        "marco": "lançamento",
+        "estado": "confirmada",
+        "fonte": "https://www.scratchfoundation.org/home"
+      }
+    ],
     "paradigma": [
       "Visual"
     ],
@@ -2614,7 +2788,7 @@
       "Consultas"
     ],
     "estrutura_condicional": "(Cond1 -> Action1 ; Cond2 -> Action2)",
-    "estrutura_loop": "repeat, ..., fail.",
+    "estrutura_loop": "between(1, N, I), ..., fail.",
     "operadores_matemáticos": [
       "is",
       "+",
@@ -2652,6 +2826,29 @@
     "fonte_ano": "https://blog.rust-lang.org/2015/05/15/Rust-1.0/",
     "estado_autor": "confirmada",
     "fonte_autor": "https://github.com/graydon/rust-prehistory",
+    "marcos": [
+      {
+        "data": "2006",
+        "tipo": "inicio_projeto",
+        "marco": "projeto pessoal de Graydon Hoare",
+        "estado": "confirmada",
+        "fonte": "https://github.com/rust-lang/prev.rust-lang.org/blob/3c8d24f62264c5dd1bd8cb4acc29c2fa2bbc678e/en-US/faq.md"
+      },
+      {
+        "data": "2010-06-16",
+        "tipo": "primeiro_commit",
+        "marco": "primeiro commit no repositório oficial",
+        "estado": "confirmada",
+        "fonte": "https://github.com/rust-lang/rust/commit/c01efc669f09508b55eced32d3c88702578a7c3e"
+      },
+      {
+        "data": "2015",
+        "tipo": "versao_1_0",
+        "marco": "versão 1.0",
+        "estado": "confirmada",
+        "fonte": "https://blog.rust-lang.org/2015/05/15/Rust-1.0/"
+      }
+    ],
     "paradigma": [
       "Imperativa",
       "Funcional",
@@ -2779,7 +2976,7 @@
     ],
     "ides_principais": [
       "VS Code",
-      "Windows PowerShell ISE"
+      "Windows PowerShell ISE (legado, até o PowerShell 5.1)"
     ],
     "bibliotecas_principais": [
       "Pester",
@@ -2984,6 +3181,22 @@
     "fonte_ano": "https://www.mn.uio.no/english/services/it/simula/versions/simula-1967/",
     "estado_autor": "confirmada",
     "fonte_autor": "https://www.uio.no/om/aktuelt/rektorbloggen/2017/50-years-anniversary-of-simula-the-first-object-or.html",
+    "marcos": [
+      {
+        "data": "1965",
+        "tipo": "primeira_versao",
+        "marco": "primeira versão da linguagem, a Simula 1",
+        "estado": "confirmada",
+        "fonte": "https://www.ub.uio.no/fag/naturvitenskap-teknologi/informatikk/formidling/utstillinger/simula-50/simula_exhibition-9.pdf"
+      },
+      {
+        "data": "1967",
+        "tipo": "especificacao",
+        "marco": "definição da Simula 67",
+        "estado": "confirmada",
+        "fonte": "https://www.mn.uio.no/english/services/it/simula/versions/simula-1967/"
+      }
+    ],
     "paradigma": [
       "Orientado a Objetos",
       "Procedural"

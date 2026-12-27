@@ -18,7 +18,7 @@
       "tipo_evento": "fundacao_organizacao",
       "data": "2003",
       "precisao_temporal": "ano",
-      "descricao": "início das atividades"
+      "descricao": "fundação da empresa por Michael Baum, Rob Das e Erik Swan"
     }
   ],
   "afirmacoes": [
@@ -39,6 +39,40 @@
       "valor": "Splunk Team (Michael Baum, Rob Das)",
       "estado": "a_confirmar",
       "referencia_editorial": true
+    },
+    {
+      "alvo": "eventos/origem/descricao",
+      "valor": "fundação da empresa por Michael Baum, Rob Das e Erik Swan",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-27",
+      "evidencias": [
+        {
+          "fonte_id": "f-adae3c5fb3",
+          "localizacao": "Quick facts about Splunk: ano e fundadores; grafa Eric Swan"
+        },
+        {
+          "fonte_id": "f-676d6a129b",
+          "localizacao": "Introdução e trecho iniciado por According to Swan: grafa Erik Swan, cofundador com Rob Das"
+        }
+      ]
+    },
+    {
+      "alvo": "eventos/origem/tipo_evento",
+      "valor": "fundacao_organizacao",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-27",
+      "evidencias": [
+        {
+          "fonte_id": "f-adae3c5fb3",
+          "localizacao": "Quick facts about Splunk: ano e fundadores; grafa Eric Swan"
+        },
+        {
+          "fonte_id": "f-676d6a129b",
+          "localizacao": "Introdução e trecho iniciado por According to Swan: grafa Erik Swan, cofundador com Rob Das"
+        }
+      ]
     }
   ],
   "atributos": {},

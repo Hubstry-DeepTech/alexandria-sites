@@ -18,6 +18,13 @@
       "data": "1967",
       "precisao_temporal": "ano",
       "descricao": "definição da Simula 67"
+    },
+    {
+      "evento_id": "simula-1",
+      "tipo_evento": "primeira_versao",
+      "data": "1965",
+      "precisao_temporal": "ano",
+      "descricao": "primeira versão da linguagem, a Simula 1"
     }
   ],
   "afirmacoes": [
@@ -42,6 +49,45 @@
       "evidencias": [
         {
           "fonte_id": "f-ea15fe4924"
+        }
+      ]
+    },
+    {
+      "alvo": "eventos/simula-1/data",
+      "valor": "1965",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-27",
+      "evidencias": [
+        {
+          "fonte_id": "f-e4cf51f61d",
+          "localizacao": "Slide 2, etapas de desenvolvimento: Simula 1, de 1963 a 1965"
+        }
+      ]
+    },
+    {
+      "alvo": "eventos/simula-1/tipo_evento",
+      "valor": "primeira_versao",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-27",
+      "evidencias": [
+        {
+          "fonte_id": "f-e4cf51f61d",
+          "localizacao": "Slide 2, etapas de desenvolvimento: Simula 1, de 1963 a 1965"
+        }
+      ]
+    },
+    {
+      "alvo": "eventos/simula-1/descricao",
+      "valor": "primeira versão da linguagem, a Simula 1",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-27",
+      "evidencias": [
+        {
+          "fonte_id": "f-e4cf51f61d",
+          "localizacao": "Slide 2, etapas de desenvolvimento: Simula 1, de 1963 a 1965"
         }
       ]
     }

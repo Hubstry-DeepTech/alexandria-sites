@@ -9,7 +9,7 @@
   ],
   "classificacao": "proposta",
   "autoria": "Jeremy Ashkenas",
-  "organizacao": "Jeremy Ashkenas",
+  "organizacao": "DocumentCloud (origem); Jeremy Ashkenas e comunidade",
   "proposito": "Biblioteca leve de modelos e visões para a web",
   "documentacao": "f-e390cc980b",
   "eventos": [
@@ -37,8 +37,36 @@
     {
       "alvo": "autoria",
       "valor": "Jeremy Ashkenas",
-      "estado": "a_confirmar",
-      "referencia_editorial": true
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-27",
+      "evidencias": [
+        {
+          "fonte_id": "f-6dedff6326",
+          "localizacao": "Linha de copyright"
+        },
+        {
+          "fonte_id": "f-4c14272219",
+          "localizacao": "Autor do commit inicial"
+        }
+      ]
+    },
+    {
+      "alvo": "organizacao",
+      "valor": "DocumentCloud (origem); Jeremy Ashkenas e comunidade",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-27",
+      "evidencias": [
+        {
+          "fonte_id": "f-e88c60d130",
+          "localizacao": "Pergunta Working with Rails: extraído de uma aplicação do DocumentCloud"
+        },
+        {
+          "fonte_id": "f-6dedff6326",
+          "localizacao": "Linha de copyright"
+        }
+      ]
     }
   ],
   "atributos": {},

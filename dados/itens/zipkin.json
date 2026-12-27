@@ -8,7 +8,7 @@
     "operacao"
   ],
   "classificacao": "proposta",
-  "autoria": "Equipe do Twitter",
+  "autoria": "Johan Oskarsson e Franklin Hu, no Twitter",
   "organizacao": "Twitter (origem); OpenZipkin (comunidade)",
   "proposito": "Rastreamento distribuído",
   "documentacao": "f-e9af5c050f",
@@ -36,9 +36,16 @@
     },
     {
       "alvo": "autoria",
-      "valor": "Equipe do Twitter",
-      "estado": "a_confirmar",
-      "referencia_editorial": true
+      "valor": "Johan Oskarsson e Franklin Hu, no Twitter",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-27",
+      "evidencias": [
+        {
+          "fonte_id": "f-b68a46f9cd",
+          "localizacao": "Parágrafo iniciado por Zipkin was primarily authored by"
+        }
+      ]
     }
   ],
   "atributos": {},

@@ -79,6 +79,23 @@
           "localizacao": "Itens Native platform e Web platform"
         }
       ]
+    },
+    {
+      "alvo": "publicacao/geral/ambiente_execucao",
+      "valor": "Dart VM, navegador ou execução nativa, conforme o destino",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-27",
+      "evidencias": [
+        {
+          "fonte_id": "f-58b5deaefe",
+          "localizacao": "Itens Native platform e Web platform"
+        },
+        {
+          "fonte_id": "f-a0f47e60c5",
+          "localizacao": "Exemplo do subcomando exe"
+        }
+      ]
     }
   ],
   "atributos": {
@@ -125,7 +142,7 @@
         "memoria": "coleta de lixo automática",
         "memoria_grupo": "GC",
         "alvo_compilacao": "código nativo, JavaScript ou WebAssembly",
-        "ambiente_execucao": "Dart VM ou navegador",
+        "ambiente_execucao": "Dart VM, navegador ou execução nativa, conforme o destino",
         "plataformas": [
           "JavaScript"
         ]

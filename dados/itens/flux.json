@@ -8,7 +8,7 @@
     "operacao"
   ],
   "classificacao": "proposta",
-  "autoria": "Peter Bourgon e equipe da Weaveworks",
+  "autoria": "Peter Bourgon, Michael Bridgen e equipe da Weaveworks",
   "organizacao": "Weaveworks (origem); CNCF",
   "proposito": "Sincronização por GitOps em Kubernetes",
   "documentacao": "f-c6251ff846",
@@ -36,9 +36,16 @@
     },
     {
       "alvo": "autoria",
-      "valor": "Peter Bourgon e equipe da Weaveworks",
-      "estado": "a_confirmar",
-      "referencia_editorial": true
+      "valor": "Peter Bourgon, Michael Bridgen e equipe da Weaveworks",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-27",
+      "evidencias": [
+        {
+          "fonte_id": "f-31108a10cc",
+          "localizacao": "Trecho sobre o início do repositório, com Peter e Michael Bridgen"
+        }
+      ]
     }
   ],
   "atributos": {},

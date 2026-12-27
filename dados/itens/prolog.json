@@ -44,6 +44,19 @@
           "fonte_id": "f-6cc39bf255"
         }
       ]
+    },
+    {
+      "alvo": "atributos/repeticao",
+      "valor": "between(1, N, I), ..., fail.",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-27",
+      "evidencias": [
+        {
+          "fonte_id": "f-66aad380b7",
+          "localizacao": "Descrição de between/3; a de repeat/0 confirma que ele nunca termina sozinho"
+        }
+      ]
     }
   ],
   "atributos": {
@@ -58,7 +71,7 @@
       "Consultas"
     ],
     "condicional": "(Cond1 -> Action1 ; Cond2 -> Action2)",
-    "repeticao": "repeat, ..., fail.",
+    "repeticao": "between(1, N, I), ..., fail.",
     "operadores_matematicos": [
       "is",
       "+",

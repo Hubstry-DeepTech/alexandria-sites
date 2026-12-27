@@ -336,8 +336,8 @@ class EntreSites(unittest.TestCase):
     DESTINOS = {
         'JVM': {'JVM'}, 'bytecode JVM': {'JVM'}, 'JVM, JavaScript, WebAssembly e código nativo': {'JVM', 'JavaScript'}, 'JVM, JavaScript e código nativo': {'JVM', 'JavaScript'}, 'JavaScript': {'JavaScript'},
         'código nativo, JavaScript ou WebAssembly': {'JavaScript'}, 'C, C++, Objective-C ou JavaScript': {'JavaScript'}, 'EVM (Ethereum Virtual Machine)': {'EVM'}, 'EVM': {'EVM'}, 'bytecode BEAM': {'BEAM'},
-        'bytecode CIL intermediário': {'.NET'}, 'bytecode CIL/.NET': {'.NET'}, 'bytecode .NET intermediário': {'.NET'}} | dict.fromkeys([
-        None, 'Bytecode ou interpretação', 'Código de máquina', 'Código nativo', 'Interpretado / Compilado', 'Mainframe (z/OS) ou código nativo', 'Native', 'Query plan (banco de dados)',
+        'bytecode CIL ou código nativo (Native AOT)': {'.NET'}, 'bytecode CIL/.NET': {'.NET'}, 'bytecode .NET intermediário': {'.NET'}} | dict.fromkeys([
+        None, 'Depende do motor; no V8, bytecode e código de máquina', 'Bytecode ou interpretação', 'Código de máquina', 'Código nativo', 'Interpretado / Compilado', 'Mainframe (z/OS) ou código nativo', 'Native', 'Query plan (banco de dados)',
         'Simulador ou computador quântico', 'bytecode com compilação JIT', 'bytecode interno Zend Engine', 'bytecode interno interpretado', 'bytecode interpretado (.pyc)',
         'bytecode interpretado internamente', 'bytecode para máquina virtual', 'código de máquina JIT', 'código de máquina nativo', 'código de máquina x86-64', 'código nativo ou bytecode',
         'código nativo via LLVM', 'código nativo de máquina', 'interpretado diretamente pelo shell'], frozenset())
@@ -383,6 +383,19 @@ class EntreSites(unittest.TestCase):
             self.assertEqual({n for n, f in s.items() if f.get('memoria_grupo') == 'Contagem de referências e GC'}, {'Python', 'PHP', 'Nim'})
             self.assertNotIn('memoria_grupo', s['MATLAB']); self.assertEqual(s['MATLAB']['gerenciamento_memoria'], 'Automático')
         self.assertEqual((self.g['SageMath']['categoria'], self.g['SageMath']['tipo']), ('Dados e análise', 'Sistema de computação matemática'))
+
+    def test_marcos_e_divergencias(self):
+        self.assertEqual({n: (f['ano_de_lançamento'], f['divergencia_ano'][0]['valor']) for n, f in self.g.items() if 'divergencia_ano' in f and f['categoria'] == 'Linguagem'},
+                         {'Scala': (2004, '2003')})  # duas fontes para o mesmo fato
+        fatos = {'Elixir': [('2011', 'primeiro_commit'), ('2012', 'inicio_projeto')], 'Erlang': [('1986', 'primeira_versao'), ('1987', 'inicio_projeto')]}
+        self.assertEqual({n: [(m['data'], m['tipo']) for m in self.g[n]['marcos']] for n in fatos}, fatos)  # fatos diferentes, sem divergência
+        self.assertEqual(self.g['Splunk']['estado_autor'], 'a_confirmar')  # fundar a empresa não comprova a autoria
+        for s in (self.g, self.d):  # versão 1.0 e anúncio são fatos diferentes, e os dois aparecem
+            self.assertIn(('2003-11', 'versao_1_0'), [(m['data'], m['tipo']) for m in s['Scala']['marcos']])
+        for n, f in (self.g | self.d).items():
+            if 'marcos' in f:
+                self.assertEqual([m['data'] for m in f['marcos']], sorted(m['data'] for m in f['marcos']), n)
+                self.assertIn(f['ano_de_lançamento'], [int(m['data'][:4]) for m in f['marcos']], n)
 
     def test_o_comparador_percebe_contradicao(self):
         for texto in ('Memória gerida por duendes', 'GC', 'Manual'):  # caso 6, e textos válidos de outro mecanismo

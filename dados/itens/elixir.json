@@ -18,21 +18,16 @@
       "data": "2011",
       "precisao_temporal": "ano",
       "descricao": "primeiro commit no repositório oficial"
+    },
+    {
+      "evento_id": "criacao",
+      "tipo_evento": "inicio_projeto",
+      "data": "2012",
+      "precisao_temporal": "ano",
+      "descricao": "criação como projeto da Plataformatec, segundo o site oficial, embora o repositório já existisse em 2011"
     }
   ],
   "afirmacoes": [
-    {
-      "alvo": "eventos/origem/data",
-      "valor": "2011",
-      "estado": "confirmada",
-      "referencia_editorial": true,
-      "data_conferencia": "2026-12-24",
-      "evidencias": [
-        {
-          "fonte_id": "f-a9022b3ecd"
-        }
-      ]
-    },
     {
       "alvo": "autoria",
       "valor": "José Valim",
@@ -42,6 +37,70 @@
       "evidencias": [
         {
           "fonte_id": "f-2714dda6a1"
+        }
+      ]
+    },
+    {
+      "alvo": "eventos/origem/data",
+      "valor": "2011",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-27",
+      "evidencias": [
+        {
+          "fonte_id": "f-638735ecd4",
+          "localizacao": "Data do commit First commit: 9 de janeiro de 2011"
+        }
+      ]
+    },
+    {
+      "alvo": "eventos/criacao/data",
+      "valor": "2012",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-27",
+      "evidencias": [
+        {
+          "fonte_id": "f-fa114b00df",
+          "localizacao": "Primeiro parágrafo: criada em 2012 como projeto da Plataformatec"
+        },
+        {
+          "fonte_id": "f-638735ecd4",
+          "localizacao": "Data do commit First commit: 9 de janeiro de 2011"
+        }
+      ]
+    },
+    {
+      "alvo": "eventos/criacao/tipo_evento",
+      "valor": "inicio_projeto",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-27",
+      "evidencias": [
+        {
+          "fonte_id": "f-fa114b00df",
+          "localizacao": "Primeiro parágrafo: criada em 2012 como projeto da Plataformatec"
+        },
+        {
+          "fonte_id": "f-638735ecd4",
+          "localizacao": "Data do commit First commit: 9 de janeiro de 2011"
+        }
+      ]
+    },
+    {
+      "alvo": "eventos/criacao/descricao",
+      "valor": "criação como projeto da Plataformatec, segundo o site oficial, embora o repositório já existisse em 2011",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-27",
+      "evidencias": [
+        {
+          "fonte_id": "f-fa114b00df",
+          "localizacao": "Primeiro parágrafo: criada em 2012 como projeto da Plataformatec"
+        },
+        {
+          "fonte_id": "f-638735ecd4",
+          "localizacao": "Data do commit First commit: 9 de janeiro de 2011"
         }
       ]
     }
@@ -79,6 +138,26 @@
       "Ecto",
       "Nerves"
     ]
+  },
+  "traducoes": {
+    "en": {
+      "proposito": "Web, distributed systems (BEAM/OTP)",
+      "autoria": "José Valim",
+      "organizacao": "Plataformatec (origin); community",
+      "eventos": {
+        "origem": "first commit in the official repository",
+        "criacao": "creation as a Plataformatec project, according to the official site, although the repository already existed in 2011"
+      }
+    },
+    "es": {
+      "proposito": "Web, sistemas distribuidos (BEAM/OTP)",
+      "autoria": "José Valim",
+      "organizacao": "Plataformatec (origen); comunidad",
+      "eventos": {
+        "origem": "primer commit en el repositorio oficial",
+        "criacao": "creación como proyecto de Plataformatec, según el sitio oficial, aunque el repositorio ya existía en 2011"
+      }
+    }
   },
   "publicacao": {
     "geral": {

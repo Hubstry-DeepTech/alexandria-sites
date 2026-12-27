@@ -44,6 +44,26 @@
           "fonte_id": "f-83b188e9f4"
         }
       ]
+    },
+    {
+      "alvo": "atributos/ferramentas",
+      "valor": [
+        "Visual D",
+        "Mono-D (sem commits desde 2020)"
+      ],
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-27",
+      "evidencias": [
+        {
+          "fonte_id": "f-9569a27f95",
+          "localizacao": "Primeiro parágrafo"
+        },
+        {
+          "fonte_id": "f-81fd5ce075",
+          "localizacao": "Data do último commit: 14 de maio de 2020"
+        }
+      ]
     }
   ],
   "atributos": {
@@ -72,8 +92,8 @@
       "!"
     ],
     "ferramentas": [
-      "Mono-D",
-      "Visual D"
+      "Visual D",
+      "Mono-D (sem commits desde 2020)"
     ],
     "bibliotecas": [
       "Phobos",

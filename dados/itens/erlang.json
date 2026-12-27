@@ -17,22 +17,17 @@
       "tipo_evento": "inicio_projeto",
       "data": "1987",
       "precisao_temporal": "ano",
-      "descricao": "primeiros experimentos"
+      "descricao": "primeiros experimentos, segundo a cronologia oficial"
+    },
+    {
+      "evento_id": "prolog",
+      "tipo_evento": "primeira_versao",
+      "data": "1986",
+      "precisao_temporal": "ano",
+      "descricao": "primeira implementação, em Prolog, segundo o blog oficial; a cronologia oficial só cita a linguagem a partir de 1987"
     }
   ],
   "afirmacoes": [
-    {
-      "alvo": "eventos/origem/data",
-      "valor": "1987",
-      "estado": "confirmada",
-      "referencia_editorial": true,
-      "data_conferencia": "2026-12-24",
-      "evidencias": [
-        {
-          "fonte_id": "f-214c72aa3b"
-        }
-      ]
-    },
     {
       "alvo": "autoria",
       "valor": "Joe Armstrong, Robert Virding e Mike Williams",
@@ -42,6 +37,83 @@
       "evidencias": [
         {
           "fonte_id": "f-8501f84dd9"
+        }
+      ]
+    },
+    {
+      "alvo": "eventos/origem/data",
+      "valor": "1987",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-27",
+      "evidencias": [
+        {
+          "fonte_id": "f-214c72aa3b",
+          "localizacao": "Item de 1987 da cronologia"
+        }
+      ]
+    },
+    {
+      "alvo": "eventos/origem/descricao",
+      "valor": "primeiros experimentos, segundo a cronologia oficial",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-27",
+      "evidencias": [
+        {
+          "fonte_id": "f-214c72aa3b",
+          "localizacao": "Item de 1987 da cronologia"
+        }
+      ]
+    },
+    {
+      "alvo": "eventos/prolog/data",
+      "valor": "1986",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-27",
+      "evidencias": [
+        {
+          "fonte_id": "f-154810d6b7",
+          "localizacao": "Seção The Prolog interpreter: primeira versão em 1986"
+        },
+        {
+          "fonte_id": "f-214c72aa3b",
+          "localizacao": "Item de 1987 da cronologia"
+        }
+      ]
+    },
+    {
+      "alvo": "eventos/prolog/tipo_evento",
+      "valor": "primeira_versao",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-27",
+      "evidencias": [
+        {
+          "fonte_id": "f-154810d6b7",
+          "localizacao": "Seção The Prolog interpreter: primeira versão em 1986"
+        },
+        {
+          "fonte_id": "f-214c72aa3b",
+          "localizacao": "Item de 1987 da cronologia"
+        }
+      ]
+    },
+    {
+      "alvo": "eventos/prolog/descricao",
+      "valor": "primeira implementação, em Prolog, segundo o blog oficial; a cronologia oficial só cita a linguagem a partir de 1987",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-27",
+      "evidencias": [
+        {
+          "fonte_id": "f-154810d6b7",
+          "localizacao": "Seção The Prolog interpreter: primeira versão em 1986"
+        },
+        {
+          "fonte_id": "f-214c72aa3b",
+          "localizacao": "Item de 1987 da cronologia"
         }
       ]
     }
@@ -82,6 +154,26 @@
       "OTP",
       "Cowboy"
     ]
+  },
+  "traducoes": {
+    "en": {
+      "proposito": "Telecom, fault-tolerant systems, BEAM",
+      "autoria": "Joe Armstrong, Robert Virding and Mike Williams",
+      "organizacao": "Ericsson",
+      "eventos": {
+        "origem": "first experiments, according to the official timeline",
+        "prolog": "first implementation, in Prolog, according to the official blog; the official timeline only mentions the language from 1987"
+      }
+    },
+    "es": {
+      "proposito": "Telecomunicaciones, sistemas tolerantes a fallos, BEAM",
+      "autoria": "Joe Armstrong, Robert Virding y Mike Williams",
+      "organizacao": "Ericsson",
+      "eventos": {
+        "origem": "primeros experimentos, según la cronología oficial",
+        "prolog": "primera implementación, en Prolog, según el blog oficial; la cronología oficial solo cita el lenguaje a partir de 1987"
+      }
+    }
   },
   "publicacao": {
     "geral": {

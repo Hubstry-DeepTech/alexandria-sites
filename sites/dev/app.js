@@ -112,10 +112,17 @@ function autorComFonte(lang) {
   return `<div>${base} <span class="sem-fonte">autoria a confirmar</span></div>`;
 }
 
+// Datas com sentidos diferentes, cada uma com a sua fonte; os mesmos marcos do site geral
+function linhaDoTempo(lang) {
+  if (!lang.marcos) return '';
+  return `<div><b>Linha do tempo:</b><ul style="margin:0.3em 0 0.3em 1.2em;padding:0">${lang.marcos.map(m => `<li>${esc(m.data.split('-').reverse().join('/'))}: ${esc(m.marco)}${comprovado(m.estado) ? ` · <a href="${esc(m.fonte)}" target="_blank" rel="noopener" style="color:inherit">fonte</a>` : ' <span class="sem-fonte">a confirmar em fonte primária</span>'}</li>`).join('')}</ul></div>`;
+}
+
 // Corpo da ficha, usado no detalhe, na busca e na comparação
 function corpoFicha(lang) {
   return `<h2>${esc(lang.nome)}</h2>
     ${anoComFonte(lang)}
+    ${linhaDoTempo(lang)}
     ${autorComFonte(lang)}
     ${campo('Organização', lang.empresa)}
     ${campo('Uso', lang.propósito)}

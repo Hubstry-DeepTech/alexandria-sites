@@ -8,7 +8,7 @@
     "arquitetura-e-desenvolvimento"
   ],
   "classificacao": "proposta",
-  "autoria": "Guillermo Rauch",
+  "autoria": "Guillermo Rauch, Naoyuki Kanezawa e Tony Kovanen",
   "organizacao": "Vercel",
   "proposito": "Aplicações React com renderização no servidor",
   "documentacao": "f-9529d5dabe",
@@ -36,9 +36,16 @@
     },
     {
       "alvo": "autoria",
-      "valor": "Guillermo Rauch",
-      "estado": "a_confirmar",
-      "referencia_editorial": true
+      "valor": "Guillermo Rauch, Naoyuki Kanezawa e Tony Kovanen",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-27",
+      "evidencias": [
+        {
+          "fonte_id": "f-8b537ec125",
+          "localizacao": "Assinatura do anúncio de 25 de outubro de 2016 e trecho We created Next.js"
+        }
+      ]
     }
   ],
   "atributos": {},

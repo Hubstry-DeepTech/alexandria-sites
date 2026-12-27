@@ -18,6 +18,13 @@
       "data": "1983",
       "precisao_temporal": "ano",
       "descricao": "padrão Ada 83"
+    },
+    {
+      "evento_id": "padrao-militar",
+      "tipo_evento": "especificacao",
+      "data": "1980-12-10",
+      "precisao_temporal": "dia",
+      "descricao": "padrão militar MIL-STD-1815"
     }
   ],
   "afirmacoes": [
@@ -42,6 +49,45 @@
       "evidencias": [
         {
           "fonte_id": "f-4d3948231e"
+        }
+      ]
+    },
+    {
+      "alvo": "eventos/padrao-militar/data",
+      "valor": "1980-12-10",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-27",
+      "evidencias": [
+        {
+          "fonte_id": "f-54b158e019",
+          "localizacao": "Capa: MIL-STD-1815, 10 de dezembro de 1980"
+        }
+      ]
+    },
+    {
+      "alvo": "eventos/padrao-militar/tipo_evento",
+      "valor": "especificacao",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-27",
+      "evidencias": [
+        {
+          "fonte_id": "f-54b158e019",
+          "localizacao": "Capa: MIL-STD-1815, 10 de dezembro de 1980"
+        }
+      ]
+    },
+    {
+      "alvo": "eventos/padrao-militar/descricao",
+      "valor": "padrão militar MIL-STD-1815",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-27",
+      "evidencias": [
+        {
+          "fonte_id": "f-54b158e019",
+          "localizacao": "Capa: MIL-STD-1815, 10 de dezembro de 1980"
         }
       ]
     }

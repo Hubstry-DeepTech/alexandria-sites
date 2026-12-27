@@ -57,6 +57,31 @@
           "localizacao": "Seções Incremental e Generational Garbage Collection"
         }
       ]
+    },
+    {
+      "alvo": "atributos/bibliotecas",
+      "valor": [
+        "LÖVE",
+        "LuaSocket",
+        "Torch (sem desenvolvimento ativo)"
+      ],
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-27",
+      "evidencias": [
+        {
+          "fonte_id": "f-4a3bab4df0",
+          "localizacao": "Primeiro parágrafo"
+        },
+        {
+          "fonte_id": "f-5c4e91942a",
+          "localizacao": "Descrição da biblioteca"
+        },
+        {
+          "fonte_id": "f-b56195f8a4",
+          "localizacao": "Seção Development Status"
+        }
+      ]
     }
   ],
   "atributos": {
@@ -93,7 +118,7 @@
     "bibliotecas": [
       "LÖVE",
       "LuaSocket",
-      "Torch"
+      "Torch (sem desenvolvimento ativo)"
     ]
   },
   "publicacao": {

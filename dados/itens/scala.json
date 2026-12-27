@@ -18,6 +18,13 @@
       "data": "2004",
       "precisao_temporal": "ano",
       "descricao": "primeira versão pública"
+    },
+    {
+      "evento_id": "versao-1-0",
+      "tipo_evento": "versao_1_0",
+      "data": "2003-11",
+      "precisao_temporal": "mes",
+      "descricao": "versão 1.0"
     }
   ],
   "afirmacoes": [
@@ -112,6 +119,45 @@
         {
           "fonte_id": "f-e70da9ae18",
           "localizacao": "Parágrafo sobre a JVM, o Scala.js e o Scala Native"
+        }
+      ]
+    },
+    {
+      "alvo": "eventos/versao-1-0/data",
+      "valor": "2003-11",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-27",
+      "evidencias": [
+        {
+          "fonte_id": "f-76b5f7f881",
+          "localizacao": "Prefácio: a versão 1.0 saiu em novembro de 2003"
+        }
+      ]
+    },
+    {
+      "alvo": "eventos/versao-1-0/tipo_evento",
+      "valor": "versao_1_0",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-27",
+      "evidencias": [
+        {
+          "fonte_id": "f-76b5f7f881",
+          "localizacao": "Prefácio: a versão 1.0 saiu em novembro de 2003"
+        }
+      ]
+    },
+    {
+      "alvo": "eventos/versao-1-0/descricao",
+      "valor": "versão 1.0",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-27",
+      "evidencias": [
+        {
+          "fonte_id": "f-76b5f7f881",
+          "localizacao": "Prefácio: a versão 1.0 saiu em novembro de 2003"
         }
       ]
     }

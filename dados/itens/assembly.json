@@ -7,7 +7,7 @@
     "arquitetura-e-desenvolvimento"
   ],
   "classificacao": "proposta",
-  "autoria": "Maurice Wilkes, David Wheeler, Kathleen Booth e outros",
+  "autoria": "Kathleen Booth (ARC); David Wheeler, na equipe de Maurice Wilkes (EDSAC)",
   "organizacao": "Varia por arquitetura",
   "proposito": "Programação de baixo nível, drivers, sistemas operacionais, desempenho crítico",
   "documentacao": "f-2f16af9eb4",
@@ -18,6 +18,13 @@
       "data": "1949",
       "precisao_temporal": "ano",
       "descricao": "primeiro programa no computador EDSAC"
+    },
+    {
+      "evento_id": "arc",
+      "tipo_evento": "primeiro_artigo",
+      "data": "1947",
+      "precisao_temporal": "ano",
+      "descricao": "relatório Coding for the A.R.C., de Kathleen Britten (Booth) e Andrew Booth"
     }
   ],
   "afirmacoes": [
@@ -34,10 +41,60 @@
       ]
     },
     {
+      "alvo": "eventos/arc/data",
+      "valor": "1947",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-27",
+      "evidencias": [
+        {
+          "fonte_id": "f-beff1ec5eb",
+          "localizacao": "Parágrafo iniciado por While at the Institute for Advanced Study"
+        }
+      ]
+    },
+    {
+      "alvo": "eventos/arc/tipo_evento",
+      "valor": "primeiro_artigo",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-27",
+      "evidencias": [
+        {
+          "fonte_id": "f-beff1ec5eb",
+          "localizacao": "Parágrafo iniciado por While at the Institute for Advanced Study"
+        }
+      ]
+    },
+    {
+      "alvo": "eventos/arc/descricao",
+      "valor": "relatório Coding for the A.R.C., de Kathleen Britten (Booth) e Andrew Booth",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-27",
+      "evidencias": [
+        {
+          "fonte_id": "f-beff1ec5eb",
+          "localizacao": "Parágrafo iniciado por While at the Institute for Advanced Study"
+        }
+      ]
+    },
+    {
       "alvo": "autoria",
-      "valor": "Maurice Wilkes, David Wheeler, Kathleen Booth e outros",
-      "estado": "a_confirmar",
-      "referencia_editorial": true
+      "valor": "Kathleen Booth (ARC); David Wheeler, na equipe de Maurice Wilkes (EDSAC)",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-27",
+      "evidencias": [
+        {
+          "fonte_id": "f-beff1ec5eb",
+          "localizacao": "Trecho sobre a criação da linguagem de montagem"
+        },
+        {
+          "fonte_id": "f-42e3b9d335",
+          "localizacao": "Trechos sobre a direção de Wilkes e as Initial Orders de Wheeler"
+        }
+      ]
     }
   ],
   "atributos": {

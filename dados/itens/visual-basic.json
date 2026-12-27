@@ -44,6 +44,19 @@
           "fonte_id": "f-c3d62d2a51"
         }
       ]
+    },
+    {
+      "alvo": "atributos/condicional",
+      "valor": "If cond Then\n  ...\nElse\n  ...\nEnd If",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-27",
+      "evidencias": [
+        {
+          "fonte_id": "f-ea3b4c9355",
+          "localizacao": "Trecho sobre a forma de várias linhas, que termina em End If"
+        }
+      ]
     }
   ],
   "atributos": {
@@ -57,7 +70,7 @@
       "Formulários",
       "Procedures"
     ],
-    "condicional": "If cond Then ... Else ... End If",
+    "condicional": "If cond Then\n  ...\nElse\n  ...\nEnd If",
     "repeticao": "For i = 1 To n\n  ...\nNext",
     "operadores_matematicos": [
       "+",

@@ -44,6 +44,23 @@
           "fonte_id": "f-81d6eacb7a"
         }
       ]
+    },
+    {
+      "alvo": "publicacao/geral/alvo_compilacao",
+      "valor": "Depende do motor; no V8, bytecode e código de máquina",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-27",
+      "evidencias": [
+        {
+          "fonte_id": "f-030472eb9d",
+          "localizacao": "Trecho sobre a compilação para bytecode e do bytecode para código de máquina"
+        },
+        {
+          "fonte_id": "f-29a8865353",
+          "localizacao": "Introdução: a norma define a linguagem, não um destino de compilação"
+        }
+      ]
     }
   ],
   "atributos": {
@@ -92,7 +109,7 @@
       "rotulos": {
         "memoria": "coleta de lixo automática",
         "memoria_grupo": "GC",
-        "alvo_compilacao": "código de máquina JIT",
+        "alvo_compilacao": "Depende do motor; no V8, bytecode e código de máquina",
         "ambiente_execucao": "navegador ou Node.js"
       }
     },

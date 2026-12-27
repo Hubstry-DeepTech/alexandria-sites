@@ -9,7 +9,7 @@
   ],
   "classificacao": "proposta",
   "autoria": "Sébastien Chopin, Alexandre Chopin",
-  "organizacao": "NuxtLabs (origem); comunidade",
+  "organizacao": "NuxtLabs (origem), parte da Vercel desde 2025; projeto aberto e independente",
   "proposito": "Aplicações Vue com renderização no servidor",
   "documentacao": "f-7bc32d33be",
   "eventos": [
@@ -39,6 +39,19 @@
       "valor": "Sébastien Chopin, Alexandre Chopin",
       "estado": "a_confirmar",
       "referencia_editorial": true
+    },
+    {
+      "alvo": "organizacao",
+      "valor": "NuxtLabs (origem), parte da Vercel desde 2025; projeto aberto e independente",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-27",
+      "evidencias": [
+        {
+          "fonte_id": "f-d854ff8c47",
+          "localizacao": "Primeiro parágrafo e trecho sobre licença MIT e governança aberta"
+        }
+      ]
     }
   ],
   "atributos": {},

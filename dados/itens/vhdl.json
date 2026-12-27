@@ -18,6 +18,13 @@
       "data": "1987",
       "precisao_temporal": "ano",
       "descricao": "padrão IEEE 1076-1987"
+    },
+    {
+      "evento_id": "contrato",
+      "tipo_evento": "inicio_projeto",
+      "data": "1983-07",
+      "precisao_temporal": "mes",
+      "descricao": "contrato para desenvolver a linguagem"
     }
   ],
   "afirmacoes": [
@@ -38,6 +45,45 @@
       "valor": "Intermetrics, IBM e Texas Instruments; padronização do IEEE",
       "estado": "a_confirmar",
       "referencia_editorial": true
+    },
+    {
+      "alvo": "eventos/contrato/data",
+      "valor": "1983-07",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-27",
+      "evidencias": [
+        {
+          "fonte_id": "f-8e95259751",
+          "localizacao": "Lista History of VHDL, item de julho de 1983"
+        }
+      ]
+    },
+    {
+      "alvo": "eventos/contrato/tipo_evento",
+      "valor": "inicio_projeto",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-27",
+      "evidencias": [
+        {
+          "fonte_id": "f-8e95259751",
+          "localizacao": "Lista History of VHDL, item de julho de 1983"
+        }
+      ]
+    },
+    {
+      "alvo": "eventos/contrato/descricao",
+      "valor": "contrato para desenvolver a linguagem",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-27",
+      "evidencias": [
+        {
+          "fonte_id": "f-8e95259751",
+          "localizacao": "Lista History of VHDL, item de julho de 1983"
+        }
+      ]
     }
   ],
   "atributos": {

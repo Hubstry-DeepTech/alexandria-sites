@@ -44,6 +44,19 @@
           "fonte_id": "f-90c1fc1bbf"
         }
       ]
+    },
+    {
+      "alvo": "atributos/exemplo",
+      "valor": "(write-line \"Hello, world!\")",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-27",
+      "evidencias": [
+        {
+          "fonte_id": "f-a4e6b4dbea",
+          "localizacao": "Descrição da função write-line"
+        }
+      ]
     }
   ],
   "atributos": {
@@ -51,7 +64,7 @@
       "Funcional",
       "Metaprogramação"
     ],
-    "exemplo": "(print \"Hello, world!\")",
+    "exemplo": "(write-line \"Hello, world!\")",
     "recursos": [
       "S-expressions",
       "Macros",

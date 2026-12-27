@@ -18,6 +18,13 @@
       "data": "2007",
       "precisao_temporal": "ano",
       "descricao": "lançamento"
+    },
+    {
+      "evento_id": "inicio",
+      "tipo_evento": "inicio_projeto",
+      "data": "2002",
+      "precisao_temporal": "ano",
+      "descricao": "início do desenvolvimento no MIT Media Lab"
     }
   ],
   "afirmacoes": [
@@ -42,6 +49,45 @@
       "evidencias": [
         {
           "fonte_id": "f-ef7c675bfa"
+        }
+      ]
+    },
+    {
+      "alvo": "eventos/inicio/data",
+      "valor": "2002",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-27",
+      "evidencias": [
+        {
+          "fonte_id": "f-96e95b51da",
+          "localizacao": "Primeiro parágrafo: em 2022, 15 anos do lançamento e 20 do início do trabalho"
+        }
+      ]
+    },
+    {
+      "alvo": "eventos/inicio/tipo_evento",
+      "valor": "inicio_projeto",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-27",
+      "evidencias": [
+        {
+          "fonte_id": "f-96e95b51da",
+          "localizacao": "Primeiro parágrafo: em 2022, 15 anos do lançamento e 20 do início do trabalho"
+        }
+      ]
+    },
+    {
+      "alvo": "eventos/inicio/descricao",
+      "valor": "início do desenvolvimento no MIT Media Lab",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-27",
+      "evidencias": [
+        {
+          "fonte_id": "f-96e95b51da",
+          "localizacao": "Primeiro parágrafo: em 2022, 15 anos do lançamento e 20 do início do trabalho"
         }
       ]
     }
