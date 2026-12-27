@@ -321,8 +321,8 @@ class EntreSites(unittest.TestCase):
         'gc': ['GC', 'GC (Boehm)', 'GC (JavaScript)', 'Garbage collector do JavaScript', 'garbage collector da JVM', 'coleta de lixo automática', 'coletor de lixo automático',
                'coletor de lixo .NET', 'coletor de lixo incremental', 'coleta de lixo incremental ou por gerações', 'coleta de lixo por processo', 'Coletor de lixo e retrocesso (backtracking)',
                'GC da JVM, do WebAssembly (WasmGC) ou do Kotlin/Native, conforme o destino; no JavaScript, a confirmar'],
-        'referencias': ['Contagem de referências', 'contagem automática de referências', 'contagem de referências automática', 'Contagem de referências (ORC); outros modos opcionais'],
-        'referencias e gc': ['Contagem de referências e GC', 'contagem de referências e GC'],
+        'referencias': ['Contagem de referências', 'contagem automática de referências', 'contagem de referências automática'],
+        'referencias e gc': ['Contagem de referências e GC', 'contagem de referências e GC', 'Contagem de referências e coletor de ciclos (ORC); outros modos opcionais'],
         'manual': ['Manual', 'Manual (allocators explícitos)', 'Manual (pointers, new/dispose)', 'Manual, com liberação automática de arrays locais', 'manual pelo programador'],
         'posse e emprestimo': ['Ownership e borrowing', 'ownership e borrow checker'],
         'posse e tipos lineares': ['Ownership e tipos lineares', 'ownership e tipos lineares'],
@@ -334,17 +334,17 @@ class EntreSites(unittest.TestCase):
         'nao se aplica: banco': ['N/A (Banco de Dados)', 'N/A (declarativo, gerido pelo engine)'], 'nao se aplica: quantico': ['N/A (Quântico)']}
     # Plataformas que cada texto do geral declara, nos termos do filtro de plataformas
     DESTINOS = {
-        'JVM': {'JVM'}, 'bytecode JVM': {'JVM'}, 'JVM, JavaScript, WebAssembly e código nativo': {'JVM', 'JavaScript'}, 'JavaScript': {'JavaScript'}, 'código nativo ou JavaScript': {'JavaScript'},
-        'C, JavaScript ou código nativo': {'JavaScript'}, 'EVM (Ethereum Virtual Machine)': {'EVM'}, 'EVM': {'EVM'}, 'bytecode BEAM': {'BEAM'},
+        'JVM': {'JVM'}, 'bytecode JVM': {'JVM'}, 'JVM, JavaScript, WebAssembly e código nativo': {'JVM', 'JavaScript'}, 'JVM, JavaScript e código nativo': {'JVM', 'JavaScript'}, 'JavaScript': {'JavaScript'},
+        'código nativo, JavaScript ou WebAssembly': {'JavaScript'}, 'C, C++, Objective-C ou JavaScript': {'JavaScript'}, 'EVM (Ethereum Virtual Machine)': {'EVM'}, 'EVM': {'EVM'}, 'bytecode BEAM': {'BEAM'},
         'bytecode CIL intermediário': {'.NET'}, 'bytecode CIL/.NET': {'.NET'}, 'bytecode .NET intermediário': {'.NET'}} | dict.fromkeys([
         None, 'Bytecode ou interpretação', 'Código de máquina', 'Código nativo', 'Interpretado / Compilado', 'Mainframe (z/OS) ou código nativo', 'Native', 'Query plan (banco de dados)',
         'Simulador ou computador quântico', 'bytecode com compilação JIT', 'bytecode interno Zend Engine', 'bytecode interno interpretado', 'bytecode interpretado (.pyc)',
         'bytecode interpretado internamente', 'bytecode para máquina virtual', 'código de máquina JIT', 'código de máquina nativo', 'código de máquina x86-64', 'código nativo ou bytecode',
         'código nativo via LLVM', 'código nativo de máquina', 'interpretado diretamente pelo shell'], frozenset())
-    ALVOS = {None: set(), 'JVM': {'JVM'}, 'JavaScript': {'JavaScript'}, 'EVM': {'EVM'}, 'BEAM': {'BEAM'}, 'CLR': {'.NET'}, 'HHVM': {'HHVM'}}
-    # Contradições conhecidas, à espera da taxonomia (PR B). Cada uma precisa continuar existindo para ficar aqui
-    MEMORIA_PENDENTE = {'MATLAB'}
-    PLATAFORMA_PENDENTE = {'Nim', 'Kotlin'}
+    ALVOS = DESTINOS | {'BEAM': {'BEAM'}, 'CLR': {'.NET'}, 'HHVM': {'HHVM'}}  # o dev tem também rótulos curtos
+    # Grupo de memória que cada mecanismo permite. Os que não estão aqui ficam sem grupo, em "Outros casos"
+    GRUPOS = {'gc': 'GC', 'referencias': 'Contagem de referências', 'referencias e gc': 'Contagem de referências e GC', 'manual': 'Manual',
+              'posse e emprestimo': 'Posse ou tipos lineares', 'posse e tipos lineares': 'Posse ou tipos lineares'}
 
     def setUp(self):
         self.g, self.d = ({f['nome']: f for f in v.ler(f'sites/{s}/linguagens.json')} for s in ('geral', 'dev'))
@@ -355,34 +355,46 @@ class EntreSites(unittest.TestCase):
         """Verdadeiro também para texto desconhecido, mesmo que seja igual nos dois sites."""
         sentido = {t: k for k, textos in cls.MEMORIA.items() for t in textos}
         a, b = (sentido.get(f.get('gerenciamento_memoria')) for f in (g, d))
-        return a is None or a != b
+        return a is None or a != b or any(f.get('memoria_grupo') != cls.GRUPOS.get(a) for f in (g, d))
 
     @classmethod
     def plataforma_difere(cls, g, d):
         a, b = cls.DESTINOS.get(g.get('alvo_compilacao')), cls.ALVOS.get(d.get('alvo_compilacao'))
-        return a is None or b is None or not (set(a) == b == set(g.get('plataformas', [])))
+        return a is None or b is None or not (set(a) == set(b) == set(g.get('plataformas', [])) == set(d.get('plataformas', [])))
 
     def test_compara_todas_as_fichas_em_comum(self):
         self.assertEqual(len(self.comuns), 56)
 
     def test_memoria(self):
-        self.assertEqual({n for n in self.comuns if self.memoria_difere(self.g[n], self.d[n])}, self.MEMORIA_PENDENTE)
+        self.assertEqual({n for n in self.comuns if self.memoria_difere(self.g[n], self.d[n])}, set())
 
     def test_plataforma(self):
-        self.assertEqual({n for n in self.comuns if self.plataforma_difere(self.g[n], self.d[n])}, self.PLATAFORMA_PENDENTE)
+        self.assertEqual({n for n in self.comuns if self.plataforma_difere(self.g[n], self.d[n])}, set())
 
     def test_vocabulario_das_fichas_que_estao_em_um_so_site(self):
-        self.assertEqual([n for n, f in self.d.items() if f.get('alvo_compilacao') not in self.ALVOS], [])
+        self.assertEqual([n for n, f in self.d.items() if set(self.ALVOS.get(f.get('alvo_compilacao'), {'?'})) != set(f.get('plataformas', []))], [])
+        for f in [*self.g.values(), *self.d.values()]:
+            self.assertIn(f.get('memoria_grupo', v.MEMORIAS[0]), v.MEMORIAS)
+        self.assertEqual({n for n, f in self.d.items() if n not in self.g and f.get('memoria_grupo') != ('GC' if f['gerenciamento_memoria'] == 'GC' else None)}, set())
+
+    def test_correcoes_da_taxonomia(self):
+        for s in (self.g, self.d):
+            self.assertEqual({n for n, f in s.items() if 'JVM' in f.get('plataformas', []) and 'JavaScript' in f['plataformas']}, {'Scala', 'Kotlin'})
+            self.assertEqual({n for n, f in s.items() if f.get('memoria_grupo') == 'Contagem de referências e GC'}, {'Python', 'PHP', 'Nim'})
+            self.assertNotIn('memoria_grupo', s['MATLAB']); self.assertEqual(s['MATLAB']['gerenciamento_memoria'], 'Automático')
+        self.assertEqual((self.g['SageMath']['categoria'], self.g['SageMath']['tipo']), ('Dados e análise', 'Sistema de computação matemática'))
 
     def test_o_comparador_percebe_contradicao(self):
         for texto in ('Memória gerida por duendes', 'GC', 'Manual'):  # caso 6, e textos válidos de outro mecanismo
-            f = {'gerenciamento_memoria': texto}
+            f = self.d['Solidity'] | {'gerenciamento_memoria': texto}
             self.assertTrue(self.memoria_difere(self.g['Solidity'], f)); self.assertTrue(self.memoria_difere(f, self.d['Solidity']))
         inventado = {'gerenciamento_memoria': 'Memória gerida por duendes'}; self.assertTrue(self.memoria_difere(inventado, inventado))
         for texto in ('COBOL', 'JVM'):  # caso 5, e um destino válido de outra linguagem
-            f = {'alvo_compilacao': texto}
+            f = self.d['Rust'] | {'alvo_compilacao': texto}
             self.assertTrue(self.plataforma_difere(self.g['Rust'], f)); self.assertTrue(self.plataforma_difere(f, self.d['Rust']))
         self.assertTrue(self.plataforma_difere(self.g['Rust'] | {'plataformas': ['JVM']}, self.d['Rust']))
+        self.assertTrue(self.memoria_difere(self.g['Python'] | {'memoria_grupo': 'Contagem de referências'}, self.d['Python']))
+        self.assertTrue(self.memoria_difere(self.g['MATLAB'] | {'memoria_grupo': 'GC'}, self.d['MATLAB']))
 
 
 if __name__ == '__main__':

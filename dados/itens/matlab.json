@@ -45,6 +45,32 @@
           "fonte_id": "f-4db48561e7"
         }
       ]
+    },
+    {
+      "alvo": "publicacao/geral/memoria",
+      "valor": "Automático",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-27",
+      "evidencias": [
+        {
+          "fonte_id": "f-7b05f1eec2",
+          "localizacao": "Seções sobre alocação de arrays e cópia ao modificar"
+        }
+      ]
+    },
+    {
+      "alvo": "publicacao/dev/memoria",
+      "valor": "Automático",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-27",
+      "evidencias": [
+        {
+          "fonte_id": "f-7b05f1eec2",
+          "localizacao": "Seções sobre alocação de arrays e cópia ao modificar"
+        }
+      ]
     }
   ],
   "atributos": {
@@ -90,7 +116,6 @@
       "subgrupo": "Científicas e matemáticas",
       "rotulos": {
         "memoria": "Automático",
-        "memoria_grupo": "GC",
         "alvo_compilacao": "bytecode com compilação JIT",
         "ambiente_execucao": "runtime proprietário MathWorks"
       }
@@ -98,7 +123,7 @@
     "dev": {
       "posicao": 23,
       "rotulos": {
-        "memoria": "GC"
+        "memoria": "Automático"
       }
     }
   }

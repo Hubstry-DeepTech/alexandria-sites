@@ -70,6 +70,45 @@
           "localizacao": "Descrição do gfortran"
         }
       ]
+    },
+    {
+      "alvo": "publicacao/geral/memoria",
+      "valor": "Manual, com liberação automática de arrays locais",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-27",
+      "evidencias": [
+        {
+          "fonte_id": "f-6431c78b4c",
+          "localizacao": "Trecho sobre allocate, deallocate e liberação de arrays locais"
+        }
+      ]
+    },
+    {
+      "alvo": "publicacao/dev/memoria",
+      "valor": "Manual, com liberação automática de arrays locais",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-27",
+      "evidencias": [
+        {
+          "fonte_id": "f-6431c78b4c",
+          "localizacao": "Trecho sobre allocate, deallocate e liberação de arrays locais"
+        }
+      ]
+    },
+    {
+      "alvo": "publicacao/geral/memoria_grupo",
+      "valor": "Manual",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-27",
+      "evidencias": [
+        {
+          "fonte_id": "f-6431c78b4c",
+          "localizacao": "Trecho sobre allocate, deallocate e liberação de arrays locais"
+        }
+      ]
     }
   ],
   "atributos": {
@@ -123,7 +162,7 @@
     "dev": {
       "posicao": 27,
       "rotulos": {
-        "memoria": "Manual"
+        "memoria": "Manual, com liberação automática de arrays locais"
       }
     }
   }

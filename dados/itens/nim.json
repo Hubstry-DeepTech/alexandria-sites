@@ -44,6 +44,86 @@
           "fonte_id": "f-f426920177"
         }
       ]
+    },
+    {
+      "alvo": "publicacao/geral/alvo_compilacao",
+      "valor": "C, C++, Objective-C ou JavaScript",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-27",
+      "evidencias": [
+        {
+          "fonte_id": "f-31365228a8",
+          "localizacao": "Seção Backend language options"
+        }
+      ]
+    },
+    {
+      "alvo": "publicacao/dev/alvo_compilacao",
+      "valor": "C, C++, Objective-C ou JavaScript",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-27",
+      "evidencias": [
+        {
+          "fonte_id": "f-31365228a8",
+          "localizacao": "Seção Backend language options"
+        }
+      ]
+    },
+    {
+      "alvo": "publicacao/geral/plataformas",
+      "valor": [
+        "JavaScript"
+      ],
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-27",
+      "evidencias": [
+        {
+          "fonte_id": "f-31365228a8",
+          "localizacao": "Seção Backend language options"
+        }
+      ]
+    },
+    {
+      "alvo": "publicacao/geral/memoria",
+      "valor": "Contagem de referências e coletor de ciclos (ORC); outros modos opcionais",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-27",
+      "evidencias": [
+        {
+          "fonte_id": "f-edee002c85",
+          "localizacao": "Seção ARC/ORC"
+        }
+      ]
+    },
+    {
+      "alvo": "publicacao/dev/memoria",
+      "valor": "Contagem de referências e GC",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-27",
+      "evidencias": [
+        {
+          "fonte_id": "f-edee002c85",
+          "localizacao": "Seção ARC/ORC"
+        }
+      ]
+    },
+    {
+      "alvo": "publicacao/geral/memoria_grupo",
+      "valor": "Contagem de referências e GC",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-27",
+      "evidencias": [
+        {
+          "fonte_id": "f-edee002c85",
+          "localizacao": "Seção ARC/ORC"
+        }
+      ]
     }
   ],
   "atributos": {
@@ -91,9 +171,9 @@
       "categoria": "Linguagem",
       "subgrupo": "Sistemas e baixo nível",
       "rotulos": {
-        "memoria": "Contagem de referências (ORC); outros modos opcionais",
-        "memoria_grupo": "Contagem de referências",
-        "alvo_compilacao": "C, JavaScript ou código nativo",
+        "memoria": "Contagem de referências e coletor de ciclos (ORC); outros modos opcionais",
+        "memoria_grupo": "Contagem de referências e GC",
+        "alvo_compilacao": "C, C++, Objective-C ou JavaScript",
         "ambiente_execucao": "Multiplataforma",
         "plataformas": [
           "JavaScript"
@@ -103,7 +183,8 @@
     "dev": {
       "posicao": 37,
       "rotulos": {
-        "memoria": "Contagem de referências"
+        "memoria": "Contagem de referências e GC",
+        "alvo_compilacao": "C, C++, Objective-C ou JavaScript"
       }
     }
   }

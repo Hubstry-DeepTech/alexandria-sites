@@ -55,6 +55,48 @@
           "localizacao": "Seção Kotlin/Wasm use cases, sobre WasmGC"
         }
       ]
+    },
+    {
+      "alvo": "publicacao/geral/alvo_compilacao",
+      "valor": "JVM, JavaScript, WebAssembly e código nativo",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-27",
+      "evidencias": [
+        {
+          "fonte_id": "f-f9ba83259c",
+          "localizacao": "Pergunta What is Kotlin?"
+        }
+      ]
+    },
+    {
+      "alvo": "publicacao/dev/alvo_compilacao",
+      "valor": "JVM, JavaScript, WebAssembly e código nativo",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-27",
+      "evidencias": [
+        {
+          "fonte_id": "f-f9ba83259c",
+          "localizacao": "Pergunta What is Kotlin?"
+        }
+      ]
+    },
+    {
+      "alvo": "publicacao/geral/plataformas",
+      "valor": [
+        "JVM",
+        "JavaScript"
+      ],
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-27",
+      "evidencias": [
+        {
+          "fonte_id": "f-f9ba83259c",
+          "localizacao": "Pergunta What is Kotlin?"
+        }
+      ]
     }
   ],
   "atributos": {
@@ -103,7 +145,8 @@
         "alvo_compilacao": "JVM, JavaScript, WebAssembly e código nativo",
         "ambiente_execucao": "JVM, navegador ou sistema operacional",
         "plataformas": [
-          "JVM"
+          "JVM",
+          "JavaScript"
         ]
       }
     },
@@ -111,7 +154,7 @@
       "posicao": 3,
       "rotulos": {
         "memoria": "GC",
-        "alvo_compilacao": "JVM"
+        "alvo_compilacao": "JVM, JavaScript, WebAssembly e código nativo"
       }
     }
   }

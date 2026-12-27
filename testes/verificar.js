@@ -39,8 +39,8 @@ for (const x of sites.geral) for (const l of x.linguagens_relacionadas || []) if
 // Perda acidental de fichas: atualize os números ao incluir ou retirar itens
 const ESPERADO = { geral: 198, dev: 64 };
 for (const [k, n] of Object.entries(ESPERADO)) if (sites[k].length !== n) erros.push(`${k}: ${sites[k].length} fichas, esperado ${n}`);
-// A mesma linguagem precisa ter os mesmos dados nos dois sites. Memória e plataforma ficam de fora: o dev usa rótulos curtos para os filtros
-const COMUNS = ['ano_de_lançamento', 'marco_ano', 'fonte_ano', 'estado_ano', 'divergencia_ano', 'empresa', 'autor', 'fonte_autor', 'estado_autor', 'divergencia_autor', 'propósito', 'paradigma', 'hello_world', 'estrutura_condicional', 'estrutura_loop', 'operadores_matemáticos', 'operadores_lógicos', 'formas_sintáticas_principais', 'ides_principais', 'bibliotecas_principais', 'documentacao_oficial'];
+// A mesma linguagem precisa ter os mesmos dados nos dois sites. O texto de memória e o de compilação ficam de fora, porque o dev usa rótulos curtos; grupo e plataformas são iguais
+const COMUNS = ['ano_de_lançamento', 'marco_ano', 'fonte_ano', 'estado_ano', 'divergencia_ano', 'empresa', 'autor', 'fonte_autor', 'estado_autor', 'divergencia_autor', 'memoria_grupo', 'plataformas', 'propósito', 'paradigma', 'hello_world', 'estrutura_condicional', 'estrutura_loop', 'operadores_matemáticos', 'operadores_lógicos', 'formas_sintáticas_principais', 'ides_principais', 'bibliotecas_principais', 'documentacao_oficial'];
 for (const d of sites.dev) {
   const g = sites.geral.find(x => x.nome === d.nome);
   if (g) for (const k of COMUNS) if (JSON.stringify(g[k]) !== JSON.stringify(d[k])) erros.push(`${d.nome}: ${k} difere entre geral e dev`);

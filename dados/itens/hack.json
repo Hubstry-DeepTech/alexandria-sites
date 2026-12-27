@@ -44,6 +44,21 @@
           "fonte_id": "f-990d120628"
         }
       ]
+    },
+    {
+      "alvo": "publicacao/dev/plataformas",
+      "valor": [
+        "HHVM"
+      ],
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-27",
+      "evidencias": [
+        {
+          "fonte_id": "f-990d120628",
+          "localizacao": "Título e abertura"
+        }
+      ]
     }
   ],
   "atributos": {
@@ -83,7 +98,10 @@
       "posicao": 41,
       "rotulos": {
         "memoria": "GC",
-        "alvo_compilacao": "HHVM"
+        "alvo_compilacao": "HHVM",
+        "plataformas": [
+          "HHVM"
+        ]
       }
     }
   }
