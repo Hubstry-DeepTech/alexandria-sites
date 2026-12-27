@@ -8,7 +8,7 @@
     "arquitetura-e-desenvolvimento"
   ],
   "classificacao": "proposta",
-  "autoria": "Beman Dawes e outros",
+  "autoria": "Robert Klarer e Beman Dawes, com Dave Abrahams e outros",
   "organizacao": "Comunidade",
   "proposito": "Conjunto de bibliotecas revisadas para C++",
   "documentacao": "f-12e7458fcf",
@@ -36,9 +36,16 @@
     },
     {
       "alvo": "autoria",
-      "valor": "Beman Dawes e outros",
-      "estado": "a_confirmar",
-      "referencia_editorial": true
+      "valor": "Robert Klarer e Beman Dawes, com Dave Abrahams e outros",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-27",
+      "evidencias": [
+        {
+          "fonte_id": "f-99dc7cf6f8",
+          "localizacao": "Seção Origins"
+        }
+      ]
     }
   ],
   "atributos": {

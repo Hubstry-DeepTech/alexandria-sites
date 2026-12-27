@@ -243,7 +243,6 @@
   },
   "backbone": {
     "nome": "6cd7ba347ad1",
-    "organizacao": "4093b62574d5",
     "proposito": "41700c52ba81",
     "eventos/origem/tipo_evento": "c24109312c6f",
     "eventos/origem/descricao": "1566b6606fb3"
@@ -496,11 +495,8 @@
     "atributos/bibliotecas": "1fe735d36591",
     "publicacao/geral/memoria": "9ee0d8be57c5",
     "publicacao/geral/memoria_grupo": "97efdf20c72c",
-    "publicacao/geral/alvo_compilacao": "97caee783542",
-    "publicacao/geral/ambiente_execucao": "22f20c20ffaf",
     "publicacao/geral/plataformas": "5c1b7cb29681",
-    "publicacao/dev/memoria": "97efdf20c72c",
-    "publicacao/dev/alvo_compilacao": "a2af84157def"
+    "publicacao/dev/memoria": "97efdf20c72c"
   },
   "d": {
     "nome": "8f097023401b",
@@ -515,7 +511,6 @@
     "atributos/repeticao": "62d8e2e26978",
     "atributos/operadores_matematicos": "166c1997d8b1",
     "atributos/operadores_logicos": "12e9c7f2c4f6",
-    "atributos/ferramentas": "69daf5460c92",
     "atributos/bibliotecas": "b1155b19e8ab",
     "publicacao/dev/memoria": "97efdf20c72c"
   },
@@ -544,7 +539,6 @@
     "atributos/bibliotecas": "c0a42e30fabd",
     "publicacao/geral/memoria": "39a9a5758cf6",
     "publicacao/geral/memoria_grupo": "97efdf20c72c",
-    "publicacao/geral/ambiente_execucao": "fa6a432440bf",
     "publicacao/dev/memoria": "97efdf20c72c"
   },
   "datadog": {
@@ -1094,7 +1088,6 @@
     "atributos/bibliotecas": "92b87e600821",
     "publicacao/geral/memoria": "39a9a5758cf6",
     "publicacao/geral/memoria_grupo": "97efdf20c72c",
-    "publicacao/geral/alvo_compilacao": "827b0c77704f",
     "publicacao/geral/ambiente_execucao": "e1e6360f123f",
     "publicacao/dev/memoria": "97efdf20c72c",
     "publicacao/dev/ambiente_execucao": "855b5e4c7078"
@@ -1259,7 +1252,6 @@
     "eventos/origem/tipo_evento": "f678c72ad7fb",
     "eventos/origem/descricao": "ee176b94f7ea",
     "atributos/paradigmas": "d5a66d17601b",
-    "atributos/exemplo": "3fdd6f060127",
     "atributos/recursos": "461625826624",
     "atributos/condicional": "0bf7f2a71d0f",
     "atributos/repeticao": "84903de01ccd",
@@ -1309,7 +1301,6 @@
     "atributos/operadores_matematicos": "f6628ad5d26b",
     "atributos/operadores_logicos": "2b9c17059f6a",
     "atributos/ferramentas": "2812a063c297",
-    "atributos/bibliotecas": "2ac99d64d6fa",
     "publicacao/geral/memoria_grupo": "97efdf20c72c",
     "publicacao/geral/alvo_compilacao": "1289c43e9aba",
     "publicacao/geral/ambiente_execucao": "064ae251dace",
@@ -1418,8 +1409,7 @@
   "new-relic": {
     "nome": "d7ce570a5128",
     "organizacao": "d7ce570a5128",
-    "proposito": "b07f991a4c1f",
-    "eventos/origem/tipo_evento": "059cc42f69d3"
+    "proposito": "b07f991a4c1f"
   },
   "next-js": {
     "nome": "86846564cfe6",
@@ -1462,7 +1452,6 @@
   },
   "nuxt-js": {
     "nome": "eb617ae198d1",
-    "organizacao": "2d3add49d7f2",
     "proposito": "e14b5f1a73fc",
     "eventos/origem/tipo_evento": "c24109312c6f",
     "eventos/origem/descricao": "1566b6606fb3"
@@ -1593,7 +1582,6 @@
     "eventos/origem/tipo_evento": "a8ed44873c15",
     "eventos/origem/descricao": "caced9113d0a",
     "atributos/paradigmas": "de2a026e2774",
-    "atributos/exemplo": "9e07c57abcd4",
     "atributos/recursos": "b86145179e65",
     "atributos/condicional": "136ebe018c25",
     "atributos/repeticao": "58fa5c724cec",
@@ -1686,7 +1674,6 @@
     "atributos/repeticao": "7269d4e9b013",
     "atributos/operadores_matematicos": "a1405fd1a5d4",
     "atributos/operadores_logicos": "ec841c6be854",
-    "atributos/ferramentas": "ebe32c6bfdfa",
     "atributos/bibliotecas": "353934ebd33d",
     "publicacao/geral/memoria": "9ee0d8be57c5",
     "publicacao/geral/memoria_grupo": "97efdf20c72c",
@@ -1707,7 +1694,6 @@
     "atributos/exemplo": "204553a050de",
     "atributos/recursos": "4bedc2d8379a",
     "atributos/condicional": "d0c9f47dfa80",
-    "atributos/repeticao": "04ad64ba34a7",
     "atributos/operadores_matematicos": "8768f849f954",
     "atributos/operadores_logicos": "075422c5f8fa",
     "atributos/ferramentas": "ba917d23271e",
@@ -2488,7 +2474,6 @@
     "atributos/paradigmas": "f480782d48c5",
     "atributos/exemplo": "3536aeefe02c",
     "atributos/recursos": "139dc553667e",
-    "atributos/condicional": "20128fb610a6",
     "atributos/repeticao": "a2f1708d2386",
     "atributos/operadores_matematicos": "a12174776651",
     "atributos/operadores_logicos": "5773848f04cb",
@@ -2534,7 +2519,6 @@
   },
   "vyper": {
     "nome": "3d24f20b73a0",
-    "organizacao": "b531eec794ee",
     "proposito": "096f138e19a6",
     "eventos/origem/tipo_evento": "bb8d2842ab64",
     "eventos/origem/descricao": "142dd9c7702c",

@@ -8,7 +8,7 @@
     "computacao-quantica"
   ],
   "classificacao": "proposta",
-  "autoria": "Nathan Killoran",
+  "autoria": "Equipe da Xanadu e colaboradores",
   "organizacao": "Xanadu",
   "proposito": "Aprendizado de máquina quântico, diferenciação automática de circuitos quânticos",
   "documentacao": "f-cacac8c18a",
@@ -36,16 +36,40 @@
     },
     {
       "alvo": "autoria",
-      "valor": "Nathan Killoran",
-      "estado": "a_confirmar",
-      "referencia_editorial": true
+      "valor": "Equipe da Xanadu e colaboradores",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-27",
+      "evidencias": [
+        {
+          "fonte_id": "f-b83191b24e",
+          "localizacao": "Trecho iniciado por PennyLane is the work of many contributors"
+        },
+        {
+          "fonte_id": "f-8af8ec2239",
+          "localizacao": "Campo project.maintainers"
+        }
+      ]
+    },
+    {
+      "alvo": "atributos/exemplo",
+      "valor": "import pennylane as qml\ndev = qml.device('default.qubit', wires=1)\n@qml.qnode(dev)\ndef circuit():\n    qml.PauliX(wires=0)\n    return qml.expval(qml.PauliZ(0))\n\nprint(circuit())",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-27",
+      "evidencias": [
+        {
+          "fonte_id": "f-7a2318845d",
+          "localizacao": "Trecho sobre a chamada do QNode como função Python"
+        }
+      ]
     }
   ],
   "atributos": {
     "paradigmas": [
       "Funcional"
     ],
-    "exemplo": "import pennylane as qml\ndev = qml.device('default.qubit', wires=1)\n@qml.qnode(dev)\ndef circuit():\n    qml.PauliX(wires=0)\n    return qml.expval(qml.PauliZ(0))",
+    "exemplo": "import pennylane as qml\ndev = qml.device('default.qubit', wires=1)\n@qml.qnode(dev)\ndef circuit():\n    qml.PauliX(wires=0)\n    return qml.expval(qml.PauliZ(0))\n\nprint(circuit())",
     "recursos": [
       "QNodes",
       "Operations",

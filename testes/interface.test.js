@@ -40,7 +40,7 @@ for (const site of ['geral', 'dev']) {
   });
   test(`${site}: o aviso vem do estado, mesmo que haja um link`, async () => {
     const base = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'sites', site, 'linguagens.json'))).find(x => x.nome === 'Zig');
-    const p = await abrir(site, [{ ...base, nome: 'Incerta', estado_ano: 'a_confirmar', estado_autor: 'a_confirmar' }]);
+    const p = await abrir(site, [{ ...base, nome: 'Incerta', marcos: undefined, estado_ano: 'a_confirmar', estado_autor: 'a_confirmar' }]);
     p.window.mostrarDetalhes('Incerta'); const t = p.$('detalheConteudo').textContent;
     assert.match(t, /a confirmar em fonte primária/); assert.match(t, /autoria a confirmar/);
     assert.ok(![...p.$('detalheConteudo').querySelectorAll('a')].some(a => [base.fonte_ano, base.fonte_autor].filter(f => f !== base.documentacao_oficial).includes(a.getAttribute('href'))));

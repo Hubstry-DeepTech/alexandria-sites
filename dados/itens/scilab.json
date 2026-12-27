@@ -19,6 +19,13 @@
       "data": "1994",
       "precisao_temporal": "ano",
       "descricao": "primeira versão pública"
+    },
+    {
+      "evento_id": "inicio",
+      "tipo_evento": "inicio_projeto",
+      "data": "1990",
+      "precisao_temporal": "ano",
+      "descricao": "início do desenvolvimento por pesquisadores do INRIA e da ENPC"
     }
   ],
   "afirmacoes": [
@@ -56,6 +63,45 @@
         {
           "fonte_id": "f-2bebe8d9de",
           "localizacao": "Início dos anos 1990 e marco de 2022"
+        }
+      ]
+    },
+    {
+      "alvo": "eventos/inicio/data",
+      "valor": "1990",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-27",
+      "evidencias": [
+        {
+          "fonte_id": "f-2858dc976a",
+          "localizacao": "Cópia da página oficial distribuída com o Scilab 4.0, primeiro parágrafo"
+        }
+      ]
+    },
+    {
+      "alvo": "eventos/inicio/tipo_evento",
+      "valor": "inicio_projeto",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-27",
+      "evidencias": [
+        {
+          "fonte_id": "f-2858dc976a",
+          "localizacao": "Cópia da página oficial distribuída com o Scilab 4.0, primeiro parágrafo"
+        }
+      ]
+    },
+    {
+      "alvo": "eventos/inicio/descricao",
+      "valor": "início do desenvolvimento por pesquisadores do INRIA e da ENPC",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-27",
+      "evidencias": [
+        {
+          "fonte_id": "f-2858dc976a",
+          "localizacao": "Cópia da página oficial distribuída com o Scilab 4.0, primeiro parágrafo"
         }
       ]
     }

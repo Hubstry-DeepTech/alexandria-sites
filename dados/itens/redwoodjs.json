@@ -8,7 +8,7 @@
     "arquitetura-e-desenvolvimento"
   ],
   "classificacao": "proposta",
-  "autoria": "Tom Preston-Werner",
+  "autoria": "Tom Preston-Werner, Peter Pistorius, Rob Cameron, David Price e colaboradores",
   "organizacao": "Projeto RedwoodJS",
   "proposito": "Aplicações full stack com React e GraphQL",
   "documentacao": "f-c11fcf9ca5",
@@ -36,9 +36,16 @@
     },
     {
       "alvo": "autoria",
-      "valor": "Tom Preston-Werner",
-      "estado": "a_confirmar",
-      "referencia_editorial": true
+      "valor": "Tom Preston-Werner, Peter Pistorius, Rob Cameron, David Price e colaboradores",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-27",
+      "evidencias": [
+        {
+          "fonte_id": "f-87c7c37272",
+          "localizacao": "Linha de autoria no topo do README e seção About"
+        }
+      ]
     }
   ],
   "atributos": {},

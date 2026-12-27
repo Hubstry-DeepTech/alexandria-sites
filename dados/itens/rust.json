@@ -18,6 +18,20 @@
       "data": "2015",
       "precisao_temporal": "ano",
       "descricao": "versão 1.0"
+    },
+    {
+      "evento_id": "inicio",
+      "tipo_evento": "inicio_projeto",
+      "data": "2006",
+      "precisao_temporal": "ano",
+      "descricao": "projeto pessoal de Graydon Hoare"
+    },
+    {
+      "evento_id": "repositorio",
+      "tipo_evento": "primeiro_commit",
+      "data": "2010-06-16",
+      "precisao_temporal": "dia",
+      "descricao": "primeiro commit no repositório oficial"
     }
   ],
   "afirmacoes": [
@@ -42,6 +56,84 @@
       "evidencias": [
         {
           "fonte_id": "f-01670f300b"
+        }
+      ]
+    },
+    {
+      "alvo": "eventos/inicio/data",
+      "valor": "2006",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-27",
+      "evidencias": [
+        {
+          "fonte_id": "f-182032b416",
+          "localizacao": "Resposta à pergunta Is this project controlled by Mozilla?"
+        }
+      ]
+    },
+    {
+      "alvo": "eventos/inicio/tipo_evento",
+      "valor": "inicio_projeto",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-27",
+      "evidencias": [
+        {
+          "fonte_id": "f-182032b416",
+          "localizacao": "Resposta à pergunta Is this project controlled by Mozilla?"
+        }
+      ]
+    },
+    {
+      "alvo": "eventos/inicio/descricao",
+      "valor": "projeto pessoal de Graydon Hoare",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-27",
+      "evidencias": [
+        {
+          "fonte_id": "f-182032b416",
+          "localizacao": "Resposta à pergunta Is this project controlled by Mozilla?"
+        }
+      ]
+    },
+    {
+      "alvo": "eventos/repositorio/data",
+      "valor": "2010-06-16",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-27",
+      "evidencias": [
+        {
+          "fonte_id": "f-147d0eeaa3",
+          "localizacao": "Data e autor do commit Initial git commit"
+        }
+      ]
+    },
+    {
+      "alvo": "eventos/repositorio/tipo_evento",
+      "valor": "primeiro_commit",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-27",
+      "evidencias": [
+        {
+          "fonte_id": "f-147d0eeaa3",
+          "localizacao": "Data e autor do commit Initial git commit"
+        }
+      ]
+    },
+    {
+      "alvo": "eventos/repositorio/descricao",
+      "valor": "primeiro commit no repositório oficial",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-27",
+      "evidencias": [
+        {
+          "fonte_id": "f-147d0eeaa3",
+          "localizacao": "Data e autor do commit Initial git commit"
         }
       ]
     }

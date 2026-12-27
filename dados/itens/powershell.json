@@ -44,6 +44,22 @@
           "fonte_id": "f-b9c969ed3e"
         }
       ]
+    },
+    {
+      "alvo": "atributos/ferramentas",
+      "valor": [
+        "VS Code",
+        "Windows PowerShell ISE (legado, até o PowerShell 5.1)"
+      ],
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-27",
+      "evidencias": [
+        {
+          "fonte_id": "f-3f542effa1",
+          "localizacao": "Nota no início da página"
+        }
+      ]
     }
   ],
   "atributos": {
@@ -74,7 +90,7 @@
     ],
     "ferramentas": [
       "VS Code",
-      "Windows PowerShell ISE"
+      "Windows PowerShell ISE (legado, até o PowerShell 5.1)"
     ],
     "bibliotecas": [
       "Pester",

@@ -15,23 +15,103 @@
   "eventos": [
     {
       "evento_id": "origem",
-      "tipo_evento": "nao_determinado",
+      "tipo_evento": "primeira_versao",
       "data": "2008",
-      "precisao_temporal": "ano"
+      "precisao_temporal": "ano",
+      "descricao": "primeiro produto, para Ruby"
+    },
+    {
+      "evento_id": "fundacao",
+      "tipo_evento": "fundacao_organizacao",
+      "data": "2007",
+      "precisao_temporal": "ano",
+      "descricao": "formação da empresa"
     }
   ],
   "afirmacoes": [
-    {
-      "alvo": "eventos/origem/data",
-      "valor": "2008",
-      "estado": "a_confirmar",
-      "referencia_editorial": true
-    },
     {
       "alvo": "autoria",
       "valor": "Lew Cirne",
       "estado": "a_confirmar",
       "referencia_editorial": true
+    },
+    {
+      "alvo": "eventos/origem/data",
+      "valor": "2008",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-27",
+      "evidencias": [
+        {
+          "fonte_id": "f-5a95b223a7",
+          "localizacao": "Formulário S-1, trecho sobre a formação da empresa em 2007 e o primeiro produto em 2008"
+        }
+      ]
+    },
+    {
+      "alvo": "eventos/origem/tipo_evento",
+      "valor": "primeira_versao",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-27",
+      "evidencias": [
+        {
+          "fonte_id": "f-5a95b223a7",
+          "localizacao": "Formulário S-1, trecho sobre a formação da empresa em 2007 e o primeiro produto em 2008"
+        }
+      ]
+    },
+    {
+      "alvo": "eventos/origem/descricao",
+      "valor": "primeiro produto, para Ruby",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-27",
+      "evidencias": [
+        {
+          "fonte_id": "f-5a95b223a7",
+          "localizacao": "Formulário S-1, trecho sobre a formação da empresa em 2007 e o primeiro produto em 2008"
+        }
+      ]
+    },
+    {
+      "alvo": "eventos/fundacao/data",
+      "valor": "2007",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-27",
+      "evidencias": [
+        {
+          "fonte_id": "f-5a95b223a7",
+          "localizacao": "Formulário S-1, trecho iniciado por Since our formation in 2007"
+        }
+      ]
+    },
+    {
+      "alvo": "eventos/fundacao/tipo_evento",
+      "valor": "fundacao_organizacao",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-27",
+      "evidencias": [
+        {
+          "fonte_id": "f-5a95b223a7",
+          "localizacao": "Formulário S-1, trecho iniciado por Since our formation in 2007"
+        }
+      ]
+    },
+    {
+      "alvo": "eventos/fundacao/descricao",
+      "valor": "formação da empresa",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-27",
+      "evidencias": [
+        {
+          "fonte_id": "f-5a95b223a7",
+          "localizacao": "Formulário S-1, trecho iniciado por Since our formation in 2007"
+        }
+      ]
     }
   ],
   "atributos": {},

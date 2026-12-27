@@ -8,7 +8,7 @@
     "operacao"
   ],
   "classificacao": "proposta",
-  "autoria": "Dmitriy Zaporozhets, Valery Sizov",
+  "autoria": "Dmitriy Zaporozhets",
   "organizacao": "GitLab",
   "proposito": "Integração e entrega contínuas no GitLab",
   "documentacao": "f-d09302184e",
@@ -36,9 +36,16 @@
     },
     {
       "alvo": "autoria",
-      "valor": "Dmitriy Zaporozhets, Valery Sizov",
-      "estado": "a_confirmar",
-      "referencia_editorial": true
+      "valor": "Dmitriy Zaporozhets",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-27",
+      "evidencias": [
+        {
+          "fonte_id": "f-c1541fb86f",
+          "localizacao": "Parágrafo sobre o fim de 2012 e o GitLab CI"
+        }
+      ]
     }
   ],
   "atributos": {},

@@ -8,7 +8,7 @@
     "operacao"
   ],
   "classificacao": "proposta",
-  "autoria": "Splunk Team (Michael Baum, Rob Das)",
+  "autoria": "Michael Baum, Rob Das e Erik Swan (fundadores da empresa)",
   "organizacao": "Splunk (Cisco)",
   "proposito": "Análise de logs e segurança",
   "documentacao": "f-fc6f0ecee9",
@@ -36,9 +36,16 @@
     },
     {
       "alvo": "autoria",
-      "valor": "Splunk Team (Michael Baum, Rob Das)",
-      "estado": "a_confirmar",
-      "referencia_editorial": true
+      "valor": "Michael Baum, Rob Das e Erik Swan (fundadores da empresa)",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-27",
+      "evidencias": [
+        {
+          "fonte_id": "f-adae3c5fb3",
+          "localizacao": "Quick facts about Splunk; a página grafa Eric Swan"
+        }
+      ]
     }
   ],
   "atributos": {},

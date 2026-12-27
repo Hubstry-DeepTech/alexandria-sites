@@ -8,7 +8,7 @@
     "arquitetura-e-desenvolvimento"
   ],
   "classificacao": "proposta",
-  "autoria": "TJ Holowaychuk",
+  "autoria": "TJ Holowaychuk e equipe do Express",
   "organizacao": "TJ Holowaychuk (comunidade)",
   "proposito": "Servidores web em Node.js com async/await",
   "documentacao": "f-de2d3f3314",
@@ -36,9 +36,20 @@
     },
     {
       "alvo": "autoria",
-      "valor": "TJ Holowaychuk",
-      "estado": "a_confirmar",
-      "referencia_editorial": true
+      "valor": "TJ Holowaychuk e equipe do Express",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-27",
+      "evidencias": [
+        {
+          "fonte_id": "f-de2d3f3314",
+          "localizacao": "Introdução: projeto da equipe do Express"
+        },
+        {
+          "fonte_id": "f-064bbe624e",
+          "localizacao": "Autor do commit inicial"
+        }
+      ]
     }
   ],
   "atributos": {},

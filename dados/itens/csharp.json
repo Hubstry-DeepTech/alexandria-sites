@@ -44,6 +44,45 @@
           "fonte_id": "f-eb129d5994"
         }
       ]
+    },
+    {
+      "alvo": "publicacao/geral/alvo_compilacao",
+      "valor": "bytecode CIL ou código nativo (Native AOT)",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-27",
+      "evidencias": [
+        {
+          "fonte_id": "f-027218e04e",
+          "localizacao": "Dois primeiros parágrafos"
+        }
+      ]
+    },
+    {
+      "alvo": "publicacao/dev/alvo_compilacao",
+      "valor": "bytecode CIL ou código nativo (Native AOT)",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-27",
+      "evidencias": [
+        {
+          "fonte_id": "f-027218e04e",
+          "localizacao": "Dois primeiros parágrafos"
+        }
+      ]
+    },
+    {
+      "alvo": "publicacao/geral/ambiente_execucao",
+      "valor": "CLR do .NET ou execução nativa, conforme a publicação",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-27",
+      "evidencias": [
+        {
+          "fonte_id": "f-027218e04e",
+          "localizacao": "Primeiro parágrafo"
+        }
+      ]
     }
   ],
   "atributos": {
@@ -93,8 +132,8 @@
       "rotulos": {
         "memoria": "coletor de lixo automático",
         "memoria_grupo": "GC",
-        "alvo_compilacao": "bytecode CIL intermediário",
-        "ambiente_execucao": "CLR runtime .NET",
+        "alvo_compilacao": "bytecode CIL ou código nativo (Native AOT)",
+        "ambiente_execucao": "CLR do .NET ou execução nativa, conforme a publicação",
         "plataformas": [
           ".NET"
         ]
@@ -104,7 +143,7 @@
       "posicao": 18,
       "rotulos": {
         "memoria": "GC",
-        "alvo_compilacao": "CLR"
+        "alvo_compilacao": "bytecode CIL ou código nativo (Native AOT)"
       }
     }
   }

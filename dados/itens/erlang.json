@@ -24,12 +24,27 @@
     {
       "alvo": "eventos/origem/data",
       "valor": "1987",
-      "estado": "confirmada",
+      "estado": "divergente",
       "referencia_editorial": true,
-      "data_conferencia": "2026-12-24",
+      "motivo": "A cronologia oficial data os primeiros experimentos com a linguagem; o blog oficial fala de uma primeira versão, em Prolog, um ano antes",
+      "data_conferencia": "2026-12-27",
       "evidencias": [
         {
-          "fonte_id": "f-214c72aa3b"
+          "fonte_id": "f-214c72aa3b",
+          "localizacao": "Item de 1987 da cronologia"
+        }
+      ]
+    },
+    {
+      "alvo": "eventos/origem/data",
+      "valor": "1986",
+      "estado": "divergente",
+      "referencia_editorial": false,
+      "data_conferencia": "2026-12-27",
+      "evidencias": [
+        {
+          "fonte_id": "f-154810d6b7",
+          "localizacao": "Seção The Prolog interpreter: primeira versão em 1986"
         }
       ]
     },
