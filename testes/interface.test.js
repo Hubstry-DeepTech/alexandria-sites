@@ -74,8 +74,28 @@ test('os contadores dizem o que contam', async () => {
     assert.match(p.window.document.body.textContent, /Anos com fonte indicada/);
     assert.doesNotMatch(p.window.document.body.textContent + JSON.stringify([...p.window.document.querySelectorAll('[data-pt]')].map(e => ({ ...e.dataset }))), /conferidos em fonte primária|checked in a primary source|verificados en fuente primaria/);
   }
-  const p = await abrir('dev'), esperado = p.dados.filter(x => /\bGC\b/.test(x.gerenciamento_memoria || '')).map(x => x.nome);
+  const p = await abrir('dev'), esperado = p.dados.filter(x => /\bGC\b/.test(x.memoria_grupo || '')).map(x => x.nome);
   assert.ok(esperado.includes('Python') && esperado.includes('PHP')); assert.equal(p.$('statGC').textContent, String(esperado.length));
+});
+test('os dois sites agrupam as linguagens em comum do mesmo jeito', async () => {
+  const grupos = {}, dados = {};
+  for (const site of ['geral', 'dev']) {
+    const p = await abrir(site); dados[site] = new Set(p.dados.map(x => x.nome)); p.window.mostrarMatriz();
+    grupos[site] = Object.fromEntries([...p.$('resultados').querySelectorAll('div')].map(d => { const [r, nomes] = d.textContent.split(/:\s*(.*)/s); return [r.trim(), nomes.trim()]; }));
+  }
+  const emComum = (site, r) => (grupos[site][r] || '').split(', ').filter(n => dados.geral.has(n) && dados.dev.has(n)).sort();
+  for (const [g, d] of [['GC', 'GC'], ['Contagem de referências', 'Contagem de referências'], ['Manual', 'Manual'], ['Posse ou tipos lineares', 'Posse ou tipos lineares'], ['Roda na JVM', 'Compilam para JVM'],
+    ['Compila para JavaScript', 'Compilam para JavaScript'], ['Roda no .NET', 'Rodam no .NET (CLR)'], ['Roda no BEAM (Erlang VM)', 'Rodam no BEAM (Erlang VM)'], ['Contratos inteligentes (EVM)', 'Smart contracts (EVM/Web3)']]) {
+    assert.ok(emComum('geral', g).length, g); assert.deepEqual(emComum('geral', g), emComum('dev', d), g);
+  }
+  for (const site of ['geral', 'dev']) assert.match(grupos[site]['Outros casos'], /COBOL \(Estática/);
+});
+test('dev: contador e filtro dão o mesmo número', async () => {
+  const p = await abrir('dev'), botao = v => [...p.window.document.querySelectorAll('.filter-tag')].find(b => b.dataset.value === v), total = () => Number(p.$('filterResultCount').textContent.match(/\d+/)[0]);
+  for (const [v, id] of [['GC', 'statGC'], ['Manual', 'statManual'], ['JVM', 'statJVM'], ['JavaScript', 'statJS'], ['EVM', 'statEVM'], ['BEAM', 'statBEAM'], ['.NET', 'statCLR'], ['HHVM', 'statHHVM']]) {
+    botao(v).click(); assert.ok(total() > 0, v); assert.equal(p.$(id).textContent, String(total()), v); botao(v).click();
+  }
+  assert.equal(total(), p.dados.length);
 });
 test('dev: Esc fecha a ficha e o foco volta', async () => {
   const p = await abrir('dev'), d = p.window.document, botao = d.querySelector('#cards .detalhes-btn');
@@ -120,7 +140,7 @@ test('geral: busca em todas as categorias, linha do tempo, licença e comparaç�
   assert.match(comparar('Apache Parquet', 'DuckDB').textContent, /formatos com formatos/); assert.equal(comparar('Apache Parquet', 'Apache Iceberg').querySelectorAll('h2').length, 2);
 });
 test('geral: fichas traduzidas mostram o texto do idioma, sem repetir o português', async () => {
-  const p = await abrir('geral'), novas = p.dados.filter(x => x.traducoes); assert.ok(novas.length === 13);
+  const p = await abrir('geral'), novas = p.dados.filter(x => x.traducoes); assert.ok(novas.length === 14);
   for (const l of ['en', 'es']) { p.window.changeLanguage(l); for (const x of novas) {
     p.window.mostrarDetalhes(x.nome); const t = p.$('detalheConteudo').textContent, v = x.traducoes[l];
     for (const k of ['propósito', 'autor', 'empresa', 'licenca', 'nota_licenca', 'marco_ano']) if (v[k]) assert.ok(t.includes(v[k]), `${l} ${x.nome} ${k}`);
@@ -144,5 +164,5 @@ test('geral: licença do dbt Core separada da outra distribuição', async () =>
 });
 test('dev: filtros combinados', async () => {
   const p = await abrir('dev'); const b = [...p.window.document.querySelectorAll('.filter-tag')].find(x => x.dataset.value === 'JVM');
-  b.click(); assert.equal(p.cartoes(), p.dados.filter(x => x.alvo_compilacao === 'JVM').length); p.window.limparFiltros(); assert.equal(p.cartoes(), p.dados.length);
+  b.click(); assert.equal(p.cartoes(), p.dados.filter(x => (x.plataformas || []).includes('JVM')).length); p.window.limparFiltros(); assert.equal(p.cartoes(), p.dados.length);
 });

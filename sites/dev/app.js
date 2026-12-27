@@ -268,6 +268,10 @@ window.recomendarPorParadigma = function() {
   cards.innerHTML = "";
 };
 
+// Grupos de memória, iguais aos do site geral. Quem combina dois mecanismos aparece nos dois
+const OUTROS = 'Outros casos', MEMORIAS = ['GC', 'Contagem de referências', 'Manual', 'Posse ou tipos lineares', OUTROS];
+const mecanismos = l => l.memoria_grupo ? l.memoria_grupo.split(' e ') : [OUTROS];
+
 // =============================================
 // Recomenda por target/runtime
 // =============================================
@@ -277,7 +281,7 @@ window.recomendarPorTarget = function() {
   const results = linguagens.filter(l => {
     const alvo = normalizar(l.alvo_compilacao || '');
     const amb = normalizar(l.ambiente_execucao || '');
-    return alvo.includes(target) || amb.includes(target);
+    return alvo.includes(target) || amb.includes(target) || (l.plataformas || []).some(p => normalizar(p).includes(target));
   });
   resultados.innerHTML = results.length
     ? `<h3 style="color:#fffbe6">Linguagens com plataforma "${esc(target)}":</h3>`
@@ -304,11 +308,11 @@ window.mostrarMatriz = function() {
     { label: "Compilam para JavaScript", key: "JavaScript", nomes: [] },
     { label: "Smart contracts (EVM/Web3)", key: "EVM", nomes: [] },
     { label: "Rodam no BEAM (Erlang VM)", key: "BEAM", nomes: [] },
-    { label: "Rodam no CLR (.NET)", key: "CLR", nomes: [] },
+    { label: "Rodam no .NET (CLR)", key: ".NET", nomes: [] },
     { label: "Rodam no HHVM", key: "HHVM", nomes: [] }
   ];
   matrizes.forEach(mat => {
-    mat.nomes = linguagens.filter(l => normalizar(l.alvo_compilacao || '') === normalizar(mat.key)).map(l => l.nome);
+    mat.nomes = linguagens.filter(l => (l.plataformas || []).includes(mat.key)).map(l => l.nome);
   });
   resultados.innerHTML = "<h3 style='color:#fffbe6'>Por plataforma:</h3>";
   matrizes.forEach(mat => {
@@ -319,11 +323,12 @@ window.mostrarMatriz = function() {
   resultados.innerHTML += "<h3 style='color:#fffbe6;margin-top:1.2em;'>Por gerenciamento de memória:</h3>";
   let memGroups = {};
   linguagens.forEach(l => {
-    const m = l.gerenciamento_memoria || "N/A";
-    if (!memGroups[m]) memGroups[m] = [];
-    memGroups[m].push(l.nome);
+    mecanismos(l).forEach(m => {
+      if (!memGroups[m]) memGroups[m] = [];
+      memGroups[m].push(m === OUTROS ? `${l.nome} (${l.gerenciamento_memoria || 'sem informação'})` : l.nome);
+    });
   });
-  Object.keys(memGroups).sort().forEach(m => {
+  MEMORIAS.filter(m => memGroups[m]).forEach(m => {
     resultados.innerHTML += `<div style="margin-bottom:0.5em;">
       <b>${esc(m)}:</b> ${memGroups[m].map(esc).join(", ")}
     </div>`;
@@ -359,17 +364,7 @@ function buildFilterPanel() {
   });
 
   // --- Memory management ---
-  const allMemoria = new Set();
-  linguagens.forEach(l => {
-    const m = l.gerenciamento_memoria || 'N/A';
-    // Group N/A variants
-    if (m.startsWith('N/A')) {
-      allMemoria.add('N/A');
-    } else {
-      allMemoria.add(m);
-    }
-  });
-  const sortedMemoria = [...allMemoria].sort();
+  const sortedMemoria = MEMORIAS.filter(m => linguagens.some(l => mecanismos(l).includes(m)));
   const memoriaContainer = document.getElementById('filterMemoria');
   sortedMemoria.forEach(m => {
     const btn = document.createElement('button');
@@ -382,7 +377,7 @@ function buildFilterPanel() {
   });
 
   // --- Targets ---
-  const targetKeys = ['JVM', 'JavaScript', 'EVM', 'BEAM', 'CLR', 'HHVM'];
+  const targetKeys = ['JVM', 'JavaScript', 'EVM', 'BEAM', '.NET', 'HHVM'];
   const targetContainer = document.getElementById('filterTarget');
   targetKeys.forEach(t => {
     const btn = document.createElement('button');
@@ -415,18 +410,11 @@ function applyFilters() {
     }
     // Memory filter
     if (activeFilters.memoria.size > 0) {
-      const m = l.gerenciamento_memoria || 'N/A';
-      const normalized = m.startsWith('N/A') ? 'N/A' : m;
-      if (!activeFilters.memoria.has(normalized)) return false;
+      if (!mecanismos(l).some(m => activeFilters.memoria.has(m))) return false;
     }
     // Target filter
     if (activeFilters.target.size > 0) {
-      const alvo = normalizar(l.alvo_compilacao || '');
-      if (!activeFilters.target.has(l.alvo_compilacao || '') && !activeFilters.target.has(alvo.charAt(0).toUpperCase() + alvo.slice(1))) {
-        // Also check normalized form
-        const targetMatch = [...activeFilters.target].some(t => alvo === normalizar(t));
-        if (!targetMatch) return false;
-      }
+      if (!(l.plataformas || []).some(p => activeFilters.target.has(p))) return false;
     }
     return true;
   });
@@ -488,14 +476,10 @@ function renderFilteredCards() {
       if (!langParadigms.some(p => activeFilters.paradigma.has(p))) return false;
     }
     if (activeFilters.memoria.size > 0) {
-      const m = l.gerenciamento_memoria || 'N/A';
-      const normalized = m.startsWith('N/A') ? 'N/A' : m;
-      if (!activeFilters.memoria.has(normalized)) return false;
+      if (!mecanismos(l).some(m => activeFilters.memoria.has(m))) return false;
     }
     if (activeFilters.target.size > 0) {
-      const alvo = normalizar(l.alvo_compilacao || '');
-      const targetMatch = [...activeFilters.target].some(t => alvo === normalizar(t));
-      if (!targetMatch) return false;
+      if (!(l.plataformas || []).some(p => activeFilters.target.has(p))) return false;
     }
     return true;
   });
@@ -521,23 +505,21 @@ function buildStatsDashboard() {
   // Memory management
   let gcCount = 0, manualCount = 0;
   linguagens.forEach(l => {
-    const m = (l.gerenciamento_memoria || '').toLowerCase();
-    if (/\bgc\b/.test(m)) gcCount++;  // inclui quem combina GC com contagem de referências
-    else if (m === 'manual') manualCount++;
+    if (mecanismos(l).includes('GC')) gcCount++;  // inclui quem combina GC com contagem de referências
+    if (mecanismos(l).includes('Manual')) manualCount++;
   });
   document.getElementById('statGC').textContent = gcCount;
   document.getElementById('statManual').textContent = manualCount;
 
   // Targets
-  const targetMap = { JVM: 0, JavaScript: 0, EVM: 0, BEAM: 0, CLR: 0, HHVM: 0 };
+  const targetMap = { JVM: 0, JavaScript: 0, EVM: 0, BEAM: 0, '.NET': 0, HHVM: 0 };
   linguagens.forEach(l => {
-    const alvo = l.alvo_compilacao || '';
-    if (targetMap.hasOwnProperty(alvo)) targetMap[alvo]++;
+    (l.plataformas || []).forEach(p => { if (p in targetMap) targetMap[p]++; });
   });
   document.getElementById('statJVM').textContent = targetMap.JVM;
   document.getElementById('statJS').textContent = targetMap.JavaScript;
   document.getElementById('statEVM').textContent = targetMap.EVM;
   document.getElementById('statBEAM').textContent = targetMap.BEAM;
-  document.getElementById('statCLR').textContent = targetMap.CLR;
+  document.getElementById('statCLR').textContent = targetMap['.NET'];
   document.getElementById('statHHVM').textContent = targetMap.HHVM;
 }

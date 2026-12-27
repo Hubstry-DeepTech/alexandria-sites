@@ -544,11 +544,8 @@
     "atributos/bibliotecas": "c0a42e30fabd",
     "publicacao/geral/memoria": "39a9a5758cf6",
     "publicacao/geral/memoria_grupo": "97efdf20c72c",
-    "publicacao/geral/alvo_compilacao": "18dc924f7a0a",
     "publicacao/geral/ambiente_execucao": "fa6a432440bf",
-    "publicacao/geral/plataformas": "66ffc8074cda",
-    "publicacao/dev/memoria": "97efdf20c72c",
-    "publicacao/dev/alvo_compilacao": "ecdfde4ca4a5"
+    "publicacao/dev/memoria": "97efdf20c72c"
   },
   "datadog": {
     "nome": "471e58a95f12",
@@ -797,11 +794,8 @@
     "atributos/operadores_matematicos": "49a91f1bcf2c",
     "atributos/operadores_logicos": "f9c070dfdf2e",
     "atributos/bibliotecas": "6c31fb24edaf",
-    "publicacao/geral/memoria": "4040ef2b7021",
-    "publicacao/geral/memoria_grupo": "387082cd5f11",
     "publicacao/geral/alvo_compilacao": "8d3240fb3132",
-    "publicacao/geral/ambiente_execucao": "c580053ae45d",
-    "publicacao/dev/memoria": "387082cd5f11"
+    "publicacao/geral/ambiente_execucao": "c580053ae45d"
   },
   "fresh": {
     "nome": "f04321b95415",
@@ -1198,11 +1192,8 @@
     "atributos/ferramentas": "1bf3a513b0f0",
     "atributos/bibliotecas": "0424413ff19e",
     "publicacao/geral/memoria_grupo": "97efdf20c72c",
-    "publicacao/geral/alvo_compilacao": "121a1d4dfa55",
     "publicacao/geral/ambiente_execucao": "f10b25f49acd",
-    "publicacao/geral/plataformas": "38686a5730bc",
-    "publicacao/dev/memoria": "97efdf20c72c",
-    "publicacao/dev/alvo_compilacao": "cbf6a626f2aa"
+    "publicacao/dev/memoria": "97efdf20c72c"
   },
   "kubernetes": {
     "nome": "98ae306929c7",
@@ -1339,11 +1330,8 @@
     "atributos/operadores_logicos": "c8d3e32ea9c4",
     "atributos/ferramentas": "5205b2cebfd2",
     "atributos/bibliotecas": "102b20846d16",
-    "publicacao/geral/memoria": "142230300334",
-    "publicacao/geral/memoria_grupo": "97efdf20c72c",
     "publicacao/geral/alvo_compilacao": "eabeafa8df89",
-    "publicacao/geral/ambiente_execucao": "f9cd2590fef8",
-    "publicacao/dev/memoria": "97efdf20c72c"
+    "publicacao/geral/ambiente_execucao": "f9cd2590fef8"
   },
   "matplotlib": {
     "nome": "fd1efe815bb1",
@@ -1455,12 +1443,7 @@
     "atributos/operadores_logicos": "2b9c17059f6a",
     "atributos/ferramentas": "b35877758ac9",
     "atributos/bibliotecas": "e10f5df85c25",
-    "publicacao/geral/memoria": "64c0f559dfd2",
-    "publicacao/geral/memoria_grupo": "0dcf0dec3b32",
-    "publicacao/geral/alvo_compilacao": "cce5a274a921",
-    "publicacao/geral/ambiente_execucao": "e08121355e58",
-    "publicacao/geral/plataformas": "66ffc8074cda",
-    "publicacao/dev/memoria": "0dcf0dec3b32"
+    "publicacao/geral/ambiente_execucao": "e08121355e58"
   },
   "node-js": {
     "nome": "6759411a99c0",
@@ -1658,10 +1641,8 @@
     "atributos/operadores_logicos": "12e9c7f2c4f6",
     "atributos/ferramentas": "c08f3d3a5b9d",
     "atributos/bibliotecas": "7483b2819ec6",
-    "publicacao/geral/memoria_grupo": "0dcf0dec3b32",
     "publicacao/geral/alvo_compilacao": "f3829a659590",
-    "publicacao/geral/ambiente_execucao": "387f7398e3cd",
-    "publicacao/dev/memoria": "05b9e71b69d6"
+    "publicacao/geral/ambiente_execucao": "387f7398e3cd"
   },
   "pl-sql": {
     "nome": "17d41205a4ec",
@@ -1796,11 +1777,8 @@
     "atributos/operadores_logicos": "2b9c17059f6a",
     "atributos/ferramentas": "f44bc7171243",
     "atributos/bibliotecas": "9663283d5287",
-    "publicacao/geral/memoria": "6309053f0128",
-    "publicacao/geral/memoria_grupo": "0dcf0dec3b32",
     "publicacao/geral/alvo_compilacao": "7e249cf6d522",
-    "publicacao/geral/ambiente_execucao": "0deddbb41188",
-    "publicacao/dev/memoria": "05b9e71b69d6"
+    "publicacao/geral/ambiente_execucao": "0deddbb41188"
   },
   "pytorch": {
     "nome": "0463e109cfe4",
@@ -2058,10 +2036,7 @@
     "atributos/operadores_matematicos": "f6628ad5d26b",
     "atributos/operadores_logicos": "2b9c17059f6a",
     "atributos/ferramentas": "382c9e577e0f",
-    "atributos/bibliotecas": "7ff2f729c958",
-    "publicacao/geral/memoria": "bbc29704141f",
-    "publicacao/geral/alvo_compilacao": "a7a7d0be550d",
-    "publicacao/geral/ambiente_execucao": "71aff6e71241"
+    "atributos/bibliotecas": "7ff2f729c958"
   },
   "salt": {
     "nome": "bc36bdd8e454",
@@ -2086,11 +2061,7 @@
     "atributos/bibliotecas": "96c787458b67",
     "publicacao/geral/memoria": "39a9a5758cf6",
     "publicacao/geral/memoria_grupo": "97efdf20c72c",
-    "publicacao/geral/alvo_compilacao": "43b4d79615c8",
-    "publicacao/geral/ambiente_execucao": "20a6de326249",
-    "publicacao/geral/plataformas": "38686a5730bc",
-    "publicacao/dev/memoria": "97efdf20c72c",
-    "publicacao/dev/alvo_compilacao": "cbf6a626f2aa"
+    "publicacao/dev/memoria": "97efdf20c72c"
   },
   "scheme": {
     "nome": "2b3bb43c9059",

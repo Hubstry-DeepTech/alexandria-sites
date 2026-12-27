@@ -57,6 +57,32 @@
           "localizacao": "Seções Reference Counting Basics e Collecting Cycles"
         }
       ]
+    },
+    {
+      "alvo": "publicacao/geral/memoria_grupo",
+      "valor": "Contagem de referências e GC",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-27",
+      "evidencias": [
+        {
+          "fonte_id": "f-cee948014c",
+          "localizacao": "Seções Reference Counting Basics e Collecting Cycles"
+        }
+      ]
+    },
+    {
+      "alvo": "publicacao/dev/memoria",
+      "valor": "Contagem de referências e GC",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-27",
+      "evidencias": [
+        {
+          "fonte_id": "f-cee948014c",
+          "localizacao": "Seções Reference Counting Basics e Collecting Cycles"
+        }
+      ]
     }
   ],
   "atributos": {
@@ -104,7 +130,7 @@
       "subgrupo": "Propósito geral",
       "rotulos": {
         "memoria": "contagem de referências e GC",
-        "memoria_grupo": "Contagem de referências",
+        "memoria_grupo": "Contagem de referências e GC",
         "alvo_compilacao": "bytecode interno Zend Engine",
         "ambiente_execucao": "servidor via Zend Engine"
       }

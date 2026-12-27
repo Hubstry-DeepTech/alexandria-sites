@@ -27,9 +27,10 @@ TIPOS = {'motor-de-processamento': 'Motor de processamento distribuído', 'orque
          'servico-de-analise-de-dados': 'Serviço gerenciado de análise de dados', 'formato-de-tabela': 'Formato aberto de tabela',
          'formato-de-arquivo': 'Formato aberto de arquivo', 'formato-de-modelo': 'Formato aberto de modelo', 'plataforma-de-mlops': 'Plataforma de operação de modelos (MLOps)',
          'biblioteca-de-modelos': 'Biblioteca de modelos', 'execucao-de-modelos': 'Ambiente de execução de modelos',
-         'inferencia-de-modelos': 'Motor de inferência de modelos', 'computacao-distribuida': 'Framework de computação distribuída'}
+         'inferencia-de-modelos': 'Motor de inferência de modelos', 'computacao-distribuida': 'Framework de computação distribuída', 'sistema-matematico': 'Sistema de computação matemática'}
 ROTULOS = {'memoria': 'gerenciamento_memoria', 'memoria_grupo': 'memoria_grupo', 'alvo_compilacao': 'alvo_compilacao',
            'ambiente_execucao': 'ambiente_execucao', 'plataformas': 'plataformas'}
+MEMORIAS = ('GC', 'Contagem de referências', 'Contagem de referências e GC', 'Manual', 'Posse ou tipos lineares')
 
 
 def carregar():
@@ -334,7 +335,12 @@ def gerar(b, site):
             nomes = {'proposito': 'propósito', 'autoria': 'autor', 'organizacao': 'empresa', 'licenca': 'licenca', 'nota_licenca': 'nota_licenca'}
             ficha['traducoes'] = {l: {nomes[c]: tr[c] for c in nomes if c in tr} | {'marco_ano': tr['eventos'][origem['evento_id']]}
                                   | ({'marcos': [tr['eventos'][ev['evento_id']] for ev in em_ordem]} if len(em_ordem) > 1 else {}) for l, tr in x['traducoes'].items()}
-        ficha.update({ROTULOS[k]: v for k, v in pub['rotulos'].items()})
+        rotulos = dict(pub['rotulos'])
+        if site == 'dev':  # grupo e plataformas vêm do geral, para que os dois sites contem do mesmo jeito
+            rotulos |= {k: v for k, v in x['publicacao'].get('geral', {}).get('rotulos', {}).items() if k in ('memoria_grupo', 'plataformas')}
+            if 'geral' not in x['publicacao'] and rotulos.get('memoria') in MEMORIAS:
+                rotulos.setdefault('memoria_grupo', rotulos['memoria'])
+        ficha.update({ROTULOS[k]: v for k, v in rotulos.items()})
         if site == 'geral':
             ficha.update(categoria=pub['categoria'], subgrupo=pub['subgrupo'])
             if 'relacoes' in x:

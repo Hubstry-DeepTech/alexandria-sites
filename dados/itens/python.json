@@ -57,6 +57,45 @@
           "localizacao": "Gramática de suite e if_stmt"
         }
       ]
+    },
+    {
+      "alvo": "publicacao/geral/memoria_grupo",
+      "valor": "Contagem de referências e GC",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-27",
+      "evidencias": [
+        {
+          "fonte_id": "f-f41d927e38",
+          "localizacao": "Seção Abstract, sobre contagem de referências e coletor cíclico"
+        }
+      ]
+    },
+    {
+      "alvo": "publicacao/geral/memoria",
+      "valor": "contagem de referências e GC",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-27",
+      "evidencias": [
+        {
+          "fonte_id": "f-f41d927e38",
+          "localizacao": "Seção Abstract, sobre contagem de referências e coletor cíclico"
+        }
+      ]
+    },
+    {
+      "alvo": "publicacao/dev/memoria",
+      "valor": "Contagem de referências e GC",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-27",
+      "evidencias": [
+        {
+          "fonte_id": "f-f41d927e38",
+          "localizacao": "Seção Abstract, sobre contagem de referências e coletor cíclico"
+        }
+      ]
     }
   ],
   "atributos": {
@@ -105,7 +144,7 @@
       "subgrupo": "Propósito geral",
       "rotulos": {
         "memoria": "contagem de referências e GC",
-        "memoria_grupo": "Contagem de referências",
+        "memoria_grupo": "Contagem de referências e GC",
         "alvo_compilacao": "bytecode interpretado (.pyc)",
         "ambiente_execucao": "máquina virtual CPython"
       }

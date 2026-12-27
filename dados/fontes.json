@@ -1637,6 +1637,17 @@
     }
   },
   {
+    "fonte_id": "f-f9ba83259c",
+    "endereco": "https://github.com/JetBrains/kotlin-web-site/blob/1c0bacf795bdbe9f3f652bb071b6d2e36355c2ea/docs/topics/faq.md",
+    "tipo_fonte": "primaria",
+    "classificacao": "revisada",
+    "data_acesso": "2026-12-27",
+    "verificacao_automatica": {
+      "estado": "nao_verificada",
+      "data": "2026-12-27"
+    }
+  },
+  {
     "fonte_id": "f-d3dd83cdfd",
     "endereco": "https://github.com/JetBrains/kotlin-web-site/blob/1c0bacf795bdbe9f3f652bb071b6d2e36355c2ea/docs/topics/native/native-memory-manager.md",
     "tipo_fonte": "primaria",
@@ -1860,6 +1871,17 @@
     }
   },
   {
+    "fonte_id": "f-58b5deaefe",
+    "endereco": "https://github.com/dart-lang/site-www/blob/415e4119272dbcfef5d0513a92bd5abad261e3b1/src/content/overview.md",
+    "tipo_fonte": "primaria",
+    "classificacao": "revisada",
+    "data_acesso": "2026-12-27",
+    "verificacao_automatica": {
+      "estado": "nao_verificada",
+      "data": "2026-12-27"
+    }
+  },
+  {
     "fonte_id": "f-2612599b15",
     "endereco": "https://github.com/dbt-labs/dbt-core/blob/HEAD/README.md",
     "titulo": "README do repositório",
@@ -2008,6 +2030,17 @@
     "verificacao_automatica": {
       "estado": "acessivel",
       "data": "2026-12-26"
+    }
+  },
+  {
+    "fonte_id": "f-6431c78b4c",
+    "endereco": "https://github.com/fortran-lang/webpage/blob/109fb7b8d3db4490e82cc9c58f61f0a29077db47/source/learn/quickstart/arrays_strings.md",
+    "tipo_fonte": "primaria",
+    "classificacao": "revisada",
+    "data_acesso": "2026-12-27",
+    "verificacao_automatica": {
+      "estado": "nao_verificada",
+      "data": "2026-12-27"
     }
   },
   {
@@ -2195,6 +2228,28 @@
     }
   },
   {
+    "fonte_id": "f-edee002c85",
+    "endereco": "https://github.com/nim-lang/Nim/blob/1f8308159bb93edc76ed5665e1ba401bae57c8e6/doc/mm.md",
+    "tipo_fonte": "primaria",
+    "classificacao": "revisada",
+    "data_acesso": "2026-12-27",
+    "verificacao_automatica": {
+      "estado": "nao_verificada",
+      "data": "2026-12-27"
+    }
+  },
+  {
+    "fonte_id": "f-31365228a8",
+    "endereco": "https://github.com/nim-lang/Nim/blob/1f8308159bb93edc76ed5665e1ba401bae57c8e6/doc/nimc.md",
+    "tipo_fonte": "primaria",
+    "classificacao": "revisada",
+    "data_acesso": "2026-12-27",
+    "verificacao_automatica": {
+      "estado": "nao_verificada",
+      "data": "2026-12-27"
+    }
+  },
+  {
     "fonte_id": "f-ea794a1f5f",
     "endereco": "https://github.com/nodejs/node",
     "tipo_fonte": "primaria",
@@ -2300,6 +2355,17 @@
     }
   },
   {
+    "fonte_id": "f-f41d927e38",
+    "endereco": "https://github.com/python/cpython/blob/70b1dbcd5e5b1abc824a466d3f9e05daab3dfefc/InternalDocs/garbage_collector.md",
+    "tipo_fonte": "primaria",
+    "classificacao": "revisada",
+    "data_acesso": "2026-12-27",
+    "verificacao_automatica": {
+      "estado": "nao_verificada",
+      "data": "2026-12-27"
+    }
+  },
+  {
     "fonte_id": "f-3ddc7070b6",
     "endereco": "https://github.com/quantumlib/Cirq/tree/c4962083ae3bf0a360de4c30ccbbd12499da8d21",
     "tipo_fonte": "primaria",
@@ -2381,6 +2447,17 @@
     }
   },
   {
+    "fonte_id": "f-e0d2b01186",
+    "endereco": "https://github.com/sagemath/sage/blob/5311c3a3e7a29a72373067975c6ba44016f3d3bd/README.md",
+    "tipo_fonte": "primaria",
+    "classificacao": "revisada",
+    "data_acesso": "2026-12-27",
+    "verificacao_automatica": {
+      "estado": "nao_verificada",
+      "data": "2026-12-27"
+    }
+  },
+  {
     "fonte_id": "f-47bcb416f6",
     "endereco": "https://github.com/saltstack/salt",
     "tipo_fonte": "primaria",
@@ -2389,6 +2466,17 @@
     "verificacao_automatica": {
       "estado": "acessivel",
       "data": "2026-12-24"
+    }
+  },
+  {
+    "fonte_id": "f-e70da9ae18",
+    "endereco": "https://github.com/scala/docs.scala-lang/blob/ed1fed04637eddf46c384b4c65abff122bc3cfe0/_overviews/scala3-book/scala-features.md",
+    "tipo_fonte": "primaria",
+    "classificacao": "revisada",
+    "data_acesso": "2026-12-27",
+    "verificacao_automatica": {
+      "estado": "nao_verificada",
+      "data": "2026-12-27"
     }
   },
   {
@@ -4721,6 +4809,17 @@
       "estado": "nao_verificada",
       "data": "2026-12-24",
       "codigo": 403
+    }
+  },
+  {
+    "fonte_id": "f-7b05f1eec2",
+    "endereco": "https://www.mathworks.com/help/matlab/matlab_prog/memory-allocation.html",
+    "tipo_fonte": "primaria",
+    "classificacao": "revisada",
+    "data_acesso": "2026-12-27",
+    "verificacao_automatica": {
+      "estado": "nao_verificada",
+      "data": "2026-12-27"
     }
   },
   {

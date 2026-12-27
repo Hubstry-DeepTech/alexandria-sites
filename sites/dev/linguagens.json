@@ -45,7 +45,11 @@
       "JUnit"
     ],
     "gerenciamento_memoria": "GC",
-    "alvo_compilacao": "JVM"
+    "alvo_compilacao": "JVM",
+    "memoria_grupo": "GC",
+    "plataformas": [
+      "JVM"
+    ]
   },
   {
     "nome": "Scala",
@@ -99,7 +103,12 @@
       "Spark"
     ],
     "gerenciamento_memoria": "GC",
-    "alvo_compilacao": "JVM"
+    "alvo_compilacao": "JVM, JavaScript e código nativo",
+    "memoria_grupo": "GC",
+    "plataformas": [
+      "JVM",
+      "JavaScript"
+    ]
   },
   {
     "nome": "Kotlin",
@@ -146,7 +155,12 @@
       "Kotlinx.coroutines"
     ],
     "gerenciamento_memoria": "GC",
-    "alvo_compilacao": "JVM"
+    "alvo_compilacao": "JVM, JavaScript, WebAssembly e código nativo",
+    "memoria_grupo": "GC",
+    "plataformas": [
+      "JVM",
+      "JavaScript"
+    ]
   },
   {
     "nome": "Groovy",
@@ -197,7 +211,11 @@
       "Spock Framework"
     ],
     "gerenciamento_memoria": "GC",
-    "alvo_compilacao": "JVM"
+    "alvo_compilacao": "JVM",
+    "memoria_grupo": "GC",
+    "plataformas": [
+      "JVM"
+    ]
   },
   {
     "nome": "Clojure",
@@ -247,7 +265,11 @@
       "core.async"
     ],
     "gerenciamento_memoria": "GC",
-    "alvo_compilacao": "JVM"
+    "alvo_compilacao": "JVM",
+    "memoria_grupo": "GC",
+    "plataformas": [
+      "JVM"
+    ]
   },
   {
     "nome": "TypeScript",
@@ -296,7 +318,11 @@
       "RxJS"
     ],
     "gerenciamento_memoria": "GC",
-    "alvo_compilacao": "JavaScript"
+    "alvo_compilacao": "JavaScript",
+    "memoria_grupo": "GC",
+    "plataformas": [
+      "JavaScript"
+    ]
   },
   {
     "nome": "Elm",
@@ -343,7 +369,11 @@
       "elm/http"
     ],
     "gerenciamento_memoria": "GC",
-    "alvo_compilacao": "JavaScript"
+    "alvo_compilacao": "JavaScript",
+    "memoria_grupo": "GC",
+    "plataformas": [
+      "JavaScript"
+    ]
   },
   {
     "nome": "Dart",
@@ -390,7 +420,11 @@
       "Dart:io"
     ],
     "gerenciamento_memoria": "GC",
-    "alvo_compilacao": "JavaScript"
+    "alvo_compilacao": "código nativo, JavaScript ou WebAssembly",
+    "memoria_grupo": "GC",
+    "plataformas": [
+      "JavaScript"
+    ]
   },
   {
     "nome": "JavaScript",
@@ -441,7 +475,8 @@
       "jQuery"
     ],
     "gerenciamento_memoria": "GC",
-    "ambiente_execucao": "V8 / SpiderMonkey"
+    "ambiente_execucao": "V8 / SpiderMonkey",
+    "memoria_grupo": "GC"
   },
   {
     "nome": "Solidity",
@@ -489,7 +524,10 @@
       "OpenZeppelin Contracts"
     ],
     "gerenciamento_memoria": "Memória da EVM, sem coletor de lixo",
-    "alvo_compilacao": "EVM"
+    "alvo_compilacao": "EVM",
+    "plataformas": [
+      "EVM"
+    ]
   },
   {
     "nome": "Vyper",
@@ -535,7 +573,10 @@
       "Snekmate"
     ],
     "gerenciamento_memoria": "Memória da EVM, sem coletor de lixo",
-    "alvo_compilacao": "EVM"
+    "alvo_compilacao": "EVM",
+    "plataformas": [
+      "EVM"
+    ]
   },
   {
     "nome": "Elixir",
@@ -582,7 +623,11 @@
       "Nerves"
     ],
     "gerenciamento_memoria": "GC",
-    "alvo_compilacao": "BEAM"
+    "alvo_compilacao": "BEAM",
+    "memoria_grupo": "GC",
+    "plataformas": [
+      "BEAM"
+    ]
   },
   {
     "nome": "Erlang",
@@ -632,7 +677,11 @@
       "Cowboy"
     ],
     "gerenciamento_memoria": "GC",
-    "alvo_compilacao": "BEAM"
+    "alvo_compilacao": "BEAM",
+    "memoria_grupo": "GC",
+    "plataformas": [
+      "BEAM"
+    ]
   },
   {
     "nome": "PHP",
@@ -682,7 +731,8 @@
       "Symfony",
       "Guzzle"
     ],
-    "gerenciamento_memoria": "Contagem de referências e GC"
+    "gerenciamento_memoria": "Contagem de referências e GC",
+    "memoria_grupo": "Contagem de referências e GC"
   },
   {
     "nome": "Python",
@@ -733,7 +783,8 @@
       "NumPy",
       "Pandas"
     ],
-    "gerenciamento_memoria": "Contagem de referências e GC"
+    "gerenciamento_memoria": "Contagem de referências e GC",
+    "memoria_grupo": "Contagem de referências e GC"
   },
   {
     "nome": "C",
@@ -781,7 +832,8 @@
       "libc",
       "SDL"
     ],
-    "gerenciamento_memoria": "Manual"
+    "gerenciamento_memoria": "Manual",
+    "memoria_grupo": "Manual"
   },
   {
     "nome": "C++",
@@ -833,7 +885,8 @@
       "OpenGL",
       "SFML"
     ],
-    "gerenciamento_memoria": "Manual"
+    "gerenciamento_memoria": "Manual",
+    "memoria_grupo": "Manual"
   },
   {
     "nome": "C#",
@@ -885,7 +938,11 @@
       "Blazor"
     ],
     "gerenciamento_memoria": "GC",
-    "alvo_compilacao": "CLR"
+    "alvo_compilacao": "CLR",
+    "memoria_grupo": "GC",
+    "plataformas": [
+      ".NET"
+    ]
   },
   {
     "nome": "Go",
@@ -933,7 +990,8 @@
       "Echo"
     ],
     "gerenciamento_memoria": "GC",
-    "ambiente_execucao": "Go Runtime"
+    "ambiente_execucao": "Go Runtime",
+    "memoria_grupo": "GC"
   },
   {
     "nome": "Ruby",
@@ -980,7 +1038,8 @@
       "Sinatra",
       "RSpec"
     ],
-    "gerenciamento_memoria": "GC"
+    "gerenciamento_memoria": "GC",
+    "memoria_grupo": "GC"
   },
   {
     "nome": "Perl",
@@ -1029,7 +1088,8 @@
       "DBI",
       "Dancer"
     ],
-    "gerenciamento_memoria": "Contagem de referências"
+    "gerenciamento_memoria": "Contagem de referências",
+    "memoria_grupo": "Contagem de referências"
   },
   {
     "nome": "R",
@@ -1080,7 +1140,8 @@
       "dplyr",
       "shiny"
     ],
-    "gerenciamento_memoria": "GC"
+    "gerenciamento_memoria": "GC",
+    "memoria_grupo": "GC"
   },
   {
     "nome": "MATLAB",
@@ -1128,7 +1189,7 @@
       "Image Processing Toolbox",
       "Statistics Toolbox"
     ],
-    "gerenciamento_memoria": "GC"
+    "gerenciamento_memoria": "Automático"
   },
   {
     "nome": "Objective-C",
@@ -1170,7 +1231,8 @@
       "Cocoa",
       "Foundation"
     ],
-    "gerenciamento_memoria": "Contagem de referências"
+    "gerenciamento_memoria": "Contagem de referências",
+    "memoria_grupo": "Contagem de referências"
   },
   {
     "nome": "Haskell",
@@ -1219,7 +1281,8 @@
       "Text",
       "Warp"
     ],
-    "gerenciamento_memoria": "GC"
+    "gerenciamento_memoria": "GC",
+    "memoria_grupo": "GC"
   },
   {
     "nome": "Lua",
@@ -1268,7 +1331,8 @@
       "LuaSocket",
       "Torch"
     ],
-    "gerenciamento_memoria": "GC"
+    "gerenciamento_memoria": "GC",
+    "memoria_grupo": "GC"
   },
   {
     "nome": "Fortran",
@@ -1316,7 +1380,8 @@
       "LAPACK",
       "FFTW"
     ],
-    "gerenciamento_memoria": "Manual"
+    "gerenciamento_memoria": "Alocação explícita e liberação automática de arrays locais alocáveis ao sair do escopo",
+    "memoria_grupo": "Manual"
   },
   {
     "nome": "Julia",
@@ -1365,7 +1430,8 @@
       "Plots",
       "DataFrames"
     ],
-    "gerenciamento_memoria": "GC"
+    "gerenciamento_memoria": "GC",
+    "memoria_grupo": "GC"
   },
   {
     "nome": "Pascal",
@@ -1414,7 +1480,8 @@
       "LCL",
       "FCL"
     ],
-    "gerenciamento_memoria": "Manual"
+    "gerenciamento_memoria": "Manual",
+    "memoria_grupo": "Manual"
   },
   {
     "nome": "Ada",
@@ -1465,7 +1532,8 @@
       "Ada Web Server",
       "GNATCOLL"
     ],
-    "gerenciamento_memoria": "Manual"
+    "gerenciamento_memoria": "Manual",
+    "memoria_grupo": "Manual"
   },
   {
     "nome": "Smalltalk",
@@ -1509,7 +1577,8 @@
       "Morphic",
       "Collections"
     ],
-    "gerenciamento_memoria": "GC"
+    "gerenciamento_memoria": "GC",
+    "memoria_grupo": "GC"
   },
   {
     "nome": "Lisp",
@@ -1554,7 +1623,8 @@
       "CL-JSON",
       "Quicklisp"
     ],
-    "gerenciamento_memoria": "GC"
+    "gerenciamento_memoria": "GC",
+    "memoria_grupo": "GC"
   },
   {
     "nome": "Scheme",
@@ -1600,7 +1670,8 @@
     "bibliotecas_principais": [
       "Bibliotecas SRFI"
     ],
-    "gerenciamento_memoria": "GC"
+    "gerenciamento_memoria": "GC",
+    "memoria_grupo": "GC"
   },
   {
     "nome": "F#",
@@ -1649,7 +1720,11 @@
       "FsLab"
     ],
     "gerenciamento_memoria": "GC",
-    "alvo_compilacao": "CLR"
+    "alvo_compilacao": "CLR",
+    "memoria_grupo": "GC",
+    "plataformas": [
+      ".NET"
+    ]
   },
   {
     "nome": "OCaml",
@@ -1696,7 +1771,8 @@
       "Lwt",
       "Batteries"
     ],
-    "gerenciamento_memoria": "GC"
+    "gerenciamento_memoria": "GC",
+    "memoria_grupo": "GC"
   },
   {
     "nome": "Crystal",
@@ -1744,7 +1820,8 @@
       "Kemal",
       "Lucky"
     ],
-    "gerenciamento_memoria": "GC"
+    "gerenciamento_memoria": "GC",
+    "memoria_grupo": "GC"
   },
   {
     "nome": "Nim",
@@ -1795,7 +1872,12 @@
       "Jester",
       "Chronos"
     ],
-    "gerenciamento_memoria": "Contagem de referências"
+    "gerenciamento_memoria": "Contagem de referências e GC",
+    "alvo_compilacao": "C, C++, Objective-C ou JavaScript",
+    "memoria_grupo": "Contagem de referências e GC",
+    "plataformas": [
+      "JavaScript"
+    ]
   },
   {
     "nome": "D",
@@ -1841,7 +1923,8 @@
       "Phobos",
       "Tango"
     ],
-    "gerenciamento_memoria": "GC"
+    "gerenciamento_memoria": "GC",
+    "memoria_grupo": "GC"
   },
   {
     "nome": "V",
@@ -1884,7 +1967,8 @@
     "bibliotecas_principais": [
       "gg"
     ],
-    "gerenciamento_memoria": "GC"
+    "gerenciamento_memoria": "GC",
+    "memoria_grupo": "GC"
   },
   {
     "nome": "Zig",
@@ -1929,7 +2013,8 @@
     "bibliotecas_principais": [
       "Biblioteca padrão (std)"
     ],
-    "gerenciamento_memoria": "Manual"
+    "gerenciamento_memoria": "Manual",
+    "memoria_grupo": "Manual"
   },
   {
     "nome": "Hack",
@@ -1974,7 +2059,11 @@
       "Hack Standard Library"
     ],
     "gerenciamento_memoria": "GC",
-    "alvo_compilacao": "HHVM"
+    "alvo_compilacao": "HHVM",
+    "plataformas": [
+      "HHVM"
+    ],
+    "memoria_grupo": "GC"
   },
   {
     "nome": "Assembly",
@@ -2019,7 +2108,8 @@
       "MASM",
       "GDB"
     ],
-    "gerenciamento_memoria": "Manual"
+    "gerenciamento_memoria": "Manual",
+    "memoria_grupo": "Manual"
   },
   {
     "nome": "Bash",
@@ -2106,7 +2196,8 @@
     "bibliotecas_principais": [
       "Windows Forms (versão .NET)"
     ],
-    "gerenciamento_memoria": "Contagem de referências"
+    "gerenciamento_memoria": "Contagem de referências",
+    "memoria_grupo": "Contagem de referências"
   },
   {
     "nome": "Logo",
@@ -2147,7 +2238,8 @@
       "MSWLogo",
       "UCBLogo"
     ],
-    "gerenciamento_memoria": "GC"
+    "gerenciamento_memoria": "GC",
+    "memoria_grupo": "GC"
   },
   {
     "nome": "Scratch",
@@ -2272,7 +2364,8 @@
     "bibliotecas_principais": [
       "ALV"
     ],
-    "gerenciamento_memoria": "GC"
+    "gerenciamento_memoria": "GC",
+    "memoria_grupo": "GC"
   },
   {
     "nome": "Apex",
@@ -2312,7 +2405,8 @@
       "Salesforce DX",
       "VS Code"
     ],
-    "gerenciamento_memoria": "GC"
+    "gerenciamento_memoria": "GC",
+    "memoria_grupo": "GC"
   },
   {
     "nome": "PL/SQL",
@@ -2543,7 +2637,8 @@
       "CLP(FD)"
     ],
     "gerenciamento_memoria": "GC",
-    "ambiente_execucao": "Bytecode ou interpretação"
+    "ambiente_execucao": "Bytecode ou interpretação",
+    "memoria_grupo": "GC"
   },
   {
     "nome": "Rust",
@@ -2592,7 +2687,8 @@
       "axum"
     ],
     "gerenciamento_memoria": "Ownership e borrowing",
-    "ambiente_execucao": "Código nativo (LLVM)"
+    "ambiente_execucao": "Código nativo (LLVM)",
+    "memoria_grupo": "Posse ou tipos lineares"
   },
   {
     "nome": "Swift",
@@ -2641,7 +2737,8 @@
       "Vapor"
     ],
     "gerenciamento_memoria": "Contagem de referências",
-    "ambiente_execucao": "Código nativo (LLVM)"
+    "ambiente_execucao": "Código nativo (LLVM)",
+    "memoria_grupo": "Contagem de referências"
   },
   {
     "nome": "PowerShell",
@@ -2691,7 +2788,11 @@
     ],
     "gerenciamento_memoria": "GC",
     "alvo_compilacao": "CLR",
-    "ambiente_execucao": ".NET"
+    "ambiente_execucao": ".NET",
+    "memoria_grupo": "GC",
+    "plataformas": [
+      ".NET"
+    ]
   },
   {
     "nome": "BASIC",
@@ -2784,7 +2885,8 @@
       "FireDAC"
     ],
     "gerenciamento_memoria": "Manual",
-    "ambiente_execucao": "Código nativo"
+    "ambiente_execucao": "Código nativo",
+    "memoria_grupo": "Manual"
   },
   {
     "nome": "Ket",
@@ -2911,7 +3013,8 @@
       "Simulation"
     ],
     "gerenciamento_memoria": "GC",
-    "ambiente_execucao": "Compilado"
+    "ambiente_execucao": "Compilado",
+    "memoria_grupo": "GC"
   },
   {
     "nome": "Forth",
@@ -2954,7 +3057,8 @@
       "SwiftForth"
     ],
     "gerenciamento_memoria": "Manual",
-    "ambiente_execucao": "Interpretado e compilado incrementalmente"
+    "ambiente_execucao": "Interpretado e compilado incrementalmente",
+    "memoria_grupo": "Manual"
   },
   {
     "nome": "Rattle",
@@ -3004,6 +3108,7 @@
       "std"
     ],
     "gerenciamento_memoria": "Ownership e tipos lineares",
-    "ambiente_execucao": "Linux x86-64"
+    "ambiente_execucao": "Linux x86-64",
+    "memoria_grupo": "Posse ou tipos lineares"
   }
 ]

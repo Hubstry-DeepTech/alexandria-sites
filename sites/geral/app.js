@@ -45,7 +45,7 @@ const DIC = {
   'Compare itens da mesma categoria': ['Compare items from the same category', 'Compare elementos de la misma categoría'], 'Compare formatos com formatos e ferramentas com ferramentas': ['Compare formats with formats and tools with tools', 'Compare formatos con formatos y herramientas con herramientas'],
   'Exemplos de código': ['Code examples', 'Ejemplos de código'], 'Paradigma': ['Paradigm', 'Paradigma'], 'Plataforma de execução': ['Execution platform', 'Plataforma de ejecución'], 'Gerenciamento de memória': ['Memory management', 'Gestión de memoria'], 'Nenhuma': ['None', 'Ninguna'],
   'Roda na JVM': ['Runs on the JVM', 'Se ejecuta en la JVM'], 'Roda no BEAM (Erlang VM)': ['Runs on BEAM (Erlang VM)', 'Se ejecuta en BEAM (Erlang VM)'], 'Roda no .NET': ['Runs on .NET', 'Se ejecuta en .NET'], 'Compila para JavaScript': ['Compiles to JavaScript', 'Compila a JavaScript'],
-  'Contratos inteligentes (EVM)': ['Smart contracts (EVM)', 'Contratos inteligentes (EVM)'], 'Computação quântica': ['Quantum computing', 'Computación cuántica'], 'Contagem de referências': ['Reference counting', 'Conteo de referencias'], 'Posse ou tipos lineares': ['Ownership or linear types', 'Propiedad o tipos lineales'], 'Manual': ['Manual', 'Manual'], 'GC': ['GC', 'GC']
+  'Contratos inteligentes (EVM)': ['Smart contracts (EVM)', 'Contratos inteligentes (EVM)'], 'Computação quântica': ['Quantum computing', 'Computación cuántica'], 'Contagem de referências': ['Reference counting', 'Conteo de referencias'], 'Posse ou tipos lineares': ['Ownership or linear types', 'Propiedad o tipos lineales'], 'Manual': ['Manual', 'Manual'], 'GC': ['GC', 'GC'], 'Outros casos': ['Other cases', 'Otros casos'], 'Sistema de computação matemática': ['Mathematical computing system', 'Sistema de computación matemática']
 };
 function t(pt) {
   const i = { en: 0, es: 1 }[document.documentElement.lang.slice(0, 2)];
@@ -490,6 +490,7 @@ window.recomendarPorParadigma = function() {
 };
 
 // Plataformas e memória: usa os campos plataformas e memoria_grupo dos dados
+const mecanismos = l => (l.memoria_grupo || '').split(' e ');  // quem combina dois mecanismos aparece nos dois
 window.mostrarMatriz = function() {
   const linha = (rotulo, itens) => `<div style="margin-bottom:0.7em;"><b>${t(rotulo)}:</b> ${itens.map(l => esc(l.nome)).join(", ") || `<span style='color:#ffe066'>${t('Nenhuma')}</span>`}</div>`;
   const plataformas = [["Roda na JVM", "JVM"], ["Roda no BEAM (Erlang VM)", "BEAM"], ["Roda no .NET", ".NET"], ["Compila para JavaScript", "JavaScript"], ["Contratos inteligentes (EVM)", "EVM"]];
@@ -499,7 +500,8 @@ window.mostrarMatriz = function() {
     + plataformas.map(([r, p]) => linha(r, linguagens.filter(l => (l.plataformas || []).includes(p)))).join("")
     + linha("Computação quântica", linguagens.filter(l => /^(Quânticas|Kits quânticos)$/.test(l.subgrupo)))
     + `<h3 style='color:#fffbe6'>${t('Gerenciamento de memória')}:</h3>`
-    + memorias.map(m => linha(m, linguagens.filter(l => l.memoria_grupo === m))).join("");
+    + memorias.map(m => linha(m, linguagens.filter(l => mecanismos(l).includes(m)))).join("")
+    + linha("Outros casos", linguagens.filter(l => l.gerenciamento_memoria && !l.memoria_grupo).map(l => ({ nome: `${l.nome} (${l.gerenciamento_memoria})` })));
   cards.innerHTML = "";
 };
 

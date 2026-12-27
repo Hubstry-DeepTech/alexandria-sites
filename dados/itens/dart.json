@@ -38,6 +38,47 @@
       "valor": "Lars Bak, Kasper Lund",
       "estado": "a_confirmar",
       "referencia_editorial": true
+    },
+    {
+      "alvo": "publicacao/geral/alvo_compilacao",
+      "valor": "código nativo, JavaScript ou WebAssembly",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-27",
+      "evidencias": [
+        {
+          "fonte_id": "f-58b5deaefe",
+          "localizacao": "Itens Native platform e Web platform"
+        }
+      ]
+    },
+    {
+      "alvo": "publicacao/dev/alvo_compilacao",
+      "valor": "código nativo, JavaScript ou WebAssembly",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-27",
+      "evidencias": [
+        {
+          "fonte_id": "f-58b5deaefe",
+          "localizacao": "Itens Native platform e Web platform"
+        }
+      ]
+    },
+    {
+      "alvo": "publicacao/geral/plataformas",
+      "valor": [
+        "JavaScript"
+      ],
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-27",
+      "evidencias": [
+        {
+          "fonte_id": "f-58b5deaefe",
+          "localizacao": "Itens Native platform e Web platform"
+        }
+      ]
     }
   ],
   "atributos": {
@@ -83,7 +124,7 @@
       "rotulos": {
         "memoria": "coleta de lixo automática",
         "memoria_grupo": "GC",
-        "alvo_compilacao": "código nativo ou JavaScript",
+        "alvo_compilacao": "código nativo, JavaScript ou WebAssembly",
         "ambiente_execucao": "Dart VM ou navegador",
         "plataformas": [
           "JavaScript"
@@ -94,7 +135,7 @@
       "posicao": 8,
       "rotulos": {
         "memoria": "GC",
-        "alvo_compilacao": "JavaScript"
+        "alvo_compilacao": "código nativo, JavaScript ou WebAssembly"
       }
     }
   }

@@ -59,6 +59,61 @@
           "fonte_id": "f-85408c069f"
         }
       ]
+    },
+    {
+      "alvo": "publicacao/geral/alvo_compilacao",
+      "valor": "JVM, JavaScript e código nativo",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-27",
+      "evidencias": [
+        {
+          "fonte_id": "f-e70da9ae18",
+          "localizacao": "Parágrafo sobre a JVM, o Scala.js e o Scala Native"
+        }
+      ]
+    },
+    {
+      "alvo": "publicacao/geral/ambiente_execucao",
+      "valor": "JVM, ambientes JavaScript ou execução nativa, conforme o destino",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-27",
+      "evidencias": [
+        {
+          "fonte_id": "f-e70da9ae18",
+          "localizacao": "Parágrafo iniciado por \"In addition to running on the JVM\""
+        }
+      ]
+    },
+    {
+      "alvo": "publicacao/dev/alvo_compilacao",
+      "valor": "JVM, JavaScript e código nativo",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-27",
+      "evidencias": [
+        {
+          "fonte_id": "f-e70da9ae18",
+          "localizacao": "Parágrafo sobre a JVM, o Scala.js e o Scala Native"
+        }
+      ]
+    },
+    {
+      "alvo": "publicacao/geral/plataformas",
+      "valor": [
+        "JVM",
+        "JavaScript"
+      ],
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-27",
+      "evidencias": [
+        {
+          "fonte_id": "f-e70da9ae18",
+          "localizacao": "Parágrafo sobre a JVM, o Scala.js e o Scala Native"
+        }
+      ]
     }
   ],
   "atributos": {
@@ -104,10 +159,11 @@
       "rotulos": {
         "memoria": "coleta de lixo automática",
         "memoria_grupo": "GC",
-        "alvo_compilacao": "bytecode JVM",
-        "ambiente_execucao": "Java Virtual Machine",
+        "alvo_compilacao": "JVM, JavaScript e código nativo",
+        "ambiente_execucao": "JVM, ambientes JavaScript ou execução nativa, conforme o destino",
         "plataformas": [
-          "JVM"
+          "JVM",
+          "JavaScript"
         ]
       }
     },
@@ -115,7 +171,7 @@
       "posicao": 2,
       "rotulos": {
         "memoria": "GC",
-        "alvo_compilacao": "JVM"
+        "alvo_compilacao": "JVM, JavaScript e código nativo"
       }
     }
   }

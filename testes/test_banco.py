@@ -162,8 +162,8 @@ class Banco(unittest.TestCase):
         b = copy.deepcopy(BASE); usados = ('python', 'numpy')
         b['itens'] = {i: b['itens'][i] for i in usados}
         p, n = b['itens']['python'], b['itens']['numpy']
-        # Os atributos viram texto de teste; as afirmações sobre os valores reais deixam de valer
-        p['afirmacoes'] = [a for a in p['afirmacoes'] if not a['alvo'].startswith('atributos/')]
+        # Atributos e rótulos viram texto de teste; as afirmações sobre os valores reais deixam de valer
+        p['afirmacoes'] = [a for a in p['afirmacoes'] if not a['alvo'].startswith(('atributos/', 'publicacao/'))]
         p['atributos'] |= {c: ['a', 'b'] for c in banco.LISTAS if c != 'sistemas'} | {c: 'software_aberto' if c == 'regime' else 'x' for c in banco.TECNICOS}
         n['atributos'] |= {'sistemas': ['Linux'], 'licenca': 'BSD'}
         p['afirmacoes'].append({'alvo': 'atributos/nota_licenca', 'valor': 'x', 'estado': 'a_confirmar', 'referencia_editorial': True})

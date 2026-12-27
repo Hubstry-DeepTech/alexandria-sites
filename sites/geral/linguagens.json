@@ -106,7 +106,7 @@
       "Pandas"
     ],
     "gerenciamento_memoria": "contagem de referências e GC",
-    "memoria_grupo": "Contagem de referências",
+    "memoria_grupo": "Contagem de referências e GC",
     "alvo_compilacao": "bytecode interpretado (.pyc)",
     "ambiente_execucao": "máquina virtual CPython",
     "categoria": "Linguagem",
@@ -497,7 +497,8 @@
     "alvo_compilacao": "JVM, JavaScript, WebAssembly e código nativo",
     "ambiente_execucao": "JVM, navegador ou sistema operacional",
     "plataformas": [
-      "JVM"
+      "JVM",
+      "JavaScript"
     ],
     "categoria": "Linguagem",
     "subgrupo": "Propósito geral"
@@ -609,7 +610,7 @@
       "Guzzle"
     ],
     "gerenciamento_memoria": "contagem de referências e GC",
-    "memoria_grupo": "Contagem de referências",
+    "memoria_grupo": "Contagem de referências e GC",
     "alvo_compilacao": "bytecode interno Zend Engine",
     "ambiente_execucao": "servidor via Zend Engine",
     "categoria": "Linguagem",
@@ -722,10 +723,11 @@
     ],
     "gerenciamento_memoria": "coleta de lixo automática",
     "memoria_grupo": "GC",
-    "alvo_compilacao": "bytecode JVM",
-    "ambiente_execucao": "Java Virtual Machine",
+    "alvo_compilacao": "JVM, JavaScript e código nativo",
+    "ambiente_execucao": "JVM, ambientes JavaScript ou execução nativa, conforme o destino",
     "plataformas": [
-      "JVM"
+      "JVM",
+      "JavaScript"
     ],
     "categoria": "Linguagem",
     "subgrupo": "Funcionais e lógicas"
@@ -1387,7 +1389,6 @@
       "Statistics Toolbox"
     ],
     "gerenciamento_memoria": "Automático",
-    "memoria_grupo": "GC",
     "alvo_compilacao": "bytecode com compilação JIT",
     "ambiente_execucao": "runtime proprietário MathWorks",
     "categoria": "Linguagem",
@@ -1495,7 +1496,7 @@
     ],
     "gerenciamento_memoria": "coleta de lixo automática",
     "memoria_grupo": "GC",
-    "alvo_compilacao": "código nativo ou JavaScript",
+    "alvo_compilacao": "código nativo, JavaScript ou WebAssembly",
     "ambiente_execucao": "Dart VM ou navegador",
     "plataformas": [
       "JavaScript"
@@ -2938,7 +2939,7 @@
       "LAPACK",
       "FFTW"
     ],
-    "gerenciamento_memoria": "Manual, com liberação automática de arrays locais",
+    "gerenciamento_memoria": "Alocação explícita e liberação automática de arrays locais alocáveis ao sair do escopo",
     "memoria_grupo": "Manual",
     "alvo_compilacao": "Código nativo",
     "ambiente_execucao": "Clusters de alto desempenho ou máquina local",
@@ -3267,9 +3268,9 @@
       "Jester",
       "Chronos"
     ],
-    "gerenciamento_memoria": "Contagem de referências (ORC); outros modos opcionais",
-    "memoria_grupo": "Contagem de referências",
-    "alvo_compilacao": "C, JavaScript ou código nativo",
+    "gerenciamento_memoria": "Contagem de referências e coletor de ciclos (ORC); outros modos opcionais",
+    "memoria_grupo": "Contagem de referências e GC",
+    "alvo_compilacao": "C, C++, Objective-C ou JavaScript",
     "ambiente_execucao": "Multiplataforma",
     "plataformas": [
       "JavaScript"
@@ -3925,6 +3926,7 @@
     "estado_autor": "confirmada",
     "fonte_autor": "https://www.sagemath.org/library-press.html",
     "tipo_evento": "primeira_versao",
+    "tipo": "Sistema de computação matemática",
     "paradigma": [
       "Multiparadigma",
       "Orientado a Objetos"
@@ -3962,11 +3964,31 @@
       "FLINT",
       "matplotlib"
     ],
-    "gerenciamento_memoria": "Gerenciada pelo Python",
-    "alvo_compilacao": "Python / C / Cython",
-    "ambiente_execucao": "Linux, macOS ou CoCalc",
-    "categoria": "Linguagem",
-    "subgrupo": "Científicas e matemáticas"
+    "licenca": "GPL-2.0-or-later",
+    "regime": "software_aberto",
+    "fonte_licenca": "https://github.com/sagemath/sage/blob/5311c3a3e7a29a72373067975c6ba44016f3d3bd/README.md",
+    "licenca_conferida": "2026-12-27",
+    "traducoes": {
+      "en": {
+        "propósito": "Symbolic mathematics, number theory, algebra, geometry, cryptography",
+        "autor": "William Stein",
+        "empresa": "Harvard University (first version); University of Washington (later development)",
+        "licenca": "GPL-2.0-or-later",
+        "marco_ano": "first version"
+      },
+      "es": {
+        "propósito": "Matemática simbólica, teoría de números, álgebra, geometría, criptografía",
+        "autor": "William Stein",
+        "empresa": "Universidad de Harvard (primera versión); University of Washington (desarrollo posterior)",
+        "licenca": "GPL-2.0-or-later",
+        "marco_ano": "primera versión"
+      }
+    },
+    "categoria": "Dados e análise",
+    "subgrupo": "Processamento e análise",
+    "linguagens_relacionadas": [
+      "Python"
+    ]
   },
   {
     "nome": "Scilab",

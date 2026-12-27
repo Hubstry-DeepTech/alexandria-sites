@@ -1,7 +1,8 @@
 {
   "item_id": "sagemath",
   "nome": "SageMath",
-  "natureza": "linguagem",
+  "natureza": "software",
+  "subtipo": "sistema-matematico",
   "dominio": "computacao-cientifica",
   "areas_atlas": [
     "analise",
@@ -58,6 +59,32 @@
           "localizacao": "Páginas 12 e 18"
         }
       ]
+    },
+    {
+      "alvo": "atributos/licenca",
+      "valor": "GPL-2.0-or-later",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-27",
+      "evidencias": [
+        {
+          "fonte_id": "f-e0d2b01186",
+          "localizacao": "Primeiro parágrafo: software matemático sob a GPLv2 ou posterior"
+        }
+      ]
+    },
+    {
+      "alvo": "atributos/regime",
+      "valor": "software_aberto",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-27",
+      "evidencias": [
+        {
+          "fonte_id": "f-e0d2b01186",
+          "localizacao": "Primeiro parágrafo: software matemático sob a GPLv2 ou posterior"
+        }
+      ]
     }
   ],
   "atributos": {
@@ -97,18 +124,42 @@
       "Singular",
       "FLINT",
       "matplotlib"
-    ]
+    ],
+    "licenca": "GPL-2.0-or-later",
+    "regime": "software_aberto"
+  },
+  "relacoes": [
+    {
+      "tipo": "relacionado_a_linguagem",
+      "destino": "python"
+    }
+  ],
+  "traducoes": {
+    "en": {
+      "proposito": "Symbolic mathematics, number theory, algebra, geometry, cryptography",
+      "autoria": "William Stein",
+      "organizacao": "Harvard University (first version); University of Washington (later development)",
+      "licenca": "GPL-2.0-or-later",
+      "eventos": {
+        "origem": "first version"
+      }
+    },
+    "es": {
+      "proposito": "Matemática simbólica, teoría de números, álgebra, geometría, criptografía",
+      "autoria": "William Stein",
+      "organizacao": "Universidad de Harvard (primera versión); University of Washington (desarrollo posterior)",
+      "licenca": "GPL-2.0-or-later",
+      "eventos": {
+        "origem": "primera versión"
+      }
+    }
   },
   "publicacao": {
     "geral": {
       "posicao": 128,
-      "categoria": "Linguagem",
-      "subgrupo": "Científicas e matemáticas",
-      "rotulos": {
-        "memoria": "Gerenciada pelo Python",
-        "alvo_compilacao": "Python / C / Cython",
-        "ambiente_execucao": "Linux, macOS ou CoCalc"
-      }
+      "categoria": "Dados e análise",
+      "subgrupo": "Processamento e análise",
+      "rotulos": {}
     }
   }
 }
