@@ -45,6 +45,31 @@
           "fonte_id": "f-f856dd8e17"
         }
       ]
+    },
+    {
+      "alvo": "atributos/ferramentas",
+      "valor": [
+        "VS Code (Modern Fortran)",
+        "gfortran",
+        "ifx (Intel)"
+      ],
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-26",
+      "evidencias": [
+        {
+          "fonte_id": "f-5b2d30cc0d",
+          "localizacao": "Aviso sobre o fim do ifort e a recomendação do ifx"
+        },
+        {
+          "fonte_id": "f-bf679db2f8",
+          "localizacao": "Abertura"
+        },
+        {
+          "fonte_id": "f-623d582a01",
+          "localizacao": "Descrição do gfortran"
+        }
+      ]
     }
   ],
   "atributos": {
@@ -75,7 +100,7 @@
     "ferramentas": [
       "VS Code (Modern Fortran)",
       "gfortran",
-      "ifort (Intel)"
+      "ifx (Intel)"
     ],
     "bibliotecas": [
       "BLAS",

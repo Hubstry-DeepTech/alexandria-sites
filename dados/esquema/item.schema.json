@@ -687,7 +687,7 @@
       "properties": {
         "alvo": {
           "type": "string",
-          "pattern": "^(autoria|organizacao|proposito|eventos/[a-z0-9-]+/data|atributos/[a-z_]+)$"
+          "pattern": "^(nome|autoria|organizacao|proposito|eventos/[a-z0-9-]+/(data|tipo_evento|descricao)|atributos/[a-z_]+|publicacao/(geral|dev)/(memoria|memoria_grupo|alvo_compilacao|ambiente_execucao|plataformas))$"
         },
         "valor": {
           "type": [
@@ -730,7 +730,7 @@
               },
               "localizacao": {
                 "type": "string",
-                "minLength": 1
+                "pattern": "\\S"
               }
             }
           }

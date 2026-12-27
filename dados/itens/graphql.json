@@ -8,7 +8,7 @@
   ],
   "classificacao": "proposta",
   "autoria": "Lee Byron, Nick Schrock e equipe do Facebook",
-  "organizacao": "Meta (Facebook)",
+  "organizacao": "Facebook (origem); GraphQL Foundation, na Linux Foundation (apoio)",
   "proposito": "Consulta a APIs com escolha dos campos retornados",
   "documentacao": "f-5e3893c90e",
   "eventos": [
@@ -42,6 +42,23 @@
       "evidencias": [
         {
           "fonte_id": "f-4a2c698e10"
+        }
+      ]
+    },
+    {
+      "alvo": "organizacao",
+      "valor": "Facebook (origem); GraphQL Foundation, na Linux Foundation (apoio)",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-26",
+      "evidencias": [
+        {
+          "fonte_id": "f-82b410339a",
+          "localizacao": "Copyright Notice"
+        },
+        {
+          "fonte_id": "f-8953b8fb6c",
+          "localizacao": "What is the GraphQL Foundation? e The GraphQL Foundation supports the community"
         }
       ]
     }

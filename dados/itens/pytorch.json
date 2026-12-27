@@ -15,30 +15,57 @@
   "eventos": [
     {
       "evento_id": "origem",
-      "tipo_evento": "inicio_projeto",
+      "tipo_evento": "outro",
       "data": "2016",
       "precisao_temporal": "ano",
-      "descricao": "criação do repositório oficial"
+      "descricao": "criação do repositório oficial no GitHub"
     }
   ],
   "afirmacoes": [
-    {
-      "alvo": "eventos/origem/data",
-      "valor": "2016",
-      "estado": "confirmada",
-      "referencia_editorial": true,
-      "data_conferencia": "2026-12-24",
-      "evidencias": [
-        {
-          "fonte_id": "f-6ee2c2a308"
-        }
-      ]
-    },
     {
       "alvo": "autoria",
       "valor": "Adam Paszke, Soumith Chintala e equipe",
       "estado": "a_confirmar",
       "referencia_editorial": true
+    },
+    {
+      "alvo": "eventos/origem/data",
+      "valor": "2016",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-26",
+      "evidencias": [
+        {
+          "fonte_id": "f-ff7ebb1bfb",
+          "localizacao": "Campo created_at: 2016-08-13T05:26:41Z"
+        }
+      ]
+    },
+    {
+      "alvo": "eventos/origem/tipo_evento",
+      "valor": "outro",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-26",
+      "evidencias": [
+        {
+          "fonte_id": "f-ff7ebb1bfb",
+          "localizacao": "Campo created_at: 2016-08-13T05:26:41Z"
+        }
+      ]
+    },
+    {
+      "alvo": "eventos/origem/descricao",
+      "valor": "criação do repositório oficial no GitHub",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-26",
+      "evidencias": [
+        {
+          "fonte_id": "f-ff7ebb1bfb",
+          "localizacao": "Campo created_at: 2016-08-13T05:26:41Z"
+        }
+      ]
     }
   ],
   "atributos": {

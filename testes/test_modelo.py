@@ -1,5 +1,5 @@
 """Prova que a validação aceita os dados atuais e recusa cada tipo de erro."""
-import ast, copy, json, pathlib, subprocess, sys, unittest
+import ast, copy, json, pathlib, re, subprocess, sys, unicodedata, unittest
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent / 'ferramentas'))
 import validar as v
 
@@ -171,6 +171,218 @@ class Modelo(unittest.TestCase):
             for site in (g, d):
                 if nome in site:
                     self.assertRegex(site[nome]['empresa'], rf'\(origem\); {atual} \(mantenedora\)$')
+
+    def test_correcoes_da_segunda_auditoria(self):
+        g, d = ({f['nome']: f for f in v.ler(f'sites/{s}/linguagens.json')} for s in ('geral', 'dev'))
+        for f in (g['Scala'], d['Scala']):
+            self.assertEqual((f['ano_de_lançamento'], f['estado_ano']), (2004, 'divergente')); self.assertIn('10-years-of-scala', f['fonte_ano'])
+            self.assertEqual(f['divergencia_ano'], [{'valor': '2003', 'fonte': 'https://www.scala-lang.org/old/node/239'}])
+        af = [a for a in self.b['itens']['scala']['afirmacoes'] if a['alvo'] == 'eventos/origem/data']
+        self.assertEqual({(a['valor'], a['estado'], a['referencia_editorial']) for a in af}, {('2004', 'divergente', True), ('2003', 'divergente', False)})
+        self.assertNotIn('plataformas', g['Visual Basic'])
+        for nome in ('OWL', 'SPARQL'):
+            self.assertNotIn('alvo_compilacao', g[nome])
+        for nome in ('Solidity', 'Vyper'):
+            self.assertEqual(g[nome]['gerenciamento_memoria'], d[nome]['gerenciamento_memoria'])
+
+
+class Provas(unittest.TestCase):
+    """Valor novo ou alterado só passa com evidência localizada. Aqui, os dados atuais fazem o papel da main."""
+    def setUp(self):
+        self.b, self.p = copy.deepcopy(BASE), v.ler('dados/pendencias.json')
+        self.x = self.b['itens']['zig']
+
+    def erros(self):
+        return v.sem_prova(self.b, self.p) + v.contra_base(self.b, self.p, BASE['itens'])
+
+    def recusa(self, trecho):
+        erros = self.erros()
+        self.assertTrue(any(trecho in e for e in erros), erros[:5])
+
+    def afirmacao(self, item, alvo):
+        return next(a for a in self.b['itens'][item]['afirmacoes'] if a['alvo'] == alvo and a['referencia_editorial'])
+
+    def provar(self, item, alvo, valor, **mais):
+        """Afirmação que a main não tem. Sem localização, a menos que o teste informe."""
+        x = self.b['itens'][item]
+        x['afirmacoes'] = [a for a in x['afirmacoes'] if a['alvo'] != alvo]
+        a = {'alvo': alvo, 'valor': valor, 'estado': 'confirmada', 'referencia_editorial': True, 'data_conferencia': '2026-12-27', 'evidencias': [{'fonte_id': self.b['fontes'][0]['fonte_id']}]} | mais
+        x['afirmacoes'].append(a); self.p.get(item, {}).pop(alvo, None)
+        return a
+
+    def test_dados_atuais(self):
+        self.assertEqual(self.erros(), [])
+
+    # Os seis casos da revisão de 26/12/2026: todos passavam antes desta regra
+    def test_caso_1_organizacao_trocada_com_o_resumo_da_pendencia_refeito(self):
+        self.x['organizacao'] = 'Empresa inventada'; self.p['zig']['organizacao'] = v.resumo('Empresa inventada')
+        self.assertEqual(v.sem_prova(self.b, self.p), [])  # só a comparação com a main percebe
+        self.recusa('zig: organizacao: valor novo'); self.recusa('zig: organizacao: pendência que não corresponde')
+
+    def test_caso_2_afirmacao_nova_sem_localizacao_e_com_data_antiga(self):
+        self.x['organizacao'] = 'Outra'
+        a = self.provar('zig', 'organizacao', 'Outra', data_conferencia='2020-01-01')
+        for local in (None, '', '  ', '\u00a0', '\u200b', ' . '):
+            if local is not None:
+                a['evidencias'][0]['localizacao'] = local
+            self.recusa('zig: organizacao: afirmação nova ou alterada sem a localização')
+        a['evidencias'][0]['localizacao'] = 'Seção 1'
+        self.assertEqual(self.erros(), [])
+
+    def test_caso_3_anuncio_vira_primeira_versao(self):
+        ev = self.b['itens']['bigquery']['eventos'][0]
+        self.assertEqual(ev['tipo_evento'], 'anuncio')
+        ev['tipo_evento'] = 'primeira_versao'; self.recusa(f'bigquery: eventos/{ev["evento_id"]}/tipo_evento: valor novo')
+        ev['descricao'] = 'primeira versão pública'; self.recusa(f'bigquery: eventos/{ev["evento_id"]}/descricao: valor novo')
+
+    def test_caso_4_autoria_ficticia_como_incerta_com_o_link_anterior(self):
+        self.x['autoria'] = 'Pessoa Inventada'; a = self.afirmacao('zig', 'autoria')
+        a |= {'valor': 'Pessoa Inventada', 'estado': 'a_confirmar'}
+        self.recusa('zig: autoria: afirmação a confirmar não pode levar a fonte'); self.recusa('zig: autoria: perdeu a comprovação')
+        del a['evidencias']; self.recusa('zig: autoria: perdeu a comprovação')
+
+    def test_caso_5_cobol_como_destino_de_compilacao_do_rust(self):
+        for site in ('geral', 'dev'):
+            self.b = copy.deepcopy(BASE); self.b['itens']['rust']['publicacao'][site]['rotulos']['alvo_compilacao'] = 'COBOL'
+            self.recusa(f'rust: publicacao/{site}/alvo_compilacao: valor novo')
+
+    def test_caso_6_memoria_ficticia_no_solidity(self):
+        for site in ('geral', 'dev'):
+            self.b = copy.deepcopy(BASE); self.b['itens']['solidity']['publicacao'][site]['rotulos']['memoria'] = 'Memória gerida por duendes'
+            self.assertTrue(any('solidity' in e and 'memoria' in e for e in v.validar(self.b)))  # difere da afirmação
+            self.afirmacao('solidity', f'publicacao/{site}/memoria')['valor'] = 'Memória gerida por duendes'  # e com a afirmação trocada junto
+            self.recusa(f'solidity: publicacao/{site}/memoria: o valor mudou, mas a prova é a mesma')
+
+    # Outras tentativas de contornar a regra
+    def test_prova_antiga_com_outra_formatacao_continua_antiga(self):
+        original = self.afirmacao('fastify', 'organizacao')['evidencias']
+        formatos = {
+            'igual': lambda t: t, 'espaço no início': lambda t: '  ' + t, 'espaço no fim': lambda t: t + ' ', 'espaços repetidos': lambda t: t.replace(' ', '   '),
+            'tabulação e quebra de linha': lambda t: '\t' + t.replace(' ', '\n'), 'espaço inseparável': lambda t: t.replace(' ', '\u00a0'), 'caractere invisível': lambda t: t[:2] + '\u200b' + t[2:] + '\ufeff',
+            'Unicode decomposto': lambda t: unicodedata.normalize('NFD', t), 'letras de largura dupla': lambda t: ''.join(chr(ord(c) + 0xfee0) if '!' <= c <= '~' else c for c in t),
+            'maiúsculas': str.upper, 'pontuação': lambda t: '"' + t.replace(' ', ' - ') + '."'}
+        base = copy.deepcopy(BASE['itens'])
+        # Localização com acento, para que a forma decomposta seja mesmo diferente
+        for x in (base['fastify'], self.b['itens']['fastify']):
+            next(a for a in x['afirmacoes'] if a['alvo'] == 'organizacao')['evidencias'] = [dict(p, localizacao='Seção 1, organização atual') for p in original]
+        for nome, mudar in formatos.items():
+            with self.subTest(nome):
+                self.b['itens']['fastify']['organizacao'] = 'Fundação Inventada'
+                a = self.afirmacao('fastify', 'organizacao'); texto = mudar('Seção 1, organização atual')
+                a |= {'valor': 'Fundação Inventada', 'evidencias': [dict(p, localizacao=texto) for p in original]}
+                erros = v.contra_base(self.b, self.p, base)
+                self.assertIn('fastify: organizacao: o valor mudou, mas a prova é a mesma do valor anterior', erros)
+                self.assertEqual(a['evidencias'][0]['localizacao'], texto)  # o conteúdo gravado não é tocado
+        a['evidencias'] = [dict(p, localizacao='Seção 2, organização atual') for p in original]
+        self.assertEqual(v.contra_base(self.b, self.p, base), [])  # outro trecho da mesma fonte é outra prova
+
+    def test_pendencia_nao_pode_ser_acrescentada_nem_trocada(self):
+        self.p['zig']['autoria'] = v.resumo(self.x['autoria']); self.recusa('zig: autoria: pendência')
+        self.p = v.ler('dados/pendencias.json'); self.p['zig']['organizacao'] = '0' * 12; self.recusa('zig: organizacao: pendência que não corresponde')
+        self.p = v.ler('dados/pendencias.json'); self.p['inventado'] = {'nome': '0' * 12}; self.recusa('inventado: nome: pendência que não corresponde')
+
+    def test_valor_nao_perde_a_prova(self):
+        self.x['afirmacoes'].remove(self.afirmacao('zig', 'autoria')); self.p['zig']['autoria'] = v.resumo(self.x['autoria'])
+        self.recusa('zig: autoria: perdeu a comprovação')
+
+    def test_a_confirmar_nao_serve_para_trocar_valor_existente(self):
+        self.b['itens']['kotlin']['autoria'] = 'Outra pessoa'; self.provar('kotlin', 'autoria', 'Outra pessoa', estado='a_confirmar'); del self.afirmacao('kotlin', 'autoria')['evidencias']
+        self.recusa('kotlin: autoria: valor novo')
+
+    def test_cada_campo_alterado_e_recusado(self):
+        for mudar in (lambda x: x.update(organizacao='Outra'), lambda x: x.update(nome='Outro'), lambda x: x['atributos'].update(paradigmas=['Lógica']),
+                      lambda x: x['publicacao']['dev']['rotulos'].update(memoria='GC'), lambda x: x['atributos'].update(licenca='MIT')):
+            self.b = copy.deepcopy(BASE); mudar(self.b['itens']['zig'])
+            self.assertEqual(len([e for e in v.contra_base(self.b, self.p, BASE['itens']) if 'valor novo' in e]), 1)
+
+    def test_item_novo_sem_prova(self):
+        novo = copy.deepcopy(self.x); novo['afirmacoes'] = []; self.b['itens']['novo'] = novo
+        self.recusa('novo: organizacao: valor novo'); self.recusa('novo: autoria: valor novo')
+
+    def test_pendencia_resolvida_sai_da_lista(self):
+        self.p['zig']['campo'] = 'x'; self.recusa('zig: campo: pendência resolvida')
+
+    def test_sem_a_main_a_conferencia_para(self):
+        with self.assertRaises(subprocess.CalledProcessError):
+            v.itens_do_git('referencia-que-nao-existe')
+
+    def test_link_so_aparece_quando_a_fonte_comprova(self):
+        a = self.afirmacao('zig', 'autoria'); a['estado'] = 'a_confirmar'
+        f = next(f for f in v.gerar(self.b, 'geral') if f['nome'] == 'Zig')
+        self.assertEqual(f['estado_autor'], 'a_confirmar'); self.assertNotIn('fonte_autor', f)
+
+
+class EntreSites(unittest.TestCase):
+    """Memória e plataforma têm textos diferentes nos dois sites, mas precisam dizer a mesma coisa.
+
+    O vocabulário é fechado: texto que não está aqui é recusado até alguém dizer o que ele significa.
+    """
+    MEMORIA = {
+        'gc': ['GC', 'GC (Boehm)', 'GC (JavaScript)', 'Garbage collector do JavaScript', 'garbage collector da JVM', 'coleta de lixo automática', 'coletor de lixo automático',
+               'coletor de lixo .NET', 'coletor de lixo incremental', 'coleta de lixo incremental ou por gerações', 'coleta de lixo por processo', 'Coletor de lixo e retrocesso (backtracking)',
+               'GC da JVM, do WebAssembly (WasmGC) ou do Kotlin/Native, conforme o destino; no JavaScript, a confirmar'],
+        'referencias': ['Contagem de referências', 'contagem automática de referências', 'contagem de referências automática', 'Contagem de referências (ORC); outros modos opcionais'],
+        'referencias e gc': ['Contagem de referências e GC', 'contagem de referências e GC'],
+        'manual': ['Manual', 'Manual (allocators explícitos)', 'Manual (pointers, new/dispose)', 'Manual, com liberação automática de arrays locais', 'manual pelo programador'],
+        'posse e emprestimo': ['Ownership e borrowing', 'ownership e borrow checker'],
+        'posse e tipos lineares': ['Ownership e tipos lineares', 'ownership e tipos lineares'],
+        'evm': ['Memória da EVM, sem coletor de lixo'],
+        'qubits': ['Qubits alocados com use ou borrow e liberados no fim do escopo', 'Qubits liberados no fim do escopo'],
+        'estatica': ['Estática', 'Estática, em geral'],
+        'pilha': ['Automático (pilha)'], 'varia': ['Automático (varia por dialeto)'], 'automatico': ['Automático'],
+        'nao se aplica: shell': ['N/A (Shell)', 'Não se aplica (gerenciada pelo interpretador)'],
+        'nao se aplica: banco': ['N/A (Banco de Dados)', 'N/A (declarativo, gerido pelo engine)'], 'nao se aplica: quantico': ['N/A (Quântico)']}
+    # Plataformas que cada texto do geral declara, nos termos do filtro de plataformas
+    DESTINOS = {
+        'JVM': {'JVM'}, 'bytecode JVM': {'JVM'}, 'JVM, JavaScript, WebAssembly e código nativo': {'JVM', 'JavaScript'}, 'JavaScript': {'JavaScript'}, 'código nativo ou JavaScript': {'JavaScript'},
+        'C, JavaScript ou código nativo': {'JavaScript'}, 'EVM (Ethereum Virtual Machine)': {'EVM'}, 'EVM': {'EVM'}, 'bytecode BEAM': {'BEAM'},
+        'bytecode CIL intermediário': {'.NET'}, 'bytecode CIL/.NET': {'.NET'}, 'bytecode .NET intermediário': {'.NET'}} | dict.fromkeys([
+        None, 'Bytecode ou interpretação', 'Código de máquina', 'Código nativo', 'Interpretado / Compilado', 'Mainframe (z/OS) ou código nativo', 'Native', 'Query plan (banco de dados)',
+        'Simulador ou computador quântico', 'bytecode com compilação JIT', 'bytecode interno Zend Engine', 'bytecode interno interpretado', 'bytecode interpretado (.pyc)',
+        'bytecode interpretado internamente', 'bytecode para máquina virtual', 'código de máquina JIT', 'código de máquina nativo', 'código de máquina x86-64', 'código nativo ou bytecode',
+        'código nativo via LLVM', 'código nativo de máquina', 'interpretado diretamente pelo shell'], frozenset())
+    ALVOS = {None: set(), 'JVM': {'JVM'}, 'JavaScript': {'JavaScript'}, 'EVM': {'EVM'}, 'BEAM': {'BEAM'}, 'CLR': {'.NET'}, 'HHVM': {'HHVM'}}
+    # Contradições conhecidas, à espera da taxonomia (PR B). Cada uma precisa continuar existindo para ficar aqui
+    MEMORIA_PENDENTE = {'MATLAB'}
+    PLATAFORMA_PENDENTE = {'Nim', 'Kotlin'}
+
+    def setUp(self):
+        self.g, self.d = ({f['nome']: f for f in v.ler(f'sites/{s}/linguagens.json')} for s in ('geral', 'dev'))
+        self.comuns = [n for n in self.d if n in self.g]
+
+    @classmethod
+    def memoria_difere(cls, g, d):
+        """Verdadeiro também para texto desconhecido, mesmo que seja igual nos dois sites."""
+        sentido = {t: k for k, textos in cls.MEMORIA.items() for t in textos}
+        a, b = (sentido.get(f.get('gerenciamento_memoria')) for f in (g, d))
+        return a is None or a != b
+
+    @classmethod
+    def plataforma_difere(cls, g, d):
+        a, b = cls.DESTINOS.get(g.get('alvo_compilacao')), cls.ALVOS.get(d.get('alvo_compilacao'))
+        return a is None or b is None or not (set(a) == b == set(g.get('plataformas', [])))
+
+    def test_compara_todas_as_fichas_em_comum(self):
+        self.assertEqual(len(self.comuns), 56)
+
+    def test_memoria(self):
+        self.assertEqual({n for n in self.comuns if self.memoria_difere(self.g[n], self.d[n])}, self.MEMORIA_PENDENTE)
+
+    def test_plataforma(self):
+        self.assertEqual({n for n in self.comuns if self.plataforma_difere(self.g[n], self.d[n])}, self.PLATAFORMA_PENDENTE)
+
+    def test_vocabulario_das_fichas_que_estao_em_um_so_site(self):
+        self.assertEqual([n for n, f in self.d.items() if f.get('alvo_compilacao') not in self.ALVOS], [])
+
+    def test_o_comparador_percebe_contradicao(self):
+        for texto in ('Memória gerida por duendes', 'GC', 'Manual'):  # caso 6, e textos válidos de outro mecanismo
+            f = {'gerenciamento_memoria': texto}
+            self.assertTrue(self.memoria_difere(self.g['Solidity'], f)); self.assertTrue(self.memoria_difere(f, self.d['Solidity']))
+        inventado = {'gerenciamento_memoria': 'Memória gerida por duendes'}; self.assertTrue(self.memoria_difere(inventado, inventado))
+        for texto in ('COBOL', 'JVM'):  # caso 5, e um destino válido de outra linguagem
+            f = {'alvo_compilacao': texto}
+            self.assertTrue(self.plataforma_difere(self.g['Rust'], f)); self.assertTrue(self.plataforma_difere(f, self.d['Rust']))
+        self.assertTrue(self.plataforma_difere(self.g['Rust'] | {'plataformas': ['JVM']}, self.d['Rust']))
 
 
 if __name__ == '__main__':

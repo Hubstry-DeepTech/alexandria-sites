@@ -11,7 +11,7 @@
   "classificacao": "proposta",
   "autoria": "Jiten Vaidya, Sugu Sougoumarane",
   "organizacao": "PlanetScale",
-  "proposito": "Banco MySQL gerenciado sobre Vitess",
+  "proposito": "Bancos gerenciados: MySQL, sobre Vitess, e PostgreSQL",
   "documentacao": "f-c7f5478749",
   "eventos": [
     {
@@ -40,6 +40,19 @@
       "valor": "Jiten Vaidya, Sugu Sougoumarane",
       "estado": "a_confirmar",
       "referencia_editorial": true
+    },
+    {
+      "alvo": "proposito",
+      "valor": "Bancos gerenciados: MySQL, sobre Vitess, e PostgreSQL",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-26",
+      "evidencias": [
+        {
+          "fonte_id": "f-c7f5478749",
+          "localizacao": "Produtos Vitess, Neki e Postgres"
+        }
+      ]
     }
   ],
   "atributos": {},

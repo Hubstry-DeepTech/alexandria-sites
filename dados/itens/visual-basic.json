@@ -84,10 +84,7 @@
       "subgrupo": "Propósito geral",
       "rotulos": {
         "memoria": "Contagem de referências",
-        "memoria_grupo": "Contagem de referências",
-        "plataformas": [
-          ".NET"
-        ]
+        "memoria_grupo": "Contagem de referências"
       }
     },
     "dev": {

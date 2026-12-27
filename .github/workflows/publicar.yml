@@ -12,6 +12,8 @@ jobs:
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          fetch-depth: 2 # HEAD^1 é a main antes da mudança
       - run: node testes/verificar.js
       - run: npm ci --ignore-scripts --no-audit --no-fund && npm test
         working-directory: testes
@@ -22,7 +24,7 @@ jobs:
         run: |
           python3 -m venv /tmp/venv
           /tmp/venv/bin/pip install -q --require-hashes --only-binary :all: -r ferramentas/requisitos.txt
-          /tmp/venv/bin/python ferramentas/validar.py
+          /tmp/venv/bin/python ferramentas/validar.py contra HEAD^1
           /tmp/venv/bin/python testes/test_modelo.py
   publicar:
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'

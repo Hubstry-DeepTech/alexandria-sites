@@ -25,7 +25,7 @@ for (const site of ['geral', 'dev']) {
     p.digitar('recomendParadigma', 'funcional'); p.window.recomendarPorParadigma(); assert.match(p.window.document.body.textContent, /Haskell/);
     p.window.helloAll(); p.window.mostrarMatriz(); p.window.mostrarDetalhes('Zig');
     assert.match(p.$('detalheConteudo').textContent, /Andrew Kelley/); assert.doesNotMatch(p.window.document.querySelector('#detalheConteudo').textContent, /undefined|null/);
-    assert.match(p.$('conferencia').textContent, new RegExp(String(p.dados.filter(x => x.fonte_ano).length)));
+    assert.match(p.$('conferencia').textContent, new RegExp(String(p.dados.filter(x => x.estado_ano !== 'a_confirmar').length)));
     assert.deepEqual(p.erros, []);
   });
   test(`${site}: toda ficha abre, e a que não tem fonte avisa`, async () => {
@@ -33,10 +33,25 @@ for (const site of ['geral', 'dev']) {
     for (const x of p.dados) {
       p.window.mostrarDetalhes(x.nome); const t = p.$('detalheConteudo').textContent;
       assert.ok(t.includes(x.nome)); assert.doesNotMatch(t, /undefined/, x.nome);
-      assert.equal(/a confirmar em fonte primária/.test(t), !x.fonte_ano, x.nome);
-      const lingua = site === 'dev' || ['Linguagem', 'Dados e análise', 'IA e modelos'].includes(x.categoria);
-      assert.equal(/autoria a confirmar/.test(t), lingua && !x.fonte_autor, x.nome);
+      assert.equal(/a confirmar em fonte primária/.test(t), x.estado_ano === 'a_confirmar', x.nome);
+      assert.equal(/autoria a confirmar/.test(t), x.estado_autor === 'a_confirmar', x.nome);
       if (x.fonte_autor) assert.ok([...p.$('detalheConteudo').querySelectorAll('a')].some(a => a.getAttribute('href') === x.fonte_autor), x.nome);
+    }
+  });
+  test(`${site}: o aviso vem do estado, mesmo que haja um link`, async () => {
+    const base = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'sites', site, 'linguagens.json'))).find(x => x.nome === 'Zig');
+    const p = await abrir(site, [{ ...base, nome: 'Incerta', estado_ano: 'a_confirmar', estado_autor: 'a_confirmar' }]);
+    p.window.mostrarDetalhes('Incerta'); const t = p.$('detalheConteudo').textContent;
+    assert.match(t, /a confirmar em fonte primária/); assert.match(t, /autoria a confirmar/);
+    assert.ok(![...p.$('detalheConteudo').querySelectorAll('a')].some(a => [base.fonte_ano, base.fonte_autor].filter(f => f !== base.documentacao_oficial).includes(a.getAttribute('href'))));
+  });
+  test(`${site}: a divergência do Scala aparece em todos os idiomas`, async () => {
+    const p = await abrir(site);
+    for (const [l, frase] of site === 'geral' ? [['pt', 'outra fonte indica'], ['en', 'another source says'], ['es', 'otra fuente indica']] : [['pt', 'outra fonte indica']]) {
+      if (site === 'geral') p.window.changeLanguage(l);
+      p.window.mostrarDetalhes('Scala'); const d = p.$('detalheConteudo');
+      assert.match(d.textContent, new RegExp(`2004.*${frase} 2003`, 's'), l);
+      for (const f of ['10-years-of-scala', 'old/node/239']) assert.ok([...d.querySelectorAll('a')].some(a => a.href.includes(f)), l + f);
     }
   });
   test(`${site}: texto malicioso não vira código`, async () => {

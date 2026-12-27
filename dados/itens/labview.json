@@ -15,16 +15,16 @@
   "eventos": [
     {
       "evento_id": "origem",
-      "tipo_evento": "inicio_projeto",
+      "tipo_evento": "primeira_versao",
       "data": "1986",
       "precisao_temporal": "ano",
-      "descricao": "criação"
+      "descricao": "primeiro lançamento"
     }
   ],
   "afirmacoes": [
     {
-      "alvo": "eventos/origem/data",
-      "valor": "1986",
+      "alvo": "autoria",
+      "valor": "Jeff Kodosky e equipe",
       "estado": "confirmada",
       "referencia_editorial": true,
       "data_conferencia": "2026-12-24",
@@ -35,14 +35,41 @@
       ]
     },
     {
-      "alvo": "autoria",
-      "valor": "Jeff Kodosky e equipe",
+      "alvo": "eventos/origem/data",
+      "valor": "1986",
       "estado": "confirmada",
       "referencia_editorial": true,
-      "data_conferencia": "2026-12-24",
+      "data_conferencia": "2026-12-26",
       "evidencias": [
         {
-          "fonte_id": "f-2d2d4e214c"
+          "fonte_id": "f-2d2d4e214c",
+          "localizacao": "Trecho sobre o LabVIEW: lançado pela primeira vez em 1986"
+        }
+      ]
+    },
+    {
+      "alvo": "eventos/origem/tipo_evento",
+      "valor": "primeira_versao",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-26",
+      "evidencias": [
+        {
+          "fonte_id": "f-2d2d4e214c",
+          "localizacao": "Trecho sobre o LabVIEW: lançado pela primeira vez em 1986"
+        }
+      ]
+    },
+    {
+      "alvo": "eventos/origem/descricao",
+      "valor": "primeiro lançamento",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-26",
+      "evidencias": [
+        {
+          "fonte_id": "f-2d2d4e214c",
+          "localizacao": "Trecho sobre o LabVIEW: lançado pela primeira vez em 1986"
         }
       ]
     }

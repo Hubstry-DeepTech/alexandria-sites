@@ -9,7 +9,7 @@
   "classificacao": "proposta",
   "autoria": "Equipe da Anthropic",
   "organizacao": "Anthropic",
-  "proposito": "Programação de sistemas com verificação formal da representação intermediária (MIR) até o executável; prévia de pesquisa, não indicada para produção",
+  "proposito": "Programação de sistemas com verificação formal da representação intermediária (MIR) até o executável, sob as hipóteses de um modelo de x86 e Linux e só quando compilada com provas; a passagem do código-fonte à MIR é aceita sem prova. Prévia de pesquisa, sem manutenção, não indicada para produção",
   "documentacao": "f-855549c9d3",
   "eventos": [
     {
@@ -49,14 +49,18 @@
     },
     {
       "alvo": "proposito",
-      "valor": "Programação de sistemas com verificação formal da representação intermediária (MIR) até o executável; prévia de pesquisa, não indicada para produção",
+      "valor": "Programação de sistemas com verificação formal da representação intermediária (MIR) até o executável, sob as hipóteses de um modelo de x86 e Linux e só quando compilada com provas; a passagem do código-fonte à MIR é aceita sem prova. Prévia de pesquisa, sem manutenção, não indicada para produção",
       "estado": "confirmada",
       "referencia_editorial": true,
       "data_conferencia": "2026-12-26",
       "evidencias": [
         {
-          "fonte_id": "f-778518f139",
+          "fonte_id": "f-533365ffc7",
           "localizacao": "Abertura, Overview e Security considerations"
+        },
+        {
+          "fonte_id": "f-4c5cda718f",
+          "localizacao": "Abertura e seção What is trusted"
         }
       ]
     }

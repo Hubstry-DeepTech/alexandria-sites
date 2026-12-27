@@ -44,6 +44,19 @@
           "fonte_id": "f-65420a829c"
         }
       ]
+    },
+    {
+      "alvo": "publicacao/geral/memoria",
+      "valor": "coleta de lixo incremental ou por gerações",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-26",
+      "evidencias": [
+        {
+          "fonte_id": "f-fe70d63ffb",
+          "localizacao": "Seções Incremental e Generational Garbage Collection"
+        }
+      ]
     }
   ],
   "atributos": {
@@ -89,7 +102,7 @@
       "categoria": "Linguagem",
       "subgrupo": "Scripts e automação",
       "rotulos": {
-        "memoria": "coleta de lixo incremental",
+        "memoria": "coleta de lixo incremental ou por gerações",
         "memoria_grupo": "GC",
         "alvo_compilacao": "bytecode para máquina virtual",
         "ambiente_execucao": "máquina virtual Lua (PUC-Rio)"

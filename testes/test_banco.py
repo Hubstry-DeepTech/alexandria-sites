@@ -83,6 +83,8 @@ class Banco(unittest.TestCase):
 
     def test_valor_publicado_diferente_da_referencia(self):
         self.x['autoria'] = 'Outra pessoa'; self.recusa(psycopg.errors.CheckViolation)
+        for campo in ('tipo_evento', 'descricao'):  # o fato que a data marca também precisa bater com a afirmação
+            self.b = copy.deepcopy(BASE); self.b['itens']['pytorch']['eventos'][0][campo] = 'primeira_versao'; self.recusa(psycopg.errors.CheckViolation)
 
     def test_referencias_inexistentes(self):
         for mudar in (lambda x: x.update(areas_atlas=['nao-existe']), lambda x: x.update(relacoes=[{'tipo': 'relacionado_a_linguagem', 'destino': 'nada'}]),

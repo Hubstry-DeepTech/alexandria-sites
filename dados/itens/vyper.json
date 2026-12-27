@@ -38,6 +38,19 @@
       "valor": "Vitalik Buterin e comunidade",
       "estado": "a_confirmar",
       "referencia_editorial": true
+    },
+    {
+      "alvo": "publicacao/dev/memoria",
+      "valor": "Memória da EVM, sem coletor de lixo",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-26",
+      "evidencias": [
+        {
+          "fonte_id": "f-aa8437221e",
+          "localizacao": "Alocação e liberação feitas pelo próprio compilador"
+        }
+      ]
     }
   ],
   "atributos": {
@@ -91,7 +104,7 @@
     "dev": {
       "posicao": 11,
       "rotulos": {
-        "memoria": "Manual",
+        "memoria": "Memória da EVM, sem coletor de lixo",
         "alvo_compilacao": "EVM"
       }
     }

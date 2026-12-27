@@ -4,7 +4,6 @@ const raiz = path.join(__dirname, '..', 'sites');
 const ler = s => JSON.parse(fs.readFileSync(path.join(raiz, s, 'linguagens.json'), 'utf8'));
 const sites = { geral: ler('geral'), dev: ler('dev') };
 const CATEGORIAS = ['Linguagem', 'IDE', 'Biblioteca', 'Framework', 'Execução', 'Dados e análise', 'IA e modelos', 'Banco de Dados', 'DevOps', 'Observabilidade'];
-const COM_AUTORIA = ['Linguagem', 'Dados e análise', 'IA e modelos'];
 const erros = [];
 for (const [site, lista] of Object.entries(sites)) {
   execFileSync(process.execPath, ['--check', path.join(raiz, site, 'app.js')]);
@@ -20,8 +19,12 @@ for (const [site, lista] of Object.entries(sites)) {
     if (/^console\.log/.test(x.hello_world || '') && !['JavaScript', 'TypeScript'].includes(x.nome)) e('exemplo em JavaScript');
     if (/[\u4e00-\u9fff]/.test(JSON.stringify(x))) e('texto em chinês');
     try { if (new URL(x.documentacao_oficial).protocol !== 'https:') e('link sem https'); } catch { e('link inválido'); }
+    for (const k of ['ano', 'autor']) {
+      if (!['confirmada', 'divergente', 'a_confirmar'].includes(x['estado_' + k])) e('sem estado: ' + k);
+      if (!!x['fonte_' + k] !== (x['estado_' + k] !== 'a_confirmar')) e('a fonte precisa acompanhar o estado: ' + k);
+      if (x['divergencia_' + k] && x['estado_' + k] !== 'divergente') e('divergência sem o estado correspondente: ' + k);
+    }
     if (!!x.fonte_ano !== !!x.marco_ano) e('fonte do ano e marco precisam vir juntos');
-    if (x.fonte_autor && site === 'geral' && !COM_AUTORIA.includes(x.categoria)) e('fonte do autor só foi conferida em ' + COM_AUTORIA.join(', '));
     if (['Dados e análise', 'IA e modelos'].includes(x.categoria)) for (const k of ['tipo', 'fonte_ano', 'fonte_autor', 'licenca', 'regime', 'fonte_licenca', 'licenca_conferida', 'tipo_evento', 'traducoes']) if (!x[k]) e('sem ' + k);
     if (site === 'geral' && x.marco_ano && !x.tipo_evento) e('ano sem tipo de evento');
     for (const l of x.traducoes ? ['en', 'es'] : []) { const v = x.traducoes[l]; if (!v?.propósito || v.propósito === x.propósito || (x.marcos && v.marcos?.length !== x.marcos.length)) e('tradução incompleta: ' + l); }
@@ -37,7 +40,7 @@ for (const x of sites.geral) for (const l of x.linguagens_relacionadas || []) if
 const ESPERADO = { geral: 198, dev: 64 };
 for (const [k, n] of Object.entries(ESPERADO)) if (sites[k].length !== n) erros.push(`${k}: ${sites[k].length} fichas, esperado ${n}`);
 // A mesma linguagem precisa ter os mesmos dados nos dois sites. Memória e plataforma ficam de fora: o dev usa rótulos curtos para os filtros
-const COMUNS = ['ano_de_lançamento', 'marco_ano', 'fonte_ano', 'empresa', 'autor', 'fonte_autor', 'propósito', 'paradigma', 'hello_world', 'estrutura_condicional', 'estrutura_loop', 'operadores_matemáticos', 'operadores_lógicos', 'formas_sintáticas_principais', 'ides_principais', 'bibliotecas_principais', 'documentacao_oficial'];
+const COMUNS = ['ano_de_lançamento', 'marco_ano', 'fonte_ano', 'estado_ano', 'divergencia_ano', 'empresa', 'autor', 'fonte_autor', 'estado_autor', 'divergencia_autor', 'propósito', 'paradigma', 'hello_world', 'estrutura_condicional', 'estrutura_loop', 'operadores_matemáticos', 'operadores_lógicos', 'formas_sintáticas_principais', 'ides_principais', 'bibliotecas_principais', 'documentacao_oficial'];
 for (const d of sites.dev) {
   const g = sites.geral.find(x => x.nome === d.nome);
   if (g) for (const k of COMUNS) if (JSON.stringify(g[k]) !== JSON.stringify(d[k])) erros.push(`${d.nome}: ${k} difere entre geral e dev`);

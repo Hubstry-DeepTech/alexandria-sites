@@ -9,7 +9,7 @@
   ],
   "classificacao": "proposta",
   "autoria": "Kohsuke Kawaguchi",
-  "organizacao": "Jenkins Project (anteriormente Oracle)",
+  "organizacao": "Projeto Jenkins, antes Hudson",
   "proposito": "Servidor de automação para integração contínua",
   "documentacao": "f-9a80c85856",
   "eventos": [
@@ -39,6 +39,19 @@
       "valor": "Kohsuke Kawaguchi",
       "estado": "a_confirmar",
       "referencia_editorial": true
+    },
+    {
+      "alvo": "organizacao",
+      "valor": "Projeto Jenkins, antes Hudson",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-26",
+      "evidencias": [
+        {
+          "fonte_id": "f-9f6e39acd7",
+          "localizacao": "Proposta de mudança de nome"
+        }
+      ]
     }
   ],
   "atributos": {},
