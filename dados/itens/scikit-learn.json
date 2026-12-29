@@ -37,8 +37,15 @@
     {
       "alvo": "autoria",
       "valor": "David Cournapeau e equipe",
-      "estado": "a_confirmar",
-      "referencia_editorial": true
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-29",
+      "evidencias": [
+        {
+          "fonte_id": "f-c59cf3d48b",
+          "localizacao": "History: \"This project was started in 2007 as a Google Summer of Code project by David Cournapeau\"; depois cita a equipe que assumiu"
+        }
+      ]
     }
   ],
   "atributos": {

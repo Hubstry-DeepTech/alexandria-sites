@@ -37,8 +37,19 @@
     {
       "alvo": "autoria",
       "valor": "Matt T. Proud, Julius Volz e equipe da SoundCloud",
-      "estado": "a_confirmar",
-      "referencia_editorial": true
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-29",
+      "evidencias": [
+        {
+          "fonte_id": "f-f30f76cf37",
+          "localizacao": "Who wrote Prometheus?: \"initially started privately by Matt T. Proud and Julius Volz\""
+        },
+        {
+          "fonte_id": "f-e7be7b9211",
+          "localizacao": "What is Prometheus?: \"originally built at SoundCloud\""
+        }
+      ]
     }
   ],
   "atributos": {},

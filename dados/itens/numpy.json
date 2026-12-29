@@ -37,8 +37,15 @@
     {
       "alvo": "autoria",
       "valor": "Travis Oliphant",
-      "estado": "a_confirmar",
-      "referencia_editorial": true
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-29",
+      "evidencias": [
+        {
+          "fonte_id": "f-ba713c4b87",
+          "localizacao": "Emeritus: \"Travis Oliphant (project founder, 2005-2012)\"; a página data a criação de 2005"
+        }
+      ]
     }
   ],
   "atributos": {

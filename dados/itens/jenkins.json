@@ -37,8 +37,15 @@
     {
       "alvo": "autoria",
       "valor": "Kohsuke Kawaguchi",
-      "estado": "a_confirmar",
-      "referencia_editorial": true
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-29",
+      "evidencias": [
+        {
+          "fonte_id": "f-d150bb4a56",
+          "localizacao": "Biografia do autor: \"Kohsuke is the creator of Jenkins\""
+        }
+      ]
     },
     {
       "alvo": "organizacao",

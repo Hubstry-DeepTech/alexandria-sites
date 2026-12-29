@@ -37,8 +37,15 @@
     {
       "alvo": "autoria",
       "valor": "Brandon Bayer",
-      "estado": "a_confirmar",
-      "referencia_editorial": true
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-29",
+      "evidencias": [
+        {
+          "fonte_id": "f-7850ab3105",
+          "localizacao": "Blitz is a Community Project: \"was initially started by Brandon Bayer\""
+        }
+      ]
     }
   ],
   "atributos": {},

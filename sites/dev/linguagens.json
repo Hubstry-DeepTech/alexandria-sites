@@ -142,7 +142,8 @@
     "marco_ano": "anúncio público",
     "estado_ano": "confirmada",
     "fonte_ano": "https://blog.jetbrains.com/kotlin/2011/07/hello-world-2/",
-    "estado_autor": "a_confirmar",
+    "estado_autor": "confirmada",
+    "fonte_autor": "https://www.abreslav.com/",
     "paradigma": [
       "Orientado a Objetos",
       "Funcional"
