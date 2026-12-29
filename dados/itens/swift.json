@@ -44,6 +44,19 @@
           "fonte_id": "f-6e38aa9ca4"
         }
       ]
+    },
+    {
+      "alvo": "publicacao/dev/alvo_compilacao",
+      "valor": "Código nativo (LLVM)",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-29",
+      "evidencias": [
+        {
+          "fonte_id": "f-1b38ede81e",
+          "localizacao": "Compiler Architecture, LLVM IR generation: LLVM \"can continue to optimize it and generate machine code\""
+        }
+      ]
     }
   ],
   "atributos": {
@@ -98,7 +111,7 @@
       "posicao": 56,
       "rotulos": {
         "memoria": "Contagem de referências",
-        "ambiente_execucao": "Código nativo (LLVM)"
+        "alvo_compilacao": "Código nativo (LLVM)"
       }
     }
   }

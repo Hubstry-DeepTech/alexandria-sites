@@ -2567,7 +2567,7 @@
     "autor": "Splunk Team (Michael Baum, Rob Das)",
     "propósito": "Análise de logs e segurança",
     "documentacao_oficial": "https://help.splunk.com/en",
-    "marco_ano": "fundação da empresa por Michael Baum, Rob Das e Erik Swan",
+    "marco_ano": "fundação da empresa por Michael Baum, Rob Das e Erik Swan, que a fonte grafa Eric",
     "estado_ano": "confirmada",
     "fonte_ano": "https://www.splunk.com/en_us/blog/learn/what-splunk-does.html",
     "estado_autor": "a_confirmar",
@@ -2576,7 +2576,7 @@
       {
         "data": "2003",
         "tipo": "fundacao_organizacao",
-        "marco": "fundação da empresa por Michael Baum, Rob Das e Erik Swan",
+        "marco": "fundação da empresa por Michael Baum, Rob Das e Erik Swan, que a fonte grafa Eric",
         "estado": "confirmada",
         "fonte": "https://www.splunk.com/en_us/blog/learn/what-splunk-does.html"
       },
@@ -2606,9 +2606,9 @@
         "propósito": "Log analysis and security",
         "autor": "Splunk Team (Michael Baum, Rob Das)",
         "empresa": "Splunk (Cisco)",
-        "marco_ano": "founding of the company by Michael Baum, Rob Das and Erik Swan",
+        "marco_ano": "founding of the company by Michael Baum, Rob Das and Erik Swan, spelled Eric in the source",
         "marcos": [
-          "founding of the company by Michael Baum, Rob Das and Erik Swan",
+          "founding of the company by Michael Baum, Rob Das and Erik Swan, spelled Eric in the source",
           "first version, according to the timeline published by the company",
           "version 1.0, launched in the week of the LinuxWorld trade show"
         ]
@@ -2617,9 +2617,9 @@
         "propósito": "Análisis de logs y seguridad",
         "autor": "Splunk Team (Michael Baum, Rob Das)",
         "empresa": "Splunk (Cisco)",
-        "marco_ano": "fundación de la empresa por Michael Baum, Rob Das y Erik Swan",
+        "marco_ano": "fundación de la empresa por Michael Baum, Rob Das y Erik Swan, escrito Eric en la fuente",
         "marcos": [
-          "fundación de la empresa por Michael Baum, Rob Das y Erik Swan",
+          "fundación de la empresa por Michael Baum, Rob Das y Erik Swan, escrito Eric en la fuente",
           "primera versión, según la cronología publicada por la empresa",
           "versión 1.0, lanzada en la semana de la feria LinuxWorld"
         ]
@@ -3611,7 +3611,7 @@
     ],
     "gerenciamento_memoria": "Coletor de lixo e retrocesso (backtracking)",
     "memoria_grupo": "GC",
-    "alvo_compilacao": "Bytecode ou interpretação",
+    "alvo_compilacao": "Bytecode, código nativo ou interpretação, conforme a implementação",
     "ambiente_execucao": "Multiplataforma",
     "categoria": "Linguagem",
     "subgrupo": "Funcionais e lógicas"

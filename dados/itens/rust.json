@@ -136,6 +136,19 @@
           "localizacao": "Data e autor do commit Initial git commit"
         }
       ]
+    },
+    {
+      "alvo": "publicacao/dev/alvo_compilacao",
+      "valor": "Código nativo (LLVM)",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-29",
+      "evidencias": [
+        {
+          "fonte_id": "f-c3beb32214",
+          "localizacao": "Code generation: \"The LLVM-IR is passed to LLVM\", que emite o código de máquina"
+        }
+      ]
     }
   ],
   "atributos": {
@@ -190,7 +203,7 @@
       "posicao": 55,
       "rotulos": {
         "memoria": "Ownership e borrowing",
-        "ambiente_execucao": "Código nativo (LLVM)"
+        "alvo_compilacao": "Código nativo (LLVM)"
       }
     }
   }

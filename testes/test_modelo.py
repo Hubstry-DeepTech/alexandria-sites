@@ -244,7 +244,10 @@ class Provas(unittest.TestCase):
     def test_caso_5_cobol_como_destino_de_compilacao_do_rust(self):
         for site in ('geral', 'dev'):
             self.b = copy.deepcopy(BASE); self.b['itens']['rust']['publicacao'][site]['rotulos']['alvo_compilacao'] = 'COBOL'
-            self.recusa(f'rust: publicacao/{site}/alvo_compilacao: valor novo')
+            if site == 'geral':
+                self.recusa('rust: publicacao/geral/alvo_compilacao: valor novo'); continue
+            self.assertTrue(any('rust: publicacao/dev/alvo_compilacao: o valor publicado difere' in e for e in v.validar(self.b)))  # no dev já há prova
+            self.afirmacao('rust', 'publicacao/dev/alvo_compilacao')['valor'] = 'COBOL'; self.recusa('rust: publicacao/dev/alvo_compilacao: o valor mudou, mas a prova é a mesma')
 
     def test_caso_6_memoria_ficticia_no_solidity(self):
         for site in ('geral', 'dev'):
@@ -337,11 +340,11 @@ class EntreSites(unittest.TestCase):
         'JVM': {'JVM'}, 'bytecode JVM': {'JVM'}, 'JVM, JavaScript, WebAssembly e código nativo': {'JVM', 'JavaScript'}, 'JVM, JavaScript e código nativo': {'JVM', 'JavaScript'}, 'JavaScript': {'JavaScript'},
         'código nativo, JavaScript ou WebAssembly': {'JavaScript'}, 'C, C++, Objective-C ou JavaScript': {'JavaScript'}, 'EVM (Ethereum Virtual Machine)': {'EVM'}, 'EVM': {'EVM'}, 'bytecode BEAM': {'BEAM'},
         'bytecode CIL ou código nativo (Native AOT)': {'.NET'}, 'bytecode CIL/.NET': {'.NET'}, 'bytecode .NET intermediário': {'.NET'}} | dict.fromkeys([
-        None, 'Depende do motor; no V8, bytecode e código de máquina', 'Bytecode ou interpretação', 'Código de máquina', 'Código nativo', 'Interpretado / Compilado', 'Mainframe (z/OS) ou código nativo', 'Native', 'Query plan (banco de dados)',
+        None, 'Depende do motor; no V8, bytecode e código de máquina', 'Bytecode, código nativo ou interpretação, conforme a implementação', 'Código de máquina', 'Código nativo', 'Interpretado / Compilado', 'Mainframe (z/OS) ou código nativo', 'Native', 'Query plan (banco de dados)',
         'Simulador ou computador quântico', 'bytecode com compilação JIT', 'bytecode interno Zend Engine', 'bytecode interno interpretado', 'bytecode interpretado (.pyc)',
         'bytecode interpretado internamente', 'bytecode para máquina virtual', 'código de máquina JIT', 'código de máquina nativo', 'código de máquina x86-64', 'código nativo ou bytecode',
         'código nativo via LLVM', 'código nativo de máquina', 'interpretado diretamente pelo shell'], frozenset())
-    ALVOS = DESTINOS | {'BEAM': {'BEAM'}, 'CLR': {'.NET'}, 'HHVM': {'HHVM'}}  # o dev tem também rótulos curtos
+    ALVOS = DESTINOS | {'BEAM': {'BEAM'}, 'CLR': {'.NET'}, 'HHVM': {'HHVM'}, 'Código nativo (LLVM)': frozenset()}  # o dev tem também rótulos curtos
     # Grupo de memória que cada mecanismo permite. Os que não estão aqui ficam sem grupo, em "Outros casos"
     GRUPOS = {'gc': 'GC', 'referencias': 'Contagem de referências', 'referencias e gc': 'Contagem de referências e GC', 'manual': 'Manual',
               'posse e emprestimo': 'Posse ou tipos lineares', 'posse e tipos lineares': 'Posse ou tipos lineares'}
@@ -370,6 +373,25 @@ class EntreSites(unittest.TestCase):
 
     def test_plataforma(self):
         self.assertEqual({n for n in self.comuns if self.plataforma_difere(self.g[n], self.d[n])}, set())
+
+    # Só têm um texto, que fala de compilação e fica em Execução nos dois sites. Falta decidir com fonte; nenhuma outra pode entrar aqui
+    SEM_DESTINO = {'ALGOL 60', 'BASIC', 'Delphi', 'Forth', 'Simula'}
+
+    @staticmethod
+    def execucao_trocada(f, g=None):
+        """Verdadeiro quando Execução traz a forma de compilação. Quem compila e também roda numa plataforma, como JVM / JVM, não entra."""
+        texto = f.get('ambiente_execucao', '')
+        compila = re.match(r'(bytecode|c[óo]digo (nativo|de máquina)|compilad[oa]\b|interpretad[oa]\b|query plan|plano de)', texto, re.I)
+        return bool(compila) or bool(g and texto and texto == g.get('alvo_compilacao') != g.get('ambiente_execucao'))
+
+    def test_execucao_nao_guarda_a_forma_de_compilacao(self):
+        for s in (self.g, self.d):
+            self.assertEqual({n for n, f in s.items() if self.execucao_trocada(f, self.g.get(n))}, self.SEM_DESTINO & set(s))
+        for n in ('Rust', 'Swift', 'COBOL', 'Prolog', 'SQL'):  # no dev, o texto foi para Compila para
+            self.assertIn('alvo_compilacao', self.d[n]); self.assertNotIn('ambiente_execucao', self.d[n])
+        for n in ('Rust', 'COBOL', 'SQL'):  # a troca antiga volta a ser percebida, inclusive a que só aparece na comparação com o geral
+            self.assertTrue(self.execucao_trocada({'ambiente_execucao': self.d[n]['alvo_compilacao']}, self.g[n]), n)
+        self.assertNotEqual(self.g['Rust']['alvo_compilacao'], self.d['Rust']['alvo_compilacao'])  # os dois sites podem ter textos diferentes
 
     def test_vocabulario_das_fichas_que_estao_em_um_so_site(self):
         self.assertEqual([n for n, f in self.d.items() if set(self.ALVOS.get(f.get('alvo_compilacao'), {'?'})) != set(f.get('plataformas', []))], [])
