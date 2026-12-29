@@ -390,9 +390,10 @@ class EntreSites(unittest.TestCase):
         fatos = {'Elixir': [('2011', 'primeiro_commit'), ('2012', 'inicio_projeto')], 'Erlang': [('1986', 'primeira_versao'), ('1987', 'inicio_projeto')]}
         self.assertEqual({n: [(m['data'], m['tipo']) for m in self.g[n]['marcos']] for n in fatos}, fatos)  # fatos diferentes, sem divergência
         self.assertEqual(self.g['Splunk']['estado_autor'], 'a_confirmar')  # fundar a empresa não comprova a autoria
-        s = self.g['Splunk']  # fundação, primeira versão e versão 1.0 são fatos diferentes: o ano da ficha não muda e não há divergência
+        s = self.g['Splunk']  # o ano da ficha é o da fundação; só a data da primeira versão é disputada, e a versão 1.0 é outro fato
         self.assertEqual((s['ano_de_lançamento'], s['tipo_evento'], 'divergencia_ano' in s), (2003, 'fundacao_organizacao', False))
         self.assertEqual([(m['data'], m['tipo']) for m in s['marcos']], [('2003', 'fundacao_organizacao'), ('2004', 'primeira_versao'), ('2005', 'versao_1_0')])
+        self.assertEqual([(m['estado'], [d['valor'] for d in m.get('divergencia', [])]) for m in s['marcos']], [('confirmada', []), ('divergente', ['2005']), ('confirmada', [])])
         self.assertTrue(s['fonte_ano'].endswith('/what-splunk-does.html'))  # a página "about" não fala em fundação
         for s in (self.g, self.d):  # versão 1.0 e anúncio são fatos diferentes, e os dois aparecem
             self.assertIn(('2003-11', 'versao_1_0'), [(m['data'], m['tipo']) for m in s['Scala']['marcos']])

@@ -724,7 +724,13 @@
         "tipo": "primeira_versao",
         "marco": "primeira versão pública",
         "estado": "divergente",
-        "fonte": "https://www.scala-lang.org/blog/2014/01/22/10-years-of-scala.html"
+        "fonte": "https://www.scala-lang.org/blog/2014/01/22/10-years-of-scala.html",
+        "divergencia": [
+          {
+            "valor": "2003",
+            "fonte": "https://www.scala-lang.org/old/node/239"
+          }
+        ]
       }
     ],
     "paradigma": [
@@ -2578,8 +2584,14 @@
         "data": "2004",
         "tipo": "primeira_versao",
         "marco": "primeira versão, segundo a cronologia publicada pela empresa",
-        "estado": "confirmada",
-        "fonte": "https://www.splunk.com/en_us/blog/learn/what-splunk-does.html"
+        "estado": "divergente",
+        "fonte": "https://www.splunk.com/en_us/blog/learn/what-splunk-does.html",
+        "divergencia": [
+          {
+            "valor": "2005",
+            "fonte": "https://www.splunk.com/en_us/pdfs/ebooks/exploring-splunk.pdf"
+          }
+        ]
       },
       {
         "data": "2005",
@@ -2589,6 +2601,30 @@
         "fonte": "https://conf.splunk.com/files/2022/slides/PLA1528B.pdf"
       }
     ],
+    "traducoes": {
+      "en": {
+        "propósito": "Log analysis and security",
+        "autor": "Splunk Team (Michael Baum, Rob Das)",
+        "empresa": "Splunk (Cisco)",
+        "marco_ano": "founding of the company by Michael Baum, Rob Das and Erik Swan",
+        "marcos": [
+          "founding of the company by Michael Baum, Rob Das and Erik Swan",
+          "first version, according to the timeline published by the company",
+          "version 1.0, launched in the week of the LinuxWorld trade show"
+        ]
+      },
+      "es": {
+        "propósito": "Análisis de logs y seguridad",
+        "autor": "Splunk Team (Michael Baum, Rob Das)",
+        "empresa": "Splunk (Cisco)",
+        "marco_ano": "fundación de la empresa por Michael Baum, Rob Das y Erik Swan",
+        "marcos": [
+          "fundación de la empresa por Michael Baum, Rob Das y Erik Swan",
+          "primera versión, según la cronología publicada por la empresa",
+          "versión 1.0, lanzada en la semana de la feria LinuxWorld"
+        ]
+      }
+    },
     "categoria": "Observabilidade",
     "subgrupo": "Logs"
   },

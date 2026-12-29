@@ -96,13 +96,27 @@
     {
       "alvo": "eventos/primeira-versao/data",
       "valor": "2004",
-      "estado": "confirmada",
+      "estado": "divergente",
       "referencia_editorial": true,
+      "motivo": "Data da cronologia publicada pela empresa; um livro dela diz que a primeira versão estreou em 2005, e nenhuma fonte lida resolve a diferença",
       "data_conferencia": "2026-12-29",
       "evidencias": [
         {
           "fonte_id": "f-adae3c5fb3",
           "localizacao": "Key milestones, item 2004"
+        }
+      ]
+    },
+    {
+      "alvo": "eventos/primeira-versao/data",
+      "valor": "2005",
+      "estado": "divergente",
+      "referencia_editorial": false,
+      "data_conferencia": "2026-12-29",
+      "evidencias": [
+        {
+          "fonte_id": "f-9d277ab6d4",
+          "localizacao": "Capítulo 1, Splunk: The Company and the Concept, p. 8: a primeira versão estreou na LinuxWorld 2005"
         }
       ]
     },
@@ -146,10 +160,6 @@
         {
           "fonte_id": "f-2b698d458c",
           "localizacao": "Management's Discussion, Overview: lançamento comercial do software em 2005, sem citar o número da versão"
-        },
-        {
-          "fonte_id": "f-9d277ab6d4",
-          "localizacao": "Capítulo 1, Splunk: The Company and the Concept, p. 8: estreia na LinuxWorld 2005, sem citar o número da versão"
         }
       ]
     },
@@ -181,6 +191,28 @@
     }
   ],
   "atributos": {},
+  "traducoes": {
+    "en": {
+      "proposito": "Log analysis and security",
+      "autoria": "Splunk Team (Michael Baum, Rob Das)",
+      "organizacao": "Splunk (Cisco)",
+      "eventos": {
+        "origem": "founding of the company by Michael Baum, Rob Das and Erik Swan",
+        "primeira-versao": "first version, according to the timeline published by the company",
+        "versao-1-0": "version 1.0, launched in the week of the LinuxWorld trade show"
+      }
+    },
+    "es": {
+      "proposito": "Análisis de logs y seguridad",
+      "autoria": "Splunk Team (Michael Baum, Rob Das)",
+      "organizacao": "Splunk (Cisco)",
+      "eventos": {
+        "origem": "fundación de la empresa por Michael Baum, Rob Das y Erik Swan",
+        "primeira-versao": "primera versión, según la cronología publicada por la empresa",
+        "versao-1-0": "versión 1.0, lanzada en la semana de la feria LinuxWorld"
+      }
+    }
+  },
   "publicacao": {
     "geral": {
       "posicao": 90,
