@@ -2563,9 +2563,32 @@
     "documentacao_oficial": "https://help.splunk.com/en",
     "marco_ano": "fundação da empresa por Michael Baum, Rob Das e Erik Swan",
     "estado_ano": "confirmada",
-    "fonte_ano": "https://www.splunk.com/en_us/about-splunk.html",
+    "fonte_ano": "https://www.splunk.com/en_us/blog/learn/what-splunk-does.html",
     "estado_autor": "a_confirmar",
     "tipo_evento": "fundacao_organizacao",
+    "marcos": [
+      {
+        "data": "2003",
+        "tipo": "fundacao_organizacao",
+        "marco": "fundação da empresa por Michael Baum, Rob Das e Erik Swan",
+        "estado": "confirmada",
+        "fonte": "https://www.splunk.com/en_us/blog/learn/what-splunk-does.html"
+      },
+      {
+        "data": "2004",
+        "tipo": "primeira_versao",
+        "marco": "primeira versão, segundo a cronologia publicada pela empresa",
+        "estado": "confirmada",
+        "fonte": "https://www.splunk.com/en_us/blog/learn/what-splunk-does.html"
+      },
+      {
+        "data": "2005",
+        "tipo": "versao_1_0",
+        "marco": "versão 1.0, lançada na semana da feira LinuxWorld",
+        "estado": "confirmada",
+        "fonte": "https://conf.splunk.com/files/2022/slides/PLA1528B.pdf"
+      }
+    ],
     "categoria": "Observabilidade",
     "subgrupo": "Logs"
   },
