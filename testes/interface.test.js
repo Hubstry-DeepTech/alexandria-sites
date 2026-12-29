@@ -155,7 +155,7 @@ test('geral: a divergência da Splunk aparece na linha do tempo, com a ressalva,
   const p = await abrir('geral');
   for (const [l, ressalva, frase, v1] of [['pt', 'primeira versão, segundo a cronologia publicada pela empresa', 'outra fonte indica', 'versão 1.0'], ['en', 'first version, according to the timeline published by the company', 'another source says', 'version 1.0'], ['es', 'primera versión, según la cronología publicada por la empresa', 'otra fuente indica', 'versión 1.0']]) {
     p.window.changeLanguage(l); p.window.mostrarDetalhes('Splunk'); const itens = [...p.$('detalheConteudo').querySelectorAll('.marcos li')], [a, b, c] = itens.map(i => i.textContent.toLowerCase());
-    assert.equal(itens.length, 3, l); assert.match(a, /^2003: /); assert.ok(b.startsWith('2004: ') && b.includes(ressalva), l); assert.match(b, new RegExp(`${frase} 2005`), l); assert.ok(c.startsWith('2005: ') && c.includes(v1), l);
+    assert.equal(itens.length, 3, l); assert.match(a, /^2003: .*erik swan, (que a fonte grafa eric|spelled eric in the source|escrito eric en la fuente)/); assert.ok(b.startsWith('2004: ') && b.includes(ressalva), l); assert.match(b, new RegExp(`${frase} 2005`), l); assert.ok(c.startsWith('2005: ') && c.includes(v1), l);
     for (const x of [a, c]) assert.ok(!x.includes(frase), l);  // só a primeira versão é disputada
     assert.deepEqual([...itens[1].querySelectorAll('a')].map(x => x.getAttribute('href').split('/').pop()), ['what-splunk-does.html', 'exploring-splunk.pdf'], l);
   }

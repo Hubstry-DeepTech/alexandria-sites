@@ -433,8 +433,7 @@
     "publicacao/geral/memoria": "fff8d21981cf",
     "publicacao/geral/alvo_compilacao": "f2ee9ef3d760",
     "publicacao/geral/ambiente_execucao": "8ef8139d932f",
-    "publicacao/dev/memoria": "c2646f181834",
-    "publicacao/dev/ambiente_execucao": "f2ee9ef3d760"
+    "publicacao/dev/memoria": "c2646f181834"
   },
   "cpp": {
     "nome": "f3c665f0e8eb",
@@ -1699,10 +1698,8 @@
     "atributos/bibliotecas": "4269f4ef8d4b",
     "publicacao/geral/memoria": "adde913da29e",
     "publicacao/geral/memoria_grupo": "97efdf20c72c",
-    "publicacao/geral/alvo_compilacao": "0cb0576b4b76",
     "publicacao/geral/ambiente_execucao": "e08121355e58",
-    "publicacao/dev/memoria": "97efdf20c72c",
-    "publicacao/dev/ambiente_execucao": "0cb0576b4b76"
+    "publicacao/dev/memoria": "97efdf20c72c"
   },
   "prometheus": {
     "nome": "1da8a9ef4bc2",
@@ -2005,8 +2002,7 @@
     "publicacao/geral/memoria_grupo": "2f6ddf23ac94",
     "publicacao/geral/alvo_compilacao": "470cdccf8052",
     "publicacao/geral/ambiente_execucao": "62344adfd207",
-    "publicacao/dev/memoria": "c80dba9f86cd",
-    "publicacao/dev/ambiente_execucao": "39dcd37ae6a6"
+    "publicacao/dev/memoria": "c80dba9f86cd"
   },
   "sagemath": {
     "nome": "aeb0eb51cbfb",
@@ -2248,8 +2244,7 @@
     "publicacao/geral/memoria": "812d95b15479",
     "publicacao/geral/alvo_compilacao": "be121baf324e",
     "publicacao/geral/ambiente_execucao": "b2d60f87b98a",
-    "publicacao/dev/memoria": "45dcc7359fbc",
-    "publicacao/dev/ambiente_execucao": "be121baf324e"
+    "publicacao/dev/memoria": "45dcc7359fbc"
   },
   "sqlalchemy": {
     "nome": "008763cf4333",
@@ -2315,8 +2310,7 @@
     "publicacao/geral/memoria_grupo": "0dcf0dec3b32",
     "publicacao/geral/alvo_compilacao": "d64373f13097",
     "publicacao/geral/ambiente_execucao": "d952e6c6d128",
-    "publicacao/dev/memoria": "0dcf0dec3b32",
-    "publicacao/dev/ambiente_execucao": "39dcd37ae6a6"
+    "publicacao/dev/memoria": "0dcf0dec3b32"
   },
   "teamcity": {
     "nome": "c57258488292",

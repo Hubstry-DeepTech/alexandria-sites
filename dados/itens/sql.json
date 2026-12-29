@@ -44,6 +44,19 @@
           "fonte_id": "f-4ab94289c7"
         }
       ]
+    },
+    {
+      "alvo": "publicacao/dev/alvo_compilacao",
+      "valor": "Query plan (banco de dados)",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-29",
+      "evidencias": [
+        {
+          "fonte_id": "f-2dc64250bc",
+          "localizacao": "Primeira frase: \"The task of the planner/optimizer is to create an optimal execution plan\""
+        }
+      ]
     }
   ],
   "atributos": {
@@ -96,7 +109,7 @@
       "posicao": 53,
       "rotulos": {
         "memoria": "N/A (Banco de Dados)",
-        "ambiente_execucao": "Query plan (banco de dados)"
+        "alvo_compilacao": "Query plan (banco de dados)"
       }
     }
   }

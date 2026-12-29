@@ -2722,7 +2722,7 @@
       "IMS"
     ],
     "gerenciamento_memoria": "Estática",
-    "ambiente_execucao": "Mainframe (z/OS) ou código nativo"
+    "alvo_compilacao": "Mainframe (z/OS) ou código nativo"
   },
   {
     "nome": "SQL",
@@ -2770,7 +2770,7 @@
       "MySQL Workbench"
     ],
     "gerenciamento_memoria": "N/A (Banco de Dados)",
-    "ambiente_execucao": "Query plan (banco de dados)"
+    "alvo_compilacao": "Query plan (banco de dados)"
   },
   {
     "nome": "Prolog",
@@ -2818,7 +2818,7 @@
       "CLP(FD)"
     ],
     "gerenciamento_memoria": "GC",
-    "ambiente_execucao": "Bytecode ou interpretação",
+    "alvo_compilacao": "Bytecode, código nativo ou interpretação, conforme a implementação",
     "memoria_grupo": "GC"
   },
   {
@@ -2891,7 +2891,7 @@
       "axum"
     ],
     "gerenciamento_memoria": "Ownership e borrowing",
-    "ambiente_execucao": "Código nativo (LLVM)",
+    "alvo_compilacao": "Código nativo (LLVM)",
     "memoria_grupo": "Posse ou tipos lineares"
   },
   {
@@ -2941,7 +2941,7 @@
       "Vapor"
     ],
     "gerenciamento_memoria": "Contagem de referências",
-    "ambiente_execucao": "Código nativo (LLVM)",
+    "alvo_compilacao": "Código nativo (LLVM)",
     "memoria_grupo": "Contagem de referências"
   },
   {

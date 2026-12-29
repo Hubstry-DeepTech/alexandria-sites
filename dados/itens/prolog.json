@@ -57,6 +57,32 @@
           "localizacao": "Descrição de between/3; a de repeat/0 confirma que ele nunca termina sozinho"
         }
       ]
+    },
+    {
+      "alvo": "publicacao/geral/alvo_compilacao",
+      "valor": "Bytecode, código nativo ou interpretação, conforme a implementação",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-29",
+      "evidencias": [
+        {
+          "fonte_id": "f-d55e3209a0",
+          "localizacao": "Seções 4.2.3 e 4.4: \"GNU Prolog compiler produces native-code\" por padrão; consult/1 gera byte-code; também há um interpretador"
+        }
+      ]
+    },
+    {
+      "alvo": "publicacao/dev/alvo_compilacao",
+      "valor": "Bytecode, código nativo ou interpretação, conforme a implementação",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-29",
+      "evidencias": [
+        {
+          "fonte_id": "f-d55e3209a0",
+          "localizacao": "Seções 4.2.3 e 4.4: \"GNU Prolog compiler produces native-code\" por padrão; consult/1 gera byte-code; também há um interpretador"
+        }
+      ]
     }
   ],
   "atributos": {
@@ -102,7 +128,7 @@
       "rotulos": {
         "memoria": "Coletor de lixo e retrocesso (backtracking)",
         "memoria_grupo": "GC",
-        "alvo_compilacao": "Bytecode ou interpretação",
+        "alvo_compilacao": "Bytecode, código nativo ou interpretação, conforme a implementação",
         "ambiente_execucao": "Multiplataforma"
       }
     },
@@ -110,7 +136,7 @@
       "posicao": 54,
       "rotulos": {
         "memoria": "GC",
-        "ambiente_execucao": "Bytecode ou interpretação"
+        "alvo_compilacao": "Bytecode, código nativo ou interpretação, conforme a implementação"
       }
     }
   }
