@@ -11,6 +11,17 @@
     }
   },
   {
+    "fonte_id": "f-d55e3209a0",
+    "endereco": "http://www.gprolog.org/manual/gprolog.html",
+    "tipo_fonte": "primaria",
+    "classificacao": "revisada",
+    "data_acesso": "2026-12-29",
+    "verificacao_automatica": {
+      "estado": "nao_verificada",
+      "data": "2026-12-29"
+    }
+  },
+  {
     "fonte_id": "f-ba376c371f",
     "endereco": "https://9p.io/who/dmr/chist.html",
     "tipo_fonte": "primaria",
@@ -2957,6 +2968,17 @@
     }
   },
   {
+    "fonte_id": "f-8563278c1e",
+    "endereco": "https://gnucobol.sourceforge.io/",
+    "tipo_fonte": "primaria",
+    "classificacao": "revisada",
+    "data_acesso": "2026-12-29",
+    "verificacao_automatica": {
+      "estado": "nao_verificada",
+      "data": "2026-12-29"
+    }
+  },
+  {
     "fonte_id": "f-f6886b0abd",
     "endereco": "https://go.dev/doc/",
     "tipo_fonte": "nao_classificada",
@@ -4188,6 +4210,17 @@
     }
   },
   {
+    "fonte_id": "f-c3beb32214",
+    "endereco": "https://rustc-dev-guide.rust-lang.org/overview.html",
+    "tipo_fonte": "primaria",
+    "classificacao": "revisada",
+    "data_acesso": "2026-12-29",
+    "verificacao_automatica": {
+      "estado": "nao_verificada",
+      "data": "2026-12-29"
+    }
+  },
+  {
     "fonte_id": "f-76b5f7f881",
     "endereco": "https://scala-lang.org/files/archive/spec/2.11/",
     "tipo_fonte": "primaria",
@@ -5043,6 +5076,17 @@
     }
   },
   {
+    "fonte_id": "f-dbf9314486",
+    "endereco": "https://www.ibm.com/products/cobol-compiler-zos",
+    "tipo_fonte": "primaria",
+    "classificacao": "revisada",
+    "data_acesso": "2026-12-29",
+    "verificacao_automatica": {
+      "estado": "nao_verificada",
+      "data": "2026-12-29"
+    }
+  },
+  {
     "fonte_id": "f-40254e26c2",
     "endereco": "https://www.ibm.com/think/topics/cobol",
     "tipo_fonte": "secundaria",
@@ -5528,6 +5572,17 @@
     }
   },
   {
+    "fonte_id": "f-2dc64250bc",
+    "endereco": "https://www.postgresql.org/docs/current/planner-optimizer.html",
+    "tipo_fonte": "primaria",
+    "classificacao": "revisada",
+    "data_acesso": "2026-12-29",
+    "verificacao_automatica": {
+      "estado": "nao_verificada",
+      "data": "2026-12-29"
+    }
+  },
+  {
     "fonte_id": "f-cda2ce9e61",
     "endereco": "https://www.puppet.com/about",
     "tipo_fonte": "primaria",
@@ -5791,6 +5846,17 @@
     "verificacao_automatica": {
       "estado": "acessivel",
       "data": "2026-12-24"
+    }
+  },
+  {
+    "fonte_id": "f-1b38ede81e",
+    "endereco": "https://www.swift.org/documentation/swift-compiler/",
+    "tipo_fonte": "primaria",
+    "classificacao": "revisada",
+    "data_acesso": "2026-12-29",
+    "verificacao_automatica": {
+      "estado": "nao_verificada",
+      "data": "2026-12-29"
     }
   },
   {

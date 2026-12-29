@@ -45,6 +45,23 @@
           "fonte_id": "f-40254e26c2"
         }
       ]
+    },
+    {
+      "alvo": "publicacao/dev/alvo_compilacao",
+      "valor": "Mainframe (z/OS) ou código nativo",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-29",
+      "evidencias": [
+        {
+          "fonte_id": "f-dbf9314486",
+          "localizacao": "Primeira frase: \"premier enterprise-class COBOL compiler for IBM z/OS\""
+        },
+        {
+          "fonte_id": "f-8563278c1e",
+          "localizacao": "Abertura: \"GnuCOBOL produces native executables from COBOL source code\""
+        }
+      ]
     }
   ],
   "atributos": {
@@ -98,7 +115,7 @@
       "posicao": 52,
       "rotulos": {
         "memoria": "Estática",
-        "ambiente_execucao": "Mainframe (z/OS) ou código nativo"
+        "alvo_compilacao": "Mainframe (z/OS) ou código nativo"
       }
     }
   }

@@ -18,7 +18,7 @@
       "tipo_evento": "fundacao_organizacao",
       "data": "2003",
       "precisao_temporal": "ano",
-      "descricao": "fundação da empresa por Michael Baum, Rob Das e Erik Swan"
+      "descricao": "fundação da empresa por Michael Baum, Rob Das e Erik Swan, que a fonte grafa Eric"
     },
     {
       "evento_id": "primeira-versao",
@@ -61,10 +61,10 @@
     },
     {
       "alvo": "eventos/origem/descricao",
-      "valor": "fundação da empresa por Michael Baum, Rob Das e Erik Swan",
+      "valor": "fundação da empresa por Michael Baum, Rob Das e Erik Swan, que a fonte grafa Eric",
       "estado": "confirmada",
       "referencia_editorial": true,
-      "data_conferencia": "2026-12-27",
+      "data_conferencia": "2026-12-29",
       "evidencias": [
         {
           "fonte_id": "f-adae3c5fb3",
@@ -73,6 +73,10 @@
         {
           "fonte_id": "f-676d6a129b",
           "localizacao": "Introdução e trecho iniciado por According to Swan: grafa Erik Swan, cofundador com Rob Das"
+        },
+        {
+          "fonte_id": "f-2b698d458c",
+          "localizacao": "Management, Executive Officers: grafa Erik M. Swan, cofundador e membro do conselho desde outubro de 2003"
         }
       ]
     },
@@ -197,7 +201,7 @@
       "autoria": "Splunk Team (Michael Baum, Rob Das)",
       "organizacao": "Splunk (Cisco)",
       "eventos": {
-        "origem": "founding of the company by Michael Baum, Rob Das and Erik Swan",
+        "origem": "founding of the company by Michael Baum, Rob Das and Erik Swan, spelled Eric in the source",
         "primeira-versao": "first version, according to the timeline published by the company",
         "versao-1-0": "version 1.0, launched in the week of the LinuxWorld trade show"
       }
@@ -207,7 +211,7 @@
       "autoria": "Splunk Team (Michael Baum, Rob Das)",
       "organizacao": "Splunk (Cisco)",
       "eventos": {
-        "origem": "fundación de la empresa por Michael Baum, Rob Das y Erik Swan",
+        "origem": "fundación de la empresa por Michael Baum, Rob Das y Erik Swan, escrito Eric en la fuente",
         "primeira-versao": "primera versión, según la cronología publicada por la empresa",
         "versao-1-0": "versión 1.0, lanzada en la semana de la feria LinuxWorld"
       }
