@@ -37,8 +37,15 @@
     {
       "alvo": "autoria",
       "valor": "Thomas Hatch",
-      "estado": "a_confirmar",
-      "referencia_editorial": true
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-29",
+      "evidencias": [
+        {
+          "fonte_id": "f-e2e23d50bd",
+          "localizacao": "The Man With the Plan: \"Thomas S. Hatch is the creator of Salt\""
+        }
+      ]
     },
     {
       "alvo": "organizacao",

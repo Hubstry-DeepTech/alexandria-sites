@@ -37,8 +37,15 @@
     {
       "alvo": "autoria",
       "valor": "Kamil Mysliwiec",
-      "estado": "a_confirmar",
-      "referencia_editorial": true
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-29",
+      "evidencias": [
+        {
+          "fonte_id": "f-9b18f44c7c",
+          "localizacao": "Biografia do perfil de Kamil Mysliwiec: \"Creator of @nestjs\""
+        }
+      ]
     }
   ],
   "atributos": {},

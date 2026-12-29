@@ -37,8 +37,15 @@
     {
       "alvo": "autoria",
       "valor": "Jarred Sumner",
-      "estado": "a_confirmar",
-      "referencia_editorial": true
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-29",
+      "evidencias": [
+        {
+          "fonte_id": "f-5d83ab4cf6",
+          "localizacao": "Página pessoal, primeira frase: \"I created Bun, a fast all-in-one JavaScript runtime\""
+        }
+      ]
     },
     {
       "alvo": "organizacao",

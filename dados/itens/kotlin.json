@@ -36,8 +36,19 @@
     {
       "alvo": "autoria",
       "valor": "Andrey Breslav e equipe da JetBrains",
-      "estado": "a_confirmar",
-      "referencia_editorial": true
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-29",
+      "evidencias": [
+        {
+          "fonte_id": "f-ba991a6ba6",
+          "localizacao": "Página de Andrey Breslav: \"Was in charge of creating Kotlin\""
+        },
+        {
+          "fonte_id": "f-dd2091ef3c",
+          "localizacao": "What is Kotlin?: \"developed by JetBrains\""
+        }
+      ]
     },
     {
       "alvo": "publicacao/geral/memoria",

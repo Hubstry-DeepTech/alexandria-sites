@@ -37,8 +37,15 @@
     {
       "alvo": "autoria",
       "valor": "Mark Cox, Ralf Engelschall, Stephen Henson, Ben Laurie e outros",
-      "estado": "a_confirmar",
-      "referencia_editorial": true
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-29",
+      "evidencias": [
+        {
+          "fonte_id": "f-ee5d3eff3f",
+          "localizacao": "Relato de Mark Cox: \"The initial project team was therefore comprised of\" cinco nomes, os quatro da ficha e Paul Sutton"
+        }
+      ]
     }
   ],
   "atributos": {

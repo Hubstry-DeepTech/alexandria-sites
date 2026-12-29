@@ -43,8 +43,15 @@
     {
       "alvo": "autoria",
       "valor": "Intermetrics, IBM e Texas Instruments; padronização do IEEE",
-      "estado": "a_confirmar",
-      "referencia_editorial": true
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-29",
+      "evidencias": [
+        {
+          "fonte_id": "f-598b9e5cee",
+          "localizacao": "Foreword do padrão IEEE 1076-1987: \"The team of companies developing VHDL consisted of\" Intermetrics, IBM e Texas Instruments"
+        }
+      ]
     },
     {
       "alvo": "eventos/contrato/data",

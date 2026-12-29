@@ -11,6 +11,17 @@
     }
   },
   {
+    "fonte_id": "f-a97b142c17",
+    "endereco": "http://wiki.apidesign.org/wiki/Xelfi",
+    "tipo_fonte": "primaria",
+    "classificacao": "revisada",
+    "data_acesso": "2026-12-29",
+    "verificacao_automatica": {
+      "estado": "nao_verificada",
+      "data": "2026-12-29"
+    }
+  },
+  {
     "fonte_id": "f-ba376c371f",
     "endereco": "https://9p.io/who/dmr/chist.html",
     "tipo_fonte": "primaria",
@@ -80,8 +91,8 @@
     "fonte_id": "f-5659bf7d08",
     "endereco": "https://android-developers.googleblog.com/2013/05/android-studio-ide-built-for-android.html",
     "tipo_fonte": "primaria",
-    "classificacao": "inferida",
-    "data_acesso": "2026-12-24",
+    "classificacao": "revisada",
+    "data_acesso": "2026-12-29",
     "verificacao_automatica": {
       "estado": "nao_verificada",
       "data": "2026-12-24",
@@ -293,6 +304,17 @@
     "verificacao_automatica": {
       "estado": "acessivel",
       "data": "2026-12-24"
+    }
+  },
+  {
+    "fonte_id": "f-7850ab3105",
+    "endereco": "https://blitzjs.com/docs/how-the-community-operates",
+    "tipo_fonte": "primaria",
+    "classificacao": "revisada",
+    "data_acesso": "2026-12-29",
+    "verificacao_automatica": {
+      "estado": "nao_verificada",
+      "data": "2026-12-29"
     }
   },
   {
@@ -1594,6 +1616,17 @@
     }
   },
   {
+    "fonte_id": "f-a6e9ce2350",
+    "endereco": "https://evanyou.me/",
+    "tipo_fonte": "primaria",
+    "classificacao": "revisada",
+    "data_acesso": "2026-12-29",
+    "verificacao_automatica": {
+      "estado": "nao_verificada",
+      "data": "2026-12-29"
+    }
+  },
+  {
     "fonte_id": "f-132973a472",
     "endereco": "https://expressjs.com/",
     "tipo_fonte": "nao_classificada",
@@ -1805,8 +1838,8 @@
     "fonte_id": "f-c2d6574135",
     "endereco": "https://github.com/ansible/ansible",
     "tipo_fonte": "primaria",
-    "classificacao": "inferida",
-    "data_acesso": "2026-12-24",
+    "classificacao": "revisada",
+    "data_acesso": "2026-12-29",
     "verificacao_automatica": {
       "estado": "acessivel",
       "data": "2026-12-24"
@@ -2165,6 +2198,17 @@
     }
   },
   {
+    "fonte_id": "f-f12f3d8cb5",
+    "endereco": "https://github.com/expressjs/express",
+    "tipo_fonte": "primaria",
+    "classificacao": "revisada",
+    "data_acesso": "2026-12-29",
+    "verificacao_automatica": {
+      "estado": "nao_verificada",
+      "data": "2026-12-29"
+    }
+  },
+  {
     "fonte_id": "f-f5f700a56d",
     "endereco": "https://github.com/facebook/react/releases/tag/v0.3.0",
     "tipo_fonte": "primaria",
@@ -2411,6 +2455,17 @@
     }
   },
   {
+    "fonte_id": "f-9b18f44c7c",
+    "endereco": "https://github.com/kamilmysliwiec",
+    "tipo_fonte": "primaria",
+    "classificacao": "revisada",
+    "data_acesso": "2026-12-29",
+    "verificacao_automatica": {
+      "estado": "nao_verificada",
+      "data": "2026-12-29"
+    }
+  },
+  {
     "fonte_id": "f-064bbe624e",
     "endereco": "https://github.com/koajs/koa/commit/9e167c5ed9c2411723a444ff28b2ccb23817de88",
     "tipo_fonte": "primaria",
@@ -2630,6 +2685,17 @@
     }
   },
   {
+    "fonte_id": "f-03712741b7",
+    "endereco": "https://github.com/paf31",
+    "tipo_fonte": "primaria",
+    "classificacao": "revisada",
+    "data_acesso": "2026-12-29",
+    "verificacao_automatica": {
+      "estado": "nao_verificada",
+      "data": "2026-12-29"
+    }
+  },
+  {
     "fonte_id": "f-cee948014c",
     "endereco": "https://github.com/php/doc-en/blob/c8403d67ba596023829ee03ec03bd0178518377d/features/gc.xml",
     "tipo_fonte": "primaria",
@@ -2799,6 +2865,17 @@
     }
   },
   {
+    "fonte_id": "f-e2e23d50bd",
+    "endereco": "https://github.com/saltstack/salt/blob/master/AUTHORS",
+    "tipo_fonte": "primaria",
+    "classificacao": "revisada",
+    "data_acesso": "2026-12-29",
+    "verificacao_automatica": {
+      "estado": "nao_verificada",
+      "data": "2026-12-29"
+    }
+  },
+  {
     "fonte_id": "f-e70da9ae18",
     "endereco": "https://github.com/scala/docs.scala-lang/blob/ed1fed04637eddf46c384b4c65abff122bc3cfe0/_overviews/scala3-book/scala-features.md",
     "tipo_fonte": "primaria",
@@ -2807,6 +2884,17 @@
     "verificacao_automatica": {
       "estado": "nao_verificada",
       "data": "2026-12-27"
+    }
+  },
+  {
+    "fonte_id": "f-9b7e0986b6",
+    "endereco": "https://github.com/sqlalchemy/sqlalchemy/blob/main/AUTHORS",
+    "tipo_fonte": "primaria",
+    "classificacao": "revisada",
+    "data_acesso": "2026-12-29",
+    "verificacao_automatica": {
+      "estado": "nao_verificada",
+      "data": "2026-12-29"
     }
   },
   {
@@ -2862,6 +2950,17 @@
     "verificacao_automatica": {
       "estado": "nao_verificada",
       "data": "2026-12-27"
+    }
+  },
+  {
+    "fonte_id": "f-ccca43df13",
+    "endereco": "https://github.com/vim/vim/blob/master/README.md",
+    "tipo_fonte": "primaria",
+    "classificacao": "revisada",
+    "data_acesso": "2026-12-29",
+    "verificacao_automatica": {
+      "estado": "nao_verificada",
+      "data": "2026-12-29"
     }
   },
   {
@@ -2986,6 +3085,17 @@
       "estado": "nao_verificada",
       "data": "2026-12-24",
       "codigo": 429
+    }
+  },
+  {
+    "fonte_id": "f-6e214aec04",
+    "endereco": "https://grafana.com/about/grafana-labs/",
+    "tipo_fonte": "primaria",
+    "classificacao": "revisada",
+    "data_acesso": "2026-12-29",
+    "verificacao_automatica": {
+      "estado": "nao_verificada",
+      "data": "2026-12-29"
     }
   },
   {
@@ -3157,6 +3267,28 @@
     }
   },
   {
+    "fonte_id": "f-5d83ab4cf6",
+    "endereco": "https://jarredsumner.com/",
+    "tipo_fonte": "primaria",
+    "classificacao": "revisada",
+    "data_acesso": "2026-12-29",
+    "verificacao_automatica": {
+      "estado": "nao_verificada",
+      "data": "2026-12-29"
+    }
+  },
+  {
+    "fonte_id": "f-4bb9a849f9",
+    "endereco": "https://johnresig.com/about/",
+    "tipo_fonte": "primaria",
+    "classificacao": "revisada",
+    "data_acesso": "2026-12-29",
+    "verificacao_automatica": {
+      "estado": "nao_verificada",
+      "data": "2026-12-29"
+    }
+  },
+  {
     "fonte_id": "f-5ec208621c",
     "endereco": "https://julialang.org/blog/2012/02/why-we-created-julia/",
     "tipo_fonte": "primaria",
@@ -3204,6 +3336,17 @@
     "verificacao_automatica": {
       "estado": "acessivel",
       "data": "2026-12-24"
+    }
+  },
+  {
+    "fonte_id": "f-dd2091ef3c",
+    "endereco": "https://kotlinlang.org/docs/faq.html",
+    "tipo_fonte": "primaria",
+    "classificacao": "revisada",
+    "data_acesso": "2026-12-29",
+    "verificacao_automatica": {
+      "estado": "nao_verificada",
+      "data": "2026-12-29"
     }
   },
   {
@@ -3499,8 +3642,8 @@
     "fonte_id": "f-d483b7bd7d",
     "endereco": "https://netflixtechblog.com/global-continuous-delivery-with-spinnaker-2a6896c23ba7",
     "tipo_fonte": "primaria",
-    "classificacao": "inferida",
-    "data_acesso": "2026-12-24",
+    "classificacao": "revisada",
+    "data_acesso": "2026-12-29",
     "verificacao_automatica": {
       "estado": "nao_verificada",
       "data": "2026-12-24",
@@ -3583,8 +3726,8 @@
     "fonte_id": "f-ba713c4b87",
     "endereco": "https://numpy.org/about/",
     "tipo_fonte": "primaria",
-    "classificacao": "inferida",
-    "data_acesso": "2026-12-24",
+    "classificacao": "revisada",
+    "data_acesso": "2026-12-29",
     "verificacao_automatica": {
       "estado": "acessivel",
       "data": "2026-12-24"
@@ -3606,6 +3749,17 @@
     "verificacao_automatica": {
       "estado": "acessivel",
       "data": "2026-12-24"
+    }
+  },
+  {
+    "fonte_id": "f-598b9e5cee",
+    "endereco": "https://nvlpubs.nist.gov/nistpubs/Legacy/FIPS/fipspub172-1.pdf",
+    "tipo_fonte": "primaria",
+    "classificacao": "revisada",
+    "data_acesso": "2026-12-29",
+    "verificacao_automatica": {
+      "estado": "nao_verificada",
+      "data": "2026-12-29"
     }
   },
   {
@@ -3685,12 +3839,34 @@
     }
   },
   {
+    "fonte_id": "f-ee5d3eff3f",
+    "endereco": "https://openssl-library.org/post/2018-12-20-20years/index.html",
+    "tipo_fonte": "primaria",
+    "classificacao": "revisada",
+    "data_acesso": "2026-12-29",
+    "verificacao_automatica": {
+      "estado": "nao_verificada",
+      "data": "2026-12-29"
+    }
+  },
+  {
     "fonte_id": "f-8de8f872c8",
     "endereco": "https://opentelemetry.io/docs/",
     "tipo_fonte": "nao_classificada",
     "verificacao_automatica": {
       "estado": "acessivel",
       "data": "2026-12-24"
+    }
+  },
+  {
+    "fonte_id": "f-7a5314b86f",
+    "endereco": "https://opentelemetry.io/docs/what-is-opentelemetry/",
+    "tipo_fonte": "primaria",
+    "classificacao": "revisada",
+    "data_acesso": "2026-12-29",
+    "verificacao_automatica": {
+      "estado": "nao_verificada",
+      "data": "2026-12-29"
     }
   },
   {
@@ -3825,11 +4001,22 @@
     }
   },
   {
+    "fonte_id": "f-f30f76cf37",
+    "endereco": "https://prometheus.io/docs/introduction/faq/",
+    "tipo_fonte": "primaria",
+    "classificacao": "revisada",
+    "data_acesso": "2026-12-29",
+    "verificacao_automatica": {
+      "estado": "nao_verificada",
+      "data": "2026-12-29"
+    }
+  },
+  {
     "fonte_id": "f-e7be7b9211",
     "endereco": "https://prometheus.io/docs/introduction/overview/",
     "tipo_fonte": "primaria",
-    "classificacao": "inferida",
-    "data_acesso": "2026-12-24",
+    "classificacao": "revisada",
+    "data_acesso": "2026-12-29",
     "verificacao_automatica": {
       "estado": "acessivel",
       "data": "2026-12-24"
@@ -4057,6 +4244,17 @@
     }
   },
   {
+    "fonte_id": "f-636146485b",
+    "endereco": "https://react.dev/community/acknowledgements",
+    "tipo_fonte": "primaria",
+    "classificacao": "revisada",
+    "data_acesso": "2026-12-29",
+    "verificacao_automatica": {
+      "estado": "nao_verificada",
+      "data": "2026-12-29"
+    }
+  },
+  {
     "fonte_id": "f-946708b769",
     "endereco": "https://reactnative.dev/docs/getting-started",
     "tipo_fonte": "nao_classificada",
@@ -4101,6 +4299,17 @@
     "verificacao_automatica": {
       "estado": "acessivel",
       "data": "2026-12-24"
+    }
+  },
+  {
+    "fonte_id": "f-f75d47c6ba",
+    "endereco": "https://requests.readthedocs.io/en/latest/dev/authors/",
+    "tipo_fonte": "primaria",
+    "classificacao": "revisada",
+    "data_acesso": "2026-12-29",
+    "verificacao_automatica": {
+      "estado": "nao_verificada",
+      "data": "2026-12-29"
     }
   },
   {
@@ -4211,8 +4420,8 @@
     "fonte_id": "f-c59cf3d48b",
     "endereco": "https://scikit-learn.org/stable/about.html",
     "tipo_fonte": "primaria",
-    "classificacao": "inferida",
-    "data_acesso": "2026-12-24",
+    "classificacao": "revisada",
+    "data_acesso": "2026-12-29",
     "verificacao_automatica": {
       "estado": "acessivel",
       "data": "2026-12-24"
@@ -4498,6 +4707,17 @@
     }
   },
   {
+    "fonte_id": "f-494d8dc143",
+    "endereco": "https://v6-docs.adonisjs.com/guides/preface/faqs",
+    "tipo_fonte": "primaria",
+    "classificacao": "revisada",
+    "data_acesso": "2026-12-29",
+    "verificacao_automatica": {
+      "estado": "nao_verificada",
+      "data": "2026-12-29"
+    }
+  },
+  {
     "fonte_id": "f-7cb7efa90d",
     "endereco": "https://vercel.com/blog/edge-functions-generally-available",
     "tipo_fonte": "primaria",
@@ -4585,6 +4805,17 @@
     }
   },
   {
+    "fonte_id": "f-ceb292793b",
+    "endereco": "https://wesmckinney.com/about",
+    "tipo_fonte": "primaria",
+    "classificacao": "revisada",
+    "data_acesso": "2026-12-29",
+    "verificacao_automatica": {
+      "estado": "nao_verificada",
+      "data": "2026-12-29"
+    }
+  },
+  {
     "fonte_id": "f-84dc2a3bc0",
     "endereco": "https://williamstein.org/talks/2017-02-09-wing-sage/slides.pdf",
     "tipo_fonte": "primaria",
@@ -4626,6 +4857,17 @@
     "verificacao_automatica": {
       "estado": "acessivel",
       "data": "2026-12-24"
+    }
+  },
+  {
+    "fonte_id": "f-ba991a6ba6",
+    "endereco": "https://www.abreslav.com/",
+    "tipo_fonte": "primaria",
+    "classificacao": "revisada",
+    "data_acesso": "2026-12-29",
+    "verificacao_automatica": {
+      "estado": "nao_verificada",
+      "data": "2026-12-29"
     }
   },
   {
@@ -4722,6 +4964,17 @@
     "verificacao_automatica": {
       "estado": "acessivel",
       "data": "2026-12-24"
+    }
+  },
+  {
+    "fonte_id": "f-9fc8a45a54",
+    "endereco": "https://www.chef.io/blog/announcing-mitch-hill-as-new-ceo-of-opscode-jesse-robbins-role-as-chief-community-officer",
+    "tipo_fonte": "primaria",
+    "classificacao": "revisada",
+    "data_acesso": "2026-12-29",
+    "verificacao_automatica": {
+      "estado": "nao_verificada",
+      "data": "2026-12-29"
     }
   },
   {
@@ -5092,6 +5345,17 @@
     "verificacao_automatica": {
       "estado": "acessivel",
       "data": "2026-12-24"
+    }
+  },
+  {
+    "fonte_id": "f-d150bb4a56",
+    "endereco": "https://www.jenkins.io/blog/authors/kohsuke/",
+    "tipo_fonte": "primaria",
+    "classificacao": "revisada",
+    "data_acesso": "2026-12-29",
+    "verificacao_automatica": {
+      "estado": "nao_verificada",
+      "data": "2026-12-29"
     }
   },
   {
@@ -5520,8 +5784,8 @@
     "fonte_id": "f-344dd3b0a6",
     "endereco": "https://www.postgresql.org/docs/current/history.html",
     "tipo_fonte": "primaria",
-    "classificacao": "inferida",
-    "data_acesso": "2026-12-24",
+    "classificacao": "revisada",
+    "data_acesso": "2026-12-29",
     "verificacao_automatica": {
       "estado": "acessivel",
       "data": "2026-12-24"
@@ -5710,6 +5974,17 @@
     }
   },
   {
+    "fonte_id": "f-bb00b04c2c",
+    "endereco": "https://www.solidjs.com/team/",
+    "tipo_fonte": "primaria",
+    "classificacao": "revisada",
+    "data_acesso": "2026-12-29",
+    "verificacao_automatica": {
+      "estado": "nao_verificada",
+      "data": "2026-12-29"
+    }
+  },
+  {
     "fonte_id": "f-adae3c5fb3",
     "endereco": "https://www.splunk.com/en_us/blog/learn/what-splunk-does.html",
     "tipo_fonte": "primaria",
@@ -5762,6 +6037,17 @@
     "verificacao_automatica": {
       "estado": "acessivel",
       "data": "2026-12-24"
+    }
+  },
+  {
+    "fonte_id": "f-355c288ce5",
+    "endereco": "https://www.sublimetext.com/about",
+    "tipo_fonte": "primaria",
+    "classificacao": "revisada",
+    "data_acesso": "2026-12-29",
+    "verificacao_automatica": {
+      "estado": "nao_verificada",
+      "data": "2026-12-29"
     }
   },
   {
@@ -5831,6 +6117,17 @@
     "verificacao_automatica": {
       "estado": "nao_verificada",
       "data": "2026-12-27"
+    }
+  },
+  {
+    "fonte_id": "f-9b09180418",
+    "endereco": "https://www.uber.com/blog/yuri-shkuro-interview/",
+    "tipo_fonte": "primaria",
+    "classificacao": "revisada",
+    "data_acesso": "2026-12-29",
+    "verificacao_automatica": {
+      "estado": "nao_verificada",
+      "data": "2026-12-29"
     }
   },
   {

@@ -37,8 +37,15 @@
     {
       "alvo": "autoria",
       "valor": "Google, sobre a base do IntelliJ IDEA",
-      "estado": "a_confirmar",
-      "referencia_editorial": true
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-29",
+      "evidencias": [
+        {
+          "fonte_id": "f-5659bf7d08",
+          "localizacao": "Post do Google, segundo parágrafo: \"To develop Android Studio, we cooperated with JetBrains\"; a seguir, declara a base no IntelliJ IDEA"
+        }
+      ]
     }
   ],
   "atributos": {

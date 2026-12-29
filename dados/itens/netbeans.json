@@ -37,8 +37,15 @@
     {
       "alvo": "autoria",
       "valor": "Projeto de estudantes em Praga",
-      "estado": "a_confirmar",
-      "referencia_editorial": true
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-29",
+      "evidencias": [
+        {
+          "fonte_id": "f-a97b142c17",
+          "localizacao": "Abertura, relato em primeira pessoa: \"NetBeans started as Xelfi student project\", na Universidade Carolina, em Praga"
+        }
+      ]
     }
   ],
   "atributos": {

@@ -37,8 +37,15 @@
     {
       "alvo": "autoria",
       "valor": "John Resig",
-      "estado": "a_confirmar",
-      "referencia_editorial": true
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-29",
+      "evidencias": [
+        {
+          "fonte_id": "f-4bb9a849f9",
+          "localizacao": "About, primeira frase: \"the creator of the most popular JavaScript library in the world: jQuery\""
+        }
+      ]
     }
   ],
   "atributos": {

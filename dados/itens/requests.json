@@ -37,8 +37,15 @@
     {
       "alvo": "autoria",
       "valor": "Kenneth Reitz",
-      "estado": "a_confirmar",
-      "referencia_editorial": true
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-29",
+      "evidencias": [
+        {
+          "fonte_id": "f-f75d47c6ba",
+          "localizacao": "Authors, primeira frase: \"Requests was lovingly created by Kenneth Reitz\""
+        }
+      ]
     }
   ],
   "atributos": {

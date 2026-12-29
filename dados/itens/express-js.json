@@ -37,8 +37,15 @@
     {
       "alvo": "autoria",
       "valor": "TJ Holowaychuk",
-      "estado": "a_confirmar",
-      "referencia_editorial": true
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-29",
+      "evidencias": [
+        {
+          "fonte_id": "f-f12f3d8cb5",
+          "localizacao": "README: \"The original author of Express is TJ Holowaychuk\""
+        }
+      ]
     }
   ],
   "atributos": {},

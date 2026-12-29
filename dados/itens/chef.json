@@ -37,8 +37,15 @@
     {
       "alvo": "autoria",
       "valor": "Adam Jacob",
-      "estado": "a_confirmar",
-      "referencia_editorial": true
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-29",
+      "evidencias": [
+        {
+          "fonte_id": "f-9fc8a45a54",
+          "localizacao": "Some history: \"Adam created Chef while we were still a consultancy\"; o parágrafo identifica Adam Jacob"
+        }
+      ]
     }
   ],
   "atributos": {},

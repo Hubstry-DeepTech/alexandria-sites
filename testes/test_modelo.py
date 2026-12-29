@@ -286,8 +286,8 @@ class Provas(unittest.TestCase):
         self.recusa('zig: autoria: perdeu a comprovação')
 
     def test_a_confirmar_nao_serve_para_trocar_valor_existente(self):
-        self.b['itens']['kotlin']['autoria'] = 'Outra pessoa'; self.provar('kotlin', 'autoria', 'Outra pessoa', estado='a_confirmar'); del self.afirmacao('kotlin', 'autoria')['evidencias']
-        self.recusa('kotlin: autoria: valor novo')
+        self.b['itens']['dart']['autoria'] = 'Outra pessoa'; self.provar('dart', 'autoria', 'Outra pessoa', estado='a_confirmar'); del self.afirmacao('dart', 'autoria')['evidencias']
+        self.recusa('dart: autoria: valor novo')
 
     def test_cada_campo_alterado_e_recusado(self):
         for mudar in (lambda x: x.update(organizacao='Outra'), lambda x: x.update(nome='Outro'), lambda x: x['atributos'].update(paradigmas=['Lógica']),
