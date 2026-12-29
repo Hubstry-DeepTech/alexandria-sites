@@ -179,7 +179,7 @@ const linkFonte = u => u ? ` · <a href="${esc(u)}" target="_blank" rel="noopene
 // Datas com sentidos diferentes, cada uma com a sua fonte
 function linhaDoTempo(lang) {
   if (!lang.marcos) return '';
-  return `<div><b>${t('Linha do tempo')}:</b><ul class="marcos">${lang.marcos.map((m, i) => `<li>${esc(dataTexto(m.data))}: ${esc(eventoTexto(m.tipo, m.marco, traduzido(lang, 'marcos')?.[i]))}${comprovado(m.estado) ? linkFonte(m.fonte) : ` <span class="sem-fonte">${t('a confirmar em fonte primária')}</span>`}</li>`).join('')}</ul></div>`;
+  return `<div><b>${t('Linha do tempo')}:</b><ul class="marcos">${lang.marcos.map((m, i) => `<li>${esc(dataTexto(m.data))}: ${esc(eventoTexto(m.tipo, m.marco, traduzido(lang, 'marcos')?.[i]))}${comprovado(m.estado) ? linkFonte(m.fonte) + divergencia((m.divergencia || []).map(d => ({ ...d, valor: dataTexto(d.valor) }))) : ` <span class="sem-fonte">${t('a confirmar em fonte primária')}</span>`}</li>`).join('')}</ul></div>`;
 }
 
 // Licença com regime, data da conferência e fonte

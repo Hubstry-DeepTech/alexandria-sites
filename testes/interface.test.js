@@ -51,6 +51,7 @@ for (const site of ['geral', 'dev']) {
       if (site === 'geral') p.window.changeLanguage(l);
       p.window.mostrarDetalhes('Scala'); const d = p.$('detalheConteudo');
       assert.match(d.textContent, new RegExp(`2004.*${frase} 2003`, 's'), l);
+      assert.match([...d.querySelectorAll('li')].map(i => i.textContent).find(i => i.startsWith('2004')), new RegExp(`${frase} 2003`), l);  // também na linha do tempo
       for (const f of ['10-years-of-scala', 'old/node/239']) assert.ok([...d.querySelectorAll('a')].some(a => a.href.includes(f)), l + f);
     }
   });
@@ -140,7 +141,7 @@ test('geral: busca em todas as categorias, linha do tempo, licença e comparaç�
   assert.match(comparar('Apache Parquet', 'DuckDB').textContent, /formatos com formatos/); assert.equal(comparar('Apache Parquet', 'Apache Iceberg').querySelectorAll('h2').length, 2);
 });
 test('geral: fichas traduzidas mostram o texto do idioma, sem repetir o português', async () => {
-  const p = await abrir('geral'), novas = p.dados.filter(x => x.traducoes); assert.ok(novas.length === 16);
+  const p = await abrir('geral'), novas = p.dados.filter(x => x.traducoes); assert.ok(novas.length === 17);
   for (const l of ['en', 'es']) { p.window.changeLanguage(l); for (const x of novas) {
     p.window.mostrarDetalhes(x.nome); const t = p.$('detalheConteudo').textContent, v = x.traducoes[l];
     for (const k of ['propósito', 'autor', 'empresa', 'licenca', 'nota_licenca', 'marco_ano']) if (v[k]) assert.ok(t.includes(v[k]), `${l} ${x.nome} ${k}`);
@@ -149,6 +150,15 @@ test('geral: fichas traduzidas mostram o texto do idioma, sem repetir o portugu�
     assert.ok([...p.$('detalheConteudo').querySelectorAll('a')].length >= 4);
   } }
   p.window.changeLanguage('en'); p.digitar('infoNome', 'workflow orchestrator'); p.window.infoLinguagem(); assert.match(p.$('cards').textContent, /Apache Airflow/);
+});
+test('geral: a divergência da Splunk aparece na linha do tempo, com a ressalva, nos três idiomas', async () => {
+  const p = await abrir('geral');
+  for (const [l, ressalva, frase, v1] of [['pt', 'primeira versão, segundo a cronologia publicada pela empresa', 'outra fonte indica', 'versão 1.0'], ['en', 'first version, according to the timeline published by the company', 'another source says', 'version 1.0'], ['es', 'primera versión, según la cronología publicada por la empresa', 'otra fuente indica', 'versión 1.0']]) {
+    p.window.changeLanguage(l); p.window.mostrarDetalhes('Splunk'); const itens = [...p.$('detalheConteudo').querySelectorAll('.marcos li')], [a, b, c] = itens.map(i => i.textContent.toLowerCase());
+    assert.equal(itens.length, 3, l); assert.match(a, /^2003: /); assert.ok(b.startsWith('2004: ') && b.includes(ressalva), l); assert.match(b, new RegExp(`${frase} 2005`), l); assert.ok(c.startsWith('2005: ') && c.includes(v1), l);
+    for (const x of [a, c]) assert.ok(!x.includes(frase), l);  // só a primeira versão é disputada
+    assert.deepEqual([...itens[1].querySelectorAll('a')].map(x => x.getAttribute('href').split('/').pop()), ['what-splunk-does.html', 'exploring-splunk.pdf'], l);
+  }
 });
 test('geral: o ano sempre diz que fato marca, e a comparação avisa quando os fatos diferem', async () => {
   const p = await abrir('geral'), tipos = p.window.eval('TIPO_EVENTO');

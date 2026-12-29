@@ -307,13 +307,13 @@ def gerar(b, site):
                  'autor': x['autoria'], 'propósito': x['proposito'], 'documentacao_oficial': fontes[x['documentacao']]}
         if 'descricao' in origem:
             ficha['marco_ano'] = origem['descricao']
+        divergencias = lambda alvo: [{'valor': a['valor'], 'fonte': fontes[a['evidencias'][0]['fonte_id']]} for a in x['afirmacoes'] if a['alvo'] == alvo and not a['referencia_editorial'] and a['estado'] == 'divergente']
         for alvo, campo in ((f'eventos/{origem["evento_id"]}/data', 'ano'), ('autoria', 'autor')):
             ficha[f'estado_{campo}'] = ref[alvo]['estado']
             if ref[alvo]['estado'] in COMPROVA:
                 ficha[f'fonte_{campo}'] = fontes[ref[alvo]['evidencias'][0]['fonte_id']]
-            outras = [a for a in x['afirmacoes'] if a['alvo'] == alvo and not a['referencia_editorial'] and a['estado'] == 'divergente']
-            if outras:
-                ficha[f'divergencia_{campo}'] = [{'valor': a['valor'], 'fonte': fontes[a['evidencias'][0]['fonte_id']]} for a in outras]
+            if outras := divergencias(alvo):
+                ficha[f'divergencia_{campo}'] = outras
         if site == 'geral' and origem['tipo_evento'] != 'nao_determinado':
             ficha['tipo_evento'] = origem['tipo_evento']
         em_ordem = sorted(x['eventos'], key=lambda ev: (ev['data'], ev['evento_id']))
@@ -322,7 +322,8 @@ def gerar(b, site):
             for ev in em_ordem:
                 af = ref[f'eventos/{ev["evento_id"]}/data']
                 provas = af['evidencias'] if af['estado'] in COMPROVA else None
-                ficha['marcos'].append({'data': ev['data'], 'tipo': ev['tipo_evento'], 'marco': ev['descricao'], 'estado': af['estado']} | ({'fonte': fontes[provas[0]['fonte_id']]} if provas else {}))
+                ficha['marcos'].append({'data': ev['data'], 'tipo': ev['tipo_evento'], 'marco': ev['descricao'], 'estado': af['estado']} | ({'fonte': fontes[provas[0]['fonte_id']]} if provas else {})
+                                       | ({'divergencia': outras} if (outras := divergencias(f'eventos/{ev["evento_id"]}/data')) else {}))
         if x.get('subtipo') in TIPOS:
             ficha['tipo'] = TIPOS[x['subtipo']]
         ficha.update({ATRIBUTOS[k]: v for k, v in x['atributos'].items()})

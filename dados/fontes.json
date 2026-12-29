@@ -598,6 +598,17 @@
     }
   },
   {
+    "fonte_id": "f-dc9f1a83d3",
+    "endereco": "https://conf.splunk.com/files/2022/slides/PLA1528B.pdf",
+    "tipo_fonte": "secundaria",
+    "classificacao": "revisada",
+    "data_acesso": "2026-12-29",
+    "verificacao_automatica": {
+      "estado": "nao_verificada",
+      "data": "2026-12-29"
+    }
+  },
+  {
     "fonte_id": "f-4de4cfb724",
     "endereco": "https://confluence.atlassian.com/bamboo/",
     "tipo_fonte": "nao_classificada",
@@ -5632,6 +5643,17 @@
     }
   },
   {
+    "fonte_id": "f-2b698d458c",
+    "endereco": "https://www.sec.gov/Archives/edgar/data/1353283/000104746912000155/a2206835zs-1.htm",
+    "tipo_fonte": "primaria",
+    "classificacao": "revisada",
+    "data_acesso": "2026-12-29",
+    "verificacao_automatica": {
+      "estado": "nao_verificada",
+      "data": "2026-12-29"
+    }
+  },
+  {
     "fonte_id": "f-5a95b223a7",
     "endereco": "https://www.sec.gov/Archives/edgar/data/1448056/000119312514406260/d709327ds1.htm",
     "tipo_fonte": "primaria",
@@ -5688,17 +5710,6 @@
     }
   },
   {
-    "fonte_id": "f-cd279aba81",
-    "endereco": "https://www.splunk.com/en_us/about-splunk.html",
-    "tipo_fonte": "primaria",
-    "classificacao": "inferida",
-    "data_acesso": "2026-12-24",
-    "verificacao_automatica": {
-      "estado": "acessivel",
-      "data": "2026-12-24"
-    }
-  },
-  {
     "fonte_id": "f-adae3c5fb3",
     "endereco": "https://www.splunk.com/en_us/blog/learn/what-splunk-does.html",
     "tipo_fonte": "primaria",
@@ -5707,6 +5718,17 @@
     "verificacao_automatica": {
       "estado": "nao_verificada",
       "data": "2026-12-27"
+    }
+  },
+  {
+    "fonte_id": "f-9d277ab6d4",
+    "endereco": "https://www.splunk.com/en_us/pdfs/ebooks/exploring-splunk.pdf",
+    "tipo_fonte": "primaria",
+    "classificacao": "revisada",
+    "data_acesso": "2026-12-29",
+    "verificacao_automatica": {
+      "estado": "nao_verificada",
+      "data": "2026-12-29"
     }
   },
   {

@@ -19,6 +19,20 @@
       "data": "2003",
       "precisao_temporal": "ano",
       "descricao": "fundação da empresa por Michael Baum, Rob Das e Erik Swan"
+    },
+    {
+      "evento_id": "primeira-versao",
+      "tipo_evento": "primeira_versao",
+      "data": "2004",
+      "precisao_temporal": "ano",
+      "descricao": "primeira versão, segundo a cronologia publicada pela empresa"
+    },
+    {
+      "evento_id": "versao-1-0",
+      "tipo_evento": "versao_1_0",
+      "data": "2005",
+      "precisao_temporal": "ano",
+      "descricao": "versão 1.0, lançada na semana da feira LinuxWorld"
     }
   ],
   "afirmacoes": [
@@ -27,10 +41,15 @@
       "valor": "2003",
       "estado": "confirmada",
       "referencia_editorial": true,
-      "data_conferencia": "2026-12-24",
+      "data_conferencia": "2026-12-29",
       "evidencias": [
         {
-          "fonte_id": "f-cd279aba81"
+          "fonte_id": "f-adae3c5fb3",
+          "localizacao": "Quick facts about Splunk, item Founded, e Key milestones, item 2003"
+        },
+        {
+          "fonte_id": "f-2b698d458c",
+          "localizacao": "Corporate Information: constituição na Califórnia em outubro de 2003"
         }
       ]
     },
@@ -73,9 +92,127 @@
           "localizacao": "Introdução e trecho iniciado por According to Swan: grafa Erik Swan, cofundador com Rob Das"
         }
       ]
+    },
+    {
+      "alvo": "eventos/primeira-versao/data",
+      "valor": "2004",
+      "estado": "divergente",
+      "referencia_editorial": true,
+      "motivo": "Data da cronologia publicada pela empresa; um livro dela diz que a primeira versão estreou em 2005, e nenhuma fonte lida resolve a diferença",
+      "data_conferencia": "2026-12-29",
+      "evidencias": [
+        {
+          "fonte_id": "f-adae3c5fb3",
+          "localizacao": "Key milestones, item 2004"
+        }
+      ]
+    },
+    {
+      "alvo": "eventos/primeira-versao/data",
+      "valor": "2005",
+      "estado": "divergente",
+      "referencia_editorial": false,
+      "data_conferencia": "2026-12-29",
+      "evidencias": [
+        {
+          "fonte_id": "f-9d277ab6d4",
+          "localizacao": "Capítulo 1, Splunk: The Company and the Concept, p. 8: a primeira versão estreou na LinuxWorld 2005"
+        }
+      ]
+    },
+    {
+      "alvo": "eventos/primeira-versao/tipo_evento",
+      "valor": "primeira_versao",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-29",
+      "evidencias": [
+        {
+          "fonte_id": "f-adae3c5fb3",
+          "localizacao": "Key milestones, item 2004"
+        }
+      ]
+    },
+    {
+      "alvo": "eventos/primeira-versao/descricao",
+      "valor": "primeira versão, segundo a cronologia publicada pela empresa",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-29",
+      "evidencias": [
+        {
+          "fonte_id": "f-adae3c5fb3",
+          "localizacao": "Key milestones, item 2004"
+        }
+      ]
+    },
+    {
+      "alvo": "eventos/versao-1-0/data",
+      "valor": "2005",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-29",
+      "evidencias": [
+        {
+          "fonte_id": "f-dc9f1a83d3",
+          "localizacao": "Slide Why is this guy qualified to give this talk?, legenda da foto na LinuxWorld de 2005"
+        },
+        {
+          "fonte_id": "f-2b698d458c",
+          "localizacao": "Management's Discussion, Overview: lançamento comercial do software em 2005, sem citar o número da versão"
+        }
+      ]
+    },
+    {
+      "alvo": "eventos/versao-1-0/tipo_evento",
+      "valor": "versao_1_0",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-29",
+      "evidencias": [
+        {
+          "fonte_id": "f-dc9f1a83d3",
+          "localizacao": "Slide Why is this guy qualified to give this talk?, legenda da foto na LinuxWorld de 2005"
+        }
+      ]
+    },
+    {
+      "alvo": "eventos/versao-1-0/descricao",
+      "valor": "versão 1.0, lançada na semana da feira LinuxWorld",
+      "estado": "confirmada",
+      "referencia_editorial": true,
+      "data_conferencia": "2026-12-29",
+      "evidencias": [
+        {
+          "fonte_id": "f-dc9f1a83d3",
+          "localizacao": "Slide Why is this guy qualified to give this talk?, legenda da foto na LinuxWorld de 2005"
+        }
+      ]
     }
   ],
   "atributos": {},
+  "traducoes": {
+    "en": {
+      "proposito": "Log analysis and security",
+      "autoria": "Splunk Team (Michael Baum, Rob Das)",
+      "organizacao": "Splunk (Cisco)",
+      "eventos": {
+        "origem": "founding of the company by Michael Baum, Rob Das and Erik Swan",
+        "primeira-versao": "first version, according to the timeline published by the company",
+        "versao-1-0": "version 1.0, launched in the week of the LinuxWorld trade show"
+      }
+    },
+    "es": {
+      "proposito": "Análisis de logs y seguridad",
+      "autoria": "Splunk Team (Michael Baum, Rob Das)",
+      "organizacao": "Splunk (Cisco)",
+      "eventos": {
+        "origem": "fundación de la empresa por Michael Baum, Rob Das y Erik Swan",
+        "primeira-versao": "primera versión, según la cronología publicada por la empresa",
+        "versao-1-0": "versión 1.0, lanzada en la semana de la feria LinuxWorld"
+      }
+    }
+  },
   "publicacao": {
     "geral": {
       "posicao": 90,
