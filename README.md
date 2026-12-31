@@ -61,6 +61,12 @@ O GitHub continua sendo a fonte de verdade. Quando o envio for ativado, os mesmo
 - **Infraestrutura.** `infra/tofu/` tem um estado para cada nuvem. `conferir_plano.py` reprova qualquer plano que alcance algo fora da Alexandria ou mude quem entra e o que pode fazer.
 - **Permissões.** Quem provisiona é o fundador, com entrada temporária. O fluxo de dados usa outra identidade, que não cria nem destrói infraestrutura. O papel que publica os sites não muda.
 
+## Bancos na Oracle Cloud e bases externas
+
+A Alexandria segue uma tese multicloud e multibanco: o acervo não depende de um único banco nem de um único fornecedor. O GitHub guarda a versão oficial, e cada banco é uma cópia que pode ser refeita e conferida.
+
+`ferramentas/carregar_bancos.py` leva as fichas a três bancos: dois Oracle Autonomous (um em tabelas, outro em documentos) e um MySQL, com o HeatWave como motor analítico. Também carrega, em camada separada, código e fatos de projetos públicos. Fontes, licenças e limitações estão em `externas/README.md`. Nada disso altera os sites.
+
 ## Como publicar
 
 1. Abra um pull request. O GitHub Actions confere os dados, usa as duas páginas num navegador simulado e testa a publicação com uma AWS (Amazon Web Services) de mentira.
