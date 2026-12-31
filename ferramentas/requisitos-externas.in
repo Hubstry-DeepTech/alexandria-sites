@@ -1,0 +1,3 @@
+-r requisitos.in
+oracledb==26.2.0
+pymysql==1.2.4

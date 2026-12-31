@@ -1,0 +1,81 @@
+{
+  "fontes": {
+    "linguist": {
+      "commit": "ebda35ed17a8c60935e25f0a9845507b1417e479",
+      "arquivos": 3523
+    },
+    "pldb": {
+      "commit": "900d9cc29561cb3cddc8e846f7cd88565473a3de",
+      "arquivos": 5327
+    },
+    "apollo-11": {
+      "commit": "d2474c779319edc653d745d397222b99431ca57f",
+      "arquivos": 175
+    }
+  },
+  "arquivos": {
+    "com_conteudo": 3482,
+    "so_registro": 216,
+    "bytes": 31907060,
+    "linhas": 916322,
+    "linguagens": 800
+  },
+  "licencas": {
+    "estado": {
+      "conflitante": 17,
+      "explicita": 788,
+      "herdada": 2686,
+      "indeterminada": 207
+    },
+    "escrita_no_arquivo": {
+      "(nenhuma)": 2893,
+      "Apache": 149,
+      "Apache + BSD": 2,
+      "Apache + MIT": 3,
+      "BSD": 98,
+      "BSD + Domínio público": 1,
+      "BSD + MIT": 1,
+      "Creative Commons": 16,
+      "Domínio público": 194,
+      "GPL, LGPL ou AGPL": 158,
+      "GPL, LGPL ou AGPL + Apache + BSD + MIT + Domínio público": 1,
+      "GPL, LGPL ou AGPL + BSD + MIT": 6,
+      "GPL, LGPL ou AGPL + Domínio público": 1,
+      "MIT": 159,
+      "MIT + Domínio público": 2,
+      "MPL": 5,
+      "Restrita": 9
+    }
+  },
+  "conceitos": {
+    "com_ano": 5327,
+    "sem_ano": 0
+  },
+  "fora": {
+    "linguist: atalho, não é arquivo": 2,
+    "linguist: conteúdo excluído, copyright sem licença no arquivo": 154,
+    "linguist: conteúdo excluído, direitos reservados, sem licença aberta": 53,
+    "linguist: conteúdo excluído, uso não comercial ou sem derivados": 9,
+    "pldb: arquivo sem nome": 1,
+    "pldb: linhas aninhadas de terceiros": 104933
+  },
+  "tabelas": {
+    "arquivo": {
+      "linhas": 3698,
+      "sha256": "16786352dc5ea9938d1013b9186548c1f9b154cf34ff16289620ba54fdc299e7"
+    },
+    "conceito": {
+      "linhas": 5327,
+      "sha256": "6a6822643ee1786012303f459d42bdbc69b384c993acd6e9a563e789f817f8b8"
+    },
+    "fato": {
+      "linhas": 64633,
+      "sha256": "9d2795e6b6d4080f5c3f11b324edfc12c66b5c7359bfa1734ae5f0a137b7fe86"
+    }
+  },
+  "vinculo_candidato": {
+    "linhas": 191,
+    "sha256": "cda37e0798f9e7dbb9e32ff2cc88186816a27652d0da5d51f57021241b7b17c9",
+    "nomes_das_fichas_sha256": "075b3e6f3af5dcbcb9fe6a9bb304b0e5e0f7ef5b4f30eaf61801436f9805dae0"
+  }
+}

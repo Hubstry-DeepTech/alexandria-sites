@@ -1,0 +1,27 @@
+name: Testar a importação das bases externas
+# Não publica nada, não recebe credenciais e não alcança os bancos da nuvem
+on:
+  pull_request:
+    paths: [externas/**, ferramentas/externas.py, ferramentas/carregar_bancos.py, ferramentas/banco.py, ferramentas/validar.py, ferramentas/requisitos-externas.txt, testes/test_externas.py, testes/test_carregar.py, testes/bancos-externos.sh, .github/workflows/externas.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  importacao:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - run: |
+          python3 -m venv /tmp/venv
+          /tmp/venv/bin/pip install -q --require-hashes --only-binary :all: -r ferramentas/requisitos-externas.txt
+      - run: /tmp/venv/bin/python testes/test_externas.py
+      - name: Coletar as fontes nos commits fixos e comparar com o manifesto do repositório
+        run: |
+          /tmp/venv/bin/python ferramentas/externas.py coletar /tmp/externas
+          /tmp/venv/bin/python ferramentas/externas.py conferir /tmp/externas
+      - name: Carregar duas vezes em cada banco e comparar
+        run: bash testes/bancos-externos.sh /tmp/externas /tmp/venv/bin/python

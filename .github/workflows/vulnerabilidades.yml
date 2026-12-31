@@ -27,8 +27,9 @@ jobs:
           docker build -q -t alexandria-postgres -f banco/postgres.Dockerfile banco
           grype db update -q
           # O Grype só reconhece bibliotecas em arquivos chamados requirements.txt. A isca prova que ele está lendo.
-          mkdir -p /tmp/isca /tmp/bibliotecas
+          mkdir -p /tmp/isca /tmp/bibliotecas/externas
           echo 'urllib3==1.24.1' > /tmp/isca/requirements.txt; cp ferramentas/requisitos-teste.txt /tmp/bibliotecas/requirements.txt
+          cp ferramentas/requisitos-externas.txt /tmp/bibliotecas/externas/requirements.txt
           [ "$(grype dir:/tmp/isca -q -o json | python3 -c 'import json,sys; print(len(json.load(sys.stdin)["matches"]))')" -gt 0 ] || { echo "A busca não achou nem a isca"; exit 1; }
           FALHOU=0
           for i in docker:alexandria-ferramentas docker:alexandria-site docker:alexandria-postgres dir:/tmp/bibliotecas; do
