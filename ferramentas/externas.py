@@ -1,7 +1,7 @@
 """Coleta as bases externas, em commits fixos, e gera o pacote e o manifesto. Não acessa banco, nuvem nem os sites.
 
   externas.py coletar PASTA     baixa as fontes de externas/fontes.json e grava PASTA/pacote.json.gz e PASTA/manifesto.json
-  externas.py conferir PASTA    compara o manifesto gerado com externas/manifesto.json, que está no repositório
+  externas.py conferir PASTA    confere o conteúdo de PASTA/pacote.json.gz e compara com externas/manifesto.json, que está no repositório
 
 Os arquivos são lidos como dados; nenhum é executado. O conteúdo deles não entra no repositório da Alexandria.
 """
@@ -13,23 +13,27 @@ ESTADOS = ('explicita', 'herdada', 'conflitante', 'indeterminada')
 # Procurados no texto em minúsculas, com pontuação de comentário e espaços reduzidos a um espaço
 LICENCAS = {
     'GPL, LGPL ou AGPL': r'gnu (affero |lesser |library )?general public|\b[al]?gpl(v?\d|\b)',
-    'Apache': r'apache license|\bapache 2',
-    'MPL': r'mozilla public',
-    'BSD': r'redistribution and use in source|\bbsd\b.{0,20}licen',
-    'MIT': r'permission is hereby granted|\bmit\b.{0,12}licen|licen[sc]e.{0,12}\bmit\b',
-    'Domínio público': r'public domain|creativecommons\.org publicdomain|\bcc0\b',
+    'Apache': r'apache license|\bapache[ _]2\.0\b',
+    'MPL': r'mozilla public|spdx license identifier: mpl\b',
+    'BSD': r'redistribution and use in source|\bbsd\b.{0,20}licen|spdx license identifier: bsd\b',
+    'MIT': r'permission is hereby granted|\bmit\b.{0,12}licen|licen[sc]e.{0,12}\bmit\b|spdx license identifier: mit\b|\bapache 2\.0 or mit\b',
+    'Domínio público': r'public domain|creativecommons\.org publicdomain|licen[sc]e.{0,12}\bcc0\b|\bcc0 1\.0\b',
 }
+# Lidos por uma pessoa: a busca de texto erra neles
+REVISADOS = {'samples/RUNOFF/VMS_ZIP.RNH': 'copyright sem licença no arquivo'}  # o domínio público citado é o do formato ZIP
 RESTRITA = r'non ?commercial|creativecommons\.org licenses by (nc|nd)|no derivative'
 
 
-def classificar(conteudo):
+def classificar(conteudo, caminho=None):
     """Devolve (licença escrita no arquivo, estado, motivo da exclusão). É busca de texto, não parecer jurídico."""
+    if caminho in REVISADOS:
+        return None, 'indeterminada', REVISADOS[caminho]
     t = re.sub(r'[\s*#;%/!-]+', ' ', conteudo.decode('utf-8', 'replace').lower())
     if re.search(RESTRITA, t):
         return 'Restrita', 'explicita', 'uso não comercial ou sem derivados'
     achadas = [nome for nome, r in LICENCAS.items() if re.search(r, t)]
     if len(achadas) > 1:
-        return ' + '.join(achadas), 'conflitante', None
+        return ' + '.join(achadas), 'conflitante', 'mais de uma licença, à espera de revisão'
     if achadas:
         return achadas[0], 'explicita', None
     if re.search(r'creative ?commons', t):
@@ -81,19 +85,24 @@ def coletar(pasta):
                 conceitos.append([i, c['nome'], c['tipos'], c['ano'], caminho, sha])
                 fatos += [[i, n, k, v] for n, (k, v) in enumerate(c['fatos'], 1)]
                 continue
-            licenca, estado, motivo = classificar(b)
+            licenca, estado, motivo = classificar(b, caminho)
             if motivo:
                 fora[f'{nome}: conteúdo excluído, {motivo}'] += 1
             linguagem = 'Apollo Guidance Computer Assembly' if nome == 'apollo-11' else caminho.split('/')[1]
-            linhas = b.count(b'\n') + (b[-1:] not in (b'\n', b''))
-            arquivos.append([nome, caminho, linguagem, len(b), linhas, licenca, FONTES[nome]['licenca_repositorio'], estado, motivo, sha, None if motivo else b.hex()])
-    nomes = nomes_da_alexandria()
+            arquivos.append([nome, caminho, linguagem, len(b), contar_linhas(b), licenca, FONTES[nome]['licenca_repositorio'], estado, motivo, sha, None if motivo else b.hex()])
+    return {'coletado_em': datetime.date.today().isoformat(), 'arquivo': arquivos, 'conceito': conceitos, 'fato': fatos, 'vinculo_candidato': vincular(arquivos, conceitos), 'fora': dict(sorted(fora.items()))}
+
+
+def contar_linhas(b):
+    return b.count(b'\n') + (b[-1:] not in (b'\n', b''))
+
+
+def vincular(arquivos, conceitos):
     ids = collections.defaultdict(list)
-    for item, n in nomes:
+    for item, n in nomes_da_alexandria():
         ids[n.casefold()].append(item)
     alvos = {('linguist', a[2], a[2]) for a in arquivos if a[0] == 'linguist'} | {('pldb', c[0], c[1]) for c in conceitos}
-    vinculos = sorted([i, fonte, alvo, 'nome igual', 'candidato'] for fonte, alvo, n in alvos for i in ids.get(n.casefold(), []))
-    return {'coletado_em': datetime.date.today().isoformat(), 'arquivo': arquivos, 'conceito': conceitos, 'fato': fatos, 'vinculo_candidato': vinculos, 'fora': dict(sorted(fora.items()))}
+    return sorted([i, fonte, alvo, 'nome igual', 'candidato'] for fonte, alvo, n in alvos for i in ids.get(n.casefold(), []))
 
 
 def nomes_da_alexandria():
@@ -130,9 +139,30 @@ def diferencas(novo, fixado):
     return [c for c in fixado if novo.get(c) != fixado[c] and (c != 'vinculo_candidato' or mesmos_nomes)]
 
 
+def conferir_pacote(p):
+    """Refaz as contas a partir do próprio pacote e para no primeiro desacordo com externas/manifesto.json."""
+    if set(p) != {'coletado_em', 'arquivo', 'conceito', 'fato', 'vinculo_candidato', 'fora'}:
+        raise ValueError('pacote com partes a mais ou a menos')
+    datetime.date.fromisoformat(p['coletado_em'])
+    for a in p['arquivo']:
+        fonte, caminho, _, tamanho, linhas, licenca, licenca_repositorio, estado, motivo, sha, conteudo = a
+        if (conteudo is None) != bool(motivo) or licenca_repositorio != FONTES[fonte]['licenca_repositorio']:
+            raise ValueError(f'{caminho}: conteúdo ou licença em desacordo com o registro')
+        if conteudo is not None:
+            b = bytes.fromhex(conteudo)
+            if (hashlib.sha256(b).hexdigest(), len(b), contar_linhas(b), classificar(b, caminho)) != (sha, tamanho, linhas, (licenca, estado, motivo)):
+                raise ValueError(f'{caminho}: o conteúdo não é o registrado')
+    if p['vinculo_candidato'] != vincular(p['arquivo'], p['conceito']):
+        raise ValueError('as ligações candidatas não correspondem às fichas atuais: colete de novo')
+    if d := diferencas(manifesto(p), json.loads((RAIZ / 'externas/manifesto.json').read_text(encoding='utf-8'))):
+        raise ValueError(f'pacote diferente do manifesto do repositório: {", ".join(d)}')
+    return p
+
+
 def ler_pacote(pasta):
+    """Só devolve um pacote conferido. Quem carrega usa este mesmo objeto, sem abrir o arquivo de novo."""
     with gzip.open(pathlib.Path(pasta) / 'pacote.json.gz', 'rt', encoding='utf-8') as f:
-        return json.load(f)
+        return conferir_pacote(json.load(f))
 
 
 def main(acao=None, pasta=None):
@@ -145,10 +175,12 @@ def main(acao=None, pasta=None):
             json.dump(p, f, ensure_ascii=False)
         (destino / 'manifesto.json').write_text(json.dumps(manifesto(p), ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
         print((destino / 'manifesto.json').read_text(encoding='utf-8'))
-    elif d := diferencas(json.loads((destino / 'manifesto.json').read_text(encoding='utf-8')), json.loads((RAIZ / 'externas/manifesto.json').read_text(encoding='utf-8'))):
-        sys.exit(f'Diferente do manifesto do repositório: {", ".join(d)}')
     else:
-        print('OK: a coleta reproduz externas/manifesto.json')
+        try:
+            ler_pacote(destino)
+        except ValueError as e:
+            sys.exit(f'Pacote recusado: {e}')
+        print('OK: o conteúdo do pacote corresponde a externas/manifesto.json')
 
 
 if __name__ == '__main__':

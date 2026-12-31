@@ -14,36 +14,36 @@
     }
   },
   "arquivos": {
-    "com_conteudo": 3482,
-    "so_registro": 216,
+    "com_conteudo": 3469,
+    "so_registro": 229,
     "bytes": 31907060,
     "linhas": 916322,
     "linguagens": 800
   },
   "licencas": {
     "estado": {
-      "conflitante": 17,
-      "explicita": 788,
-      "herdada": 2686,
-      "indeterminada": 207
+      "conflitante": 18,
+      "explicita": 797,
+      "herdada": 2681,
+      "indeterminada": 202
     },
     "escrita_no_arquivo": {
-      "(nenhuma)": 2893,
-      "Apache": 149,
+      "(nenhuma)": 2883,
+      "Apache": 147,
       "Apache + BSD": 2,
-      "Apache + MIT": 3,
-      "BSD": 98,
+      "Apache + MIT": 4,
+      "BSD": 100,
       "BSD + Domínio público": 1,
       "BSD + MIT": 1,
       "Creative Commons": 16,
-      "Domínio público": 194,
+      "Domínio público": 192,
       "GPL, LGPL ou AGPL": 158,
       "GPL, LGPL ou AGPL + Apache + BSD + MIT + Domínio público": 1,
       "GPL, LGPL ou AGPL + BSD + MIT": 6,
       "GPL, LGPL ou AGPL + Domínio público": 1,
-      "MIT": 159,
+      "MIT": 167,
       "MIT + Domínio público": 2,
-      "MPL": 5,
+      "MPL": 8,
       "Restrita": 9
     }
   },
@@ -53,8 +53,9 @@
   },
   "fora": {
     "linguist: atalho, não é arquivo": 2,
-    "linguist: conteúdo excluído, copyright sem licença no arquivo": 154,
+    "linguist: conteúdo excluído, copyright sem licença no arquivo": 149,
     "linguist: conteúdo excluído, direitos reservados, sem licença aberta": 53,
+    "linguist: conteúdo excluído, mais de uma licença, à espera de revisão": 18,
     "linguist: conteúdo excluído, uso não comercial ou sem derivados": 9,
     "pldb: arquivo sem nome": 1,
     "pldb: linhas aninhadas de terceiros": 104933
@@ -62,7 +63,7 @@
   "tabelas": {
     "arquivo": {
       "linhas": 3698,
-      "sha256": "16786352dc5ea9938d1013b9186548c1f9b154cf34ff16289620ba54fdc299e7"
+      "sha256": "0582b45ada22e313abecd1e5726c1738f2f7e90a4cfb1f829516f144c8e08f47"
     },
     "conceito": {
       "linhas": 5327,

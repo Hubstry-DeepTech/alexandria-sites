@@ -1,11 +1,14 @@
-"""Testa a coleta das bases externas sem rede e sem banco: classificação de licenças, leitura do PLDB, manifesto e limites do programa."""
-import ast, copy, datetime, json, pathlib, sys, unittest
+"""Testa a coleta das bases externas sem rede e sem banco: classificação de licenças, leitura do PLDB, manifesto e limites do programa.
+
+Com ALEXANDRIA_PACOTE=PASTA, confere também o pacote coletado e a recusa de pacotes adulterados.
+"""
+import ast, copy, datetime, gzip, hashlib, json, os, pathlib, sys, tempfile, unittest
 
 RAIZ = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(RAIZ / 'ferramentas'))
 import carregar_bancos as c, externas as e
 
-NOVOS = ('ferramentas/externas.py', 'ferramentas/carregar_bancos.py', 'ferramentas/requisitos-externas.in', 'externas/README.md', 'externas/fontes.json', 'externas/manifesto.json',
+NOVOS = ('ferramentas/externas.py', 'ferramentas/carregar_bancos.py', 'ferramentas/requisitos-externas.in', 'externas/README.md', 'externas/fontes.json', 'externas/manifesto.json', 'externas/reclassificados.json',
          'testes/test_externas.py', 'testes/test_carregar.py', 'testes/bancos-externos.sh', '.github/workflows/externas.yml')
 MANIFESTO = json.loads((RAIZ / 'externas/manifesto.json').read_text(encoding='utf-8'))
 
@@ -21,7 +24,16 @@ class Licencas(unittest.TestCase):
         self.confere(' * under the terms of the GNU General\n * Public License', 'GPL, LGPL ou AGPL', 'explicita', False)
         self.confere('# Copyright: Public domain.', 'Domínio público', 'explicita', False)
         self.confere('print("oi")', None, 'herdada', False)
-        self.confere('Permission is hereby granted, free of charge. Also GPL', 'GPL, LGPL ou AGPL + MIT', 'conflitante', False)
+        self.confere('Permission is hereby granted, free of charge. Also GPL', 'GPL, LGPL ou AGPL + MIT', 'conflitante', True)
+        self.confere('% SPDX-License-Identifier: (Apache-2.0 OR MIT)', 'Apache + MIT', 'conflitante', True)
+        for texto, licenca in (('MIT', 'MIT'), ('BSD-3-Clause', 'BSD'), ('MPL-2.0', 'MPL')):
+            self.confere(f'// Copyright X\n// SPDX-License-Identifier: {texto}', licenca, 'explicita', False)
+
+    def test_parece_licenca_mas_nao_e(self):
+        self.confere('useradd -s /sbin/nologin apache 2> /dev/null', None, 'herdada', False)
+        self.confere('rename to work independently of apache 2.2', None, 'herdada', False)
+        self.confere(';; Copyright X\n(set (cc0) (compare', None, 'indeterminada', True)
+        self.confere('BY MARGARET HAMILTON OR MIT', None, 'herdada', False)
 
     def test_exclusoes(self):
         self.confere('(c) 1998 Fulano. All rights reserved.', None, 'indeterminada', True)
@@ -65,6 +77,73 @@ class Manifesto(unittest.TestCase):
         m = copy.deepcopy(MANIFESTO); m['tabelas']['fato']['sha256'] = '0'; self.assertEqual(e.diferencas(m, MANIFESTO), ['tabelas'])
         m = copy.deepcopy(MANIFESTO); m['vinculo_candidato']['linhas'] = 0; self.assertEqual(e.diferencas(m, MANIFESTO), ['vinculo_candidato'])
         m['vinculo_candidato']['nomes_das_fichas_sha256'] = '0'; self.assertEqual(e.diferencas(m, MANIFESTO), [])
+
+
+class Reclassificados(unittest.TestCase):
+    LISTA = json.loads((RAIZ / 'externas/reclassificados.json').read_text(encoding='utf-8'))
+
+    def test_as_nove_e_os_conflitantes_estao_na_lista(self):
+        nove = [x for x in self.LISTA if not x['carga_de_31_12']['conteudo'] and x['primeira_versao_do_pr']['conteudo']]
+        self.assertEqual(len(nove), 9)
+        self.assertEqual(sum(x['agora']['estado'] == 'conflitante' for x in self.LISTA), MANIFESTO['licencas']['estado']['conflitante'])
+        for x in self.LISTA:
+            self.assertTrue(x['evidencia'] or x['nota'], x['caminho'])
+
+
+@unittest.skipUnless(os.environ.get('ALEXANDRIA_PACOTE'), 'sem ALEXANDRIA_PACOTE')
+class Pacote(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.p = e.ler_pacote(os.environ['ALEXANDRIA_PACOTE'])
+
+    def recusa(self, mudar, motivo):
+        p = {**self.p, 'arquivo': [list(a) for a in self.p['arquivo']]}; mudar(p)
+        with self.assertRaisesRegex(ValueError, motivo):
+            e.conferir_pacote(p)
+
+    def test_recusa_pacote_adulterado(self):
+        com = next(i for i, a in enumerate(self.p['arquivo']) if a[10]); sem = next(i for i, a in enumerate(self.p['arquivo']) if a[10] is None)
+
+        def outro_codigo(p):
+            p['arquivo'][com][10] = b'outro'.hex()
+
+        def outro_codigo_com_sha_refeito(p):
+            b, a = b'print(1)\n', p['arquivo'][com]; l, s, m = e.classificar(b)
+            a[3:6], a[7:] = [len(b), 1, l], [s, m, hashlib.sha256(b).hexdigest(), b.hex()]
+
+        def codigo_excluido(p):
+            p['arquivo'][sem][10] = b'x'.hex()
+
+        self.recusa(outro_codigo, 'não é o registrado')
+        self.recusa(outro_codigo_com_sha_refeito, 'diferente do manifesto')
+        self.recusa(codigo_excluido, 'em desacordo')
+        self.recusa(lambda p: p['arquivo'].pop(com), 'diferente do manifesto')
+        self.recusa(lambda p: p.update(fato=p['fato'][1:]), 'diferente do manifesto')
+        self.recusa(lambda p: p.update(vinculo_candidato=[[*x[:4], 'homologado'] for x in p['vinculo_candidato']]), 'ligações candidatas')
+
+    def test_manifesto_certo_nao_salva_pacote_errado_e_o_banco_nem_e_aberto(self):
+        """O caso apontado na revisão: pacote antigo ao lado do manifesto correto."""
+        conectar, abertas = c.conectar, []
+        with tempfile.TemporaryDirectory() as t:
+            with gzip.open(pathlib.Path(t) / 'pacote.json.gz', 'wt', encoding='utf-8') as f:
+                json.dump({**self.p, 'conceito': self.p['conceito'][1:]}, f)
+            (pathlib.Path(t) / 'manifesto.json').write_text(json.dumps(MANIFESTO), encoding='utf-8')
+            c.conectar = abertas.append
+            try:
+                with self.assertRaises(SystemExit):
+                    e.main('conferir', t)
+                for motor in ('mysql', 'oracle', 'oracle-json'):
+                    with self.assertRaises(ValueError):
+                        c.main('externas', motor, t, '--recriar')
+            finally:
+                c.conectar = conectar
+        self.assertEqual(abertas, [])
+
+    def test_a_lista_de_reclassificados_corresponde_ao_pacote(self):
+        por_caminho = {(a[0], a[1]): a for a in self.p['arquivo']}
+        for x in Reclassificados.LISTA:
+            a = por_caminho[x['fonte'], x['caminho']]
+            self.assertEqual((a[9], a[5], a[7], a[10] is not None), (x['sha256'], *x['agora'].values()), x['caminho'])
 
 
 class Limites(unittest.TestCase):

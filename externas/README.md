@@ -28,18 +28,20 @@ O GitHub continua sendo a fonte de verdade. Cada banco é uma cópia que pode se
 
 | `licenca_estado` | Significado | Arquivos |
 |---|---|---:|
-| `explicita` | Há uma licença escrita no arquivo | 788 |
-| `herdada` | O arquivo não diz nada; só vale a do repositório | 2.686 |
-| `conflitante` | O arquivo cita mais de uma licença | 17 |
-| `indeterminada` | Há aviso de copyright, sem licença aberta | 207 |
+| `explicita` | Há uma licença escrita no arquivo | 797 |
+| `herdada` | O arquivo não diz nada; só vale a do repositório | 2.681 |
+| `conflitante` | O arquivo cita mais de uma licença. Não quer dizer que sejam incompatíveis | 18 |
+| `indeterminada` | Há aviso de copyright, sem licença aberta | 202 |
 
-**Conteúdo excluído: 216 arquivos.** Deles fica só o registro, com o motivo em `motivo_exclusao`: 154 com copyright sem licença, 53 com direitos reservados e 9 de uso restrito (não comercial ou sem derivados).
+**Conteúdo excluído: 229 arquivos.** Deles fica só o registro, com o motivo em `motivo_exclusao`: 149 com copyright sem licença, 53 com direitos reservados, 18 com mais de uma licença, à espera de revisão individual, e 9 de uso restrito (não comercial ou sem derivados). Os outros 3.469 entram com o código.
+
+`reclassificados.json` relaciona, arquivo por arquivo, os 18 conflitantes e os que mudaram de classificação desde a primeira versão deste importador ou passaram a ter o código incluído ou excluído desde a carga de 31/12/2026. Traz SHA-256, classificação anterior e atual, e a linha em que está o aviso de licença.
 
 Do PLDB entram só as linhas de primeiro nível. As 104.933 linhas aninhadas, com exemplos e dados de terceiros, ficam de fora.
 
 ## Limitações
 
-- **A classificação é busca de texto, não parecer jurídico.** Ela erra quando um arquivo só menciona uma licença ou usa uma que não está na lista. Nenhum estado autoriza publicar o código: isso exige revisão humana.
+- **A classificação é busca de texto, não parecer jurídico.** Ela erra quando um arquivo só menciona uma licença ou usa uma que não está na lista. Um caso assim, lido por uma pessoa, está em `REVISADOS`, no importador. Nenhum estado autoriza publicar o código: isso exige revisão humana.
 - **As amostras do Linguist não são representativas.** Foram reunidas para treinar o reconhecimento de linguagens. Não servem para medir uso, qualidade ou popularidade.
 - **Os anos do PLDB dizem o que o PLDB catalogou.** Não foram conferidos em fonte primária e não substituem os das fichas.
 - **As 191 ligações com as fichas são candidatas.** O critério é nome igual, e todas entram com `situacao = candidato`. Nada no programa as homologa.
@@ -53,12 +55,27 @@ python3 -m venv .venv && .venv/bin/pip install --require-hashes -r ferramentas/r
 .venv/bin/python ferramentas/carregar_bancos.py externas mysql PASTA
 ```
 
-As variáveis de conexão estão no início de `ferramentas/carregar_bancos.py`. O programa não cria bancos nem muda rede, permissões ou listas de acesso: quem abre e fecha o acesso é o fundador, fora dele.
+As variáveis de conexão estão no início de `ferramentas/carregar_bancos.py`. O programa não cria servidores nem muda rede ou listas de acesso: quem abre e fecha o acesso é o fundador, fora dele. **Dentro do banco, ele cria o que faltar para a camada:** no MySQL, o esquema; no Oracle, um usuário sem senha, que não consegue entrar e só serve de dono das tabelas, com cota no espaço padrão.
+
+Antes de abrir a conexão, o carregador refaz as contas do pacote recebido: SHA-256, tamanho e licença de cada código, e o manifesto inteiro. Se algo diferir de `manifesto.json`, ele para.
+
+## O que acontece se a carga falhar
+
+MySQL e Oracle confirmam na hora a criação, a troca de nome e a retirada de tabelas, e `rollback` não as desfaz. Por isso as garantias são diferentes:
+
+| Operação | Se falhar |
+|---|---|
+| Carga normal, com as tabelas já criadas | O conteúdo volta ao que estava, por `rollback` |
+| Primeira carga | Podem ficar tabelas vazias ou só parte delas. Não havia dados a perder. Repita com `--recriar` |
+| Recriação (`--recriar`), só da camada importada | A camada nova é montada e conferida ao lado, e só então os nomes são trocados. Se algo falhar antes da confirmação, a anterior volta; depois dela, vale a nova, já conferida |
+| Queda do processo ou da conexão na recriação | Nada se perde, mas os nomes podem ficar trocados até rodar `carregar_bancos.py recuperar MOTOR`. A próxima carga dessa camada também faz isso, antes de começar |
+
+Durante a recriação, as duas versões ocupam espaço ao mesmo tempo, e há um instante, na troca dos nomes, em que uma consulta pode não encontrar a tabela. No HeatWave, a recriação exige rodar `carregar_bancos.py heatwave` em seguida. Isso não substitui uma cópia de segurança: a perda do próprio banco se resolve com nova coleta e nova carga.
 
 A carga é separada da publicação dos sites. O fluxo `externas.yml` só testa, em bancos descartáveis.
 
 ## O que está provado
 
-- **A cada mudança no importador:** coleta nos commits fixos igual ao manifesto; duas cargas iguais em MySQL e Oracle; volta ao estado anterior se a carga falhar; fichas intactas.
-- **Não coberto pelo teste:** o Oracle de teste é a edição gratuita em contêiner, não o Autonomous, e o HeatWave só existe na nuvem.
-- **Carga real de 31/12/2026:** feita com a versão anterior do importador, com conferência de SHA-256. No Autonomous ela rodou uma vez; no MySQL, duas. Aquela versão excluía 225 conteúdos, não 216: nove arquivos com licença Apache escrita não eram reconhecidos. Também não separava os quatro estados de licença e deixava 11 conceitos sem ano. Os bancos só recebem este formato numa nova carga, com `--recriar`, que refaz apenas a camada importada.
+- **A cada mudança no importador:** coleta nos commits fixos igual ao manifesto; recusa de pacote adulterado ou antigo; duas cargas iguais em MySQL e Oracle; volta ao estado anterior se a carga falhar; recriação interrompida em cada passo, com e sem queda do processo, sem perda; fichas intactas.
+- **Não coberto pelo teste:** o Oracle de teste é a edição gratuita em contêiner, não o Autonomous, e o HeatWave só existe na nuvem. A troca de nomes de tabelas já carregadas no HeatWave é permitida pela documentação, mas não foi testada aqui.
+- **Carga real de 31/12/2026:** feita com a versão anterior do importador, com conferência de SHA-256. No Autonomous ela rodou uma vez; no MySQL, duas. Aquela versão incluía os conflitantes e errava em alguns arquivos, relacionados em `reclassificados.json`. Também não separava os quatro estados de licença e deixava 11 conceitos sem ano. Os bancos só recebem este formato numa nova carga, com `--recriar`, que refaz apenas a camada importada.

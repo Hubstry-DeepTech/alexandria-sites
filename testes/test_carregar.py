@@ -22,7 +22,7 @@ def exigir_descartavel():
 class Carga(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.m = c.conectar(MOTOR); p = e.ler_pacote(PASTA)
+        p = e.ler_pacote(PASTA); cls.m = c.conectar(MOTOR)
         cls.fichas = c.documentos_das_fichas() if DOCUMENTO else c.tabelas_das_fichas()
         cls.externas = c.documentos_externos(p) if DOCUMENTO else c.tabelas_externas(p, com_codigo=MOTOR == 'mysql')
         cls.com_codigo = MANIFESTO['arquivos']['com_conteudo'] if MOTOR != 'oracle' else None
@@ -69,6 +69,76 @@ class Carga(unittest.TestCase):
             c.carregar(self.m, c.CAMADA_EXTERNA, self.externas)
         self.assertEqual(self.estado(), com_sobra)
         c.carregar(self.m, c.CAMADA_EXTERNA, self.externas, recriar=True); self.assertEqual(self.estado(), antes)
+
+        self.assertEqual(c.recuperar(self.m, c.CAMADA_EXTERNA), 'nada a recuperar')
+
+    def test_5_recriacao_com_dado_invalido_preserva_a_camada_anterior(self):
+        self.carregar(); antes = self.estado(); ruim = copy.copy(self.externas); t = ruim[self.tabela]
+        ruim[self.tabela] = t._replace(linhas=[*t.linhas, t.linhas[0]])
+        with self.assertRaises(Exception):
+            c.carregar(self.m, c.CAMADA_EXTERNA, ruim, recriar=True)
+        self.assertEqual(self.estado(), antes)
+
+    def test_6_recriacao_interrompida_em_cada_passo(self):
+        """Falha antes e depois de cada criação, troca de nome e retirada de tabela; com e sem queda do processo.
+        O banco tem de ficar com a camada anterior inteira ou, passado o ponto de confirmação, com a nova inteira."""
+        def parte(n):  # linhas reais, em menor número, para repetir a recriação dezenas de vezes
+            if DOCUMENTO:
+                return {'codigo': self.externas['codigo']._replace(linhas=self.externas['codigo'].linhas[:n])}
+            x = {**self.externas, 'arquivo': self.externas['arquivo']._replace(linhas=self.externas['arquivo'].linhas[:n]), 'conceito': self.externas['conceito']._replace(linhas=self.externas['conceito'].linhas[:n])}
+            ids = {l[0] for l in x['conceito'].linhas}
+            return x | {'fato': x['fato']._replace(linhas=[l for l in x['fato'].linhas if l[0] in ids])}
+
+        def anterior():  # formato antigo: uma coluna e uma tabela que o novo não tem
+            c.carregar(self.m, c.CAMADA_EXTERNA, parte(20), recriar=True)
+            c.ddl(self.m, f'ALTER TABLE {c.CAMADA_EXTERNA}.{self.tabela} ADD antiga INTEGER'); c.ddl(self.m, f'CREATE TABLE {c.CAMADA_EXTERNA}.so_antiga (x INTEGER)')
+
+        original, novas = c.ddl, parte(30)
+        c.carregar(self.m, c.CAMADA_FICHAS, self.fichas)
+        c.carregar(self.m, c.CAMADA_EXTERNA, novas, recriar=True); nova = self.estado()
+        anterior(); velha = self.estado(); self.assertNotEqual(velha, nova)
+        passos, recusados = [], set()
+
+        def anotar(m, sql):
+            passos.append(sql)
+            try:
+                original(m, sql)
+            except Exception:  # tabela ainda referenciada por outra: o banco recusa e o programa tenta de novo
+                recusados.add(len(passos) - 1)
+                raise
+        c.ddl = anotar
+        try:
+            c.carregar(self.m, c.CAMADA_EXTERNA, novas, recriar=True)
+        finally:
+            c.ddl = original
+        self.assertEqual(self.estado(), nova)
+        vale = next(i for i, s in enumerate(passos) if s.startswith('DROP TABLE') and s.endswith(c.MARCA))
+        contagem = {'anterior': 0, 'nova': 0}
+        for i in range(len(passos)):
+            for depois in (False,) if i in recusados else (False, True):
+                for queda in (False, True):
+                    with self.subTest(passo=passos[i], depois=depois, queda=queda):
+                        anterior(); feitos = []
+
+                        def falhar(m, sql):
+                            feitos.append(sql); n = len(feitos) - 1
+                            if n == i and depois:
+                                original(m, sql)
+                            if n == i or queda and n > i:
+                                raise ConnectionError('interrupção provocada')
+                            original(m, sql)
+                        c.ddl = falhar
+                        try:
+                            with self.assertRaises(Exception):
+                                c.carregar(self.m, c.CAMADA_EXTERNA, novas, recriar=True)
+                        finally:
+                            c.ddl = original
+                        if queda:  # outro processo, com outra conexão
+                            self.m.con.close(); type(self).m = c.conectar(MOTOR)
+                        c.recuperar(self.m, c.CAMADA_EXTERNA)
+                        passou = i > vale or i == vale and depois
+                        self.assertEqual(self.estado(), nova if passou else velha); contagem['nova' if passou else 'anterior'] += 1
+        print(f'{len(passos)} passos, {sum(contagem.values())} interrupções: {contagem}')
 
 
 if __name__ == '__main__':

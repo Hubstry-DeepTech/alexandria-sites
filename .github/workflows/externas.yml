@@ -18,10 +18,10 @@ jobs:
       - run: |
           python3 -m venv /tmp/venv
           /tmp/venv/bin/pip install -q --require-hashes --only-binary :all: -r ferramentas/requisitos-externas.txt
-      - run: /tmp/venv/bin/python testes/test_externas.py
       - name: Coletar as fontes nos commits fixos e comparar com o manifesto do repositório
         run: |
           /tmp/venv/bin/python ferramentas/externas.py coletar /tmp/externas
           /tmp/venv/bin/python ferramentas/externas.py conferir /tmp/externas
+      - run: ALEXANDRIA_PACOTE=/tmp/externas /tmp/venv/bin/python testes/test_externas.py
       - name: Carregar duas vezes em cada banco e comparar
         run: bash testes/bancos-externos.sh /tmp/externas /tmp/venv/bin/python

@@ -2,6 +2,7 @@
 
   carregar_bancos.py fichas   MOTOR                      camada alexandria, a partir de dados/
   carregar_bancos.py externas MOTOR PASTA [--recriar]    camada alexandria_importado, a partir do pacote de externas.py
+  carregar_bancos.py recuperar MOTOR                     resolve uma recriação interrompida da camada importada
   carregar_bancos.py heatwave                            leva as duas camadas do MySQL ao HeatWave, o motor analítico dele
 
 MOTOR: mysql, oracle (tabelas) ou oracle-json (documentos).
@@ -9,8 +10,11 @@ Conexão, por variáveis de ambiente. Senhas vêm de arquivos, nunca da linha de
   mysql    BANCO_HOST, BANCO_PORTA, BANCO_USUARIO, BANCO_SENHA_ARQUIVO e, fora da máquina local, BANCO_CA (certificado)
   oracle   BANCO_DSN, BANCO_USUARIO, BANCO_SENHA_ARQUIVO e, com mTLS, BANCO_CARTEIRA (pasta) e BANCO_SENHA_CARTEIRA_ARQUIVO
 
-O programa não cria bancos, não chama a nuvem e não muda rede, permissões ou listas de acesso. Se a conexão for recusada, ele para.
-A carga troca o conteúdo da camada numa transação e o relê antes de confirmar; se algo diferir, volta ao que estava.
+O programa não cria servidores, não chama a nuvem e não muda rede nem listas de acesso. Se a conexão for recusada, ele para.
+Dentro do banco, cria o que faltar para a camada: no MySQL, o esquema; no Oracle, um usuário sem senha, que não consegue entrar, dono das tabelas.
+A carga troca o conteúdo numa transação e o relê antes de confirmar; se algo diferir, volta ao que estava. A primeira carga, se falhar, deixa tabelas vazias.
+A recriação (--recriar) monta a camada nova ao lado e só então troca os nomes. Se falhar, a anterior volta; se o processo cair, use "recuperar".
+O pacote das bases externas é conferido por inteiro antes de abrir a conexão.
 """
 import collections, datetime, hashlib, json, os, pathlib, sys
 import externas
@@ -43,6 +47,9 @@ class Mysql:
         for lote in lotes(t):
             self.cur.executemany(sql, lote)
 
+    def renomear(self, camada, de, para):
+        ddl(self, f'RENAME TABLE {camada}.{de} TO {camada}.{para}')
+
     def versao(self):
         self.cur.execute('SELECT version()'); return self.cur.fetchone()[0]
 
@@ -67,7 +74,7 @@ class Oracle:
             self.cur.execute(f'CREATE USER {camada} NO AUTHENTICATION QUOTA UNLIMITED ON {self.cur.fetchone()[0]}')
 
     def colunas(self, camada):
-        self.cur.execute('SELECT lower(c.table_name), lower(c.column_name) FROM all_tab_columns c JOIN all_tables t ON t.owner = c.owner AND t.table_name = c.table_name WHERE c.owner = :1 ORDER BY c.table_name, c.column_id', [camada.upper()])
+        self.cur.execute("SELECT lower(c.table_name), lower(c.column_name) FROM all_tab_columns c JOIN all_tables t ON t.owner = c.owner AND t.table_name = c.table_name WHERE c.owner = :1 AND t.dropped = 'NO' ORDER BY c.table_name, c.column_id", [camada.upper()])
         return agrupar(self.cur.fetchall())
 
     def inserir(self, camada, nome, t):
@@ -76,6 +83,9 @@ class Oracle:
         sql = f"INSERT INTO {camada}.{nome} ({', '.join(c for c, _, _ in t.colunas)}) VALUES ({', '.join(f':{n}' for n in range(1, len(tipos) + 1))})"
         for lote in lotes(t):
             self.cur.setinputsizes(*tipos); self.cur.executemany(sql, lote)
+
+    def renomear(self, camada, de, para):
+        ddl(self, f'ALTER TABLE {camada}.{de} RENAME TO {para}')
 
     def versao(self):
         return self.con.version
@@ -180,13 +190,13 @@ def retrato(m, camada):
     return {t: externas.resumo(ler(m, camada, t, cs)) for t, cs in m.colunas(camada).items()}
 
 
-def conferir_codigo(m, camada, tabelas):
+def conferir_codigo(m, camada, tabelas, sufixo=''):
     """Recalcula o SHA-256 de cada código guardado."""
     if 'codigo' in tabelas:
-        docs = [json.loads(l[2]) for l in ler(m, camada, 'codigo', ['fonte', 'caminho', 'doc'])]
+        docs = [json.loads(l[2]) for l in ler(m, camada, 'codigo' + sufixo, ['fonte', 'caminho', 'doc'])]
         pares = [(d['conteudo'].encode(d['codificacao']), d['sha256']) for d in docs if 'conteudo' in d]
     elif 'arquivo' in tabelas and any(c == 'conteudo' for c, _, _ in tabelas['arquivo'].colunas):
-        pares = [l for l in ler(m, camada, 'arquivo', ['conteudo', 'sha256']) if l[0] is not None]
+        pares = [l for l in ler(m, camada, 'arquivo' + sufixo, ['conteudo', 'sha256']) if l[0] is not None]
     else:
         return None
     if any(hashlib.sha256(b).hexdigest() != s for b, s in pares):
@@ -198,48 +208,125 @@ def carregar(m, camada, tabelas, recriar=False):
     """Troca o conteúdo da camada e devolve o relatório. Repetir dá o mesmo resultado."""
     if recriar and camada != CAMADA_EXTERNA:
         raise ValueError('só a camada importada pode ser recriada')
+    recuperar(m, camada)
     vizinha = CAMADA_FICHAS if camada == CAMADA_EXTERNA else CAMADA_EXTERNA
     antes = retrato(m, vizinha)
     m.preparar(camada)
     atuais, esperadas = m.colunas(camada), {t: [c for c, _, _ in x.colunas] for t, x in tabelas.items()}
     if recriar and atuais:
-        pendentes = list(atuais)
-        while pendentes:  # primeiro as que ninguém referencia
-            restantes = [t for t in pendentes if not apagar_tabela(m, camada, t)]
-            if len(restantes) == len(pendentes):
-                raise RuntimeError(f'não consegui retirar: {restantes}')
-            pendentes = restantes
-        atuais = {}
-    if atuais and atuais != esperadas:
-        raise RuntimeError(f'{camada}: as tabelas do banco têm outro formato. Nada foi alterado. Para a camada importada, use --recriar.')
-    if not atuais:
-        for nome, t in tabelas.items():
-            partes = [f"{c} {m.tipo(k)}{' NOT NULL' if obrigatoria else ''}{f' CHECK ({c} IS JSON)' if k == 'json' else ''}" for c, k, obrigatoria in t.colunas]
-            partes += [f"PRIMARY KEY ({', '.join(t.chave)})"] + [f"FOREIGN KEY ({', '.join(cs)}) REFERENCES {camada}.{d} ({', '.join(tabelas[d].chave)})" for cs, d in t.estrangeiras]
-            m.cur.execute(f"CREATE TABLE {camada}.{nome} ({', '.join(partes)})")
+        relatorio, codigos = trocar(m, camada, tabelas, atuais, vizinha, antes)
+    else:
+        if atuais and atuais != esperadas:
+            raise RuntimeError(f'{camada}: as tabelas do banco têm outro formato. Nada foi alterado. Para a camada importada, use --recriar.')
+        if not atuais:
+            criar_tabelas(m, camada, tabelas)
+        relatorio, codigos = preencher(m, camada, tabelas, vizinha, antes)
+    return {'motor': m.nome, 'versao': m.versao(), 'camada': camada, 'tabelas': relatorio, 'codigos_com_sha256_conferido': codigos, 'outra_camada_intacta': vizinha if antes else None}
+
+
+def ddl(m, sql):
+    """Comando que cria, renomeia ou apaga tabela. MySQL e Oracle o confirmam na hora: rollback não o desfaz."""
+    m.cur.execute(sql)
+
+
+def criar_tabelas(m, camada, tabelas, sufixo=''):
+    for nome, t in tabelas.items():
+        partes = [f"{c} {m.tipo(k)}{' NOT NULL' if obrigatoria else ''}{f' CHECK ({c} IS JSON)' if k == 'json' else ''}" for c, k, obrigatoria in t.colunas]
+        partes += [f"PRIMARY KEY ({', '.join(t.chave)})"] + [f"FOREIGN KEY ({', '.join(cs)}) REFERENCES {camada}.{d}{sufixo} ({', '.join(tabelas[d].chave)})" for cs, d in t.estrangeiras]
+        ddl(m, f"CREATE TABLE {camada}.{nome}{sufixo} ({', '.join(partes)})")
+
+
+def preencher(m, camada, tabelas, vizinha, antes, sufixo=''):
+    """Numa transação: esvazia, insere, relê e só então confirma."""
     try:
         for nome in reversed(tabelas):
-            m.cur.execute(f'DELETE FROM {camada}.{nome}')
+            m.cur.execute(f'DELETE FROM {camada}.{nome}{sufixo}')
         for nome, t in tabelas.items():
-            m.inserir(camada, nome, t)
+            m.inserir(camada, nome + sufixo, t)
         relatorio = {}
         for nome, t in tabelas.items():
-            relatorio[nome] = externas.resumo(ler(m, camada, nome, esperadas[nome]))
+            relatorio[nome] = externas.resumo(ler(m, camada, nome + sufixo, [c for c, _, _ in t.colunas]))
             if relatorio[nome] != externas.resumo(t.linhas):
                 raise RuntimeError(f'{camada}.{nome}: o que foi lido difere do que foi enviado')
-        codigos = conferir_codigo(m, camada, tabelas)
+        codigos = conferir_codigo(m, camada, tabelas, sufixo)
         if retrato(m, vizinha) != antes:
             raise RuntimeError(f'a camada {vizinha} mudou durante a carga')
         m.con.commit()
     except BaseException:
         m.con.rollback()
         raise
-    return {'motor': m.nome, 'versao': m.versao(), 'camada': camada, 'tabelas': relatorio, 'codigos_com_sha256_conferido': codigos, 'outra_camada_intacta': vizinha if antes else None}
+    return relatorio, codigos
+
+
+# Recriação. Como rollback não desfaz a troca de tabelas, ela segue uma ordem que se pode desfazer de qualquer ponto:
+#   1. monta e confere as tabelas novas ao lado, com o sufixo _nova; as atuais não são tocadas
+#   2. atuais -> _antes    3. cria a marca    4. _nova -> nome definitivo, e relê
+#   5. apaga a marca: é aqui que a troca passa a valer    6. apaga as _antes
+NOVA, ANTES, MARCA = '_nova', '_antes', 'troca_em_curso'
+
+
+def trocar(m, camada, tabelas, atuais, vizinha, antes):
+    try:
+        criar_tabelas(m, camada, tabelas, NOVA)
+        relatorio, codigos = preencher(m, camada, tabelas, vizinha, antes, NOVA)
+        for t in atuais:
+            m.renomear(camada, t, t + ANTES)
+        ddl(m, f'CREATE TABLE {camada}.{MARCA} (x INTEGER)')
+        for t in tabelas:
+            m.renomear(camada, t + NOVA, t)
+        if {t: externas.resumo(ler(m, camada, t, [c for c, _, _ in x.colunas])) for t, x in tabelas.items()} != relatorio:
+            raise RuntimeError('as tabelas mudaram durante a troca')
+        ddl(m, f'DROP TABLE {camada}.{MARCA}')
+    except BaseException as e:
+        try:
+            recuperar(m, camada)
+        except Exception as outro:
+            raise RuntimeError(f'A recriação falhou e a volta não terminou ({outro}). Os dados anteriores estão no banco: rode "recuperar".') from e
+        raise
+    try:
+        apagar_tabelas(m, camada, [t + ANTES for t in atuais])
+    except Exception as e:
+        raise RuntimeError('A camada nova foi conferida e já vale, mas sobraram tabelas antigas: rode "recuperar" para retirá-las.') from e
+    return relatorio, codigos
+
+
+def recuperar(m, camada):
+    """Resolve uma recriação interrompida, mesmo que o processo tenha morrido. Sem marca e sem tabelas _nova, a troca já valia; senão, volta a anterior."""
+    def situacao():
+        nomes = set(m.colunas(camada))
+        novas, antigas = ({n for n in nomes if n.endswith(s)} for s in (NOVA, ANTES))
+        return sorted(nomes - novas - antigas - {MARCA}), sorted(novas), sorted(antigas), MARCA in nomes
+
+    m.con.rollback()
+    definitivas, novas, antigas, marca = situacao()
+    if not (novas or antigas or marca):
+        return 'nada a recuperar'
+    if marca:  # com a marca, toda tabela de nome definitivo é nova
+        for t in definitivas:
+            m.renomear(camada, t, t + NOVA)
+        ddl(m, f'DROP TABLE {camada}.{MARCA}')
+        _, novas, antigas, _ = situacao()
+    if antigas and not novas:
+        apagar_tabelas(m, camada, antigas)
+        return 'a troca já valia; tabelas antigas retiradas'
+    for t in antigas:
+        m.renomear(camada, t, t.removesuffix(ANTES))
+    apagar_tabelas(m, camada, novas)
+    return 'camada anterior restaurada'
+
+
+def apagar_tabelas(m, camada, nomes):
+    pendentes = list(nomes)
+    while pendentes:  # primeiro as que ninguém referencia
+        restantes = [t for t in pendentes if not apagar_tabela(m, camada, t)]
+        if len(restantes) == len(pendentes):
+            raise RuntimeError(f'não consegui retirar: {restantes}')
+        pendentes = restantes
 
 
 def apagar_tabela(m, camada, nome):
     try:
-        m.cur.execute(f'DROP TABLE {camada}.{nome}')
+        ddl(m, f'DROP TABLE {camada}.{nome}')
         return True
     except Exception as e:
         if any(x in str(e) for x in ('ORA-02449', '3730', '1451', '1217')):  # ainda referenciada por outra tabela
@@ -283,6 +370,8 @@ def main(*args):
     recriar, args = '--recriar' in args, [a for a in args if a != '--recriar']
     if args == ['heatwave']:
         r = carregar_heatwave(conectar('mysql'))
+    elif len(args) == 2 and args[0] == 'recuperar' and args[1] in ('mysql', 'oracle', 'oracle-json') and not recriar:
+        r = {'camada': CAMADA_EXTERNA, 'resultado': recuperar(conectar(args[1]), CAMADA_EXTERNA)}
     elif len(args) == 2 and args[0] == 'fichas' and args[1] in ('mysql', 'oracle', 'oracle-json') and not recriar:
         r = carregar(conectar(args[1]), CAMADA_FICHAS, documentos_das_fichas() if args[1] == 'oracle-json' else tabelas_das_fichas())
     elif len(args) == 3 and args[0] == 'externas' and args[1] in ('mysql', 'oracle', 'oracle-json'):
